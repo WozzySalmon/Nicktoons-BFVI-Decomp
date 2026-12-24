@@ -14,7 +14,7 @@ class ABounceMatComponent;
 struct AAttackMessage;
 
 // A prop that players can touch, hit and use (0x3D0 bytes). Its data says what
-// each of them does. Code in game/Unk7F1208D4.cpp.
+// each of them does. Code in game/APropInteractable.cpp.
 class APropInteractable : public AProp {
     TDECLARE_CLASS();
 

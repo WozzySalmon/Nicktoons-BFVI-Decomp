@@ -9,7 +9,7 @@ class TVector4;
 
 // Draws one model many times in a frame (the shadows, the pickups): the
 // copies are added during the frame and drawn together. 0xAB4 bytes. Code in
-// game/Unk7F022458.cpp.
+// game/AInstanceRenderer.cpp.
 class AInstanceRenderer {
 public:
     enum {

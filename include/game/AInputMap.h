@@ -20,7 +20,7 @@ struct AInputMapButtonComparator {
 
 // Which buttons do what (0x10C bytes; member of AInputManager2): the buttons of
 // each action in each control mode, and the text for each button. Code in
-// game/AInputMap.cpp, the tables in game/Unk7F00B400.cpp.
+// game/AInputMap.cpp, the tables in game/AInputMapGC.cpp.
 class AInputMap {
 public:
     enum { NUM_MODES = 10 };

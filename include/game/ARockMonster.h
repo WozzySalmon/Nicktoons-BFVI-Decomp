@@ -6,7 +6,7 @@
 struct ARockMonsterData;
 
 // The rock monster (0x210 bytes): swings its arm, and jumps on the players. Code in
-// game/Unk7F0DE2E8.cpp.
+// game/ARockMonster.cpp.
 class ARockMonster : public AEnemy {
     TDECLARE_CLASS();
 

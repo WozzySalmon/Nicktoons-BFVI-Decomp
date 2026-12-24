@@ -5,7 +5,7 @@
 
 // The GUI elements. Methods have OpenBarnyard's names (T2GUIElement); most
 // keep address labels, because many files that aren't finished call them by
-// those. Code in game/Unk7F18BC70.cpp.
+// those. Code in game/T2GUIElement.cpp.
 
 // A node of a GUI list (0xC bytes; OpenBarnyard's T2GUIElementNode): an
 // element, or the root of an element's children.

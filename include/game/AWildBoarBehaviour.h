@@ -30,7 +30,7 @@ struct AWildBoarData {
     TFLOAT m_fRecoilSpeed;        // 0x54
 };
 
-// Its behaviour (code in game/Unk7F142298.cpp).
+// Its behaviour (code in game/AWildBoarBehaviour.cpp).
 class AWildBoarBehaviour : public AEnemyBehaviour {
 public:
     AWildBoarBehaviour(ABaseEntity *a_pEntity);
@@ -44,7 +44,7 @@ public:
     virtual TINT GetAttackedType();
 };
 
-// Its schedules (code in game/Unk7F1424D4.cpp).
+// Its schedules (code in game/AWildBoarSchedule.cpp).
 class AWildBoarSchedule : public AEnemySchedule {
 public:
     AWildBoarSchedule(ABaseEntity *a_pEntity);

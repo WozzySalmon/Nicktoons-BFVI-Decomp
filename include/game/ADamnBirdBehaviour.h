@@ -17,7 +17,7 @@ struct ADamnBirdData : public AEnemyTypeData {
     TFLOAT m_fPeckMinDot; // 0x9C
 };
 
-// Its behaviour (code in game/Unk7F0E6F68.cpp).
+// Its behaviour (code in game/ADamnBirdBehaviour.cpp).
 class ADamnBirdBehaviour : public AEnemyBehaviour {
 public:
     ADamnBirdBehaviour(ABaseEntity *a_pEntity);
@@ -41,7 +41,7 @@ public:
 
 inline ADamnBirdData *ADamnBirdBehaviour::GetData() const { return (ADamnBirdData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0E7804.cpp).
+// Its schedules (code in game/ADamnBirdSchedule.cpp).
 class ADamnBirdSchedule : public AEnemySchedule {
 public:
     ADamnBirdSchedule(ABaseEntity *a_pEntity);

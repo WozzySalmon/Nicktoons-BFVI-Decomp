@@ -10,7 +10,7 @@ class TTexture;
 class AStaticInstanceMesh;
 
 // The shader of models that are drawn many times, its material and its mesh.
-// Code in game/Unk7F03C004.cpp.
+// Code in game/AStaticInstanceShader.cpp.
 class AStaticInstanceShader : public TShader, public TSingleton<AStaticInstanceShader> {
     TDECLARE_CLASS();
 

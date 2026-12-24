@@ -10,7 +10,7 @@ struct AWaypointDataPath;
 
 // The base of the enemies (OpenToshi's; 0x1F0 bytes, abstract): the enemy
 // manager (AEnemyManager) makes and keeps them, and hands them out to the
-// triggers of the level. Code in game/Unk7F0CC468.cpp.
+// triggers of the level. Code in game/AWaypointData.cpp.
 class AEnemy : public ACharEntity {
     TDECLARE_CLASS();
 

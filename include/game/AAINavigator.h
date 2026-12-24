@@ -16,7 +16,7 @@ class ABuildPathJob;
 // bytes: a job of the path queue finds the path from the ground
 // (BuildPathCheckGround), the local probes (BuildPathLocal) or the AI
 // network (BuildPathNetwork); the tick then pushes the ground motor to each
-// waypoint in turn. Code in game/Unk7F1462A8.cpp.
+// waypoint in turn. Code in game/AAINavigator.cpp.
 class AAINavigator : public AEntityComponent {
 public:
     enum STATE {

@@ -6,7 +6,7 @@
 #include "toshi/Defines.h"
 
 // Copies the contents of the screen into a buffer, as in OpenBarnyard. Code in
-// game/Unk7F192FC0.cpp.
+// game/TRenderCapture.cpp.
 class TRenderCapture {
 public:
     virtual ~TRenderCapture() {}

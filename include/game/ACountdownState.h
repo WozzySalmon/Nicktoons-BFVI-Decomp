@@ -6,7 +6,7 @@
 #include "game/AGUIText.h"
 
 // Counts down before a round of a bonus level (0x1B4 bytes). Code in
-// game/Unk7F0492D8.cpp.
+// game/ACountdownState.cpp.
 class ACountdownState : public AGameState {
     TDECLARE_CLASS();
 

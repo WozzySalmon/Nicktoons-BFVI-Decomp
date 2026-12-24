@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // A named variable of the debug console (0xC bytes), as in OpenToshi (de Blob).
-// Code in game/Unk7F0110B0.cpp.
+// Code in game/AConsoleVar.cpp.
 class AConsoleVar {
 public:
     enum TYPE {

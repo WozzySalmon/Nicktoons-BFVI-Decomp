@@ -6,7 +6,7 @@
 class T2GUIElement;
 
 // An animation of up to ten GUI elements (0x34 bytes). Code in
-// game/Unk7F069FD0.cpp.
+// game/AGUIAnimation.cpp.
 class AGUIAnimation {
 public:
     AGUIAnimation(T2GUIElement *a_pElement);

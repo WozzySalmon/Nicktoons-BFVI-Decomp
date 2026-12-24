@@ -4,7 +4,7 @@
 #include "game/AAnimatedValueSettings.h"
 
 // A value that swings between two others (0x44 bytes). Code in
-// game/Unk7F0676F4.cpp.
+// game/AAnimatedValue.cpp.
 class AAnimatedValue {
 public:
     AAnimatedValue();

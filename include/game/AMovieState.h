@@ -10,7 +10,7 @@
 class ASubtitle;
 
 // Plays movies one after the other, then enters the state a_pNext (0x48C
-// bytes). Code in game/Unk7F042780.cpp.
+// bytes). Code in game/AMovieState.cpp.
 class AMovieState : public AGameState {
     TDECLARE_CLASS();
 

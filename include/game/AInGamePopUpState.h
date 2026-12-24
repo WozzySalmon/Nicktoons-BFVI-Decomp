@@ -5,7 +5,7 @@
 #include "game/AInputHelper.h"
 
 // A menu that says "InGame Reward PopUp" (0x15EC bytes). Code in
-// game/Unk7F03ED30.cpp.
+// game/AInGamePopUpState.cpp.
 class AInGamePopUpState : public ABaseMenuState {
     TDECLARE_CLASS();
 

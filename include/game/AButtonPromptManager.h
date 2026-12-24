@@ -5,7 +5,7 @@
 
 class TTRB;
 
-// The button prompts' data. Code in game/Unk7F0697A0.cpp.
+// The button prompts' data. Code in game/AButtonPromptManager.cpp.
 class AButtonPromptManager : public TStaticSingleton<AButtonPromptManager> {
 public:
     struct Prompt {

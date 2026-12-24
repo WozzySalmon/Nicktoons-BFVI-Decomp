@@ -46,7 +46,7 @@ inline ACollisionDoneJob::ACollisionDoneJob() {}
 
 // Loads and draws the level's terrain (0xC480 bytes), kept in lbl_801352EC.
 // The class's functions have OpenBarnyard's names. Code in
-// game/Unk7F08C314.cpp and game/Unk7F08EB40.cpp.
+// game/ATerrainSection.cpp and game/ATerrainLODBlock.cpp.
 class ATerrainInterface : public TStaticSingleton<ATerrainInterface> {
 public:
     enum {

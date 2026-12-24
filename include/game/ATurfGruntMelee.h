@@ -6,7 +6,7 @@
 struct ATurfGruntMeleeData;
 
 // A turf grunt that hits with its hand (0x210 bytes). Code in
-// game/Unk7F0DD324.cpp.
+// game/ATurfGruntMelee.cpp.
 class ATurfGruntMelee : public ATurfGrunt {
     TDECLARE_CLASS();
 

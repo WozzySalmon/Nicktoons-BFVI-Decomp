@@ -23,11 +23,11 @@ block_relocations:
 # inside ASpriteShaderHAL's vtable.
 - source: .data:0x800A4A60
 # In a table of random-looking words that no unit owns: they equal addresses
-# inside the vtables of the music's commands (game/Unk7F011A28).
+# inside the vtables of the music's commands (game/AMusicManager).
 - source: .data:0x8007DB44
 - source: .data:0x8007DE90
 # In another one: equals the middle of "ENEMYSCHEDULE_Spawn"
-# (game/Unk7F0D2C6C).
+# (game/AEnemySchedule).
 - source: .data:0x800A206C
 
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
@@ -67,7 +67,7 @@ add_relocations:
   type: ha
   target: lbl_80068704
 # The C runtime's list of destructors, from its second entry: the first one is
-# the start of the list, and this one belongs to game/Unk7F004000.
+# the start of the list, and this one belongs to game/AApplication.
 - source: .data:0x800926D4
   type: abs
   target: _dtors

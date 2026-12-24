@@ -20,7 +20,7 @@ public:
     TString16 m_strUnk5C;   // 0x5C
 };
 
-// A box with what a level has. Code in game/Unk7F060120.cpp.
+// A box with what a level has. Code in game/ALevelFindsBox.cpp.
 class ALevelFindsBox : public AGUIFrame {
 public:
     ALevelFindsBox();

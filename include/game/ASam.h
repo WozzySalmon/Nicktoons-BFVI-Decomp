@@ -7,7 +7,7 @@ class AEntityParams;
 class ASamPeelerSuit;
 
 // Sam Manson (0x500 bytes): hits, and throws peelers. Code in
-// game/Unk7F116E94.cpp.
+// game/ASam.cpp.
 class ASam : public APlayerEntity {
     TDECLARE_CLASS();
 

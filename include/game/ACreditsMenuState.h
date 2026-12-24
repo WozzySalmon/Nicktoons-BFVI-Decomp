@@ -5,7 +5,7 @@
 #include "game/AInputHelper.h"
 #include "game/ACreditsLine.h"
 
-// The credits (0x25EC bytes). Code in game/Unk7F0499D8.cpp.
+// The credits (0x25EC bytes). Code in game/ACreditsMenuState.cpp.
 class ACreditsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 

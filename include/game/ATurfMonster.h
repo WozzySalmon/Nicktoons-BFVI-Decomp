@@ -14,7 +14,7 @@ struct ATurfMonsterData {
 };
 
 // The big monster that the players stand on (0x250 bytes). Code in
-// game/Unk7F0DDD48.cpp.
+// game/ATurfMonster.cpp.
 class ATurfMonster : public APropPlatform {
     TDECLARE_CLASS();
 

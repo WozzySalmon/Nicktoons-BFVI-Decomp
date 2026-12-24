@@ -104,7 +104,7 @@ inline AEntityHashBucket::AEntityHashBucket() : m_uiSearch(0) {}
 
 // The level's entities in a grid seen from above, to find those near a point
 // (0x1F7E8 bytes). The cells are shared (a hash of x and z picks one). Code in
-// game/Unk7F0C6820.cpp.
+// game/AEntityHash.cpp.
 class AEntityHash : public TStaticSingleton<AEntityHash> {
 public:
     enum {

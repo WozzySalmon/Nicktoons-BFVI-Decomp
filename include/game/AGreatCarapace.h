@@ -14,7 +14,7 @@ class APropCatapult;
 
 // The great carapace, a boss (0x1A80 bytes): a crab that is driven back into
 // the water with catapults, while parts of its shell break off. Code in
-// game/Unk7F0E8FF4.cpp.
+// game/AGreatCarapace.cpp.
 class AGreatCarapace : public AVisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 

@@ -4,7 +4,7 @@
 #include "game/AInvisibleEntity.h"
 
 // A volume the companion can't teleport into or out of. Code in
-// game/Unk7F1318C8.cpp.
+// game/APropTeleportBlocker.cpp.
 class APropTeleportBlocker : public AInvisibleEntity {
     TDECLARE_CLASS();
 

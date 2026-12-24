@@ -85,7 +85,7 @@ struct ACrustyArmouredData {
     TFLOAT m_fShellLift; // 0x130
 };
 
-// Its behaviour (code in game/Unk7F0E5820.cpp).
+// Its behaviour (code in game/ACrustyArmouredBehaviour.cpp).
 class ACrustyArmouredBehaviour : public AEnemyBehaviour {
 public:
     ACrustyArmouredBehaviour(ABaseEntity *a_pEntity);
@@ -116,7 +116,7 @@ public:
 
 inline ACrustyArmouredData *ACrustyArmouredBehaviour::GetData() const { return (ACrustyArmouredData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0E5E88.cpp).
+// Its schedules (code in game/ACrustyArmouredSchedule.cpp).
 class ACrustyArmouredSchedule : public AEnemySchedule {
 public:
     enum {

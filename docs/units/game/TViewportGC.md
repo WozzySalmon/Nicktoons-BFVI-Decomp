@@ -1,4 +1,4 @@
-# game/Unk7F187468: BeginSKU
+# game/TViewportGC: BeginSKU
 
 `TViewport::BeginSKU` (`fn_7F187498`) differs at the first writes of the clear quad to
 the FIFO. The same place is open in Nicktoons Unite! (2026-12-24, by Claude and Gemini 4

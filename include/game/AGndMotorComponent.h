@@ -18,7 +18,7 @@ struct AIMoveGoal_t;
 
 // An AI character's ground motor (OpenToshi's AGndMotorComponent), 0x400
 // bytes: its velocity and facing, the ground it stands on, and the walk, jump,
-// fly and climb moves of the path finding. Code in game/Unk7F0BE9A4.cpp.
+// fly and climb moves of the path finding. Code in game/AGndMotorComponent.cpp.
 class AGndMotorComponent : public AEntityComponent, public T2DList<AGndMotorComponent>::Node {
 public:
     // m_uiFlags

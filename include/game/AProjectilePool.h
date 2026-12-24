@@ -6,7 +6,7 @@
 class AProjectile;
 
 // A pool of the projectiles of one type (OpenToshi's), 0xC bytes. Code in
-// game/Unk7F15EB88.cpp.
+// game/AProjectilePool.cpp.
 class AProjectilePool {
 public:
     AProjectilePool(AProjectile **a_ppProjectiles, TUINT a_uiSize);

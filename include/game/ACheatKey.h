@@ -7,7 +7,7 @@
 #include "game/T2GUIRectangle.h"
 #include "toshi/T2Array.h"
 
-// A key of the cheat screen (0x458 bytes). Code in game/Unk7F05F168.cpp.
+// A key of the cheat screen (0x458 bytes). Code in game/ACheatKeypad.cpp.
 class ACheatKey : public AGUIButton {
 public:
     ACheatKey();
@@ -26,7 +26,7 @@ public:
 };
 
 // The keys of the cheat screen, 1 to 9 (0x2830 bytes). Code in
-// game/Unk7F05F168.cpp.
+// game/ACheatKeypad.cpp.
 class ACheatKeypad : public T2GUIElement {
 public:
     enum {

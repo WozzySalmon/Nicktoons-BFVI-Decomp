@@ -8,7 +8,7 @@ struct AWaypointDataPath;
 
 // The platforms of the level by their path (4 bytes): those on the same path
 // are kept going together when one of them is near. Code in
-// game/Unk7F123C34.cpp.
+// game/APropPlatform.cpp.
 class APlatformManager {
 public:
     // A platform (0x8 bytes).

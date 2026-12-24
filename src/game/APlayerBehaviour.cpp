@@ -22,7 +22,7 @@ public:
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 extern APlayerSettings *lbl_80135580;
 
-// game/Unk7F14A068.cpp
+// game/ATeleportSearch.cpp
 TINT TryStartTeleport(ABaseEntity *a_pEntity);
 TFLOAT GetTeleportSearchRange(const TVector4 &a_rcPosition);
 

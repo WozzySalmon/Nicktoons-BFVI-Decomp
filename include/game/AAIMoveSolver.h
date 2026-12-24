@@ -8,7 +8,7 @@
 // OpenToshi's AAIMoveSolver (0x30 bytes): picks the yaw an AI character
 // steers to. The constraints (arcs of yaw with a weight) are spread over 60
 // buckets of 6 degrees and the heaviest bucket wins. Its code is in
-// game/Unk7F16740C.cpp.
+// game/AAIMoveSolver.cpp.
 class AAIMoveSolver {
 public:
     enum CONSTRAINTTYPE {

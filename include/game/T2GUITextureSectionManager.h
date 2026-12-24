@@ -21,7 +21,7 @@ struct T2GUITextureSection {
 };
 
 // The table of the GUI's texture sections, as in OpenBarnyard. Code in
-// game/Unk7F18E2CC.cpp.
+// game/T2GUITextureSectionManager.cpp.
 class T2GUITextureSectionManager {
 public:
     struct TRBHeader {

@@ -9,7 +9,7 @@
 class APlayer;
 
 // A player's part of the display (0x1110 bytes): their face, and what they
-// have left. Code in game/Unk7F076BCC.cpp.
+// have left. Code in game/APlayerHudPanel.cpp.
 class APlayerHudPanel : public T2GUIElement {
 public:
     // How the player is, by their health.

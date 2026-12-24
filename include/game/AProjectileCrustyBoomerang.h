@@ -4,7 +4,7 @@
 #include "game/AGenericProjectile.h"
 
 // The claw that an ACrustyArmoured throws and that comes back to it (0x340
-// bytes). Code in game/Unk7F156D28.cpp.
+// bytes). Code in game/AProjectileCrustyBoomerang.cpp.
 class AProjectileCrustyBoomerang : public AGenericProjectile {
     TDECLARE_CLASS();
 

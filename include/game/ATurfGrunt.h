@@ -4,7 +4,7 @@
 #include "game/AEnemy.h"
 
 // The base of the grunts that come out of the turf (0x200 bytes, abstract):
-// hidden until something wakes it up. Code in game/Unk7F0DCEC8.cpp.
+// hidden until something wakes it up. Code in game/ATurfGrunt.cpp.
 class ATurfGrunt : public AEnemy {
     TDECLARE_CLASS();
 

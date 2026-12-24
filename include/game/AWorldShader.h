@@ -11,7 +11,7 @@ class AWorldMesh;
 class TTexture;
 
 // The shader of the world's models, its material and its mesh. Code in
-// game/Unk7F039B30.cpp.
+// game/AWorldShader.cpp.
 class AWorldShader : public TShader, public TSingleton<AWorldShader> {
     TDECLARE_CLASS();
 

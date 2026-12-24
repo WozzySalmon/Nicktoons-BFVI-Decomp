@@ -17,7 +17,7 @@ struct ASkyModels {
 };
 
 // The sky (0x1C bytes), kept in lbl_8013514C: it stays around the camera.
-// Code in game/Unk7F032FE4.cpp.
+// Code in game/ASky.cpp.
 class ASky : public TStaticSingleton<ASky> {
 public:
     enum { NUM_BREEZES = 3 };

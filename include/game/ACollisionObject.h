@@ -13,7 +13,7 @@ class ACollisionModelInstance;
 
 // A collision object (0xD0 bytes; TUnk7F068444 in Nicktoons Unite!): a box,
 // which here can be turned, or the meshes of a model. Code in
-// game/Unk7F082750.cpp.
+// game/ACollisionObject.cpp.
 class ACollisionObject : public T2DList<ACollisionObject>::Node {
 public:
     enum {

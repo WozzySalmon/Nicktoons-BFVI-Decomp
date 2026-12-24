@@ -5,7 +5,7 @@
 
 class AModelInstance;
 
-// What a catapult shoots (0x2F0 bytes). Code in game/Unk7F156850.cpp.
+// What a catapult shoots (0x2F0 bytes). Code in game/AProjectileCoconutNuke.cpp.
 class AProjectileCoconutNuke : public AGenericProjectile {
     TDECLARE_CLASS();
 

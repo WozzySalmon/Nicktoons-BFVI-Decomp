@@ -12,7 +12,7 @@ class AGUIFrame;
 class T2GUIRectangle;
 
 // The trophies that have been won (0x10C bytes): four pages that slide in from
-// the sides. Code in game/Unk7F0526EC.cpp.
+// the sides. Code in game/ATrophyViewerState.cpp.
 class ATrophyViewerState : public AGameState {
     TDECLARE_CLASS();
 

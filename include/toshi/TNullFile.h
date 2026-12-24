@@ -5,7 +5,7 @@
 
 // A file system whose files take everything and give nothing ("null" in
 // TFileManager::Destroy, which is where the names come from). Nothing in the
-// game makes one any more. Code in game/Unk7F190270.cpp.
+// game makes one any more. Code in game/TNullFile.cpp.
 class TNullFileSystem : public TFileSystem {
 public:
     TNullFileSystem(const TCHAR *a_szName) TSTRIPPED;

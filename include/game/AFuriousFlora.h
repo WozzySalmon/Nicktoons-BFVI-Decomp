@@ -7,7 +7,7 @@ class AProjectileSeedPod;
 struct AFuriousFloraData;
 
 // A plant that bites, and spits seeds from afar (0x200 bytes). Code in
-// game/Unk7F0E23D4.cpp.
+// game/AFuriousFlora.cpp.
 class AFuriousFlora : public AEnemy {
     TDECLARE_CLASS();
 

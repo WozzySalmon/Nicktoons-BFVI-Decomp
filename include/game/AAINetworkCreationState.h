@@ -13,7 +13,7 @@
 // The AI network editor (0xF0 bytes), a game state with a free camera and 16
 // debug buttons, as in Nicktoons Unite!. The pointer selects and drags the
 // nodes of the AI network (AAINetwork) and links them; the buttons delete,
-// create and build them. Code in game/Unk7F153938.cpp.
+// create and build them. Code in game/AAINetworkCreationState.cpp.
 class AAINetworkCreationState : public AGameState {
     TDECLARE_CLASS();
 

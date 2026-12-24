@@ -37,7 +37,7 @@ struct T2GUIFontDef {
 };
 
 // A GUI font (OpenBarnyard's T2GUIFont with a single material): the font
-// definition and the material of its texture. Code in game/Unk7F18C78C.cpp.
+// definition and the material of its texture. Code in game/T2GUIFont.cpp.
 class T2GUIFont {
 public:
     // Called for every drawn character with its index in the line; it may move

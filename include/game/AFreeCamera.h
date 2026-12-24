@@ -5,7 +5,7 @@
 #include "game/AInputManager2.h"
 
 // The debug free camera (0x310 bytes): a controller's sticks move and turn it.
-// Code in game/Unk7F029C54.cpp.
+// Code in game/AFreeCamera.cpp.
 class AFreeCamera : public ACamera {
     TDECLARE_CLASS();
 

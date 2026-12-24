@@ -9,7 +9,7 @@
 
 // Pages of the trophy viewer.
 
-// The best time of a bonus level (0x3A4 bytes). Code in game/Unk7F05BB40.cpp.
+// The best time of a bonus level (0x3A4 bytes). Code in game/ATrophyBonusLevels.cpp.
 class ABonusLevelBestTime : public T2GUIElement {
 public:
     ABonusLevelBestTime();
@@ -26,7 +26,7 @@ public:
 };
 
 // The secret places that open a bonus level (0x8EC bytes). Code in
-// game/Unk7F05BB40.cpp.
+// game/ATrophyBonusLevels.cpp.
 class ABonusLevelPlaces : public T2GUIElement {
 public:
     enum {
@@ -45,7 +45,7 @@ public:
     AGUIText m_oText2;              // 0x778
 };
 
-// The bonus levels (0x2750 bytes). Code in game/Unk7F05BB40.cpp.
+// The bonus levels (0x2750 bytes). Code in game/ATrophyBonusLevels.cpp.
 class ATrophyBonusLevels : public T2GUIElement {
 public:
     enum {
@@ -79,7 +79,7 @@ public:
     TBOOL *m_pbCanPlay;                             // 0x274C: whether the selected level can be played
 };
 
-// The price of a costume (0x7F0 bytes). Code in game/Unk7F05DADC.cpp.
+// The price of a costume (0x7F0 bytes). Code in game/ATrophyCostumes.cpp.
 class ACostumePrice : public T2GUIElement {
 public:
     ACostumePrice();
@@ -98,7 +98,7 @@ public:
     TWCHAR m_awCount[5];      // 0x7E4
 };
 
-// The costumes. Code in game/Unk7F05DADC.cpp.
+// The costumes. Code in game/ATrophyCostumes.cpp.
 class ATrophyCostumes : public T2GUIElement {
 public:
     enum {

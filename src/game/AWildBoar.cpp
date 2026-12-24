@@ -13,7 +13,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
-// A random speed for something that is dropped (game/Unk7F140DF0.cpp).
+// A random speed for something that is dropped (game/RandomVelocity.cpp).
 TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
 
 TDEFINE_CLASS(AWildBoar, AEnemy, 0x10000, 16);

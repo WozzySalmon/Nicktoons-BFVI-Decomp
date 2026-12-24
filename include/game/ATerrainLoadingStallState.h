@@ -5,7 +5,7 @@
 #include "game/ALoadingText.h"
 
 // Stops the game until the terrain under the players is loaded (0x3AC bytes).
-// Code in game/Unk7F043F4C.cpp.
+// Code in game/ATerrainLoadingStallState.cpp.
 class ATerrainLoadingStallState : public AGameState {
     TDECLARE_CLASS();
 

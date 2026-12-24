@@ -3,7 +3,7 @@
 
 #include "game/SaveLoadSKU.h"
 
-// Saves at the end of a level (0x2D8 bytes). Code in game/Unk7F03D944.cpp.
+// Saves at the end of a level (0x2D8 bytes). Code in game/AEndLevelSaveState.cpp.
 class AEndLevelSaveState : public SaveLoadSKU {
     TDECLARE_CLASS();
 

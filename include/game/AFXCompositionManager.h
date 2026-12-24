@@ -20,7 +20,7 @@ public:
 
 // Owns the level's effect composition TRB (0x10 bytes): the symbol "FXData"
 // and one for each composition (OpenToshi's (de Blob)). Code in
-// game/Unk7F0940CC.cpp.
+// game/AFXCompositionManager.cpp.
 class AFXCompositionManager : public TSingleton<AFXCompositionManager> {
 public:
     AFXCompositionManager();

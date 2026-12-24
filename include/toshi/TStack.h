@@ -32,7 +32,7 @@ public:
     T m_aItems[C]; // 0x4
 };
 
-// Generic for the collision world's list of hits (game/Unk7F07BFFC.cpp).
+// Generic for the collision world's list of hits (game/ACollisionManager2.cpp).
 template <class T, TINT C>
 void TStack<T, C>::Push(const T &a_rItem)
 {

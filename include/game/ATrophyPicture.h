@@ -6,7 +6,7 @@
 struct T2GUITextureSection;
 
 // A trophy of the trophy viewer: a picture and its frame (0x348 bytes). Code
-// in game/Unk7F05D300.cpp.
+// in game/ATrophyPicture.cpp.
 class ATrophyPicture : public T2GUIElement {
 public:
     enum {

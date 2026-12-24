@@ -5,7 +5,7 @@
 #include "game/AInputManager2.h"
 
 // Asks a question with two answers: 1 or 2 goes to the caller's variable
-// (code in game/Unk7F03CF5C.cpp).
+// (code in game/AConfirmationState.cpp).
 class AConfirmationState : public ABaseMenuState {
     TDECLARE_CLASS();
 

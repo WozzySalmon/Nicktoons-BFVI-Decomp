@@ -16,7 +16,7 @@ public:
     ABaseEntity *m_pEntity; // 0x8
 };
 
-// The level's lights (0x1E0 bytes; code in game/Unk7F144F04.cpp).
+// The level's lights (0x1E0 bytes; code in game/ALightManager.cpp).
 class ALightManager {
 public:
     enum {
@@ -41,7 +41,7 @@ public:
 
 extern ALightManager *lbl_801355BC __asm__("lbl_801355BC");
 
-// The base of the lights (0xB0 bytes; code in game/Unk7F144914.cpp).
+// The base of the lights (0xB0 bytes; code in game/ALight.cpp).
 class ALight : public ABaseEntity {
     TDECLARE_CLASS();
 

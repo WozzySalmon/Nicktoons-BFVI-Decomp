@@ -358,7 +358,7 @@ def globalize_inline_methods(data, unit):
     whose vtable needs it, when the class has no other file for them (all its
     virtual functions are inline). The original linker kept the first copy for
     every file. The unit that symbols.txt gives such a function to has that
-    copy, so the others must be able to link to it (game/Unk7F07A4C8,
+    copy, so the others must be able to link to it (game/AUsePromptManager,
     ACollisionFunctor's callbacks).
     """
     if unit is None or data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 2:

@@ -7,7 +7,7 @@
 class A2GUIMaterial;
 
 // The renderer of the game's GUI (0x24 bytes; OpenBarnyard's AGUI2Renderer),
-// here with Nintendo's GX. Code in game/Unk7F074D34.cpp.
+// here with Nintendo's GX. Code in game/A2GUIRenderer.cpp.
 class A2GUIRenderer : public T2GUIRenderer {
 public:
     enum {

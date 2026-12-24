@@ -8,7 +8,7 @@
 
 // The cheats (0x13C bytes), kept in lbl_801350EC: whether each is found and
 // whether it is on, and the codes on the pad for the debug functions. Code in
-// game/Unk7F0214AC.cpp.
+// game/ACheatManager.cpp.
 class ACheatManager : public TStaticSingleton<ACheatManager> {
 public:
     enum {

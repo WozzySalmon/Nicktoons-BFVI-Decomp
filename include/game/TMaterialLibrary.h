@@ -18,7 +18,7 @@ struct TMaterialTableEntry {
 };
 
 // The settings of a material (0x14 bytes), from data/materials.trb. Code in
-// game/Unk7F032660.cpp.
+// game/TMaterialLibrary.cpp.
 class TMaterialLibrary {
 public:
     // The name of a stage's texture.

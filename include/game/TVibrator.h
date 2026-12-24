@@ -4,7 +4,7 @@
 #include "toshi/TInputGCDeviceController.h"
 
 // Plays a list of rumble steps on a controller (0x18 bytes). Code in
-// game/Unk7F18B6C0.cpp.
+// game/TVibrator.cpp.
 class TVibrator {
 public:
     enum {

@@ -7,7 +7,7 @@ class ATRBResource;
 
 // Like AFXBreakpointComponent, for an entity that has its model itself (the
 // parts of the savage cabbage): 0x80 bytes. It keeps its data with
-// ATRBResourceFactory. Code in game/Unk7F1648D0.cpp.
+// ATRBResourceFactory. Code in game/AModelFXBreakpointComponent.cpp.
 class AModelFXBreakpointComponent : public AEntityComponent {
 public:
     typedef AFXBreakpointComponent::FX FX;

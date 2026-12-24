@@ -9,7 +9,7 @@
 #include "toshi/TVector2.h"
 
 // The particles of a TGenericParticlesSettings (0x220 bytes), as in OpenToshi.
-// Code in game/Unk7F09427C.cpp.
+// Code in game/TGenericParticles.cpp.
 class TGenericParticles : public TParticles {
 public:
     // m_uiFlags: the buffers the particles have (TGenericParticlesSettings's

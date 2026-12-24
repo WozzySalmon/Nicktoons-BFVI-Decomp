@@ -4,7 +4,7 @@
 #include "game/T2GUITextBox.h"
 
 // A line of the credits (0x84 bytes): a text that rises, and is hidden once it
-// is above the screen. Code in game/Unk7F07209C.cpp.
+// is above the screen. Code in game/ACreditsLine.cpp.
 class ACreditsLine : public T2GUITextBox {
 public:
     ACreditsLine();

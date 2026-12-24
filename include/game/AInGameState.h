@@ -9,7 +9,7 @@
 class APlayerDebugDisplay;
 
 // A running level (0xB0 bytes): updates everything in it. Code in
-// game/Unk7F03F09C.cpp.
+// game/AInGameState.cpp.
 class AInGameState : public AGameState {
     TDECLARE_CLASS();
 

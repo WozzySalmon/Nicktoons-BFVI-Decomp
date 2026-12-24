@@ -6,7 +6,7 @@
 struct AOozeTurfGruntData;
 
 // A turf grunt that hits the ground, which makes a line of ooze eruptions
-// (0x210 bytes). Code in game/Unk7F0E84A0.cpp.
+// (0x210 bytes). Code in game/AOozeTurfGrunt.cpp.
 class AOozeTurfGrunt : public ATurfGruntMelee {
     TDECLARE_CLASS();
 

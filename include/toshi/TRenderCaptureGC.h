@@ -4,7 +4,7 @@
 #include "toshi/TRenderCapture.h"
 
 // The GameCube renderer's one (0x1C bytes): it never fills its buffer. Code in
-// game/Unk7F192AB8.cpp.
+// game/TRenderCaptureGC.cpp.
 class TRenderCaptureGC : public TRenderCapture {
 public:
     TRenderCaptureGC();

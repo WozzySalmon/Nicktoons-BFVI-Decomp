@@ -8,7 +8,7 @@
 class APlayerEntity;
 
 // A fairy that flies around Timmy: Cosmo or Wanda (0x160 bytes). Code in
-// game/Unk7F0FCB9C.cpp.
+// game/AFairy.cpp.
 class AFairy : public AVisibleEntity {
     TDECLARE_CLASS();
 

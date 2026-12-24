@@ -12,7 +12,7 @@ class AGUIMenu;
 // returns TNULL. The base class shows a question as a menu, one to four
 // answers under a text; choosing answer n sets m_iChoice to n. An answer's
 // text is a locale text. The jobs are in the files before
-// game/Unk7F0ACCE0.cpp (game/SaveLoadJobs.h).
+// game/GCSaveLoadState.cpp (game/SaveLoadJobs.h).
 class GCSaveLoadState : public AGameState {
     TDECLARE_CLASS();
 

@@ -21,7 +21,7 @@ struct AAINodeCache {
 // Finds the path of an AI character (OpenToshi's), 0x70 bytes: a direct move
 // the probes allow (walk, jump, fly; around the obstruction with
 // Triangulate) or a route through the AI network. Code in
-// game/Unk7F1476D4.cpp.
+// game/AAIPathFinder.cpp.
 class AAIPathFinder : public AEntityComponent {
 public:
     // The moves of PathFindLocal_Imp

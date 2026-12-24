@@ -6,7 +6,7 @@
 #include "game/ACollisionFunctor.h"
 
 // Finds the ground for a shadow: skips everything that isn't a prop. Its
-// functions are in game/Unk7F090298.cpp; other files that use it have a copy
+// functions are in game/AShadow.cpp; other files that use it have a copy
 // of its table (`#pragma implementation`).
 class AShadowGroundFunctor : public ACollisionFunctor {
 public:

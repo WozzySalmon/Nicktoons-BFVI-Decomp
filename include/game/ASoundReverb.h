@@ -73,8 +73,8 @@ inline void ReverbPresetArray::Add(TINT a_iPreset, const FSOUND_REVERB_PROPERTIE
     Insert(FindInsertionPoint(oPreset, bNotUnique), oPreset);
 }
 
-// The sound manager's reverb (0x18 bytes). Code in game/Unk7F01C5A0.cpp and
-// game/Unk7F01C6B8.cpp.
+// The sound manager's reverb (0x18 bytes). Code in game/ASoundReverb.cpp and
+// game/ASoundReverbPresets.cpp.
 class ASoundReverb {
 public:
     enum {

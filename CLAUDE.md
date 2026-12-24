@@ -127,7 +127,8 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    declaration has a name and still a `__asm__("fn_...")` label: the compiler
    gives the exact mangled name, and the labels go. `tools/rename_class.py OLD=NEW`
    and `tools/rename_method.py CLASS::OLD=NEW` rename a proven class or method
-   everywhere (source, headers, symbols, logs). After a build, `tools/syncnames.py [--apply]`
+   everywhere (source, headers, symbols, logs). `tools/rename_unit.py OLD=NEW`
+   renames a source file (and its unit). After a build, `tools/syncnames.py [--apply]`
    finds symbols that the compiled objects call something else.
    - Never mark a renamed symbol `scope:local` (dtk appends `_ADDRESS` and
      objdiff stops pairing it), **except** per-unit compiler-generated

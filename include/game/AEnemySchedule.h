@@ -8,7 +8,7 @@ class AEnemy;
 class AEnemyBehaviour;
 
 // The schedules of the enemies (OpenToshi's), 0x4C bytes. Code in
-// game/Unk7F0D2C6C.cpp.
+// game/AEnemySchedule.cpp.
 class AEnemySchedule : public AAISchedule {
 public:
     enum ENEMYSCHEDULE {

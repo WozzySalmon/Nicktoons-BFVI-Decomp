@@ -4,7 +4,7 @@
 #include "game/APlayerEntity.h"
 
 // Patrick Star (0x510 bytes): hits, and slides on his belly into things. Code
-// in game/Unk7F111BDC.cpp.
+// in game/APatrick.cpp.
 class APatrick : public APlayerEntity {
     TDECLARE_CLASS();
 

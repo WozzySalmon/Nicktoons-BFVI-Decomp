@@ -360,6 +360,6 @@ GCCheckCardState::~GCCheckCardState()
 {
 }
 
-// The free bytes a new save file needs (game/Unk7F0AA100.cpp reads it).
+// The free bytes a new save file needs (game/GCFindFileState.cpp reads it).
 const TINT g_iSaveFileBytes = 0x4000;
 const TUINT64 g_uiNoSerial = 0xFFFFFFFFFFFFFFFFULL;

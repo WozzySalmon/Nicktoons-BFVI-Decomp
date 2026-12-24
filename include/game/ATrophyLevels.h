@@ -7,7 +7,7 @@
 #include "game/T2GUITextBox.h"
 
 // The levels in the trophy viewer (0x818 bytes): their pictures in three rows,
-// and what is found in the selected one. Code in game/Unk7F0601D8.cpp.
+// and what is found in the selected one. Code in game/ATrophyLevels.cpp.
 class ATrophyLevels : public T2GUIElement {
 public:
     enum {

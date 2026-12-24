@@ -8,7 +8,7 @@
 class ATextureLibrary;
 
 // A GUI element that fills the screen with a picture (0xF8 bytes): six
-// textures of a library of their own. Code in game/Unk7F065C84.cpp.
+// textures of a library of their own. Code in game/AFullScreenPicture.cpp.
 class AFullScreenPicture : public T2GUIElement {
 public:
     enum {

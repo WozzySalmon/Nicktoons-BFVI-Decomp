@@ -2,7 +2,7 @@
 #define GAME_SOUNDFUNCTIONS_H
 
 // The functions over the sound manager that the rest of the game calls
-// (src/game/Unk7F0158A8.cpp).
+// (src/game/SoundFunctions.cpp).
 
 #include "toshi/Defines.h"
 

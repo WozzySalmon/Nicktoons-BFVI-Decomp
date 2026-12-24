@@ -20,7 +20,7 @@ class TRenderCapture;
 
 // The renderer (OpenBarnyard's TRenderInterface), with
 // OpenBarnyard's virtual functions in the same order. Its one instance is in
-// lbl_80136944. The code is in src/game/Unk7F17E67C.cpp; the inline
+// lbl_80136944. The code is in src/game/TRenderInterface.cpp; the inline
 // virtual functions are compiled only there (TRENDERINTERFACE_DEFINE_INLINES).
 class TRenderInterface : public TObject, public TRefCounted {
     TDECLARE_CLASS();

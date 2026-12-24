@@ -34,7 +34,7 @@
 
 extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
 
-// In game/Unk7F024474.cpp: they do nothing.
+// In game/AModelLoaderFile.cpp: they do nothing.
 extern "C" void fn_7F024474();
 extern "C" void fn_7F024478();
 void fn_7F0907A8() __asm__("DrawAll__7AShadow");

@@ -7,7 +7,7 @@
 class AModelInstance;
 
 // Timmy Turner (0x500 bytes): hits with a mallet that is Cosmo, and Wanda
-// shoots stars for him. Code in game/Unk7F114A70.cpp.
+// shoots stars for him. Code in game/ATimmy.cpp.
 class ATimmy : public APlayerEntity {
     TDECLARE_CLASS();
 

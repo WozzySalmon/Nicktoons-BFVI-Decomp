@@ -16,7 +16,7 @@ class APlayer;
 // A character that a player or the AI plays (0x4E0 bytes, abstract): it walks,
 // jumps, climbs, attacks, throws shells, sits in catapults and gets hurt. The
 // characters are its derived classes, which have the states' numbers. Code in
-// game/Unk7F0FEF50.cpp.
+// game/APlayerEntity.cpp.
 class APlayerEntity : public ACharEntity {
     TDECLARE_CLASS();
 
@@ -435,7 +435,7 @@ inline TBOOL APlayerEntity::IsClimbState(TINT a_iState)
     return TFALSE;
 }
 
-// The original emits these in this order in Unk7F0FEF50.cpp.
+// The original emits these in this order in APlayerEntity.cpp.
 inline TINT APlayerEntity::GetCharacter() { return -1; }
 inline TBOOL APlayerEntity::IsTrapped() { return m_bTrapped; }
 inline TINT APlayerEntity::Unk85() { return 0; }

@@ -5,7 +5,7 @@
 
 // Sam in her peeler suit (0x510 bytes): the pickup APickupSamPowerSuit puts
 // her in it, and she leaves it when its boosts are over. Code in
-// game/Unk7F11A78C.cpp.
+// game/ASamPeelerSuit.cpp.
 class ASamPeelerSuit : public ASam {
     TDECLARE_CLASS();
 

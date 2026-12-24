@@ -3,7 +3,7 @@
 
 #pragma interface
 
-// A file with a second copy of its table (game/Unk7F1648D0.cpp) doesn't write
+// A file with a second copy of its table (game/AModelFXBreakpointComponent.cpp) doesn't write
 // the destructor again.
 #ifdef ATRBRESOURCE_SECOND_COPY
 #define ATRBRESOURCE_INLINE TSTRIPPED
@@ -27,7 +27,7 @@ inline ATRBResourceUsers::ATRBResourceUsers() : m_iUsers(0) {}
 inline ATRBResourceUsers::~ATRBResourceUsers() { m_iUsers = -1; }
 
 // A TRB file that stays loaded while something uses it (OpenToshi's; 0x16C
-// bytes), kept by ATRBResourceFactory. Code in game/Unk7F0CB4CC.cpp.
+// bytes), kept by ATRBResourceFactory. Code in game/ATRBResource.cpp.
 class ATRBResource : public ATRBResourceUsers {
 public:
     ATRBResource(const TCHAR *a_szName, const TCHAR *a_szPath) TSTRIPPED;

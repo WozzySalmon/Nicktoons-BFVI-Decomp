@@ -37,7 +37,7 @@ public:
 // The behaviour of the enemies (OpenToshi's and Nicktoons Unite!'s), 0xF0
 // bytes: which players they see and choose, their squad (the leader is the
 // healthiest one near), the points around a player they attack from and the
-// next schedule. Code in game/Unk7F0CF19C.cpp.
+// next schedule. Code in game/AEnemyBehaviour.cpp.
 class AEnemyBehaviour : public AAIBehaviour {
 public:
     // m_iSurroundResult, what GetSurroundPoint returns

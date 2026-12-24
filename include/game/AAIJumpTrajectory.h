@@ -11,7 +11,7 @@ class ACollisionHitPool;
 // position(t) = m_vStart + m_vVelocity * t + m_vAcceleration * t * t,
 // optionally with a second jump or a horizontal move that starts or stops
 // part way. AAIMoveProbe checks jumps with it, and the ground motor follows
-// one. Code in game/Unk7F14B740.cpp.
+// one. Code in game/AAIJumpTrajectory.cpp.
 class AAIJumpTrajectory {
 public:
     // Trajectory::m_eJumpType

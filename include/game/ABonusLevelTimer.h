@@ -7,7 +7,7 @@
 class T2GUIFont;
 
 // The time left in a bonus level: a picture, a turning spiral and the seconds
-// (0x1DC bytes). Code in game/Unk7F079B34.cpp.
+// (0x1DC bytes). Code in game/ABonusLevelTimer.cpp.
 class ABonusLevelTimer : public T2GUIElement {
 public:
     ABonusLevelTimer();

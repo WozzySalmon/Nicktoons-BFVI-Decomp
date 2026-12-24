@@ -3,7 +3,7 @@
 
 #include "game/ASoundBank.h"
 
-// The sound banks loaded from .fsb files. Code in game/Unk7F020990.cpp.
+// The sound banks loaded from .fsb files. Code in game/ASoundBankFSB.cpp.
 
 // Loads the whole file (0x5C bytes).
 class ASoundBankFile : public ASoundBank {

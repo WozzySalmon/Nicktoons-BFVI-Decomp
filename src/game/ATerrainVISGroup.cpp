@@ -1,5 +1,5 @@
 // The groups of the terrain and the jobs that load them (the rest of the
-// terrain is in Unk7F08C314.cpp and Unk7F08EB40.cpp).
+// terrain is in ATerrainSection.cpp and ATerrainLODBlock.cpp).
 #define AMAINTHREADJOB_SECOND_COPY
 #pragma implementation "AMainThreadJobBase.h"
 #include <new>

@@ -10,7 +10,7 @@ class APlayerEntity;
 class ALocationIcon;
 
 // A player (0x130 bytes): the controller, the character it has, its health and
-// energy, and what it picked up. Code in game/Unk7F0FE0AC.cpp.
+// energy, and what it picked up. Code in game/APlayer.cpp.
 class APlayer : public T2DList<APlayer>::Node {
 public:
     // The cheats, by the names of their console variables

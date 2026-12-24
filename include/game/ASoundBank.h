@@ -28,7 +28,7 @@ struct ASoundBankSoundComparator {
 // A sound bank (0x58 bytes), as in Nicktoons Unite!, but the sounds are
 // described in the game's sound data (game/ASoundManager.h) and a bank is known
 // by its number there. Its subclasses load it from an .fsb file.
-// Code in game/Unk7F01F6B4.cpp.
+// Code in game/ASoundBank.cpp.
 class ASoundBank {
 public:
     typedef T2Map<TINT, ASoundBank *, ASoundBankIndexComparator> BankMap;

@@ -6,7 +6,7 @@
 class ABaseEntity;
 class AEntityIcon;
 
-// The icons above the entities (0x44 bytes). Code in game/Unk7F07B17C.cpp.
+// The icons above the entities (0x44 bytes). Code in game/AEntityIconManager.cpp.
 class AEntityIconManager : public TStaticSingleton<AEntityIconManager> {
 public:
     enum {

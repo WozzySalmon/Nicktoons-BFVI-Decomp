@@ -4,7 +4,7 @@
 #include "game/AGUIPictureElement.h"
 
 // Two pictures that go round in circles, one each way (0x1E4 bytes). The
-// constructor isn't left in the game. Code in game/Unk7F067CF4.cpp.
+// constructor isn't left in the game. Code in game/AGUICirclingPictures.cpp.
 class AGUICirclingPictures : public T2GUIElement {
 public:
     virtual ~AGUICirclingPictures();

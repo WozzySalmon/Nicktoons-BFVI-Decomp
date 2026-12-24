@@ -18,7 +18,7 @@ struct AInsectGuardData : public AEnemyTypeData {
     TFLOAT m_fAttackMinDot; // 0x9C
 };
 
-// Its behaviour (code in game/Unk7F0E1DAC.cpp).
+// Its behaviour (code in game/AInsectGuardBehaviour.cpp).
 class AInsectGuardBehaviour : public AEnemyBehaviour {
 public:
     AInsectGuardBehaviour(ABaseEntity *a_pEntity);
@@ -43,7 +43,7 @@ public:
 
 inline AInsectGuardData *AInsectGuardBehaviour::GetData() const { return (AInsectGuardData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0E20F8.cpp).
+// Its schedules (code in game/AInsectGuardSchedule.cpp).
 class AInsectGuardSchedule : public AEnemySchedule {
 public:
     enum {

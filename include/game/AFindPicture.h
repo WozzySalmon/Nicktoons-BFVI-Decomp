@@ -7,11 +7,11 @@
 #include "toshi/TString8.h"
 
 // The name of the picture of something found in the levels, and of the one
-// that shows it isn't found. Code in game/Unk7F0637FC.cpp.
+// that shows it isn't found. Code in game/AFindTable.cpp.
 const TCHAR *GetFindPicture(TINT a_iFind);
 const TCHAR *GetFindPictureNotFound(TINT a_iFind);
 
-// The picture of such a thing (0x58 bytes). Code in game/Unk7F0637FC.cpp.
+// The picture of such a thing (0x58 bytes). Code in game/AFindTable.cpp.
 class AFindPicture : public T2GUIElement {
 public:
     AFindPicture(TINT a_iFind, TINT a_iAnchor);
@@ -20,7 +20,7 @@ public:
     AGUIPolygon *m_pPicture; // 0x54
 };
 
-// A table of those of a level (0xA4 bytes). Code in game/Unk7F0637FC.cpp.
+// A table of those of a level (0xA4 bytes). Code in game/AFindTable.cpp.
 class AFindTable : public AGUITable {
 public:
     enum {

@@ -3,7 +3,7 @@
 
 // A collision filter that skips polygons that face down (Unite's
 // TUnk8004FF50Deleter). Its vtable and functions are in
-// game/Unk7F086CEC.cpp; no code left in the game uses it.
+// game/AFloorFunctor.cpp; no code left in the game uses it.
 #pragma interface
 
 #include "game/ACollisionFunctor.h"

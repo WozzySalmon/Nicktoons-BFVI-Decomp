@@ -3,7 +3,7 @@
 
 #include "game/ABaseMenuState.h"
 
-// The game's main menu (code in game/Unk7F04FCFC.cpp).
+// The game's main menu (code in game/AMainMenuState.cpp).
 class AMainMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
@@ -17,7 +17,7 @@ public:
     virtual void OnDeactivate();
 };
 
-// The options menu (code in game/Unk7F050228.cpp).
+// The options menu (code in game/AMenuBackground.cpp).
 class AOptionsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
@@ -28,7 +28,7 @@ public:
     virtual void OnRemoval();
 };
 
-// The extras menu (code in game/Unk7F04CD1C.cpp).
+// The extras menu (code in game/AExtrasMenuState.cpp).
 class AExtrasMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 

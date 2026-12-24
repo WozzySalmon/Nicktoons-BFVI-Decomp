@@ -7,7 +7,7 @@ class APreLoadGameMenuState;
 class APreNewGameMenuState;
 
 // The states that load or save while a front end menu waits. Each one's code
-// is in its own file (game/Unk7F056D40.cpp, Unk7F056F40.cpp, Unk7F058590.cpp).
+// is in its own file (game/AFrontEndNewGameLoad.cpp, AFrontEndNewGameSave.cpp, AFrontEndLoadGameLoad.cpp).
 
 // Loads for APreNewGameMenuState and gives it the result.
 class AFrontEndNewGameLoad : public SaveLoadSKU {

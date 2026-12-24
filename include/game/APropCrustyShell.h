@@ -8,7 +8,7 @@ class ACrustyArmoured;
 class APickupableComponent;
 
 // The shell of an ACrustyArmoured (0x250 bytes). It explodes when it is thrown
-// off or hit. Code in game/Unk7F12E5FC.cpp.
+// off or hit. Code in game/APropCrustyShell.cpp.
 class APropCrustyShell : public AProp {
     TDECLARE_CLASS();
 

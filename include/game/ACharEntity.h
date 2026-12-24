@@ -10,7 +10,7 @@ class AGndMotorComponent;
 
 // A character driven by the AI (OpenToshi's; 0x170 bytes): it has a motor, a
 // path finding, a behaviour and a schedule, and runs the states of its current
-// AI task. Code in game/Unk7F0C2A84.cpp.
+// AI task. Code in game/ACharEntity.cpp.
 class ACharEntity : public AVisibleEntity {
     TDECLARE_CLASS();
 

@@ -6,7 +6,7 @@
 struct AWildBoarData;
 
 // The boar of the hunting game (0x210 bytes): runs along a path or away from
-// the players and drops things. Code in game/Unk7F141604.cpp.
+// the players and drops things. Code in game/AWildBoar.cpp.
 class AWildBoar : public AEnemy {
     TDECLARE_CLASS();
 

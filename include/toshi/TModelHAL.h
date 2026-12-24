@@ -4,7 +4,7 @@
 #include "toshi/TModel.h"
 
 // The model that the GameCube renderer makes (0xF0 bytes; the name is
-// OpenBarnyard's). Code in game/Unk7F192660.cpp.
+// OpenBarnyard's). Code in game/TModelHAL.cpp.
 class TModelHAL : public TModel {
 public:
     TModelHAL();

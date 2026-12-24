@@ -3,7 +3,7 @@
 
 #include "game/AVisibleEntity.h"
 
-// What a turret stands on (0x140 bytes). Code in game/Unk7F12C39C.cpp.
+// What a turret stands on (0x140 bytes). Code in game/APropTurretBase.cpp.
 class APropTurretBase : public AVisibleEntity {
     TDECLARE_CLASS();
 

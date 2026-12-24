@@ -16,7 +16,7 @@ class ACollisionModelInstance;
 
 // The savage cabbage, a boss (0x5D0 bytes). It has three heads, one after
 // the other: the first only has tentacles, the second also spits, and the
-// third vomits. Code in game/Unk7F0F23F4.cpp.
+// third vomits. Code in game/ASavageCabbage.cpp.
 class ASavageCabbage : public ABaseEntity {
     TDECLARE_CLASS();
 

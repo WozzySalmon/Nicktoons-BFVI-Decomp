@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 
 // The world's own light, from a TRB file (0x170 bytes), kept in lbl_80135150.
-// Code in game/Unk7F033410.cpp.
+// Code in game/AWorldLight.cpp.
 class AWorldLight {
 public:
     // The file's "Main" symbol.

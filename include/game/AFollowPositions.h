@@ -8,7 +8,7 @@ class ABaseEntity;
 class APlayer;
 
 // The places behind a player for those that follow it (0x80 bytes): each
-// follower has one, on a part of a circle. Code in game/Unk7F10C694.cpp.
+// follower has one, on a part of a circle. Code in game/AFollowPositions.cpp.
 class AFollowPositions {
 public:
     enum {

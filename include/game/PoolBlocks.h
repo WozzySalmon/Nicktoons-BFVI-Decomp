@@ -4,7 +4,7 @@
 #include "toshi/TMemory.h"
 
 // The memory blocks the game makes its states from (defined in
-// game/Unk7F020FAC.cpp). It has to be an array: the compiler then keeps a read
+// game/MemoryPools.cpp). It has to be an array: the compiler then keeps a read
 // of an entry after the store before it, as AEndLevelSaveState::OnRemoval does.
 extern TMemory::MemBlock *g_apPoolBlocks[2] __asm__("lbl_801361A0");
 

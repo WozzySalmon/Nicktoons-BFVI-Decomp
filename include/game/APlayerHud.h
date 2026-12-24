@@ -63,7 +63,7 @@ struct APlayerHudData {
 };
 
 // The players' display (0x3808 bytes), kept in lbl_8013524C. Code in
-// game/Unk7F077878.cpp.
+// game/APlayerHud.cpp.
 class APlayerHud : public T2GUIElement, public TStaticSingleton<APlayerHud> {
 public:
     enum {

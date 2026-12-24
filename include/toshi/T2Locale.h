@@ -5,7 +5,7 @@
 
 // Toshi's localised string table (OpenToshi's T2Locale, de Blob), 0x158
 // bytes. The game's locale class derives from it and gives the file name of
-// each language. The code is in src/game/Unk7F18EB20.cpp.
+// each language. The code is in src/game/T2Locale.cpp.
 class T2Locale {
 public:
     // The "LocaleStrings" symbol of a language's TRB file.

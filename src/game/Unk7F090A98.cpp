@@ -25,7 +25,7 @@ static inline TFLOAT DegToRad(TFLOAT a_fDegrees)
     return a_fDegrees * 0.017453294f;
 }
 
-// As in game/Unk7F159954.cpp; nothing that is left uses it.
+// As in game/AProjectileSavageCabbage.cpp; nothing that is left uses it.
 static const TFLOAT s_fMaxSlope = DegToRad(50.0f);
 
 // Left out by the original linker; only their constants are left.

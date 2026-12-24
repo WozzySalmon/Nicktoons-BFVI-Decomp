@@ -9,7 +9,7 @@ class AProjectileCrustyBoomerang;
 struct ACrustyArmouredData;
 
 // A crab that hides under a shell, and looks for another one when it loses it
-// (0x250 bytes). Code in game/Unk7F0E36A4.cpp.
+// (0x250 bytes). Code in game/ACrustyArmoured.cpp.
 class ACrustyArmoured : public AEnemy {
     TDECLARE_CLASS();
 

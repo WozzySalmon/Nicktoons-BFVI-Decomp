@@ -3,7 +3,7 @@
 
 #include "game/ABaseMenuState.h"
 
-// The text at the end of the game. Code in game/Unk7F04C94C.cpp.
+// The text at the end of the game. Code in game/AEndOfGameState.cpp.
 class AEndOfGameState : public ABaseMenuState {
     TDECLARE_CLASS();
 

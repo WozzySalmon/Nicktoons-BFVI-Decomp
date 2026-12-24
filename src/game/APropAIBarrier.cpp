@@ -1,4 +1,4 @@
-// Unit game/Unk7F130194: class APropAIBarrier.
+// Unit game/APropAIBarrier: class APropAIBarrier.
 #include <new>
 #include "game/AInvisibleEntity.h"
 #include "game/AEntityParams.h"

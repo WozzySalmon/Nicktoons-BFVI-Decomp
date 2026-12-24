@@ -5,7 +5,7 @@
 #include "game/APickupSolid.h"
 
 // Makes a player hit harder for a while (0x210 bytes). Code in
-// game/Unk7F13FD6C.cpp.
+// game/APickupDamageBoost.cpp.
 class APickupDamageBoost : public APickupSolid {
     TDECLARE_CLASS();
 

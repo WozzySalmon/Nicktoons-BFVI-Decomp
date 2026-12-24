@@ -19,7 +19,7 @@ TINT fn_8000986C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength); //
 TINT fn_80009834(const TWCHAR *a_wszString);                                 // wcslen
 }
 
-// In src/game/Unk7F17910C.cpp: the case-insensitive wcsncmp and wcscmp, and the
+// In src/game/StringFunctionsGC.cpp: the case-insensitive wcsncmp and wcscmp, and the
 // integer to text conversion.
 TINT CompareNoCase16(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength) __asm__("CompareNoCase16__FPCUsT0Ui");
 TINT CompareNoCase16(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("CompareNoCase16__FPCUsT0");

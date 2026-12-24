@@ -8,7 +8,7 @@
 #include "toshi/TString16.h"
 
 // Shown when a player loses a bonus level's round (0x1780 bytes). Code in
-// game/Unk7F059390.cpp.
+// game/ABonusLevelFailMenuState.cpp.
 class ABonusLevelFailMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 

@@ -5,7 +5,7 @@
 #include "game/ALoadingText.h"
 
 // Fades out when the players have died, and waits for the level to start again
-// (0x3B4 bytes). Code in game/Unk7F043448.cpp.
+// (0x3B4 bytes). Code in game/APlayerDeathState.cpp.
 class APlayerDeathState : public AGameState {
     TDECLARE_CLASS();
 

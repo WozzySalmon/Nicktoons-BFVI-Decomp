@@ -23,7 +23,7 @@ extern T2GlobalAllocator lbl_80136388;
 
 // A model's collision mesh (0x2C bytes), as in OpenBarnyard. Its vectors
 // have no virtual destructor, and their template copies are written out as
-// ordinary functions at the end of src/game/Unk7F17CE28.cpp (address names).
+// ordinary functions at the end of src/game/TModel.cpp (address names).
 class TModelCollisionData {
 public:
     // A pair of 16-bit values (OpenBarnyard: nothing reads them).
@@ -160,7 +160,7 @@ struct TModelLOD {
 };
 
 // A loaded model (0xE4 bytes), as in OpenBarnyard's TModel without the
-// asset files. The code is in src/game/Unk7F17CE28.cpp.
+// asset files. The code is in src/game/TModel.cpp.
 class TModel {
 public:
     enum { MAX_NUM_LODS = 5 };

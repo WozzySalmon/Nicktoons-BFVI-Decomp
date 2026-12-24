@@ -7,7 +7,7 @@ class ADamnBirdEgg;
 struct ADamnBirdData;
 
 // A bird that hatches from an egg another enemy drops (0x200 bytes). Code in
-// game/Unk7F0E6664.cpp.
+// game/ADamnBird.cpp.
 class ADamnBird : public AEnemy {
     TDECLARE_CLASS();
 

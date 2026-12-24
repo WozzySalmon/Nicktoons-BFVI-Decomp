@@ -9,7 +9,7 @@ class APlayerEntity;
 class APropTurretBase;
 
 // A turret that shoots at the players (0x230 bytes). Code in
-// game/Unk7F12A6A4.cpp.
+// game/APropTurret.cpp.
 class APropTurret : public AProp {
     TDECLARE_CLASS();
 

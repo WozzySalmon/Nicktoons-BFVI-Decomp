@@ -7,7 +7,7 @@ class AEnemy;
 struct AWaypointDataPath;
 
 // A place in the level where an enemy comes from (0xB0 bytes; OpenToshi's
-// name). Code in game/Unk7F0E7890.cpp.
+// name). Code in game/AEnemyWrapper.cpp.
 class AEnemyWrapper : public ABaseEntity {
     TDECLARE_CLASS();
 

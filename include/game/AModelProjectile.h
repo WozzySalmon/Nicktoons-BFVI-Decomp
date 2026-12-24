@@ -5,7 +5,7 @@
 
 class AModelInstance;
 
-// A projectile with a model (0x2F0 bytes). Code in game/Unk7F158A78.cpp.
+// A projectile with a model (0x2F0 bytes). Code in game/AModelProjectile.cpp.
 class AModelProjectile : public AGenericProjectile {
 public:
     AModelProjectile(TINT a_iType, const TCHAR *a_szModel);

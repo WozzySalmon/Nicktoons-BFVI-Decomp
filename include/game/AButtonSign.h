@@ -4,7 +4,7 @@
 #include "game/AGUIText.h"
 
 // The sign of the pads' button for an action (0x208 bytes). Code in
-// game/Unk7F068F84.cpp.
+// game/AButtonSign.cpp.
 class AButtonSign : public T2GUIElement {
 public:
     enum {

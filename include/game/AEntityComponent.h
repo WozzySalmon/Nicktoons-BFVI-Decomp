@@ -7,7 +7,7 @@ class ABaseEntity;
 struct AEntityIOPacket;
 
 // A part of an entity: its model, animations, motor, behaviour... (OpenToshi's
-// AEntityComponent2), 0xC bytes. Code in game/Unk7F0C4B38.cpp.
+// AEntityComponent2), 0xC bytes. Code in game/AEntityComponent.cpp.
 class AEntityComponent {
 public:
     AEntityComponent(ABaseEntity *a_pOwner);

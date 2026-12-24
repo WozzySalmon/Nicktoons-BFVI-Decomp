@@ -33,7 +33,7 @@ public:
 };
 
 // The effects that play at characters: a pool of ten compositions of each type
-// (0x41B0 bytes). Code in game/Unk7F090D4C.cpp.
+// (0x41B0 bytes). Code in game/ACharacterEffects.cpp.
 class ACharacterEffects : public TSingleton<ACharacterEffects> {
 public:
     enum {

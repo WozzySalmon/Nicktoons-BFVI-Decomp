@@ -9,7 +9,7 @@
 // Parts of the bonus levels' screens.
 
 // A time (0x364 bytes): its minutes and seconds, and its hundredths. Code in
-// game/Unk7F05CF7C.cpp.
+// game/ATimeText.cpp.
 class ATimeText : public T2GUIElement {
 public:
     enum {
@@ -39,7 +39,7 @@ public:
 };
 
 // Which of the three rounds a player has won (0x5B8 bytes). Code in
-// game/Unk7F05CBA8.cpp.
+// game/ABonusLevelRounds.cpp.
 class ABonusLevelRounds : public T2GUIElement {
 public:
     enum {
@@ -68,7 +68,7 @@ public:
 };
 
 // The times of a bonus level: the time so far, and the other player's to beat
-// (0x794 bytes). Code in game/Unk7F05B768.cpp.
+// (0x794 bytes). Code in game/ABonusLevelTimes.cpp.
 class ABonusLevelTimes : public T2GUIElement {
 public:
     enum {

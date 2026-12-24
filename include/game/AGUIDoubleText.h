@@ -4,7 +4,7 @@
 #include "game/AGUIText.h"
 
 // A value of a menu's entry that has two texts, one above the other (0x33C
-// bytes). Code in game/Unk7F0726C4.cpp.
+// bytes). Code in game/AGUIDoubleText.cpp.
 class AGUIDoubleText : public T2GUIElement {
 public:
     AGUIDoubleText();

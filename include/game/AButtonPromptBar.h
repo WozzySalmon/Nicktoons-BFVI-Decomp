@@ -5,7 +5,7 @@
 #include "toshi/T2Array.h"
 
 // The button prompts of a screen, in a row (0x130C bytes). Code in
-// game/Unk7F0694B0.cpp.
+// game/AButtonPromptBar.cpp.
 class AButtonPromptBar : public T2GUIElement {
 public:
     enum {
@@ -17,7 +17,7 @@ public:
     // Removes the prompts and itself.
     virtual void Dismiss();
 
-    // Shows one of the sets of game/Unk7F0697A0.cpp.
+    // Shows one of the sets of game/AButtonPromptManager.cpp.
     void ShowPrompts(TINT a_iSet);
     void RemovePrompts();
 

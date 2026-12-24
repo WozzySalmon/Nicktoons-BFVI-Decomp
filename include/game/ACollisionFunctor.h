@@ -9,7 +9,7 @@ class TVector4;
 
 // The callbacks of a collision query (OpenToshi's ACollisionFunctor):
 // filters the polygons and objects that are hit and is told about the
-// accepted ones. All but HitIgnorableObject are in game/Unk7F07A4C8.cpp.
+// accepted ones. All but HitIgnorableObject are in game/AUsePromptManager.cpp.
 class ACollisionFunctor {
 public:
 #ifdef ACOLLISIONFUNCTOR_DEFINE_INLINES
@@ -32,7 +32,7 @@ public:
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject);
     virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk);
-    // TTRUE skips the object (in game/Unk7F086CEC.cpp).
+    // TTRUE skips the object (in game/AFloorFunctor.cpp).
     virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
     virtual void AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance);
 #endif

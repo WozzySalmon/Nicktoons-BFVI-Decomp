@@ -9,7 +9,7 @@ class TPlane;
 
 // The octree of the level's entities (0x33090 bytes, a part of the entity
 // system): a cube cut in 8 again and again, so that whole parts of the level
-// out of view are skipped at once. Code in game/Unk7F0C7868.cpp.
+// out of view are skipped at once. Code in game/AEntityOctree.cpp.
 class AEntityOctree {
 public:
     enum {

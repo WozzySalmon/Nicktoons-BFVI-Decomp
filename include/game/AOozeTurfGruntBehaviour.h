@@ -19,7 +19,7 @@ struct AOozeTurfGruntData : public AEnemyTypeData {
     TFLOAT m_fMeleeMinDot; // 0xAC
 };
 
-// Its behaviour (code in game/Unk7F0E8CA4.cpp).
+// Its behaviour (code in game/AOozeTurfGruntBehaviour.cpp).
 class AOozeTurfGruntBehaviour : public ATurfGruntMeleeBehaviour {
 public:
     AOozeTurfGruntBehaviour(ABaseEntity *a_pEntity);
@@ -43,7 +43,7 @@ public:
 
 inline AOozeTurfGruntData *AOozeTurfGruntBehaviour::GetData() const { return (AOozeTurfGruntData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0E8F68.cpp).
+// Its schedules (code in game/AOozeTurfGruntSchedule.cpp).
 class AOozeTurfGruntSchedule : public ATurfGruntMeleeSchedule {
 public:
     AOozeTurfGruntSchedule(ABaseEntity *a_pEntity);

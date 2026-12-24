@@ -3,7 +3,7 @@
 
 #include "game/AGenericProjectile.h"
 
-// A piece of something that broke. Code in game/Unk7F157910.cpp.
+// A piece of something that broke. Code in game/AProjectileDebris.cpp.
 class AProjectileDebris : public AGenericProjectile {
     TDECLARE_CLASS();
 

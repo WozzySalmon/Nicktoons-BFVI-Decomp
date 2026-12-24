@@ -12,7 +12,7 @@ class ASandMonster;
 
 // The sand that the sand monster breathes at the players in its second attack:
 // the ones it hits are held in a pile of sand for a while (0xAF0 bytes). Code
-// in game/Unk7F163754.cpp.
+// in game/ASandBreath.cpp.
 class ASandBreath : public TNodeList<ASandBreath>::TNode {
 public:
     enum { MAX_VICTIMS = 4 };

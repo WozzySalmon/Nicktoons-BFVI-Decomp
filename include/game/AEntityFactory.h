@@ -32,7 +32,7 @@ struct AEnemyKindComparator {
 };
 
 // The entity system (0x332C0 bytes): makes the level's entities, updates them
-// and deletes them. Code in game/Unk7F0C50AC.cpp.
+// and deletes them. Code in game/AEntityFactory.cpp.
 class AEntityFactory : public TStaticSingleton<AEntityFactory> {
 public:
     enum {

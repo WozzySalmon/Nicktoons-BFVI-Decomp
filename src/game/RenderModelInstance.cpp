@@ -18,7 +18,7 @@ static inline void ClearFlag(AModelInstance *a_pModel, TUINT a_uiFlag) { a_pMode
 
 // NonMatching: 3 instructions around the test of bIsSkin. The original tests a
 // copy of it against 0 (mr r0,r28; cmpwi r0,0), after a check of the flag that is
-// never true. What it checked can't be told (docs/units/game/Unk7F0289B8.md).
+// never true. What it checked can't be told (docs/units/game/RenderModelInstance.md).
 void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData)
 {
     AModelInstance *pModel = (AModelInstance *)a_pUserData;

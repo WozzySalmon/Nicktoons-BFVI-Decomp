@@ -4,7 +4,7 @@
 #include "game/TStaticSingleton.h"
 
 // The characters' costumes, which are bought with pickups (0xB0 bytes). Code
-// in game/Unk7F0B070C.cpp.
+// in game/ACostumeManager.cpp.
 class ACostumeManager : public TStaticSingleton<ACostumeManager> {
 public:
     enum COSTUME {

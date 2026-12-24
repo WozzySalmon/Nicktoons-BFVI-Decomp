@@ -7,7 +7,7 @@
 #include "toshi/TTRB.h"
 
 // Loads a level's LevelData.trb and makes its entities, a few each frame
-// (0x18 bytes). Code in game/Unk7F0C73AC.cpp.
+// (0x18 bytes). Code in game/AEntityLoader.cpp.
 class AEntityLoader {
 public:
     AEntityLoader(const TCHAR *a_szPath);

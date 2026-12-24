@@ -772,7 +772,7 @@ in another order (`ACollisionManager2::CollideSweptAABB`).
 
 `.sdata2` follows the link order, so a constant between two others belongs to
 their file or to one between them, even if only a later file reads it
-(`g_iSaveFileBytes`, read by `game/Unk7F0AA100`, is in `game/Unk7F0A9044`; with
+(`g_iSaveFileBytes`, read by `game/GCFindFileState`, is in `game/GCCheckCardState`; with
 the range in the reader's file dtk stops on the order).
 
 - **A constant table right before its function's floats in `.rodata`** (not at the unit's end): it is a `static const` inside that function. A table at a multiple of 16 that is read as vectors is `TFLOAT s_aaf[N][4] __attribute__((aligned(16)))`: `TVector4` has constructors, so an array of them would be filled at startup.

@@ -14,7 +14,7 @@ class TTRB;
 
 // Plays the pose or animation of the entity's state (0x24 bytes): follows its
 // state and starts what the pose map ("Main") has for it. Code in
-// game/Unk7F162148.cpp.
+// game/AEntityPoseController.cpp.
 class AEntityPoseController : public AEntityComponent {
 public:
     enum POSETYPE {
@@ -65,7 +65,7 @@ inline void AEntityPoseController::ClearPose()
 }
 
 // The lengths of an entity's states and how long their animations blend (0x10
-// bytes). Code in game/Unk7F162610.cpp.
+// bytes). Code in game/AEntityStateComponent.cpp.
 class AEntityStateComponent : public AEntityComponent {
 public:
     struct BlendTime {
@@ -94,7 +94,7 @@ public:
 };
 
 // Plays the effects of the breakpoints in a model's animations (0x7C bytes).
-// Code in game/Unk7F162774.cpp.
+// Code in game/AFXBreakpointComponent.cpp.
 class AFXBreakpointComponent : public AEntityComponent {
 public:
     enum {

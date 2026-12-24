@@ -6,7 +6,7 @@
 class AGUIMenuChoice;
 
 // The menu that turns the cheats on and off (0x15E4 bytes). Code in
-// game/Unk7F064728.cpp.
+// game/ACheatsMenuState.cpp.
 class ACheatsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 

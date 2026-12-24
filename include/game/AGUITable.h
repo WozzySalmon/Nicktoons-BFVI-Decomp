@@ -3,7 +3,7 @@
 
 #include "game/T2GUIElement.h"
 
-// A table of elements (0x74 bytes). Code in game/Unk7F06F588.cpp.
+// A table of elements (0x74 bytes). Code in game/AGUITable.cpp.
 class AGUITable : public T2GUIElement {
 public:
     AGUITable(TINT a_iNumRows, TINT a_iNumColumns, TFLOAT a_fRowGap, TFLOAT a_fColumnGap);

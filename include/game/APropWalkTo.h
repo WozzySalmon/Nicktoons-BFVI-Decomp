@@ -8,7 +8,7 @@ struct AWaypointDataPath;
 struct AWaypointDataPoint;
 
 // A trigger that makes the players walk along paths (0x1D0 bytes). Code in
-// game/Unk7F130E24.cpp.
+// game/APropWalkTo.cpp.
 class APropWalkTo : public APropTrigger {
     TDECLARE_CLASS();
 

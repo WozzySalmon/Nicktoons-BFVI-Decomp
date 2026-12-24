@@ -16,7 +16,7 @@ class ASaveSlot;
 
 // A menu (0x264 bytes; ABaseMenuState holds one): a box with texts and
 // entries one below the other, of which one is marked. It opens and closes
-// with an animation. Code in game/Unk7F06B4D4.cpp.
+// with an animation. Code in game/AGUIMenu.cpp.
 class AGUIMenu : public AGUIFrame {
 public:
     enum {

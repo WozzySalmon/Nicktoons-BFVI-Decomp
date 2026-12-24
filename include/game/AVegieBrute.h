@@ -6,7 +6,7 @@
 struct AVegieBruteData;
 
 // A bigger AFuriousFlora that blocks and hits back (0x200 bytes). Code in
-// game/Unk7F0FB9F4.cpp.
+// game/AVegieBrute.cpp.
 class AVegieBrute : public AFuriousFlora {
     TDECLARE_CLASS();
 

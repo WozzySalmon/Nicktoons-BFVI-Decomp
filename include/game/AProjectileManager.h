@@ -39,7 +39,7 @@ enum PROJECTILETYPE {
 };
 
 // Owns the pools of projectiles of all types (OpenToshi's, with the
-// projectiles' data file here), 0x74 bytes. Code in game/Unk7F15DDE0.cpp.
+// projectiles' data file here), 0x74 bytes. Code in game/AProjectileManager.cpp.
 class AProjectileManager : public TSingleton<AProjectileManager> {
 public:
     // The "Main" symbol of the data file.

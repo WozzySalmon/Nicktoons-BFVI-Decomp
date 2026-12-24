@@ -16,7 +16,7 @@ struct ASandGruntMeleeData : public AEnemyTypeData {
     TFLOAT m_fAttackMinDot; // 0x98
 };
 
-// Its behaviour (code in game/Unk7F0DB674.cpp).
+// Its behaviour (code in game/ASandGruntMeleeBehaviour.cpp).
 class ASandGruntMeleeBehaviour : public ASandGruntBehaviour {
 public:
     ASandGruntMeleeBehaviour(ABaseEntity *a_pEntity);
@@ -40,7 +40,7 @@ public:
 
 inline ASandGruntMeleeData *ASandGruntMeleeBehaviour::GetData() const { return (ASandGruntMeleeData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0DB938.cpp).
+// Its schedules (code in game/ASandGruntMeleeSchedule.cpp).
 class ASandGruntMeleeSchedule : public ASandGruntSchedule {
 public:
     ASandGruntMeleeSchedule(ABaseEntity *a_pEntity);

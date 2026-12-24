@@ -4,7 +4,7 @@
 #include "game/AGUIAnimatedPicture.h"
 
 // The moving line under a chosen text button (0x104 bytes). Code in
-// game/Unk7F067E14.cpp.
+// game/AGUIUnderline.cpp.
 class AGUIUnderline : public AGUIAnimatedPicture {
 public:
     AGUIUnderline();

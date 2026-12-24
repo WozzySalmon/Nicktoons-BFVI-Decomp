@@ -15,7 +15,7 @@ class ACharacterLoader;
 class ACharacterStreamer;
 
 // The loading screen (0x4F0 bytes): loads a level, one thing after the other,
-// while a model turns in front of a picture. Code in game/Unk7F040280.cpp.
+// while a model turns in front of a picture. Code in game/ALoadLevelState.cpp.
 class ALoadLevelState : public AGameState {
     TDECLARE_CLASS();
 

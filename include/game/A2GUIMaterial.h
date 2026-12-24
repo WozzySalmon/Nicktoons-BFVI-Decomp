@@ -4,7 +4,7 @@
 #include "toshi/TMaterial.h"
 
 // The material of the GUI's pictures (0x50 bytes). Code in
-// game/Unk7F074B54.cpp.
+// game/A2GUIMaterial.cpp.
 class A2GUIMaterial : public TMaterial {
     TDECLARE_CLASS();
 

@@ -5,7 +5,7 @@
 
 struct AEntityIOPacket;
 
-// A door (0x150 bytes). Code in game/Unk7F120160.cpp.
+// A door (0x150 bytes). Code in game/APropDoor.cpp.
 class APropDoor : public AProp {
     TDECLARE_CLASS();
 

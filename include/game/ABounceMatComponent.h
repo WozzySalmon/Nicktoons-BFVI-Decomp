@@ -8,7 +8,7 @@
 class AProp;
 
 // Squashes a mat when something lands on it, and sends what is on it a packet
-// (0x28 bytes). Code in game/Unk7F166FE4.cpp.
+// (0x28 bytes). Code in game/ABounceMatComponent.cpp.
 class ABounceMatComponent : public AEntityComponent {
 public:
     typedef T2DynamicVector<ABaseEntity *> Entities;

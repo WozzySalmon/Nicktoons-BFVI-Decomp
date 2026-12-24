@@ -6,7 +6,7 @@
 #include "game/AEntityHash.h"
 
 // What a prop hits when it blows up: players, enemies and interactable props,
-// but not itself. Code in game/Unk7F1208D4.cpp.
+// but not itself. Code in game/APropInteractable.cpp.
 class APropExplosionFilter : public AEntityHashFilter {
 public:
     APropExplosionFilter(ABaseEntity *a_pOwner) TSTRIPPED;

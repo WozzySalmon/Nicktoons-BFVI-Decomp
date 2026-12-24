@@ -45,7 +45,7 @@ inline TBOOL APlatformOscillator::IsFlagged(TUINT a_uiFlag) const { return (m_ui
 inline void APlatformOscillator::SetFlag(TUINT8 a_uiFlag) { m_uiFlags |= a_uiFlag; }
 
 // A platform that may move along a path, sink under the players, break and
-// hurt (0x240 bytes). Code in game/Unk7F123C34.cpp.
+// hurt (0x240 bytes). Code in game/APropPlatform.cpp.
 class APropPlatform : public AProp {
     TDECLARE_CLASS();
 

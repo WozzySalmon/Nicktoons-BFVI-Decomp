@@ -7,7 +7,7 @@ class TMatrix44;
 class TVector4;
 
 // An entity in a level's data file (0x28 bytes): its class, where it is, and
-// its properties by name. Code in game/Unk7F0C8D90.cpp.
+// its properties by name. Code in game/AEntityParams.cpp.
 class AEntityParams {
 public:
     struct TEntry {

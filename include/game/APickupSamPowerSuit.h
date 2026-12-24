@@ -4,7 +4,7 @@
 #include "game/APickupSolid.h"
 
 // Puts Sam into her peeler suit for a while (ASamPeelerSuit). Code in
-// game/Unk7F140ACC.cpp.
+// game/APickupSamPowerSuit.cpp.
 class APickupSamPowerSuit : public APickupSolid {
     TDECLARE_CLASS();
 

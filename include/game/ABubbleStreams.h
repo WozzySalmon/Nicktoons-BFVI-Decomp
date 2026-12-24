@@ -6,7 +6,7 @@
 class ABaseEntity;
 
 // The streams of bubbles that ATurretBob squirts (0x24 bytes): each is a piece
-// of a parabola that flies on. Code in game/Unk7F119B44.cpp.
+// of a parabola that flies on. Code in game/ABubbleStreams.cpp.
 class ABubbleStreams {
 public:
     enum {

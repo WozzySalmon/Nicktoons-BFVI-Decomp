@@ -8,7 +8,7 @@
 // banner with it. The file has the offset of its image table at 8; the table
 // has 8 bytes per picture (the offsets of its header and its palette's), and
 // a picture's header has the offset of the data at 8. Code in
-// game/Unk7F0A8F68.cpp.
+// game/ATPLFile.cpp.
 class ATPLFile {
 public:
     // The header of picture a_iImage (TNULL if there is none).

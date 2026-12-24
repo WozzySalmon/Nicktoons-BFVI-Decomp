@@ -10,7 +10,7 @@ class APlayerEntity;
 
 // The schedules of a player the AI plays, the companion (0x70 bytes). The name
 // is Nicktoons Unite!'s; the schedules have their own names in the code. Code
-// in game/Unk7F10F4CC.cpp.
+// in game/APlayerSchedule.cpp.
 class APlayerSchedule : public AAISchedule {
 public:
     enum PLAYERSCHEDULE {

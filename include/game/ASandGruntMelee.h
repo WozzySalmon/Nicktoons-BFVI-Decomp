@@ -7,7 +7,7 @@ class AModelInstance;
 struct ASandGruntMeleeData;
 
 // A sand grunt that hits with its big fists, which are their own models
-// (0x230 bytes). Code in game/Unk7F0DAEA4.cpp.
+// (0x230 bytes). Code in game/ASandGruntMelee.cpp.
 class ASandGruntMelee : public ASandGrunt {
     TDECLARE_CLASS();
 

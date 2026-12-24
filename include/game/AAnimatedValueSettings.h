@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // The settings of an animated value; the constructor sets the defaults. Code
-// in game/Unk7F0676F4.cpp.
+// in game/AAnimatedValue.cpp.
 class AAnimatedValueSettings {
 public:
     AAnimatedValueSettings();

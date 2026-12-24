@@ -8,7 +8,7 @@ class ASandBreath;
 struct ASandMonsterData;
 
 // The big sand grunt, which jumps at the players. Weakened, it stands stunned (0x320 bytes). Code in
-// game/Unk7F0D78AC.cpp.
+// game/ASandMonster.cpp.
 class ASandMonster : public ASandGrunt {
     TDECLARE_CLASS();
 

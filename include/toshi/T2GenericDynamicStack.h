@@ -20,7 +20,7 @@ public:
             m_poElements = TNULL;
     }
 
-    // In game/Unk7F004000.cpp's original.
+    // In game/AApplication.cpp's original.
     void Clear();
     void PushBack(void *const &a_rValue);
     void *&Back();
@@ -28,7 +28,7 @@ public:
 };
 
 // A stack of fixed-size items that takes its memory in blocks (0x24 bytes;
-// TUnk7F299EC0 in Nicktoons Unite!). Code in game/Unk7F173460.cpp.
+// TUnk7F299EC0 in Nicktoons Unite!). Code in game/T2DynamicStack.cpp.
 class T2GenericDynamicStack {
 public:
     T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);

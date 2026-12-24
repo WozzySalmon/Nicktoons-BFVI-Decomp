@@ -5,7 +5,7 @@
 #include "toshi/T2DynamicVector.h"
 
 // A list of sounds on the screen, with how many there are and what they take
-// (0x6DDC bytes). Code in game/Unk7F01C094.cpp.
+// (0x6DDC bytes). Code in game/ASoundList.cpp.
 class ASoundList : public T2GUIElement {
 public:
     enum {

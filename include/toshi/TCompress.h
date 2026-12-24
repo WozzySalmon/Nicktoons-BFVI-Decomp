@@ -6,7 +6,7 @@
 class TFile;
 
 // Toshi's compression (as in OpenBarnyard; only the unpacking is in the game).
-// Code in game/Unk7F18FCB0.cpp.
+// Code in game/TCompress.cpp.
 class TCompress {
 public:
     enum {

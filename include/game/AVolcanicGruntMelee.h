@@ -5,7 +5,7 @@
 
 struct AVolcanicGruntMeleeData;
 
-// A volcanic grunt that hits with its big fists (0x230 bytes). Code in game/Unk7F0E0678.cpp.
+// A volcanic grunt that hits with its big fists (0x230 bytes). Code in game/AVolcanicGruntMelee.cpp.
 class AVolcanicGruntMelee : public ASandGruntMelee {
     TDECLARE_CLASS();
 

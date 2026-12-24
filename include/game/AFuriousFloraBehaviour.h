@@ -27,7 +27,7 @@ struct AFuriousFloraData : public AEnemyTypeData {
     TFLOAT m_fSeedPodRadius; // 0xC4
 };
 
-// Its behaviour (code in game/Unk7F0E31D0.cpp).
+// Its behaviour (code in game/AFuriousFloraBehaviour.cpp).
 class AFuriousFloraBehaviour : public AEnemyBehaviour {
 public:
     AFuriousFloraBehaviour(ABaseEntity *a_pEntity);
@@ -52,7 +52,7 @@ public:
 
 inline AFuriousFloraData *AFuriousFloraBehaviour::GetData() const { return (AFuriousFloraData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0E35B8.cpp).
+// Its schedules (code in game/AFuriousFloraSchedule.cpp).
 class AFuriousFloraSchedule : public AEnemySchedule {
 public:
     AFuriousFloraSchedule(ABaseEntity *a_pEntity);

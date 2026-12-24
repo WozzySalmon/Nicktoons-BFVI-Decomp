@@ -66,7 +66,7 @@ void ABubbleStreams::FindHit(Stream *a_pStream)
     // FRAMEGAP: 32 bytes before the loop's vectors that nothing uses. With two
     // unused vectors here only r23 and r24 are swapped; they are right when about 7
     // more instructions, which are gone later, follow the loop
-    // (docs/units/game/Unk7F119B44.md).
+    // (docs/units/game/ABubbleStreams.md).
     for (fTime += 0.25f; fTime <= a_pStream->m_fFront + 0.25f; fTime += 0.25f) {
         TVector4 vNext = a_pStream->m_vStart + (vVelocity * fTime + vGravity * 0.5f * fTime * fTime);
         TVector4 vDirection = vNext - vPosition;

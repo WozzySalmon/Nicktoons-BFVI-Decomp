@@ -6,7 +6,7 @@
 class AGUIMenuChoice;
 
 // The menu with a controller's layout and whether it vibrates (0x17E0 bytes).
-// Code in game/Unk7F04872C.cpp.
+// Code in game/AControllerHelpMenuState.cpp.
 class AControllerHelpMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 

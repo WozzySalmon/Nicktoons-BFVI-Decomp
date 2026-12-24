@@ -29,7 +29,7 @@ struct ATurretBobStart {
 };
 
 // SpongeBob as a turret that squirts bubbles (0x140 bytes). Code in
-// game/Unk7F118F90.cpp.
+// game/ATurretBob.cpp.
 class ATurretBob : public AVisibleEntity {
     TDECLARE_CLASS();
 

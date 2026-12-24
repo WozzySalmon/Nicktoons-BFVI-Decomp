@@ -14,7 +14,7 @@ struct APropHintData {
 };
 
 // Something that gives the players a hint, with a voice, and may then
-// disappear (0x1D0 bytes). Code in game/Unk7F133234.cpp.
+// disappear (0x1D0 bytes). Code in game/APropHint.cpp.
 class APropHint : public AProp {
     TDECLARE_CLASS();
 

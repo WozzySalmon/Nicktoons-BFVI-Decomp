@@ -17,7 +17,7 @@ typedef TSharedBuffer<TQuaternion, 32> TParticleQuatBuffer;
 
 // The base of the particles of a particle system (0x30 bytes), as in
 // OpenToshi, where the bounding sphere is a TSphere and the vtable comes
-// first. Code in game/Unk7F0A2F8C.cpp.
+// first. Code in game/TParticleKeyframeEventRandomiseVelDirs.cpp.
 class TParticles {
 public:
     // Writes the vertices of a particle to the locked mesh.

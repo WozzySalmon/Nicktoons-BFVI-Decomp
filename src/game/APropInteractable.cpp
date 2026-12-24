@@ -40,10 +40,10 @@
 
 extern T2GlobalAllocator lbl_80136388;
 
-// The pickup with this name, or 23 (game/Unk7F13CB74.cpp).
+// The pickup with this name, or 23 (game/GetPickupType.cpp).
 TINT GetPickupType(const TCHAR *a_szName);
 
-// A random speed for a thing that is dropped (game/Unk7F140DF0.cpp).
+// A random speed for a thing that is dropped (game/RandomVelocity.cpp).
 TVector4 RandomVelocityAlong(TVector4 a_vDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk1, TINT a_iUnk2) __asm__("RandomVelocityAlong__FR8TVector4PC8TVector4iiff");
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }

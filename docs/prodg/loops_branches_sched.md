@@ -1653,7 +1653,7 @@ GCC 2.95 moves the arm of `if (x) return A; ... return B;` to the end when the
   the body before it: early returns, and the last test positive
   (`if (a != b) { ...; return TTRUE; } return TFALSE;`).
 
-Used in most of `game/Unk7F14B740`, `Unk7F165BF8` and `Unk7F0CF19C`.
+Used in most of `game/AAIJumpTrajectory`, `Unk7F165BF8` and `Unk7F0CF19C`.
 
 ### A `switch` where every handled case returns the same value
 
@@ -1684,7 +1684,7 @@ fn_7F066A50 wait on this).
 
 `TFLOAT f = a; if (!(f >= b)) f = b; return f;` in an inline function that
 takes both by reference. By value, with a ternary, or with `TMath::Max` the
-code has more moves (RotateHalfSize in game/Unk7F07DE98).
+code has more moves (RotateHalfSize in game/ACollisionModel).
 
 - **A loop's first test against a plain zero** (`lwz r0,count; cmpwi r0,0; ble`, with `li rI,0` only for the counter, where `for (i = 0; i < n; i++)` gives `cmpw rI,r0; bge`): the test is an inline function returning `TBOOL`: `for (TINT i = 0; IsValidFlags(i); i++)` (`AEntityFactory::AddEntity`; found by the permuter).
 - **Only the product is reduced to a running sum in a loop** (`mullw` before the loop and `subis/addi` for `x * K1` at its end, but `x * K1 + z * K2` added again in each round): the sum's variable is changed afterwards (`iHash &= 0x1FF;`), so it isn't a "general induction variable". In one expression the whole sum is reduced (`AEntityHash::GetCell`).

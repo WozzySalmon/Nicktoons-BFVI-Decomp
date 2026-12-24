@@ -10,7 +10,7 @@ class ASaveFile;
 // The GameCube's save/load state (0x2D4 bytes; Nicktoons Unite! has it too):
 // it shows the save messages and runs the memory-card jobs. Its virtual
 // functions after SaveLoad's each start one operation. Code in
-// game/Unk7F0A83A0.cpp.
+// game/SaveLoadSKU.cpp.
 class SaveLoadSKU : public SaveLoad {
     TDECLARE_CLASS();
 

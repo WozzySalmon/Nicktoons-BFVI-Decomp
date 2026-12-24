@@ -4,7 +4,7 @@
 #include "game/ABaseMenuState.h"
 
 // The menu with the level select, the test level select and the main menu.
-// Code in game/Unk7F043934.cpp.
+// Code in game/ADebugMenuState.cpp.
 class ADebugMenuState : public ABaseMenuState {
 public:
     ADebugMenuState();

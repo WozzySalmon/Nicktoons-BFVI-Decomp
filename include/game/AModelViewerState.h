@@ -10,7 +10,7 @@ class ATextureLibrary;
 class TKeyframeLibrary;
 
 // The model viewer (0x4C bytes): shows data/WorldModel.trb and plays its
-// animations one after the other. Code in game/Unk7F04229C.cpp.
+// animations one after the other. Code in game/AModelViewerState.cpp.
 class AModelViewerState : public AGameState {
 public:
     AModelViewerState();

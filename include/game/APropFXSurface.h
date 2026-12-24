@@ -6,7 +6,7 @@
 #include "toshi/T2DList.h"
 
 // A surface (of water or ooze) with effects where something comes in, is
-// inside and comes out (0x14C0 bytes). Code in game/Unk7F1355AC.cpp.
+// inside and comes out (0x14C0 bytes). Code in game/APropFXSurface.cpp.
 class APropFXSurface : public AInvisibleEntity {
     TDECLARE_CLASS();
 

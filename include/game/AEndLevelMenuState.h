@@ -14,7 +14,7 @@ class AGUIFrame;
 class T2GUIRectangle;
 
 // The end of a level (0x120 bytes): the pickups of both players, and then what
-// has been found. Code in game/Unk7F04ACD4.cpp.
+// has been found. Code in game/AEndLevelMenuState.cpp.
 class AEndLevelMenuState : public AGameState {
     TDECLARE_CLASS();
 

@@ -10,7 +10,7 @@
 #include "toshi/TString16.h"
 
 // The time a player needed for a round of a bonus level (0x2D34 bytes). Code
-// in game/Unk7F05AB7C.cpp.
+// in game/ABonusLevelSucceedTimeMenuState.cpp.
 class ABonusLevelSucceedTimeMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 

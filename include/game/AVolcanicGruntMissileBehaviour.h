@@ -14,7 +14,7 @@ struct AVolcanicGruntMissileData : public AEnemyTypeData {
     TFLOAT m_fAttackRecoverTime; // 0x94
 };
 
-// Its behaviour (code in game/Unk7F0E12EC.cpp).
+// Its behaviour (code in game/AVolcanicGruntMissileBehaviour.cpp).
 class AVolcanicGruntMissileBehaviour : public ASandGruntMissileBehaviour {
 public:
     AVolcanicGruntMissileBehaviour(ABaseEntity *a_pEntity);
@@ -38,7 +38,7 @@ public:
 
 inline AVolcanicGruntMissileData *AVolcanicGruntMissileBehaviour::GetData() const { return (AVolcanicGruntMissileData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0E15B0.cpp).
+// Its schedules (code in game/AVolcanicGruntMissileSchedule.cpp).
 class AVolcanicGruntMissileSchedule : public ASandGruntMissileSchedule {
 public:
     AVolcanicGruntMissileSchedule(ABaseEntity *a_pEntity);

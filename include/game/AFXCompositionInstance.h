@@ -28,7 +28,7 @@ struct AFXCompositionData {
 // A playing effect composition (0xD0 bytes): the models and particle effects of
 // an AFXCompositionData, animated by its commands (OpenToshi's (de Blob)). A
 // name that isn't a composition is used as a particle effect's
-// (FLAGS_PARTICLE_ONLY). Code in game/Unk7F0933C8.cpp.
+// (FLAGS_PARTICLE_ONLY). Code in game/AFXCompositionInstance.cpp.
 class AFXCompositionInstance {
 public:
     enum {

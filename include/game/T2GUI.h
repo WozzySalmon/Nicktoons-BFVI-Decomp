@@ -22,7 +22,7 @@ public:
 };
 
 // The GUI (0xC bytes; OpenBarnyard's T2GUI), kept in lbl_80135760. Code in
-// game/Unk7F18B994.cpp.
+// game/T2GUI.cpp.
 class T2GUI {
 public:
     T2GUI();

@@ -4,7 +4,7 @@
 #include "game/AGenericProjectile.h"
 
 // The ball of ooze that the vortex monster throws (0x2F0 bytes): an enemy
-// comes out of it. Code in game/Unk7F15BB6C.cpp.
+// comes out of it. Code in game/AProjectileVortexOozeBall.cpp.
 class AProjectileVortexOozeBall : public AGenericProjectile {
     TDECLARE_CLASS();
 

@@ -8,7 +8,7 @@
 
 // Previews an effect composition (0x238 bytes; the class's name isn't in the
 // game). Nothing makes it: its constructor was removed. Code in
-// game/Unk7F03E53C.cpp.
+// game/AFXPreviewState.cpp.
 class AFXPreviewState : public AGameState {
 public:
     enum {

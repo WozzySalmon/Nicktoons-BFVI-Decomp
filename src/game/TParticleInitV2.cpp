@@ -1,4 +1,6 @@
-// Unit 0x7F0A103C-0x7F0A10D4: a random number generator.
+// Unit 0x7F0A103C-0x7F0A10D4: only a random number generator is left. The file
+// name is from its place: the files are in the order of their names, and this
+// one and the next are between TParticleInitInt32 and TParticleInitV4.
 
 #include <new>
 #include "toshi/TRandom.h"

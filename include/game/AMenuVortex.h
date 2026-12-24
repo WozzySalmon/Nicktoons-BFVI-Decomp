@@ -11,7 +11,7 @@ class TKeyframeLibrary;
 class AKeyLibLoaderJob;
 
 // The turning vortex behind the menus (0x24 bytes), kept in lbl_80135240. Code
-// in game/Unk7F072E50.cpp.
+// in game/AMenuVortex.cpp.
 class AMenuVortex {
 public:
     AMenuVortex();

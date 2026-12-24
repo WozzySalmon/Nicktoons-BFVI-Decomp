@@ -10,7 +10,7 @@ class T2GUIRectangle;
 // The location icon (0x7C bytes; TUnk7F21B410 in Nicktoons Unite!): a picture
 // of a player with an arrow around it that points at where they are. It sits
 // at the edge of the screen when they are off it. Code in
-// game/Unk7F0785C0.cpp.
+// game/ALocationIcon.cpp.
 class ALocationIcon : public T2GUIElement {
 public:
     ALocationIcon();

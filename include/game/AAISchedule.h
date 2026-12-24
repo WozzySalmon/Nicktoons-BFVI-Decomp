@@ -12,7 +12,7 @@ class AAINavigator;
 class ABuildPathJob;
 class ACharEntity;
 
-// AAIBaseSchedules' schedules (game/Unk7F15FFE8.cpp), by their own names.
+// AAIBaseSchedules' schedules (game/AAIBaseSchedules.cpp), by their own names.
 enum BASESCHEDULE {
     BASESCHEDULE_Idle = 1,
     BASESCHEDULE_Fidget,
@@ -32,7 +32,7 @@ struct AAIScheduleComparator {
 
 // The base of the AI schedules (OpenToshi's; abstract), 0x40 bytes: runs the
 // tasks of the current schedule and asks the behaviour for the next schedule
-// once it's finished. Code in game/Unk7F1603B0.cpp.
+// once it's finished. Code in game/AAISchedule.cpp.
 class AAISchedule : public AEntityComponent {
 public:
     // Schedules that may interrupt a schedule besides those of a higher
@@ -94,7 +94,7 @@ inline ABaseEntity *AAISchedule::GetEntity() const
 }
 
 // Defined here, not in AAIScheduleManager.h: their 0.0f would be in
-// game/Unk7F161D58.cpp's constants too.
+// game/AAIScheduleManager.cpp's constants too.
 inline TFLOAT AAIScheduleManager::GetTaskLimit() const
 {
     return m_pList ? m_pList->m_pTasks[m_iTask].m_fTime : 0.0f;

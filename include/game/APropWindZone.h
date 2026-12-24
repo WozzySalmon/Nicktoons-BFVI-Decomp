@@ -17,7 +17,7 @@ struct APropWindZoneData {
 };
 
 // A box with wind that blows the players along (0xD0 bytes); it can go on and
-// off by itself. Code in game/Unk7F12D094.cpp.
+// off by itself. Code in game/APropWindZone.cpp.
 class APropWindZone : public AInvisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 

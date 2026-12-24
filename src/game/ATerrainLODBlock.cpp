@@ -1,5 +1,5 @@
 // The memory of the terrain's models (the rest of the terrain is in
-// Unk7F08C314.cpp and Unk7F08EFCC.cpp).
+// ATerrainSection.cpp and ATerrainVISGroup.cpp).
 #include <new>
 #include "toshi/TKernelInterface.h"
 #include "toshi/TScheduler.h"

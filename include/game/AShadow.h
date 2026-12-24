@@ -7,7 +7,7 @@ class ACollisionObject;
 
 // The shadow under a character or a pickup (0x30 bytes): a flat model on the
 // ground, found with a ray that isn't cast every frame. Code in
-// game/Unk7F090298.cpp.
+// game/AShadow.cpp.
 class AShadow {
 public:
     enum {

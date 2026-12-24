@@ -8,11 +8,11 @@
 #include "toshi/TString16.h"
 
 // The name of the picture of a kind of pickup, and of the large one (1). Code
-// in game/Unk7F062698.cpp.
+// in game/APickupCount.cpp.
 const TCHAR *GetPickupPicture(TINT a_iType, TINT a_iLarge);
 
 // How many pickups of a kind somebody has: a picture and a number (0x68
-// bytes). Code in game/Unk7F062698.cpp.
+// bytes). Code in game/APickupCount.cpp.
 class APickupCount : public T2GUIElement {
 public:
     enum {
@@ -30,7 +30,7 @@ public:
 };
 
 // Like it, but only its destructor is left in the game. Code in
-// game/Unk7F062698.cpp.
+// game/APickupCount.cpp.
 class TUnk7F062B04 : public T2GUIElement {
 public:
     virtual ~TUnk7F062B04();
@@ -40,7 +40,7 @@ public:
     TString16 m_strCount;     // 0x5C
 };
 
-// A table of those (0x90 bytes). Code in game/Unk7F062698.cpp.
+// A table of those (0x90 bytes). Code in game/APickupCount.cpp.
 class APickupCountTable : public AGUITable {
 public:
     APickupCountTable(TINT a_iNumRows, TINT a_iNumColumns, TINT a_iLarge, TFLOAT a_fRowGap, TFLOAT a_fColumnGap);

@@ -5,7 +5,7 @@
 #include "game/AGUIButton.h"
 
 // "Press start" and then the main menu or, if nobody does, a movie. Code in
-// game/Unk7F051D5C.cpp.
+// game/ASplashScreenState.cpp.
 class ASplashScreenState : public ABaseMenuState {
     TDECLARE_CLASS();
 

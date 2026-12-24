@@ -5,7 +5,7 @@
 #include "toshi/T2Array.h"
 
 // A bar that shows a value, as an enemy's health (0x314 bytes). Code in
-// game/Unk7F076038.cpp.
+// game/AHealthBar.cpp.
 class AHealthBar : public T2GUIElement {
 public:
     enum {

@@ -5,7 +5,7 @@
 #include "toshi/TVector4.h"
 
 // A stamper: it moves to one side and back again, and hurts what it hits (0x1D0
-// bytes). Code in game/Unk7F131AFC.cpp.
+// bytes). Code in game/APropStamper2.cpp.
 class APropStamper2 : public AProp {
     TDECLARE_CLASS();
 

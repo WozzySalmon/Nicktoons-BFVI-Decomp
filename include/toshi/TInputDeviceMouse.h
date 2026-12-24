@@ -4,7 +4,7 @@
 #include "toshi/TInputInterface.h"
 
 // The base of the mice, as in OpenBarnyard. The code is in
-// src/game/Unk7F189CD4.cpp; the game has no mouse of its own.
+// src/game/TInputDeviceMouse.cpp; the game has no mouse of its own.
 class TInputDeviceMouse : public TInputDevice {
     TDECLARE_CLASS();
 

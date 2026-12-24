@@ -4,7 +4,7 @@
 #include "game/AInvisibleEntity.h"
 #include "game/ATriggerUtil.h"
 
-// Swallows players and sand or rock monsters. Code in game/Unk7F1266BC.cpp.
+// Swallows players and sand or rock monsters. Code in game/APropQuicksand.cpp.
 class APropQuicksand : public AInvisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 

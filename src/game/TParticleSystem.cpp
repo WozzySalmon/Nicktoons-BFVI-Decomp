@@ -18,7 +18,7 @@
 
 TParticleSystem *TParticleSystem::s_pSingleton = TNULL;
 
-// The static members of the five buffer types. Unk7F09427C.cpp has the index
+// The static members of the five buffer types. TGenericParticles.cpp has the index
 // constants of the first four as well, and those are the ones the code uses.
 template TSharedBuffer<TFLOAT, 32>::TNode *TSharedBuffer<TFLOAT, 32>::ms_pNodes;
 template TINT TSharedBuffer<TFLOAT, 32>::ms_iNumNodes;

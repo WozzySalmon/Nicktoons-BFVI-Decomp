@@ -11,7 +11,7 @@ class APlayerEntity;
 // The behaviour of a player the AI plays, the companion (0x1110 bytes): follows
 // the human player, fights who attacks it, teleports when it's left behind.
 // The name is Nicktoons Unite!'s, whose class does the same. Code in
-// game/Unk7F165BF8.cpp.
+// game/APlayerBehaviour.cpp.
 class APlayerBehaviour : public AAIBehaviour {
 public:
     // m_eForced

@@ -11,7 +11,7 @@ class ASkinMesh;
 class TVector3;
 
 // The shader of skinned models, its material and its mesh. Code in
-// game/Unk7F037874.cpp.
+// game/ASkinShader.cpp.
 class ASkinShader : public TShader, public TSingleton<ASkinShader> {
     TDECLARE_CLASS();
 

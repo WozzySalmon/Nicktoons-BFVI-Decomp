@@ -14,7 +14,7 @@ class TVector4;
 
 // The game's progress (0x498 bytes), kept in lbl_801352C8: the levels, which
 // of them are done, and the events of the current one. The data comes from
-// data/GEMData. Code in game/Unk7F087AD0.cpp.
+// data/GEMData. Code in game/AGameEventManager.cpp.
 class AGameEventManager : public TStaticSingleton<AGameEventManager> {
 public:
     enum ACTION {

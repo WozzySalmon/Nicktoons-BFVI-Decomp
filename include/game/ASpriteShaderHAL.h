@@ -4,7 +4,7 @@
 #include "game/ASpriteShader.h"
 
 // The GameCube version of the sprite shader (0x100 bytes). Code in
-// game/Unk7F0366B4.cpp.
+// game/ASpriteShaderHAL.cpp.
 class ASpriteShaderHAL : public ASpriteShader {
     TDECLARE_CLASS();
 

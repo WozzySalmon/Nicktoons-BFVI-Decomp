@@ -4,7 +4,7 @@
 #include "game/AGameState.h"
 
 // The first state of the game (0x2C bytes): it makes most of the managers.
-// Code in game/Unk7F03C388.cpp.
+// Code in game/AAppInitState.cpp.
 class AAppInitState : public AGameState {
     TDECLARE_CLASS();
 

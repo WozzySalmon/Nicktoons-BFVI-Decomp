@@ -10,7 +10,7 @@ struct AEntityIOPacket {
     // the kind out in the wrong order (ASavageCabbageTentacle).
     AEntityIOPacket(TINT a_iUnk0, void *a_pUnk4) : m_iUnk0(a_iUnk0), m_pUnk4(a_pUnk4) {}
 
-    // The packets without data, by their kind (game/Unk7F0C72B0.cpp).
+    // The packets without data, by their kind (game/AEntityPackets.cpp).
     static AEntityIOPacket ms_oPacket1 __asm__("lbl_80136260");
     static AEntityIOPacket ms_oPacket2 __asm__("lbl_80136268");
     static AEntityIOPacket ms_oPacket3 __asm__("lbl_80136270");

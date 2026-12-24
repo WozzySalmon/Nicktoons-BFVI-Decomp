@@ -9,7 +9,7 @@ class T2GUIPolygon;
 struct T2GUITextureSection;
 
 // A box with a frame (0xD8 bytes; TUnk7F21A4EC in Nicktoons Unite!). Code in
-// game/Unk7F07347C.cpp.
+// game/AGUIFrame.cpp.
 class AGUIFrame : public T2GUIElement {
 public:
     // The pictures of the frame.

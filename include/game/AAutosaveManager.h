@@ -10,7 +10,7 @@ class SaveLoadSKU;
 
 // The autosave (OpenToshi's AAutosaveManager), 0x364 bytes. It keeps a copy
 // of the current save slot while it saves, and shows a text that fades in and
-// out. Code in game/Unk7F0ADCD0.cpp.
+// out. Code in game/AAutosaveState.cpp.
 class AAutosaveManager : public TSingleton<AAutosaveManager> {
 public:
     enum STATE {

@@ -7,7 +7,7 @@
 class ABaseEntity;
 
 // A button's picture below an entity that a player can use (0x218 bytes).
-// Code in game/Unk7F07A048.cpp.
+// Code in game/AUsePrompt.cpp.
 class AUsePrompt : public T2DList<AUsePrompt>::Node {
 public:
     AUsePrompt() ;

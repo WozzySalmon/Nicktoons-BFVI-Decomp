@@ -31,7 +31,7 @@ public:
 };
 
 // Moves an entity's box through the world (OpenToshi's class of this name; the
-// classes above are inside it there). Code in game/Unk7F0C9AA0.cpp.
+// classes above are inside it there). Code in game/AMoveHelper.cpp.
 class AMoveHelper {
 public:
     // Moves the entity by a_rcMove, or as far as it can: the way it went, with

@@ -7,7 +7,7 @@
 #include "toshi/T2Array.h"
 
 // Up to four pages one of which is on the screen; the others slide in (0x36C
-// bytes). Code in game/Unk7F070B68.cpp.
+// bytes). Code in game/AGUIPages.cpp.
 class AGUIPages : public T2GUIElement {
 public:
     enum {

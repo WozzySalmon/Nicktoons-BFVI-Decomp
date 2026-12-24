@@ -8,7 +8,7 @@
 struct T2GUITextureSection;
 
 // A picture that changes with time (0x100 bytes). Code in
-// game/Unk7F067F80.cpp.
+// game/AGUIAnimatedPicture.cpp.
 class AGUIAnimatedPicture : public T2GUIElement {
 public:
     AGUIAnimatedPicture();

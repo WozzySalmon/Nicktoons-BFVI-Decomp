@@ -6,7 +6,7 @@
 class AModelInstance;
 
 // SpongeBob (0x500 bytes): hits with karate gloves, blows bubbles, and turns
-// into a turret in water (ATurretBob). Code in game/Unk7F112FAC.cpp.
+// into a turret in water (ATurretBob). Code in game/ABob.cpp.
 class ABob : public APlayerEntity {
     TDECLARE_CLASS();
 

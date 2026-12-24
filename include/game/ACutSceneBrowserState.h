@@ -6,7 +6,7 @@
 class AGUIMenuList;
 
 // The menu that shows the films again (0x15D4 bytes). Code in
-// game/Unk7F04A278.cpp.
+// game/ACutSceneBrowserState.cpp.
 class ACutSceneBrowserState : public ABaseMenuState {
     TDECLARE_CLASS();
 

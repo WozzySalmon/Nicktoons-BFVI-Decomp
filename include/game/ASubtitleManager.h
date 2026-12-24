@@ -21,7 +21,7 @@ struct ASubtitleSubHeader {
 };
 
 // The subtitles of one voice or film (0x98 bytes). Code in
-// game/Unk7F0AE88C.cpp.
+// game/ASubtitle.cpp.
 class ASubtitle : public T2GenericSList::Node {
 public:
     ASubtitle();
@@ -52,7 +52,7 @@ public:
 inline T2GUITextBox &ASubtitle::GetText() { return m_oText; }
 
 // Their file, and the ones that are shown (0x160 bytes). Code in
-// game/Unk7F0AED7C.cpp.
+// game/ASubtitleManager.cpp.
 class ASubtitleManager : public TStaticSingleton<ASubtitleManager> {
 public:
     enum {

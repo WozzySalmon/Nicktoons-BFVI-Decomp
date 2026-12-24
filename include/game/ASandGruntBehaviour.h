@@ -6,7 +6,7 @@
 #include "game/ASandGrunt.h"
 
 // The sand grunt's behaviour, the base of the other grunts' (code in
-// game/Unk7F0DA858.cpp).
+// game/ASandGruntBehaviour.cpp).
 class ASandGruntBehaviour : public AEnemyBehaviour {
 public:
     ASandGruntBehaviour(ABaseEntity *a_pEntity);
@@ -16,7 +16,7 @@ public:
 };
 
 // The sand grunt's schedules, the base of the other grunts' (code in
-// game/Unk7F0DA93C.cpp).
+// game/ASandGruntSchedule.cpp).
 class ASandGruntSchedule : public AEnemySchedule {
 public:
     enum {

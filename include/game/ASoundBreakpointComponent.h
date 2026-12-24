@@ -7,7 +7,7 @@ class AModelInstance;
 class ATRBResource;
 
 // Plays the sounds of a model's animations (OpenToshi's; 0x58 bytes). They are
-// in data/Sound/soundBreakpoints.trb. Code in game/Unk7F0278BC.cpp.
+// in data/Sound/soundBreakpoints.trb. Code in game/ASoundBreakpointComponent.cpp.
 class ASoundBreakpointComponent {
 public:
     enum {

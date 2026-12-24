@@ -33,7 +33,7 @@ inline APropCatapultData *CatapultData(const AVisibleEntity *a_pCatapult) { retu
 class AUsePrompt;
 
 // A catapult a player can climb into, aim and fire (0x370 bytes). Code in
-// game/Unk7F11C888.cpp.
+// game/APropCatapult.cpp.
 class APropCatapult : public AProp {
     TDECLARE_CLASS();
 

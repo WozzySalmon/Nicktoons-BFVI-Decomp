@@ -5,7 +5,7 @@
 
 class ABaseEntity;
 
-// The base of the projectiles (8 bytes). Code in game/Unk7F15DC9C.cpp.
+// The base of the projectiles (8 bytes). Code in game/AProjectile.cpp.
 class AProjectile : public TObject {
     TDECLARE_CLASS();
 

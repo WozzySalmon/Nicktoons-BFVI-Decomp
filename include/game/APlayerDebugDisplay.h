@@ -7,7 +7,7 @@
 #include "toshi/TString16.h"
 
 // Shows the players' health and energy as text, to test the game (0x168
-// bytes). Code in game/Unk7F110A9C.cpp.
+// bytes). Code in game/APlayerDebugDisplay.cpp.
 class APlayerDebugDisplay : public T2GUIElement, public TStaticSingleton<APlayerDebugDisplay> {
 public:
     enum {

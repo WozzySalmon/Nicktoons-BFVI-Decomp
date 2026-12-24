@@ -8,7 +8,7 @@
 #include "game/T2GUITextBox.h"
 
 // A button with a text: an entry of a menu's list or a button of the AI
-// network editor (0x364 bytes). Code in game/Unk7F068314.cpp.
+// network editor (0x364 bytes). Code in game/AGUIButton.cpp.
 class AGUIButton : public AGUIFrame {
 public:
     typedef void (*t_Callback)(AGUIButton *a_pButton, void *a_pUserData);

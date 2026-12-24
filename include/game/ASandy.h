@@ -6,7 +6,7 @@
 class AModelInstance;
 
 // Sandy Cheeks (0x500 bytes): hits with karate gloves, and throws stars. Code
-// in game/Unk7F115954.cpp.
+// in game/ASandy.cpp.
 class ASandy : public APlayerEntity {
     TDECLARE_CLASS();
 

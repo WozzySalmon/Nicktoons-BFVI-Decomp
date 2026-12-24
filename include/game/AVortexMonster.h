@@ -47,7 +47,7 @@ struct AVortexMonsterData {
 
 // The vortex monster, a boss (0xE00 bytes). It fights on three floors; on the
 // first it throws balls that enemies come out of, on the next it also vomits,
-// and on the last it hits with its fists. Code in game/Unk7F0EE7E8.cpp.
+// and on the last it hits with its fists. Code in game/AVortexMonster.cpp.
 class AVortexMonster : public AVisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 

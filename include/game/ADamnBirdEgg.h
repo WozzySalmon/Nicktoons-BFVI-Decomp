@@ -7,7 +7,7 @@ class ADamnBird;
 class AModelInstance;
 
 // The egg that an ADamnBird comes out of (0x40 bytes). Code in
-// game/Unk7F0E722C.cpp.
+// game/ADamnBirdEgg.cpp.
 class ADamnBirdEgg {
 public:
     // m_eState

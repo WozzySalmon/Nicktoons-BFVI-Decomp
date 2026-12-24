@@ -5,7 +5,7 @@
 
 // The base of the grunts that come out of the sand (0x220 bytes, abstract):
 // hidden until something wakes it up, and it can teleport. Code in
-// game/Unk7F0D9C64.cpp.
+// game/ASandGrunt.cpp.
 class ASandGrunt : public AEnemy {
     TDECLARE_CLASS();
 

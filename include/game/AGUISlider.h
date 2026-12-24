@@ -5,7 +5,7 @@
 #include "game/AGUIPicture.h"
 
 // A bar with a knob for a value from 0 to 1 (0x618 bytes). Code in
-// game/Unk7F071360.cpp.
+// game/AGUISlider.cpp.
 class AGUISlider : public T2GUIElement {
 public:
     AGUISlider();

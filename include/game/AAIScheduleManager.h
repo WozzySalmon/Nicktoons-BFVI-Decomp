@@ -5,7 +5,7 @@
 #include "toshi/TScheduleTask.h"
 
 // The progress of an AAISchedule through the tasks of its schedule
-// (OpenToshi's), 0x14 bytes. Code in game/Unk7F161D58.cpp.
+// (OpenToshi's), 0x14 bytes. Code in game/AAIScheduleManager.cpp.
 class AAIScheduleManager {
 public:
     AAIScheduleManager();

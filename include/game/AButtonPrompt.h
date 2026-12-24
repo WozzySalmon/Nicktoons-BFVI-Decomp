@@ -4,7 +4,7 @@
 #include "game/AGUIText.h"
 
 // A button prompt: the sign of the button and what it does (0x3BC bytes).
-// Code in game/Unk7F0691A0.cpp.
+// Code in game/AButtonPrompt.cpp.
 class AButtonPrompt : public T2GUIElement {
 public:
     AButtonPrompt();

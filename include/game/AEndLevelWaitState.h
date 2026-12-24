@@ -24,7 +24,7 @@ struct ALoadNextLevelAction {
 };
 
 // Waits until the terrain is loaded before the next level starts (0x400 bytes).
-// Code in game/Unk7F03DB88.cpp.
+// Code in game/AEndLevelWaitState.cpp.
 class AEndLevelWaitState : public AGameState {
     TDECLARE_CLASS();
 

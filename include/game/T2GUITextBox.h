@@ -6,7 +6,7 @@
 
 // A GUI element that draws a text (0x7C bytes; OpenBarnyard's T2GUITextBox).
 // The width is the one the text is laid out in and the height what that takes.
-// Code in game/Unk7F18DF4C.cpp.
+// Code in game/T2GUITextBox.cpp.
 class T2GUITextBox : public T2GUIElement {
 public:
     T2GUITextBox();

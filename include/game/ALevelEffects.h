@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// Updates the level's effects (1 byte). Code in game/Unk7F08EB40.cpp.
+// Updates the level's effects (1 byte). Code in game/ATerrainLODBlock.cpp.
 class ALevelEffects {
 public:
     ALevelEffects() ;

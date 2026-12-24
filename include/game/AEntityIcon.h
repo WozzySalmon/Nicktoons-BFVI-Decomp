@@ -8,7 +8,7 @@
 class ABaseEntity;
 
 // An icon above an entity (0xD4 bytes), at the edge of the screen when it is
-// off it. Code in game/Unk7F07A9E0.cpp.
+// off it. Code in game/AEntityIcon.cpp.
 class AEntityIcon : public T2GUIElement, public T2DList<AEntityIcon>::Node {
 public:
     AEntityIcon();

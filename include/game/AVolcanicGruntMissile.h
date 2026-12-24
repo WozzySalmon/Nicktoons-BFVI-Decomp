@@ -5,7 +5,7 @@
 
 struct AVolcanicGruntMissileData;
 
-// A volcanic grunt that throws projectiles (0x230 bytes). Code in game/Unk7F0E0EC8.cpp.
+// A volcanic grunt that throws projectiles (0x230 bytes). Code in game/AVolcanicGruntMissile.cpp.
 class AVolcanicGruntMissile : public ASandGruntMissile {
     TDECLARE_CLASS();
 

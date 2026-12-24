@@ -35,7 +35,7 @@ public:
     void AddKillEnergy() __asm__("AddKillEnergy__7APlayer");
 };
 
-// What the pickups that are dropped by enemies get (game/Unk7F140DF0.cpp).
+// What the pickups that are dropped by enemies get (game/RandomVelocity.cpp).
 TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
 
 TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);

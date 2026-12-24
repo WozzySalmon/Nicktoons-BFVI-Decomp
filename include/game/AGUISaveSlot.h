@@ -12,7 +12,7 @@
 class ASaveSlot;
 
 // A save slot in a menu (0x15E8 bytes): its number, a picture of its level
-// and what has been found. Code in game/Unk7F06CE24.cpp.
+// and what has been found. Code in game/AGUISaveSlot.cpp.
 class AGUISaveSlot : public AGUIFrame {
 public:
     enum {

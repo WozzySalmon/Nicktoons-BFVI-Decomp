@@ -5,7 +5,7 @@
 #include "game/AGUIAnimation.h"
 
 // An animation that scales GUI elements (0x78 bytes). Code in
-// game/Unk7F070970.cpp.
+// game/AGUIScaleAnimation.cpp.
 class AGUIScaleAnimation : public AGUIAnimation {
 public:
     AGUIScaleAnimation();

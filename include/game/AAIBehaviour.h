@@ -15,7 +15,7 @@ class ACollisionObject;
 // The base of the AI behaviours (OpenToshi's; abstract), 0xD0 bytes: the
 // known enemies of the character (m_oEnemies), the selected one and the
 // timers of the last attack; picks the next schedule (AAISchedule). Code in
-// game/Unk7F15ED1C.cpp.
+// game/AAIBehaviour.cpp.
 class AAIBehaviour : public AEntityComponent {
 public:
     enum {

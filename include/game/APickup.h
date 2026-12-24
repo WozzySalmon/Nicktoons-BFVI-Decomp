@@ -11,7 +11,7 @@ class AEntityParams;
 
 // Something the players can pick up (OpenToshi's; 0x130 bytes): a model, a
 // shadow and a box; it flies to a player that comes near. Code in
-// game/Unk7F139C48.cpp.
+// game/APickup.cpp.
 class APickup : public ABaseEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 

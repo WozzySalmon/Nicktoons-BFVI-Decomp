@@ -4,7 +4,7 @@
 #include "toshi/TVector4.h"
 
 // What a hit does to an entity (OpenToshi's; 0x50 bytes), sent with packet 6.
-// Code in game/Unk7F1636E4.cpp.
+// Code in game/AAttackMessage.cpp.
 struct AAttackMessage {
     AAttackMessage(TINT a_eType = 0, const TVector4 &a_rcPosition = TVector4::VEC_ZERO, TINT a_iDamage = 0, TINT a_iRecoil = 1,
                    const TVector4 &a_rcDirection = TVector4::VEC_ZERO, TINT a_iUnk40 = 0);

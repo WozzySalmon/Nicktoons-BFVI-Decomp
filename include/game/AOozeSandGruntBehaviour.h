@@ -14,7 +14,7 @@ struct AOozeSandGruntData : public AEnemyTypeData {
     TFLOAT m_fAttackRecoverTime; // 0x94
 };
 
-// Its behaviour (code in game/Unk7F0E80E4.cpp).
+// Its behaviour (code in game/AOozeSandGruntBehaviour.cpp).
 class AOozeSandGruntBehaviour : public ASandGruntMissileBehaviour {
 public:
     AOozeSandGruntBehaviour(ABaseEntity *a_pEntity);
@@ -38,7 +38,7 @@ public:
 
 inline AOozeSandGruntData *AOozeSandGruntBehaviour::GetData() const { return (AOozeSandGruntData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0E83A8.cpp).
+// Its schedules (code in game/AOozeSandGruntSchedule.cpp).
 class AOozeSandGruntSchedule : public ASandGruntMissileSchedule {
 public:
     AOozeSandGruntSchedule(ABaseEntity *a_pEntity);

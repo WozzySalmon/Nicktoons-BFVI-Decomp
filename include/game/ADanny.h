@@ -4,7 +4,7 @@
 #include "game/APlayerEntity.h"
 
 // Danny Phantom (0x4F0 bytes): hits, and shoots ecto bolts. Code in
-// game/Unk7F110EAC.cpp.
+// game/ADanny.cpp.
 class ADanny : public APlayerEntity {
     TDECLARE_CLASS();
 

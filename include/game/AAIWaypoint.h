@@ -7,7 +7,7 @@
 class AAINode;
 
 // A waypoint of an AI path (OpenToshi's), 0x30 bytes. Code in
-// game/Unk7F1537D0.cpp.
+// game/AAIWaypoint.cpp.
 class AAIWaypoint : public T2DList<AAIWaypoint>::Node {
 public:
     // m_uiFlags
@@ -39,7 +39,7 @@ public:
 };
 
 // Free functions: an inline member would be written out in
-// game/Unk7F1537D0.cpp, which holds the class's vtable. The test is written
+// game/AAIWaypoint.cpp, which holds the class's vtable. The test is written
 // with `== 0` and two returns, as in Nicktoons Unite!.
 inline TBOOL AAIWaypointIsFlagSet(const AAIWaypoint *a_pWaypoint, TUINT8 a_uiFlag)
 {

@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // Toshi's mutex (names as in OpenBarnyard). On the GameCube it holds an
-// OSMutex (0x18 bytes). The code is in src/game/Unk7F1788C8.cpp.
+// OSMutex (0x18 bytes). The code is in src/game/TSemaphore.cpp.
 class TMutex {
 public:
     enum {

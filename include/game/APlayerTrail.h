@@ -7,7 +7,7 @@
 class APlayer;
 
 // Where a player has been for the last 10 seconds, to tell which way it goes
-// (0x40 bytes). Code in game/Unk7F165750.cpp.
+// (0x40 bytes). Code in game/APlayerTrail.cpp.
 class APlayerTrail {
 public:
     enum { NUM_SAMPLES = 20 };

@@ -6,7 +6,7 @@
 class AGreatCarapace;
 
 // The great carapace's head (0xA0 bytes): passes its hits on to the boss. Code
-// in game/Unk7F0EE004.cpp.
+// in game/AGreatCarapaceHead.cpp.
 class AGreatCarapaceHead : public ABaseEntity {
     TDECLARE_CLASS();
 

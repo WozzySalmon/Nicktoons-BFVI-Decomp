@@ -9,7 +9,7 @@
 #include "game/AGUIFrame.h"
 #include "toshi/T2Array.h"
 
-// What is on the cheat screen (0x9C88 bytes). Code in game/Unk7F05FBD0.cpp.
+// What is on the cheat screen (0x9C88 bytes). Code in game/ACheatPanel.cpp.
 class ACheatPanel : public T2GUIElement {
 public:
     enum {

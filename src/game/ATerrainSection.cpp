@@ -1,4 +1,4 @@
-// The level's terrain (the rest is in Unk7F08EB40.cpp).
+// The level's terrain (the rest is in ATerrainLODBlock.cpp).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMath.h"

@@ -13,7 +13,7 @@ class ABaseEntity;
 // Steers an AI character around what blocks its move (OpenToshi's AAISteer,
 // 0xE0 bytes). Free directions (suggestions) and blocked ones (constraints)
 // around the wanted facing are probed and handed to an AAIMoveSolver; the
-// solution becomes a temporary waypoint. Code in game/Unk7F148E00.cpp.
+// solution becomes a temporary waypoint. Code in game/AAISteer.cpp.
 class AAISteer : public AEntityComponent {
 public:
     AAISteer(ABaseEntity *a_pEntity);

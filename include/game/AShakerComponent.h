@@ -7,7 +7,7 @@
 class TTRB;
 
 // Shakes its entity when it is hit (OpenToshi's), 0x44 bytes. Code in
-// game/Unk7F11C058.cpp.
+// game/AShakerComponent.cpp.
 class AShakerComponent : public AEntityComponent {
 public:
     enum {

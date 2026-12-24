@@ -7,7 +7,7 @@
 #include "game/T2GUITextBox.h"
 
 // A text that can fade and change its size (0x174 bytes). Code in
-// game/Unk7F071B74.cpp.
+// game/AGUIText.cpp.
 class AGUIText : public T2GUITextBox {
 public:
     // m_uiFlags170

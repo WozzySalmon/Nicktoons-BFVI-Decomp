@@ -5,7 +5,7 @@
 #include "game/AEntityComponent.h"
 
 // An AI character's path (OpenToshi's), 0x14 bytes. Code in
-// game/Unk7F152F7C.cpp.
+// game/AAIPath.cpp.
 class AAIPath : public AEntityComponent {
 public:
     struct OptimiseParams {

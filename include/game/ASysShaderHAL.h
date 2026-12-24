@@ -5,7 +5,7 @@
 #include "toshi/TOrderTable.h"
 
 // The GameCube version of the system shader (0x60 bytes). Code in
-// game/Unk7F034004.cpp.
+// game/ASysShaderHAL.cpp.
 class ASysShaderHAL : public ASysShader {
     TDECLARE_CLASS();
 

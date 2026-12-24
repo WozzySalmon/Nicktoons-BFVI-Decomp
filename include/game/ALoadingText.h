@@ -4,7 +4,7 @@
 #include "game/AGUIText.h"
 
 // The "loading" text with up to three dots that come one by one (0x37C
-// bytes). Code in game/Unk7F06FFA8.cpp.
+// bytes). Code in game/ALoadingText.cpp.
 class ALoadingText : public AGUIText {
 public:
     ALoadingText();

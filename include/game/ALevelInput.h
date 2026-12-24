@@ -4,7 +4,7 @@
 #include "game/AInputHelper.h"
 
 // The buttons that work in a level (0x24 bytes): pause and the trophy viewer.
-// Code in game/Unk7F03FFA4.cpp.
+// Code in game/ALevelInput.cpp.
 class ALevelInput {
 public:
     ALevelInput();

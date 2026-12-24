@@ -6,7 +6,7 @@
 struct AInsectGuardData;
 
 // A guard enemy, an insect. Code in
-// game/Unk7F0E16A8.cpp.
+// game/AInsectGuard.cpp.
 class AInsectGuard : public AEnemy {
     TDECLARE_CLASS();
 

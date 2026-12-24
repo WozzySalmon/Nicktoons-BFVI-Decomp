@@ -18,7 +18,7 @@ public:
     static ALineShader *ms_pSingleton __asm__("lbl_80135168");
 };
 
-// Draws coloured lines (code in game/Unk7F036ED4.cpp).
+// Draws coloured lines (code in game/ALineShader.cpp).
 class ALineShader : public TShader, public TSingleton<ALineShader> {
     TDECLARE_CLASS();
 

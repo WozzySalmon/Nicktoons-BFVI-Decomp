@@ -7,7 +7,7 @@ class AGUIMenuChoice;
 class AGUIMenuSlider;
 
 // The menu with the volumes and the subtitles (0x1600 bytes). Code in
-// game/Unk7F047360.cpp.
+// game/AAudioSettingsMenuState.cpp.
 class AAudioSettingsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 

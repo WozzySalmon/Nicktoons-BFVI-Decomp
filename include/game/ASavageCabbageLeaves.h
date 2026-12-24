@@ -7,7 +7,7 @@
 class ASavageCabbage;
 
 // One of the three rings of leaves around the savage cabbage (0x150 bytes).
-// Code in game/Unk7F0F758C.cpp.
+// Code in game/ASavageCabbageLeaves.cpp.
 class ASavageCabbageLeaves : public ABaseEntity {
     TDECLARE_CLASS();
 

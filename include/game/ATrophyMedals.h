@@ -9,7 +9,7 @@
 #include "toshi/TString16.h"
 
 // The medals in the trophy viewer (0x20D8 bytes). Code in
-// game/Unk7F061548.cpp.
+// game/ATrophyMedals.cpp.
 class ATrophyMedals : public T2GUIElement {
 public:
     enum {

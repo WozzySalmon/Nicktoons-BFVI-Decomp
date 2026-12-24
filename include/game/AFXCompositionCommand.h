@@ -8,7 +8,7 @@ class AFXCompositionInstance;
 // A command of an effect composition, data in the level's composition TRB
 // (OpenToshi's (de Blob) AFXCompositionCommand). AFXCompositionInstance::Update
 // executes the commands whose start time has passed. Code in
-// game/Unk7F091798.cpp.
+// game/AFXCompositionCommand.cpp.
 class AFXCompositionCommand {
 public:
     enum TYPE {

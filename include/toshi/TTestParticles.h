@@ -4,7 +4,7 @@
 #include "toshi/TParticles.h"
 
 // A particle that is a square facing the camera for three seconds
-// (0x40 bytes). Code in game/Unk7F0A75D8.cpp.
+// (0x40 bytes). Code in game/TTestParticles.cpp.
 class TTestParticles : public TParticles {
 public:
     TTestParticles();

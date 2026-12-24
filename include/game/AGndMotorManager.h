@@ -6,7 +6,7 @@
 #include "toshi/T2DList.h"
 
 // The motors of the characters in the level (0x10 bytes): one of those that
-// ask for it gets a turn each frame. Code in game/Unk7F0C91E0.cpp.
+// ask for it gets a turn each frame. Code in game/AGndMotorManager.cpp.
 class AGndMotorManager : public TStaticSingleton<AGndMotorManager> {
 public:
     AGndMotorManager();

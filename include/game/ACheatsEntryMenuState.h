@@ -5,7 +5,7 @@
 #include "game/ACheatPanel.h"
 
 // The screen for the cheats' codes (0xB274 bytes). Code in
-// game/Unk7F06439C.cpp.
+// game/ACheatsEntryMenuState.cpp.
 class ACheatsEntryMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 

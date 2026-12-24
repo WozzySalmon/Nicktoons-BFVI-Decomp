@@ -201,7 +201,7 @@ struct AGUIManagerData {
 };
 
 // The GUI's manager (0x60 bytes): the texture libraries of the GUI, the text
-// styles and the element all screens are in. Code in game/Unk7F067140.cpp.
+// styles and the element all screens are in. Code in game/AGUIManager.cpp.
 class AGUIManager : public TStaticSingleton<AGUIManager> {
 public:
     enum {

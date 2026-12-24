@@ -5,7 +5,7 @@
 #include "game/AGUIAnimation.h"
 
 // An animation that turns GUI elements round (0x88 bytes). Code in
-// game/Unk7F0705DC.cpp.
+// game/AGUIRotateAnimation.cpp.
 class AGUIRotateAnimation : public AGUIAnimation {
 public:
     AGUIRotateAnimation();

@@ -13,7 +13,7 @@ struct AProjectileHit {
     TVector4 m_vDirection;  // 0x20: how it flew, or straight up
 };
 
-// How a projectile finds what it hits. Code in game/Unk7F15C404.cpp.
+// How a projectile finds what it hits. Code in game/AGenericProjectile.cpp.
 class AProjectileCollision {
 public:
     AProjectileCollision(AGenericProjectile *a_pOwner, TINT a_iMask, TINT a_iFlags);

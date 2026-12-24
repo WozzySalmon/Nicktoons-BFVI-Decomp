@@ -7,7 +7,7 @@
 #include "game/TVideoState.h"
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
-// frame through the copy clear colour (game/Unk7F184F78.cpp).
+// frame through the copy clear colour (game/TRenderGCInterface.cpp).
 extern TINT lbl_80135750 __asm__("lbl_80135750");
 // The depth of the clear quad.
 extern TFLOAT lbl_80135754 __asm__("lbl_80135754");

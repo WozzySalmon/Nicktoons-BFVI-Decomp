@@ -7,7 +7,7 @@
 #include "game/T2GUIRectangle.h"
 
 // A picture that can fade and change its size (0x16C bytes). Code in
-// game/Unk7F0703CC.cpp.
+// game/AGUIPicture.cpp.
 class AGUIPicture : public T2GUIRectangle {
 public:
     AGUIPicture();
@@ -30,7 +30,7 @@ public:
 
 inline TBOOL AGUIPicture::IsFlag168(TUINT8 a_uiFlag) const { return (m_uiFlags168 & a_uiFlag) != 0; }
 
-// A textured polygon that can (0x15C bytes). Code in game/Unk7F07016C.cpp.
+// A textured polygon that can (0x15C bytes). Code in game/AGUIPolygon.cpp.
 class AGUIPolygon : public T2GUIPolygon {
 public:
     AGUIPolygon();

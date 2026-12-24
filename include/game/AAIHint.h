@@ -8,7 +8,7 @@
 struct AWaypointDataPath;
 
 // A place that tells enemies or the companion what to do. Code in
-// game/Unk7F145D7C.cpp.
+// game/AAIHint.cpp.
 class AAIHint : public AInvisibleEntity {
     TDECLARE_CLASS();
 

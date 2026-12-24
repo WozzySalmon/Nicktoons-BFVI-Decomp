@@ -4,7 +4,7 @@
 #include "game/AGenericProjectile.h"
 
 // The ooze an APropGenerator fires (0x2F0 bytes): an enemy comes out where it
-// lands. Code in game/Unk7F157F78.cpp.
+// lands. Code in game/AProjectileGenOoze.cpp.
 class AProjectileGenOoze : public AGenericProjectile {
     TDECLARE_CLASS();
 

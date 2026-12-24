@@ -122,7 +122,7 @@ struct ASoundLevelDefs {
     ASoundLevelDef *m_pLevels; // 0x4
 };
 
-// The three sound data files (0x3FC bytes). Code in game/Unk7F014BB4.cpp.
+// The three sound data files (0x3FC bytes). Code in game/ASoundData.cpp.
 class ASoundData {
 public:
     ASoundData();
@@ -350,7 +350,7 @@ struct ASoundCameraData {
     TVector4 m_vUp;                                    // 0x30
 };
 
-// Code in game/Unk7F01610C.cpp (the original's file is ASoundManager.cpp).
+// Code in game/ASoundManager.cpp (the original's file is ASoundManager.cpp).
 class ASoundManager : public TSingleton<ASoundManager> {
 public:
     typedef void (ASoundManager::*CommandHandler)(ASoundCommand *a_pCommand);
@@ -367,7 +367,7 @@ public:
     };
 
     struct CommandHandlers {
-        // Inline, in game/Unk7F01610C.cpp (it clears the table with memset).
+        // Inline, in game/ASoundManager.cpp (it clears the table with memset).
         CommandHandlers();
         void Set(TINT a_iType, CommandHandler a_fnHandler) { m_aHandlers[a_iType] = a_fnHandler; }
         void Execute(TINT a_iType, ASoundManager *a_pManager, ASoundCommand *a_pCommand)

@@ -6,7 +6,7 @@
 class AGreatCarapace;
 
 // A part of the great carapace's shell (0x110 bytes), which breaks off. Code in
-// game/Unk7F0ECF50.cpp.
+// game/AGreatCarapaceBack.cpp.
 class AGreatCarapaceBack : public ABaseEntity {
     TDECLARE_CLASS();
 

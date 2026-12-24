@@ -4,7 +4,7 @@
 #include "game/GCSaveLoadState.h"
 
 // The memory-card jobs (GCSaveLoadState), each in its own file
-// (game/Unk7F0A9044.cpp to game/Unk7F0ACA44.cpp). The names are ours;
+// (game/GCCheckCardState.cpp to game/GCSaveFinishedState.cpp). The names are ours;
 // Nicktoons Unite! has them all but GCMessageState.
 
 // The first job of every operation (0x1368 bytes): checks the card in slot A

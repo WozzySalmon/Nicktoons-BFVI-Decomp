@@ -35,7 +35,7 @@ struct AWaypointDataPath {
     // The first marked point, or the first one.
     TINT FindStart() const TSTRIPPED;
     AWaypointDataPoint &GetPoint(TINT a_iIndex) const TSTRIPPED;
-    // The same, but never inlined: its one copy is in game/Unk7F123C34.cpp.
+    // The same, but never inlined: its one copy is in game/APropPlatform.cpp.
     AWaypointDataPoint *Unk7F126654(TINT a_iIndex);
 
     TINT m_iCount;
@@ -48,7 +48,7 @@ struct AWaypointDataFile {
 };
 
 // Loads the paths of a level and keeps them (0x10 bytes). Code in
-// game/Unk7F0CC468.cpp.
+// game/AWaypointData.cpp.
 struct AWaypointData {
     AWaypointData(const TCHAR *a_szFileName);
     ~AWaypointData();

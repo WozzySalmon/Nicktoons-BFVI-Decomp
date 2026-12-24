@@ -5,7 +5,7 @@
 
 class T2GUIFont;
 
-// The GUI's three fonts. Code in game/Unk7F0664BC.cpp.
+// The GUI's three fonts. Code in game/AFontManager.cpp.
 extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214"); // Rekord_16
 extern T2GUIFont *lbl_80135218 __asm__("lbl_80135218"); // DebugFont
 extern T2GUIFont *lbl_8013521C __asm__("lbl_8013521C"); // CCThatsAllFolks_18

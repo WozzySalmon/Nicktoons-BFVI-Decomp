@@ -11,7 +11,7 @@
 #include "game/AGUIFrame.h"
 
 // An entry of a menu with a label on the left and something on the right
-// (0x4B8 bytes). Code in game/Unk7F06E174.cpp.
+// (0x4B8 bytes). Code in game/AGUIMenuEntry.cpp.
 class AGUIMenuEntry : public AGUIFrame {
 public:
     AGUIMenuEntry(const TWCHAR *a_wszLabel, const AGUIMenuEntryStyle *a_pStyle);
@@ -42,7 +42,7 @@ public:
 };
 
 // One with a choice of two (0x824 bytes). Its constructor isn't left in the
-// game. Code in game/Unk7F06CD00.cpp.
+// game. Code in game/AGUIMenuToggle.cpp.
 class AGUIMenuToggle : public AGUIMenuEntry {
 public:
     AGUIMenuToggle(const TWCHAR *a_wszLabel, const AGUIMenuEntryStyle *a_pStyle);
@@ -56,7 +56,7 @@ public:
     AGUIToggle m_oChoice; // 0x4BC
 };
 
-// One with values side by side (0x9F0 bytes). Code in game/Unk7F06DE8C.cpp.
+// One with values side by side (0x9F0 bytes). Code in game/AGUIMenuChoice.cpp.
 class AGUIMenuChoice : public AGUIMenuEntry {
 public:
     AGUIMenuChoice(const TWCHAR *a_wszLabel, TINT a_iNumVisible, const AGUIValueListStyle *a_pValueStyle, const AGUIMenuEntryStyle *a_pStyle);
@@ -77,7 +77,7 @@ public:
 };
 
 // One with values one below the other (0x9F0 bytes). Code in
-// game/Unk7F06F088.cpp.
+// game/AGUIMenuList.cpp.
 class AGUIMenuList : public AGUIMenuEntry {
 public:
     AGUIMenuList(const TWCHAR *a_wszLabel, TINT a_iNumVisible, const AGUIValueListStyle *a_pValueStyle, const AGUIMenuEntryStyle *a_pStyle);
@@ -98,7 +98,7 @@ public:
 };
 
 // One with a bar and the bar's value as a number from 0 to 10 (0xC60 bytes).
-// Code in game/Unk7F06EA74.cpp.
+// Code in game/AGUIMenuSlider.cpp.
 class AGUIMenuSlider : public AGUIMenuEntry {
 public:
     AGUIMenuSlider(const TWCHAR *a_wszLabel, const AGUISliderStyle *a_pBarStyle, const AGUIMenuSliderStyle *a_pNumberStyle, const AGUIMenuEntryStyle *a_pStyle);

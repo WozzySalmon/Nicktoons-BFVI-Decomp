@@ -17,7 +17,7 @@ extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue);
 
 // The renderer's state for one view (0x3CC bytes), as in OpenBarnyard's
 // TRenderContext without the light IDs and the lighting bounds. The code is
-// in src/game/Unk7F17DBBC.cpp.
+// in src/game/TRenderContext.cpp.
 class TRenderContext {
 public:
     enum {

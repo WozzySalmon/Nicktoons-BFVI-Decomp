@@ -12,7 +12,7 @@
 class APlayerEntity;
 
 // The players (0x54 bytes), kept in lbl_8013558C. Code in
-// game/Unk7F10D2DC.cpp.
+// game/APlayerManager.cpp.
 class APlayerManager : public TStaticSingleton<APlayerManager> {
 public:
     typedef T2DynamicVector<APlayerEntity *> Characters;

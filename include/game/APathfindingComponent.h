@@ -14,7 +14,7 @@ class AGndMotorComponent;
 
 // The path finding of an AI character (OpenToshi's), 0x50 bytes: ticks its
 // move probe, steering, path finder and navigator. ABaseEntity's
-// GetPathfinding returns it. Code in game/Unk7F14AA7C.cpp.
+// GetPathfinding returns it. Code in game/APathfindingComponent.cpp.
 class APathfindingComponent : public AEntityComponent {
 public:
     // m_uiFlags: how the character can move

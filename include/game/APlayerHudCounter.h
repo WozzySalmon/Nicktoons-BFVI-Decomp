@@ -8,7 +8,7 @@
 struct T2GUITextureSection;
 
 // What a player has left, as up to six pictures and two more (0xB38 bytes).
-// Code in game/Unk7F078F7C.cpp.
+// Code in game/APlayerHudCounter.cpp.
 class APlayerHudCounter : public T2GUIElement {
 public:
     enum {
@@ -29,7 +29,7 @@ public:
     void Mirror();
     void ShowSection(AGUIPolygon *a_pPicture, T2GUITextureSection *a_pSection);
 
-    // Code in game/Unk7F079A38.cpp.
+    // Code in game/APlayerHudCounterData.cpp.
     static const TCHAR *GetPicture(TINT a_iIndex);
     static void GetPosition(TINT a_iIndex, TFLOAT &a_rfX, TFLOAT &a_rfY);
     static const TCHAR *GetExtra1Picture();

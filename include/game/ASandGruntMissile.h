@@ -7,7 +7,7 @@ struct ASandGruntMissileData;
 class AModelProjectile;
 
 // A sand grunt that throws projectiles (0x230 bytes). Code in
-// game/Unk7F0DBA30.cpp.
+// game/ASandGruntMissile.cpp.
 class ASandGruntMissile : public ASandGrunt {
     TDECLARE_CLASS();
 

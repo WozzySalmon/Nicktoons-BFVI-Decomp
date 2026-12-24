@@ -5,7 +5,7 @@
 
 struct AOozeSandGruntData;
 
-// A sand grunt that throws ooze (0x230 bytes). Code in game/Unk7F0E7CCC.cpp.
+// A sand grunt that throws ooze (0x230 bytes). Code in game/AOozeSandGrunt.cpp.
 class AOozeSandGrunt : public ASandGruntMissile {
     TDECLARE_CLASS();
 

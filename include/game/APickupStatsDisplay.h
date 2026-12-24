@@ -4,7 +4,7 @@
 #include "game/T2GUITextBox.h"
 
 // A GUI element with a text for each pickup type, 0x36FC bytes; nothing makes
-// one. Code in game/Unk7F13BCD0.cpp.
+// one. Code in game/APickupStatsDisplay.cpp.
 class APickupStatsDisplay : public T2GUIElement {
 public:
     enum { NUM_TEXTS = 22 };

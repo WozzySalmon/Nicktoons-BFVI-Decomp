@@ -5,7 +5,7 @@
 #include "game/AGenericProjectile.h"
 
 // A line of eruptions that runs along the ground (0x710 bytes). Code in
-// game/Unk7F158224.cpp.
+// game/AProjectileGroundEruption.cpp.
 class AProjectileGroundEruption : public AGenericProjectile {
     TDECLARE_CLASS();
 

@@ -6,7 +6,7 @@
 
 // Finds and draws the parts of a terrain model that are seen through its
 // portals (OpenBarnyard's World/AWorldVIS.h, 0x3C bytes). Code in
-// game/Unk7F1820B0.cpp.
+// game/AWorldVis.cpp.
 class AWorldVis {
 public:
     enum { MAX_VISIBLE_CELLS = 1 };

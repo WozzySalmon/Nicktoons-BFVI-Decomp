@@ -5,7 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/T2DList.h"
 
-// Apart from AMainThreadJob.h, because game/Unk7F08EFCC.cpp has a second copy
+// Apart from AMainThreadJob.h, because game/ATerrainVISGroup.cpp has a second copy
 // of this class's table only (AMAINTHREADJOB_SECOND_COPY).
 
 // The jobs of AAssetStreaming (OpenBarnyard's AMainThreadJob and its

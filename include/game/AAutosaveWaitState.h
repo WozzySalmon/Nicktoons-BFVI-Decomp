@@ -5,7 +5,7 @@
 #include "game/AGUIMessageMenu.h"
 
 // Shows a text until the autosave is done (0x298 bytes). Code in
-// game/Unk7F03CAF8.cpp.
+// game/AAutosaveWaitState.cpp.
 class AAutosaveWaitState : public AGameState {
     TDECLARE_CLASS();
 

@@ -7,7 +7,7 @@ class APropGenerator;
 
 // An enemy group that never ends: an APropGenerator linked to it fires the
 // enemies to the starts of the paths (0x290 bytes). Code in
-// game/Unk7F137578.cpp.
+// game/APropTriggerConstantEnemy.cpp.
 class APropTriggerConstantEnemy : public APropTriggerEnemyGroup {
     TDECLARE_CLASS();
 

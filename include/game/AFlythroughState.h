@@ -4,7 +4,7 @@
 #include "game/AGameState.h"
 #include "toshi/TString8.h"
 
-// Flies through a level (0x40 bytes). Code in game/Unk7F03E00C.cpp.
+// Flies through a level (0x40 bytes). Code in game/AFlythroughState.cpp.
 class AFlythroughState : public AGameState {
     TDECLARE_CLASS();
 

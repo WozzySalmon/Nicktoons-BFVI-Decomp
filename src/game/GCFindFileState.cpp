@@ -6,7 +6,7 @@
 #include "game/SaveLoadSKU.h"
 #include "toshi/TMemory.h"
 
-// The free bytes a new save file needs (game/Unk7F0A9044.cpp).
+// The free bytes a new save file needs (game/GCCheckCardState.cpp).
 extern const TINT g_iSaveFileBytes;
 
 GCFindFileState::GCFindFileState()

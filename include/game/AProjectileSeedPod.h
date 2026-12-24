@@ -4,7 +4,7 @@
 #include "game/AGenericProjectile.h"
 
 // A seed pod that an AFuriousFlora or a player throws: it bursts where it
-// lands (0x2F0 bytes). Code in game/Unk7F15AB5C.cpp.
+// lands (0x2F0 bytes). Code in game/AProjectileSeedPod.cpp.
 class AProjectileSeedPod : public AGenericProjectile {
     TDECLARE_CLASS();
 

@@ -9,8 +9,8 @@ class APlayerEntity;
 
 // The search for a place the companion can teleport to, near the player and
 // out of the camera's sight (Nicktoons Unite!'s TUnk7F0B2034), 0xFE0 bytes:
-// tries a few candidates each time. The behaviour of game/Unk7F165BF8.cpp
-// has one at 0x100. Code in game/Unk7F14A068.cpp.
+// tries a few candidates each time. The behaviour of game/APlayerBehaviour.cpp
+// has one at 0x100. Code in game/ATeleportSearch.cpp.
 class ATeleportSearch {
 public:
     ATeleportSearch();

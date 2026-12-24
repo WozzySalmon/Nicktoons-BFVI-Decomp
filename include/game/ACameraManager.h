@@ -14,7 +14,7 @@ public:
     static ACameraManager *ms_pSingleton __asm__("lbl_80135134");
 };
 
-// The camera manager (0x18 bytes). Code in game/Unk7F029C54.cpp.
+// The camera manager (0x18 bytes). Code in game/AFreeCamera.cpp.
 class ACameraManager : public TSingleton<ACameraManager> {
 public:
     enum CAMERA {

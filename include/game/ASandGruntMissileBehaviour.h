@@ -17,7 +17,7 @@ struct ASandGruntMissileData : public AEnemyTypeData {
     TFLOAT m_fProjectileSpeed; // 0x9C
 };
 
-// Its behaviour (code in game/Unk7F0DC700.cpp).
+// Its behaviour (code in game/ASandGruntMissileBehaviour.cpp).
 class ASandGruntMissileBehaviour : public ASandGruntBehaviour {
 public:
     ASandGruntMissileBehaviour(ABaseEntity *a_pEntity);
@@ -42,7 +42,7 @@ public:
 
 inline ASandGruntMissileData *ASandGruntMissileBehaviour::GetData() const { return (ASandGruntMissileData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0DCA70.cpp).
+// Its schedules (code in game/ASandGruntMissileSchedule.cpp).
 class ASandGruntMissileSchedule : public ASandGruntSchedule {
 public:
     enum {

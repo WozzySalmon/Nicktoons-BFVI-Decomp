@@ -6,7 +6,7 @@
 #include "toshi/TStack.h"
 
 // The shared TRB files, by name (OpenToshi's; 0x20C bytes). Code in
-// game/Unk7F0CB4CC.cpp.
+// game/ATRBResource.cpp.
 class ATRBResourceFactory : public TStaticSingleton<ATRBResourceFactory> {
 public:
     typedef TStack<ATRBResource *, 128> Files;

@@ -5,7 +5,7 @@
 #include "game/APickupSolid.h"
 
 // Makes a player faster for a while (0x210 bytes). Code in
-// game/Unk7F13F6AC.cpp.
+// game/APickupSpeedBoost.cpp.
 class APickupSpeedBoost : public APickupSolid {
     TDECLARE_CLASS();
 

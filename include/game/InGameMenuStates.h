@@ -11,7 +11,7 @@
 // The menus of a running game.
 
 // The pause menu, with what has been found in the level. Code in
-// game/Unk7F04EAB4.cpp.
+// game/AInGamePauseState.cpp.
 class AInGamePauseState : public ABaseMenuState {
     TDECLARE_CLASS();
 
@@ -53,7 +53,7 @@ public:
     AGUIText m_oHint;                   // 0x1C3C: what to do
 };
 
-// Asks before leaving the game for the main menu. Code in game/Unk7F04F94C.cpp.
+// Asks before leaving the game for the main menu. Code in game/AInGameQuitState.cpp.
 class AInGameQuitState : public ABaseMenuState {
     TDECLARE_CLASS();
 
@@ -66,7 +66,7 @@ public:
     virtual void OnRemoval();
 };
 
-// Asks before a player leaves a game of two. Code in game/Unk7F04E468.cpp.
+// Asks before a player leaves a game of two. Code in game/AInGameLeaveState.cpp.
 class AInGameLeaveState : public ABaseMenuState {
     TDECLARE_CLASS();
 
@@ -78,7 +78,7 @@ public:
     AInGameLeaveState();
 };
 
-// Asks before going back to the base camp. Code in game/Unk7F051490.cpp.
+// Asks before going back to the base camp. Code in game/AReturnToBaseCampState.cpp.
 class AReturnToBaseCampState : public ABaseMenuState {
     TDECLARE_CLASS();
 
@@ -90,7 +90,7 @@ public:
     virtual void OnRemoval();
 };
 
-// Checks the memory card before autosave is turned on. Code in game/Unk7F064ED4.cpp.
+// Checks the memory card before autosave is turned on. Code in game/ACheckAutosaveMenuState.cpp.
 class ACheckAutosaveMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
@@ -106,7 +106,7 @@ public:
     TINT m_iState; // 0x15CC
 };
 
-// Says that autosave is now on. Code in game/Unk7F065688.cpp.
+// Says that autosave is now on. Code in game/AInGameEnableAutosaveState.cpp.
 class AInGameEnableAutosaveState : public ABaseMenuState {
     TDECLARE_CLASS();
 

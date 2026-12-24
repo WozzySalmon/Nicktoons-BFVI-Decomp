@@ -4,7 +4,7 @@
 #include "game/AConsoleVar.h"
 
 // The game's console variables, as in OpenToshi (de Blob). The console itself
-// isn't in the game. Code in game/Unk7F0110B0.cpp.
+// isn't in the game. Code in game/AConsoleVar.cpp.
 class AStaticCVars {
 public:
     static void RegisterStaticCVars();

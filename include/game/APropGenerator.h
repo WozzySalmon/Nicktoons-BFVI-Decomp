@@ -8,7 +8,7 @@ class APropTriggerConstantEnemy;
 class AShakerComponent;
 
 // A machine that fires the enemies of an APropTriggerConstantEnemy into the
-// level (0x340 bytes). Code in game/Unk7F136790.cpp.
+// level (0x340 bytes). Code in game/APropGenerator.cpp.
 class APropGenerator : public AProp {
     TDECLARE_CLASS();
 

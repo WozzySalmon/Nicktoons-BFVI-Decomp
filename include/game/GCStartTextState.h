@@ -6,7 +6,7 @@
 
 // The job before the first load (0x1380 bytes): it shows the text a_iText for
 // a_fTime seconds, then waits a_fTime2 seconds for a button and starts
-// GCCheckCardState. Code in game/Unk7F0ADAC0.cpp.
+// GCCheckCardState. Code in game/GCStartTextState.cpp.
 class GCStartTextState : public GCSaveLoadState {
 public:
     GCStartTextState(TINT a_iText, TINT a_iUnk, TFLOAT a_fTime, TFLOAT a_fTime2);

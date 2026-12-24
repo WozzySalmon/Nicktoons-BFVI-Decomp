@@ -10,7 +10,7 @@ class AAINode;
 struct AStarNode;
 
 // A link between two AI nodes (OpenToshi's), 0x14 bytes. Code in
-// game/Unk7F151F70.cpp.
+// game/AAINode.cpp.
 class AAILink : public T2SList<AAILink>::Node {
 public:
     // m_uiFlags
@@ -69,7 +69,7 @@ public:
 };
 
 // A node of the AI network (OpenToshi's), 0x40 bytes. Code in
-// game/Unk7F151F70.cpp.
+// game/AAINode.cpp.
 class AAINode : public T2SList<AAINode>::Node {
 public:
     // m_uiFlags (the path searches' list marks)
@@ -118,7 +118,7 @@ public:
 // The 2D (x and z) hash of the network's nodes (OpenToshi's), 0x4FC0 bytes:
 // 64x64 buckets of node references (the grid of m_uiDivX by m_uiDivY cells
 // wraps onto them) and the results of the vicinity searches. Code in
-// game/Unk7F152690.cpp.
+// game/AAINodeHash.cpp.
 class AAINodeHash : public TSingleton<AAINodeHash> {
 public:
     enum {

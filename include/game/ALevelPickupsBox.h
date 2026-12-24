@@ -5,7 +5,7 @@
 #include "game/APickupCount.h"
 
 // A box with the pickups of a level (only its destructor is left in the
-// game). Code in game/Unk7F0625B8.cpp.
+// game). Code in game/ALevelPickupsBox.cpp.
 class ALevelPickupsBox : public AGUIFrame {
 public:
     ALevelPickupsBox();

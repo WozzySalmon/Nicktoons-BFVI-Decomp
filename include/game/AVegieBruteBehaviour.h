@@ -57,7 +57,7 @@ struct AVegieBruteData {
     TFLOAT m_fCounterMinDot; // 0xE0
 };
 
-// Its behaviour (code in game/Unk7F0FC3DC.cpp).
+// Its behaviour (code in game/AVegieBruteBehaviour.cpp).
 class AVegieBruteBehaviour : public AFuriousFloraBehaviour {
 public:
     AVegieBruteBehaviour(ABaseEntity *a_pEntity);
@@ -87,7 +87,7 @@ public:
 
 inline AVegieBruteData *AVegieBruteBehaviour::GetData() const { return (AVegieBruteData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0FC8CC.cpp).
+// Its schedules (code in game/AVegieBruteSchedule.cpp).
 class AVegieBruteSchedule : public AFuriousFloraSchedule {
 public:
     enum {

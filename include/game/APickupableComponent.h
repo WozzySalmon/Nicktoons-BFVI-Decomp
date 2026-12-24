@@ -9,7 +9,7 @@ class TTRB;
 
 // Makes a prop something that can be picked up and thrown (OpenToshi's; 0x50
 // bytes): it then flies and spins until it hits something, and hurts what is
-// near. Code in game/Unk7F11B5E0.cpp.
+// near. Code in game/APickupableComponent.cpp.
 class APickupableComponent : public AEntityComponent {
 public:
     // m_iState

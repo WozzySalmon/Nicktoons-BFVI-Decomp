@@ -81,7 +81,7 @@ game code, carried over from *Nicktoons Unite!* (same studio, engine, and `libsn
     source gives the original's `cror`+`bso`.
   - Float `while` loops test the exact reverse at the top (`cror`+`bso`) of what
     they test at the bottom (`blt`/`bgt`). Only the flag can do that
-    (`game/Unk7F0C7868`, `game/Unk7F0933C8`, `game/Unk7F179638`, ...).
+    (`game/AEntityOctree`, `game/AFXCompositionInstance`, `game/TSkeleton`, ...).
   - `fB * fB - 4.0f * fA * fC` in `TMath::SphereVsLine` and
     `0.5f * fSpeed * fSpeed / fGravity` in `AAIJumpTrajectory::CheckValidJump`
     match only with the flag: it moves the constants of a product around.

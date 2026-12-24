@@ -18,7 +18,7 @@
 extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
 extern T2GlobalAllocator lbl_80136388;
 
-// AAIBaseSchedules' table (game/Unk7F15FFE8.cpp).
+// AAIBaseSchedules' table (game/AAIBaseSchedules.cpp).
 extern TScheduleTable<10> s_aSchedules __asm__("lbl_800CF9EC");
 
 static AConsoleVar s_cvScheduleShow("schedule_show", false);

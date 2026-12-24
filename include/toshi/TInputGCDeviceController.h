@@ -6,7 +6,7 @@
 
 // The GameCube pad (0x98 bytes), on Nintendo's PAD library. No other Toshi
 // decomp has it: the names are guesses from the code, which is in
-// src/game/Unk7F18A844.cpp. All pads are read at once
+// src/game/TInputGCDeviceController.cpp. All pads are read at once
 // (ReadPads, from TInputInterface::ProcessEvents) into ms_aPadStatus; each
 // pad's Update copies its port's status, and the ports found without a pad
 // are reset after the update (ResetPads).

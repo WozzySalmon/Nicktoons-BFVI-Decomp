@@ -3,7 +3,7 @@
 
 #include "game/AEnemyBehaviour.h"
 
-// The base of the turf grunts' behaviour (code in game/Unk7F162148.cpp).
+// The base of the turf grunts' behaviour (code in game/AEntityPoseController.cpp).
 class ATurfGruntBehaviour : public AEnemyBehaviour {
 public:
     ATurfGruntBehaviour(ABaseEntity *a_pEntity);

@@ -6,7 +6,7 @@
 class ACharEntity;
 
 // A free camera that moves a character to where it points (0x320 bytes). Code
-// in game/Unk7F02E010.cpp.
+// in game/AMovePCCamera.cpp.
 class AMovePCCamera : public AFreeCamera {
     TDECLARE_CLASS();
 

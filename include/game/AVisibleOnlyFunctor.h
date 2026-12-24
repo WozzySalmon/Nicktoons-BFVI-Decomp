@@ -2,7 +2,7 @@
 #define GAME_AVISIBLEONLYFUNCTOR_H
 
 // A collision filter that skips entities that aren't visible. Its vtable and
-// functions are in game/Unk7F086C6C.cpp; no code left in the game uses it.
+// functions are in game/AVisibleOnlyFunctor.cpp; no code left in the game uses it.
 #pragma interface
 
 #include "game/ABaseEntity.h"

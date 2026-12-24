@@ -7,7 +7,7 @@
 
 // The GameCube's file system on the disc and its files (OpenBarnyard's
 // TNativeFileSystem and TNativeFile, read through the SDK's DVD library).
-// The code is in src/game/Unk7F191AE0.cpp.
+// The code is in src/game/TNativeFile.cpp.
 
 // The disc's file system (0x28 bytes). Creating one mounts it.
 class TNativeFileSystem : public TFileSystem {

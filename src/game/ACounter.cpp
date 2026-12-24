@@ -26,7 +26,7 @@ public:
     TINT m_iNumTriggers;            // 0xA8
     TBOOL m_bActive;                // 0xAC
     // The entities that triggered it. The elements are 4 bytes but not TINT
-    // (those vectors have their own functions in game/Unk7F065C84.cpp); TUINT
+    // (those vectors have their own functions in game/AFullScreenPicture.cpp); TUINT
     // is a guess.
     T2DynamicVector<TUINT> m_oSeen;  // 0xB0
 };

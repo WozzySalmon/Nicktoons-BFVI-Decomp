@@ -4,7 +4,7 @@
 #include "game/ABaseMenuState.h"
 #include "toshi/TString8.h"
 
-// Asks whether to go to a level. Code in game/Unk7F03D404.cpp.
+// Asks whether to go to a level. Code in game/AConfirmLoadLevelState.cpp.
 class AConfirmLoadLevelState : public ABaseMenuState {
     TDECLARE_CLASS();
 

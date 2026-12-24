@@ -9,7 +9,7 @@
 #include "toshi/TString16.h"
 
 // The results of a bonus level that two players played (0x24D4 bytes). Code in
-// game/Unk7F05A2B0.cpp.
+// game/ABonusLevelResultsMenuState.cpp.
 class ABonusLevelResultsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 

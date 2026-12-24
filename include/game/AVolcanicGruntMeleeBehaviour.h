@@ -15,7 +15,7 @@ struct AVolcanicGruntMeleeData : public AEnemyTypeData {
     TFLOAT m_fAttackMinDot; // 0x98
 };
 
-// Its behaviour (code in game/Unk7F0E0B0C.cpp).
+// Its behaviour (code in game/AVolcanicGruntMeleeBehaviour.cpp).
 class AVolcanicGruntMeleeBehaviour : public AEnemyBehaviour {
 public:
     AVolcanicGruntMeleeBehaviour(ABaseEntity *a_pEntity);
@@ -39,7 +39,7 @@ public:
 
 inline AVolcanicGruntMeleeData *AVolcanicGruntMeleeBehaviour::GetData() const { return (AVolcanicGruntMeleeData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0E0DD0.cpp).
+// Its schedules (code in game/AVolcanicGruntMeleeSchedule.cpp).
 class AVolcanicGruntMeleeSchedule : public ASandGruntMeleeSchedule {
 public:
     AVolcanicGruntMeleeSchedule(ABaseEntity *a_pEntity);

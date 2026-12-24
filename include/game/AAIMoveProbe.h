@@ -19,7 +19,7 @@ public:
 // Tests whether an AI character can make a move (OpenToshi's), 0x14 bytes:
 // walking (the box is swept along the ground step by step), jumping, flying
 // and climbing. What blocks the move goes to the path finding component's
-// obstruction. Code in game/Unk7F14D294.cpp.
+// obstruction. Code in game/AAIMoveProbe.cpp.
 class AAIMoveProbe : public AEntityComponent, public AMoveProbeFunctor {
 public:
     // 0-4 block the move.

@@ -6,7 +6,7 @@
 
 class TTextureFactoryHAL;
 
-// The GameCube renderer. Code in game/Unk7F184F78.cpp.
+// The GameCube renderer. Code in game/TRenderGCInterface.cpp.
 class TRenderGCInterface : public TRenderInterface {
     TDECLARE_CLASS();
 

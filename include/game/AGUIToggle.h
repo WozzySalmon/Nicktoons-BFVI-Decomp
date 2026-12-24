@@ -6,7 +6,7 @@
 #include "toshi/TString16.h"
 
 // Two texts one of which is chosen (0x368 bytes). The constructor isn't left
-// in the game. Code in game/Unk7F069934.cpp.
+// in the game. Code in game/AGUIToggle.cpp.
 class AGUIToggle : public T2GUIElement {
 public:
     virtual ~AGUIToggle();

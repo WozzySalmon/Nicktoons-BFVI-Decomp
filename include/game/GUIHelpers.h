@@ -10,7 +10,7 @@ class T2GUIFont;
 class T2GUIElement;
 class T2GUIPolygon;
 
-// Small functions for the GUI's elements. Code in game/Unk7F0665A4.cpp.
+// Small functions for the GUI's elements. Code in game/GUIHelpers.cpp.
 
 // Colours are 0xRRGGBBAA, their parts here from 0 to 1.
 void GetElementColour(T2GUIElement *a_pElement, TFLOAT &a_rfR, TFLOAT &a_rfG, TFLOAT &a_rfB, TFLOAT &a_rfA);

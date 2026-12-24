@@ -6,7 +6,7 @@
 #include "game/AGUIFrame.h"
 
 // The message that a costume can be bought: how many pickups are left, and of
-// which (0xA90 bytes). Code in game/Unk7F062ED0.cpp.
+// which (0xA90 bytes). Code in game/ACostumeCostMessage.cpp.
 class ACostumeCostMessage : public AGUIFrame {
 public:
     enum {

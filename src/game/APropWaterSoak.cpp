@@ -1,4 +1,4 @@
-// Unit game/Unk7F13040C: class APropWaterSoak.
+// Unit game/APropWaterSoak: class APropWaterSoak.
 #include <new>
 #include "game/AInvisibleEntity.h"
 #include "game/APlayerEntity.h"

@@ -40,7 +40,7 @@ struct ACollisionHits {
 };
 
 // A pool of 32 hit lists (0x108 bytes; TUnk7F0628F4 in Nicktoons Unite!).
-// Code in game/Unk7F07B414.cpp.
+// Code in game/ACollisionHitPool.cpp.
 class ACollisionHitPool {
 public:
     ACollisionHitPool() ;

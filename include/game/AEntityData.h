@@ -4,7 +4,7 @@
 #include "toshi/TTRB.h"
 
 // The level's table of entity types, with the files each one needs
-// (8 bytes). Code in game/Unk7F0C4BA0.cpp.
+// (8 bytes). Code in game/AEntityData.cpp.
 class AEntityData {
 public:
     // A type. Its files are named by the first strings; what they are for is

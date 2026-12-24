@@ -6,7 +6,7 @@
 class AXYZViewportManager;
 
 // Draws a line around each of the four viewports (0x5C bytes). Code in
-// game/Unk7F0748AC.cpp.
+// game/AViewportBorders.cpp.
 class AViewportBorders : public T2GUIElement {
 public:
     AViewportBorders(AXYZViewportManager *a_pViewports);

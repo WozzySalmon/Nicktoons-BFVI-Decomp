@@ -7,7 +7,7 @@
 #include "toshi/TQuaternion.h"
 #include "toshi/TRenderInterface.h"
 
-// TQuaternion's identity (in game/Unk7F16E1F4.cpp).
+// TQuaternion's identity (in game/TQuaternion.cpp).
 
 TTransformObject::TTransformObject()
 {

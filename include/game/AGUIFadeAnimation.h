@@ -5,7 +5,7 @@
 #include "game/AGUIAnimation.h"
 
 // An animation that fades GUI elements (0x78 bytes). Code in
-// game/Unk7F06F378.cpp.
+// game/AGUIFadeAnimation.cpp.
 class AGUIFadeAnimation : public AGUIAnimation {
 public:
     AGUIFadeAnimation();

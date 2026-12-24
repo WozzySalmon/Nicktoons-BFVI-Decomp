@@ -6,7 +6,7 @@
 #include "game/AFullScreenPicture.h"
 
 // The legal text and the logos when the game starts, while it loads what all
-// levels share (0x158 bytes; OpenToshi's). Code in game/Unk7F04D3CC.cpp.
+// levels share (0x158 bytes; OpenToshi's). Code in game/AFrontEndMovieState.cpp.
 class AFrontEndMovieState : public AGameState {
     TDECLARE_CLASS();
 

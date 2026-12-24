@@ -8,7 +8,7 @@ class APlayerEntity;
 class TTRB;
 
 // The camera that follows the players (0x580 bytes). Code in
-// game/Unk7F02A738.cpp.
+// game/AGameCamera.cpp.
 class AGameCamera : public ACamera {
     TDECLARE_CLASS();
 

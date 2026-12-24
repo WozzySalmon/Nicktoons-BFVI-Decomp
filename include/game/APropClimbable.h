@@ -3,7 +3,7 @@
 
 #include "game/AInvisibleEntity.h"
 
-// A volume a character can climb. Code in game/Unk7F11F0D0.cpp.
+// A volume a character can climb. Code in game/APropClimbable.cpp.
 class APropClimbable : public AInvisibleEntity {
     TDECLARE_CLASS();
 

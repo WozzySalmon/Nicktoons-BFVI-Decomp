@@ -4,7 +4,7 @@
 #include "game/TTextureResourceHAL.h"
 
 // Makes the texture data (one object, lbl_80135748), with two of its own: white
-// and a chequerboard. Code in game/Unk7F185760.cpp.
+// and a chequerboard. Code in game/TTextureResourceHAL.cpp.
 class TTextureFactoryHAL {
 public:
     TTextureFactoryHAL();

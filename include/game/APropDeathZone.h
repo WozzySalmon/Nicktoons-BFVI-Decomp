@@ -7,7 +7,7 @@
 class AEntityParams;
 class APlayerEntity;
 
-// Where players fall to their death. Code in game/Unk7F11F360.cpp.
+// Where players fall to their death. Code in game/APropDeathZone.cpp.
 class APropDeathZone : public AInvisibleEntity {
     TDECLARE_CLASS();
 

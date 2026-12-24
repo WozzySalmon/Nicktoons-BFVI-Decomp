@@ -6,7 +6,7 @@ Usage: tools/rename_method.py [CLASS::]OLD=NEW ... [--from FILE] [--apply]
 OLD is a name with an address in it (Unk7F00A198), so it is one function (and
 its overrides) wherever it stands: calls, declarations, comments, __asm__
 labels, and the mangled names in symbols.txt and attempts.tsv. File names made
-from the same address (game/Unk7F00A754, Unk7F00A754.cpp) stay. The class is
+from the same address (game/AInputManager2GC, AInputManager2GC.cpp) stay. The class is
 only checked. FILE holds one pair a line; # starts a comment.
 
 An fn_7F0158A8 is renamed in the code only: its __asm__ labels, symbols.txt and

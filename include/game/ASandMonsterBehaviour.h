@@ -59,7 +59,7 @@ struct ASandMonsterData {
     TFLOAT m_fAttackRangeOptimal1; // 0xDC
 };
 
-// Its behaviour (code in game/Unk7F0D93E4.cpp).
+// Its behaviour (code in game/ASandMonsterBehaviour.cpp).
 class ASandMonsterBehaviour : public ASandGruntBehaviour {
 public:
     ASandMonsterBehaviour(ABaseEntity *a_pEntity);
@@ -86,7 +86,7 @@ public:
 
 inline ASandMonsterData *ASandMonsterBehaviour::GetData() const { return (ASandMonsterData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0D98B4.cpp).
+// Its schedules (code in game/ASandMonsterSchedule.cpp).
 class ASandMonsterSchedule : public ASandGruntSchedule {
 public:
     enum {

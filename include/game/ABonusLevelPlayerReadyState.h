@@ -8,7 +8,7 @@
 #include "toshi/TString16.h"
 
 // Asks the next player of a bonus level to get ready (0x18F4 bytes). Code in
-// game/Unk7F059C64.cpp.
+// game/ABonusLevelPlayerReadyState.cpp.
 class ABonusLevelPlayerReadyState : public ABaseMenuState {
     TDECLARE_CLASS();
 

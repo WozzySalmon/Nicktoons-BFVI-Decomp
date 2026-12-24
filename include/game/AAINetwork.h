@@ -46,7 +46,7 @@ typedef T2SortedList<AStarNode, T2DList<AStarNode>, AStarNodeSortResults> AStarS
 // The level's AI network (OpenToshi's; Nicktoons Unite! has an older one):
 // the nodes and links loaded from the level's data in steps, or built by the
 // network editor (AAINetworkCreationState), a hash of the nodes, and the A*
-// path search. Code in game/Unk7F14E714.cpp.
+// path search. Code in game/AAINetwork.cpp.
 class AAINetwork : public TSingleton<AAINetwork> {
 public:
     enum {

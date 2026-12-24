@@ -5,7 +5,7 @@
 #include "game/AGUIAnimation.h"
 
 // An animation that changes the colour of GUI elements (0x80 bytes). Code in
-// game/Unk7F069CF4.cpp.
+// game/AGUIColourAnimation.cpp.
 class AGUIColourAnimation : public AGUIAnimation {
 public:
     AGUIColourAnimation();

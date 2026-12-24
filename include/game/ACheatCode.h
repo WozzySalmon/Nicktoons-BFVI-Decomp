@@ -7,7 +7,7 @@
 #include "toshi/T2Array.h"
 
 // The code on the cheat screen, and the name of the cheat it is for (0x1258
-// bytes). Code in game/Unk7F05E8C0.cpp.
+// bytes). Code in game/ACheatCode.cpp.
 class ACheatCode : public T2GUIElement {
 public:
     enum {

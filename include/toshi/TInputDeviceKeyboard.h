@@ -4,7 +4,7 @@
 #include "toshi/TInputInterface.h"
 
 // The base of the keyboards (0x70 bytes), as in OpenBarnyard. The code is in
-// src/game/Unk7F188DC0.cpp; the game has no keyboard of its own, so the
+// src/game/TInputDeviceKeyboard.cpp; the game has no keyboard of its own, so the
 // linker left out the constructor and UpdateVirtualButtons.
 class TInputDeviceKeyboard : public TInputDevice {
     TDECLARE_CLASS();

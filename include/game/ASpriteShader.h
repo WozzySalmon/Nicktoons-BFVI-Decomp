@@ -43,7 +43,7 @@ struct ASpriteMeshLockBuffer {
     TIndexPoolResourceInterface::LockBuffer m_oIndices;   // 0x28
 };
 
-// OpenToshi's sprite shader (code in game/Unk7F034D04.cpp).
+// OpenToshi's sprite shader (code in game/ASpriteShader.cpp).
 class ASpriteShader : public TShader, public TSingleton<ASpriteShader> {
     TDECLARE_CLASS();
 

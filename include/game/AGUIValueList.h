@@ -14,7 +14,7 @@ struct AGUIValueListEntry {
 };
 
 // A list of values some of which are shown and one of which is chosen, with
-// an arrow at each end (0x3C0 bytes). Code in game/Unk7F06A3F4.cpp.
+// an arrow at each end (0x3C0 bytes). Code in game/AGUIValueList.cpp.
 class AGUIValueList : public T2GUIElement {
 public:
     enum {
@@ -62,7 +62,7 @@ inline TINT AGUIValueList::GetChosen() { return m_aVisible.At(m_iChosen); }
 
 inline T2GUIElement *AGUIValueList::GetChosenElement() { return m_aEntries.At(m_aVisible.At(m_iChosen)).m_pElement; }
 
-// The values one below the other. Code in game/Unk7F0728C4.cpp.
+// The values one below the other. Code in game/AGUIVerticalList.cpp.
 class AGUIVerticalList : public AGUIValueList {
 public:
     AGUIVerticalList(TINT a_iNumVisible, const AGUIValueListStyle *a_pStyle);
@@ -74,7 +74,7 @@ public:
     void Init();
 };
 
-// The values side by side. Code in game/Unk7F06FAE0.cpp.
+// The values side by side. Code in game/AGUIHorizontalList.cpp.
 class AGUIHorizontalList : public AGUIValueList {
 public:
     AGUIHorizontalList(TINT a_iNumVisible, const AGUIValueListStyle *a_pStyle);

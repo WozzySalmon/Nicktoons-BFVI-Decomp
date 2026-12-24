@@ -11,7 +11,7 @@ class APlayer;
 // One of the three tentacles at the roots of the savage cabbage (0x2E0
 // bytes). It attacks a player from below: first with up to six small tips
 // one after the other, then with a large one. Code in
-// game/Unk7F0F8280.cpp.
+// game/ASavageCabbageTentacle.cpp.
 class ASavageCabbageTentacle : public ABaseEntity {
     TDECLARE_CLASS();
 

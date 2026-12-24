@@ -26,7 +26,7 @@ struct ABonusGameData {
 };
 
 // The bonus game that is played (0xB40 bytes): the players take turns, in
-// three rounds. Code in game/Unk7F0AF39C.cpp.
+// three rounds. Code in game/ABonusGame.cpp.
 class ABonusGame : public TStaticSingleton<ABonusGame> {
 public:
     enum {

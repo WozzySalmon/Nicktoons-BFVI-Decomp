@@ -5,7 +5,7 @@
 #include "toshi/TSemaphore.h"
 
 // Toshi's fixed-size queue (names and layout as in OpenBarnyard; 0x48 bytes).
-// The code is in src/game/Unk7F1788C8.cpp.
+// The code is in src/game/TSemaphore.cpp.
 class TGenericFifo {
 public:
     typedef TUINT8 Flags;

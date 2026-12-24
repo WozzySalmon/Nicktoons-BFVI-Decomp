@@ -9,7 +9,7 @@ class ASaveFile;
 class AGameStateController;
 
 // The game (Nicktoons Unite!'s AApplication, 0x64 bytes). Code in
-// game/Unk7F004000.cpp and game/Unk7F00872C.cpp.
+// game/AApplication.cpp and game/AApplicationStart.cpp.
 class AApplication : public TApplication {
 public:
     AApplication();

@@ -8,7 +8,7 @@
 #define TRENDERINTERFACE_DEFINE_INLINES
 #include "toshi/TRenderInterface.h"
 
-// FlushOrderTables of the GameCube renderer (game/Unk7F18499C.cpp).
+// FlushOrderTables of the GameCube renderer (game/TRenderContextGC.cpp).
 void FlushOrderTables(TRenderInterface *a_pRenderer) __asm__("FlushOrderTables__18TRenderGCInterface");
 
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);

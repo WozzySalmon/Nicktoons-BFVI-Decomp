@@ -12,7 +12,7 @@ class TParticleEffectInstance;
 
 // The projectile most others are made from (0x2E0 bytes): it flies with a
 // speed, hits what its collision finds, and plays the effects of its type.
-// Code in game/Unk7F15C404.cpp.
+// Code in game/AGenericProjectile.cpp.
 class AGenericProjectile : public AProjectile {
     TDECLARE_CLASS();
 

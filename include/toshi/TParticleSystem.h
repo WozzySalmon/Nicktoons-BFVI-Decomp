@@ -18,7 +18,7 @@ class TTRB;
 class AMaterialLibrary;
 
 // Toshi's particle system (0x1A0 bytes), as in OpenToshi, where it also takes
-// more than one TRB. Code in game/Unk7F0A4938.cpp.
+// more than one TRB. Code in game/TParticleSystem.cpp.
 class TParticleSystem {
 public:
     enum PARTICLES {

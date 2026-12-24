@@ -55,7 +55,7 @@ struct ARockMonsterData {
     TFLOAT m_fAttackJumpSpeed; // 0xD0
 };
 
-// Its behaviour (code in game/Unk7F0DF6CC.cpp).
+// Its behaviour (code in game/ARockMonsterBehaviour.cpp).
 class ARockMonsterBehaviour : public AEnemyBehaviour {
 public:
     ARockMonsterBehaviour(ABaseEntity *a_pEntity);
@@ -85,7 +85,7 @@ public:
 
 inline ARockMonsterData *ARockMonsterBehaviour::GetData() const { return (ARockMonsterData *)((ABaseEntity *)m_pOwner)->GetTypeData(); }
 
-// Its schedules (code in game/Unk7F0DFC54.cpp).
+// Its schedules (code in game/ARockMonsterSchedule.cpp).
 class ARockMonsterSchedule : public AEnemySchedule {
 public:
     ARockMonsterSchedule(ABaseEntity *a_pEntity);

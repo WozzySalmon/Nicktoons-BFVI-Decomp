@@ -32,7 +32,7 @@ typedef T2Vector<ACollisionRayHit, 256> ACollisionRayHits;
 
 // One collision mesh of a model (0x30 bytes; TUnk7F06741C in Nicktoons
 // Unite!). Its tests take the list (ACollisionModelInstance) of the instance they are for.
-// Code in game/Unk7F07DE98.cpp.
+// Code in game/ACollisionModel.cpp.
 class ACollisionModel {
 public:
     ACollisionModel();

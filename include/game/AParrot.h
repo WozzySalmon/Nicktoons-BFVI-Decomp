@@ -5,7 +5,7 @@
 #include "toshi/TVector4.h"
 
 // A parrot that flies away when it is hit and loses its feathers (0x170
-// bytes). Code in game/Unk7F14394C.cpp.
+// bytes). Code in game/AParrot.cpp.
 class AParrot : public AProp {
     TDECLARE_CLASS();
 
