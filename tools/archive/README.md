@@ -18,6 +18,7 @@ versions of source files that the permuter and the other search tools made.
 |---|---|
 | `ad2.py` | ad2.py UNIT SYM TARGET [SRC] [-n N]: opcode-aligned diff (ignores registers and stack offsets) of a compiled function and the original |
 | `align.py` | align.py BUNIT LO HI UUNIT [-m]: order-preserving alignment of BFVI functions with a Unite unit's (3-gram similarity + size) |
+| `b1.py` | wrote the source files of a batch of menu states (needs `menu.py`) |
 | `batch1.py` | one-off source rewrite (projectile classes) |
 | `batch2.py` | one-off source rewrite (sand grunts) |
 | `batch3.py` | one-off source rewrite (pooled strings) |
@@ -31,6 +32,7 @@ versions of source files that the permuter and the other search tools made.
 | `gp.sh` | compiler dumps for five functions of TGenericParticles |
 | `kit.py` | kit.py UNIT: a unit's source next to the assembly of its unmatched functions |
 | `lt.sh` | lt.sh UNIT... : parallel link try of each unit (alone) in isolated copies, short report |
+| `menu.py` | text blocks for the source of a menu state: title, items, class registration |
 | `miss.py` | unwritten and differing functions of the units in a list |
 | `namesweep.py` | names for fn_ functions from fncmp's saved results |
 | `on.sh` | on.sh UNIT... : mark units Matching in the real tree, full build + every check |
