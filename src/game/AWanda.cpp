@@ -10,7 +10,7 @@
 #include "game/AProjectileManager.h"
 #include "game/ACollisionObject.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi;
 
 class AWanda : public AFairy {
     TDECLARE_CLASS();

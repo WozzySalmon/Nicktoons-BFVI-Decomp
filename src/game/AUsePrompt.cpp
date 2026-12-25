@@ -13,10 +13,9 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector2.h"
 
-extern ACollisionManager2 *lbl_80135258 __asm__("lbl_80135258");
 // How far the pictures are up and to the left.
-extern TINT lbl_80135228 __asm__("lbl_80135228");
-extern TINT lbl_8013522C __asm__("lbl_8013522C");
+extern TINT g_iSafeAreaTop;
+extern TINT g_iSafeAreaLeft;
 
 AUsePrompt::AUsePrompt()
     : m_pOwner(TNULL), m_oElement(48, 1.0f)
@@ -46,19 +45,19 @@ void AUsePrompt::Update(TFLOAT a_fDeltaTime)
     }
     TVector4 vPosition = m_pOwner->GetPosition();
     vPosition.y -= m_pOwner->m_oVec50.y * 2.0f;
-    if (!lbl_80135134->GetCurrentCamera()->IsPointInsideFrustum(vPosition)) {
+    if (!TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->IsPointInsideFrustum(vPosition)) {
         m_oElement.Hide();
         return;
     }
     {
-        TVector4 vCamera = lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation();
+        TVector4 vCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
         TVector4 vDirection = vPosition - vCamera;
         TFLOAT fDistance = vDirection.Magnitude();
         if (!(fDistance > 0.0f))
             return;
         vDirection.Divide(fDistance);
-        ACollisionManager2 *pWorld = lbl_80135258;
-        if (pWorld->CollideRaySolidFast(vCamera, vDirection, fDistance, m_pOwner->GetCollisionObject(), &lbl_80135250->m_oFunctor, 2, -177, 39)) {
+        ACollisionManager2 *pWorld = TSingleton<ACollisionManager2>::ms_pSingleton;
+        if (pWorld->CollideRaySolidFast(vCamera, vDirection, fDistance, m_pOwner->GetCollisionObject(), &AUsePromptManager::ms_pSingleton->m_oFunctor, 2, -177, 39)) {
             m_oElement.Hide();
             return;
         }
@@ -70,12 +69,12 @@ void AUsePrompt::Update(TFLOAT a_fDeltaTime)
     TINT iWidth = pDisplay->m_iWidth;
     TINT iHeight = pDisplay->m_iHeight;
     TFLOAT fWidth, fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fDW = iWidth;
     TFLOAT fX = (TINT)vScreen.x * fWidth / fDW;
     TFLOAT fDH = iHeight;
     TFLOAT fY = (TINT)vScreen.y * fHeight / fDH;
-    m_oElement.m_oTransform.SetTranslation(fX - lbl_8013522C, fY - lbl_80135228);
+    m_oElement.m_oTransform.SetTranslation(fX - g_iSafeAreaLeft, fY - g_iSafeAreaTop);
 }
 
 // Left out by the linker; their constants are still there.

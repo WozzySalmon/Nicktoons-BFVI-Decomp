@@ -12,7 +12,7 @@ class AViewportBorders;
 class T2GUIElement;
 
 // The text styles the menu screens pass with each text (at +0x58 of the
-// object at lbl_80135224). What each style is for is only known from use:
+// object at AGUIManager::ms_pSingleton). What each style is for is only known from use:
 // 0x34 and 0x4C go with titles, 0x374 and 0x10C with the entries.
 struct AGUIManagerData {
     TUINT8 m_aUnk00[0x4];
@@ -229,7 +229,7 @@ public:
     // The lines around the viewports.
     void ShowViewportLines(TBOOL a_bShow);
 
-    static AGUIManager *ms_pSingleton __asm__("lbl_80135224");
+    static AGUIManager *ms_pSingleton;
 
     ATextureLibrary *m_apLibraries[NUM_LIBRARIES]; // 0x4
     Job m_aJobs[NUM_LIBRARIES];                    // 0x1C

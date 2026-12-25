@@ -16,7 +16,6 @@
 #include "game/AGameStateController.h"
 #include "toshi/TStringManager.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 // The index of a controller.
 
@@ -71,7 +70,7 @@ void AControllerHelpMenuState::OnInsertion()
     const TWCHAR *pText;
     if (GetMenuID() == 8) {
         pText = T2Locale::ms_pSingleton->GetString(0x21b);
-        TINT iIndex = AInputManager2::GetDevicePort((TInputDevice *)lbl_80135098->m_oActiveDevice.GetPointer());
+        TINT iIndex = AInputManager2::GetDevicePort((TInputDevice *)AInputManager2::ms_pSingleton->m_oActiveDevice.GetPointer());
         TStringManager::String16Format(m_awszLayout, 0x80, T2Locale::ms_pSingleton->GetString(0x21e), iIndex + 1);
         TStringManager::String16Format(m_awszVibration, 0x80, T2Locale::ms_pSingleton->GetString(0x21d), iIndex + 1);
     } else {
@@ -128,7 +127,7 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         SetLayout(iLayout);
     TINT iVibration = m_pVibrationItem->m_oValues.GetChosen();
     if (GetVibrationChoice(GetVibration()) != iVibration) {
-        AInputDeviceHandle *pSlot = lbl_80135098->GetDeviceHandle(m_pVibrationItem->m_oValues.m_pLastController);
+        AInputDeviceHandle *pSlot = AInputManager2::ms_pSingleton->GetDeviceHandle(m_pVibrationItem->m_oValues.m_pLastController);
         SetVibration(GetVibrationOn(iVibration), TTRUE, pSlot->m_iIndex);
     }
     if (m_oMenu.IsPressed() == 1)
@@ -198,7 +197,7 @@ void AControllerHelpMenuState::RestoreSettings()
 
 void AControllerHelpMenuState::SetVibration(TINT a_iOn, TBOOL a_bTry, TINT a_iController)
 {
-    AInputDeviceHandle oController = lbl_80135098->m_oActiveDevice;
+    AInputDeviceHandle oController = AInputManager2::ms_pSingleton->m_oActiveDevice;
     AVibrationManager *pVibration = AVibrationManager::ms_pSingleton;
     TBOOL bHasController = oController.GetPointer() != TNULL;
     if (!bHasController) {
@@ -214,7 +213,7 @@ void AControllerHelpMenuState::SetVibration(TINT a_iOn, TBOOL a_bTry, TINT a_iCo
 
 TINT AControllerHelpMenuState::GetVibration()
 {
-    AInputDeviceHandle oController = lbl_80135098->m_oActiveDevice;
+    AInputDeviceHandle oController = AInputManager2::ms_pSingleton->m_oActiveDevice;
     AVibrationManager *pVibration = AVibrationManager::ms_pSingleton;
     TBOOL bHasController = oController.GetPointer() != TNULL;
     if (!bHasController)
@@ -224,7 +223,7 @@ TINT AControllerHelpMenuState::GetVibration()
 
 TINT AControllerHelpMenuState::GetLayout()
 {
-    AInputManager2 *pInput = lbl_80135098;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     TBOOL bHasController = pInput->m_oActiveDevice.GetPointer() != TNULL;
     if (!bHasController)
         return pInput->m_iVibration;
@@ -233,13 +232,13 @@ TINT AControllerHelpMenuState::GetLayout()
 
 void AControllerHelpMenuState::SetLayout(TINT a_iLayout)
 {
-    AInputManager2 *pInput = lbl_80135098;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     AInputDeviceHandle oController = pInput->m_oActiveDevice;
     TBOOL bHasController = oController.GetPointer() != TNULL;
     if (!bHasController) {
         pInput->SetDeviceButtonConfig(a_iLayout);
     } else {
-        APlayer *pEntry = lbl_8013558C->FindPlayer(&oController);
+        APlayer *pEntry = APlayerManager::ms_pSingleton->FindPlayer(&oController);
         pEntry->SetControls(a_iLayout);
     }
 }

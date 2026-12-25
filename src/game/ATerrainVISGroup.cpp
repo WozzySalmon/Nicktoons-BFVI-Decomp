@@ -17,16 +17,16 @@ typedef ACollisionRayHits::Iterator HitIterator;
 
 TString8 GetFileName(const TCHAR *a_szPath, TBOOL a_bExtension) __asm__("GetFileName__FPCci");
 
-extern const TCHAR *lbl_8013571C __asm__("lbl_8013571C");
+extern const TCHAR *g_szLoadingAsset;
 
 TINT ATerrainInterface::ms_iForcedGroup = -1;
 ATerrainInterface::t_GetCurrentVISGroup ATerrainInterface::ms_fnUnforcedGetCurrentVISGroup = TNULL;
 
 // What the current group is found by.
-TINT lbl_80135304 = ATerrainInterface::POSITION_Player;
+TINT g_iTerrainPositionSource = ATerrainInterface::POSITION_Player;
 
 // Not used.
-TINT lbl_80135308 = 0;
+TINT g_iUnusedTerrain1 = 0;
 
 TBOOL ATerrainVISGroup::IsPointInside(const TVector4 &a_rcPoint, TFLOAT a_fMaxDistance)
 {
@@ -359,12 +359,12 @@ void ACollisionDoneJob::BeginJob() {}
 TBOOL ACollisionDoneJob::RunJob()
 {
     if (m_bHasAssetName)
-        lbl_8013571C = m_szAssetName;
+        g_szLoadingAsset = m_szAssetName;
     TMemory *pMemory = TMemory::GetSingleton();
     ATerrainInterface *pTerrain = ATerrainInterface::ms_pSingleton;
     ATerrainLODBlock *pBlock = pTerrain->m_pVIS->m_pPersistantBlock;
     if (m_bCancelled) {
-        lbl_8013571C = TNULL;
+        g_szLoadingAsset = TNULL;
         return TTRUE;
     }
     TMemory::MemBlock *pOldBlock = pMemory->GetGlobalBlock();
@@ -373,7 +373,7 @@ TBOOL ACollisionDoneJob::RunJob()
     pMemory->SetGlobalBlock(pOldBlock);
     if (pTerrain->m_cbOnCollisionModelLoaded)
         pTerrain->m_cbOnCollisionModelLoaded(m_pGroup->m_pCollision);
-    lbl_8013571C = TNULL;
+    g_szLoadingAsset = TNULL;
     return TTRUE;
 }
 

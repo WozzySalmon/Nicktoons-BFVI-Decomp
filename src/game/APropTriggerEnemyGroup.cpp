@@ -12,7 +12,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TUtil.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 template <> void T2DynamicVector<APropTriggerEnemyGroup::EnemyInfo>::Clear();
 
@@ -27,7 +27,7 @@ TClass APropTriggerEnemyGroup::ms_oClass("APropTriggerEnemyGroup", &APropTrigger
 
 APropTriggerEnemyGroup::APropTriggerEnemyGroup()
     : m_eState(TRIGGERSTATE_Idle), m_iNumEnemies(0), m_iEnemyToSpawn(0), m_fSpawnTimer(0.01f), m_fConstantDelayTime(1.0f),
-      m_oEnemyInfos(&lbl_80136388, 10, 10), m_iNumWaves(1), m_iCurrentWave(0), m_bSpawnOnTriggerOnly(TFALSE), m_iSpawnCount(1),
+      m_oEnemyInfos(&g_oGlobalAllocator, 10, 10), m_iNumWaves(1), m_iCurrentWave(0), m_bSpawnOnTriggerOnly(TFALSE), m_iSpawnCount(1),
       m_fWaveDelay(0.0f), m_fWaveTimer(0.0f), m_bNoSpawn(TFALSE), m_iPickupType(0), m_iPickupCount(1), m_fPickupChance(0.5f),
       m_fHealthChance(0.5f)
 {
@@ -230,7 +230,7 @@ void APropTriggerEnemyGroup::ReserveEnemies()
     for (TINT i = 0; i < NUM_ENEMYTYPES; i++) {
         TINT iCount = oCounts[i];
         if (iCount > 0)
-            lbl_8013552C->AddEnemyCount(i, iCount + 4, TFALSE);
+            AEntityFactory::ms_pSingleton->AddEnemyCount(i, iCount + 4, TFALSE);
     }
 }
 

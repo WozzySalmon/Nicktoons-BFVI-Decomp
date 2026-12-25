@@ -9,9 +9,9 @@
 #include "game/TTextureFactoryHAL.h"
 
 
-extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
+extern TTextureFactoryHAL *g_pTextureFactory;
 
-static TINT s_iMeshIndex __asm__("lbl_801361BC");
+static TINT s_iMeshIndex;
 
 // The cell whose tree is loaded.
 struct AWorldCellRef {
@@ -26,7 +26,7 @@ struct AWorldCellRef {
 static void LoadTreeIntersect(AWorldTreeNode *a_pNode, const AWorldCellRef &a_rCell, TModelLOD *a_pLOD)
 {
     AWorldShader *pShader = AWorldShader::ms_pSingleton;
-    TTextureFactoryHAL *pTextures = lbl_80135748;
+    TTextureFactoryHAL *pTextures = g_pTextureFactory;
     if (a_pNode->IsLeaf()) {
         const TINT16 *pIndices = a_pNode->GetMeshIndices();
         for (TINT i = 0; i < a_pNode->GetNumMeshes(); i++) {

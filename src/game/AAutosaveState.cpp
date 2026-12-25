@@ -18,9 +18,8 @@
 #include "game/AMessageBox.h"
 
 // The HUD, as far as it is used here.
-extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
+extern T2GUIFont *g_pRekordFont;
 // Its m_pUnk28, the save file.
-extern AInputManager2 *lbl_80135098;
 
 // The state that saves in the background: AAutosaveManager runs it.
 class AAutosaveState : public SaveLoadSKU {
@@ -51,7 +50,7 @@ AAutosaveManager::~AAutosaveManager()
 
 void AAutosaveManager::SetUpText()
 {
-    T2GUIFont *pFont = lbl_80135214;
+    T2GUIFont *pFont = g_pRekordFont;
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x19);
     m_oText.SetFont(pFont, pFont->GetTextWidth(wszText, 1.0f));
     m_oText.ShowText(wszText, TTRUE);
@@ -95,9 +94,9 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
         break;
     case STATE_Start: {
         m_eState = STATE_Save;
-        TINT iOldUnk = lbl_80135098->m_iContext;
+        TINT iOldUnk = AInputManager2::ms_pSingleton->m_iContext;
         m_pAutosaveState = new AAutosaveState();
-        lbl_80135098->SetContext(iOldUnk);
+        AInputManager2::ms_pSingleton->SetContext(iOldUnk);
         break;
     }
     case STATE_Save:
@@ -149,8 +148,8 @@ void AAutosaveManager::UpdateTextPosition()
 {
     AGUIManagerData *pStyle = AGUIManager::ms_pSingleton->m_pData;
     T2GUITransform &rTransform = m_oText.GetTransform();
-    if (lbl_80135248->IsShown())
-        rTransform.SetTranslation(-pStyle->m_fAutosaveRight, -pStyle->m_fAutosaveHudBottom - lbl_80135248->GetTop());
+    if (AMessageBox::ms_pSingleton->IsShown())
+        rTransform.SetTranslation(-pStyle->m_fAutosaveRight, -pStyle->m_fAutosaveHudBottom - AMessageBox::ms_pSingleton->GetTop());
     else
         rTransform.SetTranslation(-pStyle->m_fAutosaveRight, -pStyle->m_fAutosaveBottom);
 }

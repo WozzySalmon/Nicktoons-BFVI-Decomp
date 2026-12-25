@@ -11,7 +11,7 @@ class TMaterial;
 class TModelInstance;
 
 // The settings of the game's materials and their animations (OpenToshi's
-// AMaterialManager, 0x15C bytes), kept in lbl_80135148. Code in
+// AMaterialManager, 0x15C bytes), kept in AMaterialManager::ms_pSingleton. Code in
 // game/AMaterialManager.cpp.
 class AMaterialManager : public TStaticSingleton<AMaterialManager> {
 public:
@@ -36,7 +36,7 @@ public:
     static const TCHAR *GetOrderTableName(TINT a_iTable) TSTRIPPED;
     static const TCHAR *GetCullModeName(TINT a_iMode) TSTRIPPED;
 
-    static AMaterialManager *ms_pSingleton __asm__("lbl_80135148");
+    static AMaterialManager *ms_pSingleton;
 
     TTRB m_oTRB;                 // 0x4
     Root *m_pRoot;               // 0x144

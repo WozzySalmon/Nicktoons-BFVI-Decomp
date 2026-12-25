@@ -38,6 +38,6 @@ public:
     T2SList<Group> m_oGroups; // 0x0
 };
 
-extern APlatformManager *lbl_8013559C __asm__("lbl_8013559C");
+extern APlatformManager *g_pPlatformManager;
 
 #endif

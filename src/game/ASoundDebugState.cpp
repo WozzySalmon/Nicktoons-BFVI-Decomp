@@ -23,11 +23,10 @@
 #include "toshi/TStringManager.h"
 #include "game/AEntityModelComponent.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
+extern T2GUIFont *g_pRekordFont;
 
 // The time since the sound test last made its texts.
-extern TFLOAT lbl_801350CC __asm__("lbl_801350CC");
+extern TFLOAT g_fSoundTestTime;
 
 // FMOD's memory now and at most, and what is used of the sound memory.
 extern "C" void fn_7F1AAAE0(TUINT *a_pCurrent, TUINT *a_pMax);
@@ -77,7 +76,7 @@ TINT GetSoundMemoryLeft()
 
 void LoadModelSounds()
 {
-    T2DList<ABaseEntity> *pEntities = &lbl_8013552C->m_oEntities;
+    T2DList<ABaseEntity> *pEntities = &AEntityFactory::ms_pSingleton->m_oEntities;
     for (T2DList<ABaseEntity>::Iterator it = pEntities->Begin(); it != pEntities->End(); ++it) {
         if (it->IsA(&AVisibleEntity::ms_oClass))
             fn_7F027BC0(it->GetModelComponent()->m_pModelInstance->m_pSoundBreakpoints);
@@ -115,13 +114,13 @@ ASoundTestList::~ASoundTestList()
 void ASoundTestList::CreateRows()
 {
     AMusicManager::ms_pSingleton->QueueFadeOut(1.0f);
-    AInputManager2 *pInput = lbl_80135098;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     m_iOldMask = pInput->m_iContext;
     pInput->SetContext(0);
 
     TFLOAT fHeight = 0.0f;
     for (TINT i = 0; i < NUM_ROWS; i++) {
-        m_aRows[i].m_oText.SetFont(lbl_80135214, 0.0f);
+        m_aRows[i].m_oText.SetFont(g_pRekordFont, 0.0f);
         m_aRows[i].m_oText.m_fScale = 0.8f;
         m_aRows[i].m_oText.m_bDimensionsDirty = TTRUE;
         TStringManager::String16Copy(m_aRows[i].m_wszBuffer, TS16_LITERAL("\000N\000/\000A\000"), -1);
@@ -130,7 +129,7 @@ void ASoundTestList::CreateRows()
         m_aRows[i].m_oText.SetAlign(2);
         m_aRows[i].m_oText.GetTransform().SetTranslation(-13.0f, i * 10.0f + 10.0f);
         m_aRows[i].m_oText.SetWidth(640.0f);
-        fHeight += lbl_80135214->GetTextHeightWrapped(m_aRows[i].m_wszBuffer, 640.0f, 0.8f);
+        fHeight += g_pRekordFont->GetTextHeightWrapped(m_aRows[i].m_wszBuffer, 640.0f, 0.8f);
         AddChildTail(&m_aRows[i].m_oText);
     }
 
@@ -148,9 +147,9 @@ void ASoundTestList::Tick(TFLOAT a_fDeltaTime)
 {
     UpdateColours();
     HandleInput(a_fDeltaTime);
-    lbl_801350CC += a_fDeltaTime;
-    if (lbl_801350CC >= 0.5f) {
-        lbl_801350CC -= 0.5f;
+    g_fSoundTestTime += a_fDeltaTime;
+    if (g_fSoundTestTime >= 0.5f) {
+        g_fSoundTestTime -= 0.5f;
         TStringManager::String16Format(m_aRows[ROW_MEMORY].m_wszBuffer, 120, TS16_LITERAL("\000M\000e\000m\000o\000r\000y\000 \000L\000e\000f\000t\000 \000(\000K\000B\000)\000:\000 \000%\000.\0003\000f\000"), GetSoundMemoryLeft() * 0.001f);
         m_aRows[ROW_MEMORY].m_oText.SetText(m_aRows[ROW_MEMORY].m_wszBuffer);
 
@@ -214,7 +213,7 @@ void ASoundTestList::HandleInput(TFLOAT a_fDeltaTime)
                 if (m_iVoice == -1) {
                     const TCHAR *szName = rData.m_pSounds->m_pSounds[m_iSound].m_szName;
                     if (rData.IsPositional(m_iSound) == TTRUE) {
-                        m_iVoice = PlaySoundAtPosition(szName, lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation(), -1, -1.0f);
+                        m_iVoice = PlaySoundAtPosition(szName, TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation(), -1, -1.0f);
                     } else {
                         switch (rData.GetCategory(m_iSound)) {
                         case 2:
@@ -261,7 +260,7 @@ void ASoundTestList::LoadBank(ASoundBank *a_pBank)
 void ASoundTestList::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
 {
     TBOOL bStep = IsStepDue(a_fDeltaTime);
-    AInputManager2 *pInput = lbl_80135098;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     if (pInput->GetButtonDown(5) == 1) {
         if (bStep == TTRUE) {
             if (m_fHeldTime >= 2.5f)
@@ -307,7 +306,7 @@ ASoundDebugState::ASoundDebugState()
 
 ASoundDebugState::~ASoundDebugState()
 {
-    lbl_80135098->SetContext(m_iOldMask);
+    AInputManager2::ms_pSingleton->SetContext(m_iOldMask);
 }
 
 TBOOL ASoundDebugState::OnUpdate(TFLOAT a_fDeltaTime)
@@ -341,7 +340,7 @@ void ASoundDebugState::OnRemoval()
 
 void ASoundDebugState::OnActivate()
 {
-    lbl_80135098->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
     AGameState::OnActivate();
 }
 

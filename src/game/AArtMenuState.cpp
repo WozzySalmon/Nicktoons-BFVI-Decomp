@@ -7,9 +7,9 @@
 #include "game/T2GUI.h"
 #include "toshi/TMath.h"
 
-extern AFullScreenPicture lbl_800CB640; // the picture behind the menu
+extern AFullScreenPicture g_oMenuPicture; // the picture behind the menu
 
-static inline TBOOL IsPictureLoaded() { return !lbl_800CB640.GetState(); }
+static inline TBOOL IsPictureLoaded() { return !g_oMenuPicture.GetState(); }
 
 // Shows a picture behind the menu, and takes it away.
 void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) __asm__("ShowBackgroundPicture__FPCci");
@@ -42,7 +42,7 @@ void AArtMenuState::OnActivate()
 {
     TFLOAT fWidth;
     TFLOAT fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
     m_oBackground.Create(fWidth, fHeight);
@@ -69,7 +69,7 @@ void AArtMenuState::OnInsertion()
 
 TBOOL AArtMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_800CB640.GetState()) {
+    if (g_oMenuPicture.GetState()) {
         if (!m_bPromptsHidden) {
             m_bPromptsHidden = TTRUE;
             m_oPrompts.Hide();
@@ -81,7 +81,7 @@ TBOOL AArtMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_bFirst == TTRUE && IsPictureLoaded() == TTRUE) {
         ShowBackgroundPicture(GetPictureName(), 1);
-        lbl_80135760->GetRootElement()->AddChildHead(&m_oBackground);
+        g_pGUI->GetRootElement()->AddChildHead(&m_oBackground);
         m_bFirst = TFALSE;
     }
     if (UpdateInput(a_fDeltaTime) == TTRUE)
@@ -99,14 +99,14 @@ TBOOL AArtMenuState::UpdateInput(TFLOAT a_fDeltaTime)
     } else if (m_oInput.IsJustDown(0x26)) {
         TMath::Wrap(--m_iPicture, 1, NUM_PICTURES);
         bChanged = TTRUE;
-    } else if (m_oInput.IsJustDown(0) && !lbl_800CB640.GetState()) {
+    } else if (m_oInput.IsJustDown(0) && !g_oMenuPicture.GetState()) {
         return TTRUE;
     }
 
-    if (bChanged == TTRUE && !m_bFirst && !lbl_800CB640.GetState()) {
+    if (bChanged == TTRUE && !m_bFirst && !g_oMenuPicture.GetState()) {
         HideBackgroundPicture();
         ShowBackgroundPicture(GetPictureName(), 1);
-        lbl_80135760->GetRootElement()->AddChildHead(&m_oBackground);
+        g_pGUI->GetRootElement()->AddChildHead(&m_oBackground);
     }
     return TFALSE;
 }

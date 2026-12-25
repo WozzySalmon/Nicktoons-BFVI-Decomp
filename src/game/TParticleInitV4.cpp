@@ -6,9 +6,9 @@
 #include "toshi/TRandom.h"
 #include "toshi/TVector4.h"
 
-extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC"); // pi
+extern const TFLOAT g_fPi; // pi
 
-TRandom lbl_800CD074;
+TRandom g_oInitV4Random;
 
 void TParticleInitV4::InitFixed(TParticleV4Buffer *a_pBuffer, TINT a_iStart, TINT a_iEnd, FixedData *a_pData)
 {
@@ -26,9 +26,9 @@ void TParticleInitV4::InitMinMax(TParticleV4Buffer *a_pBuffer, TINT a_iStart, TI
     vRange.Substract4(vMax, vMin);
     for (TINT i = a_iStart; i < a_iEnd; i++) {
         TVector4 &v = (*a_pBuffer)[i];
-        v.x = lbl_800CD074.GetFloat() * vRange.x + vMin.x;
-        v.y = lbl_800CD074.GetFloat() * vRange.y + vMin.y;
-        v.z = lbl_800CD074.GetFloat() * vRange.z + vMin.z;
+        v.x = g_oInitV4Random.GetFloat() * vRange.x + vMin.x;
+        v.y = g_oInitV4Random.GetFloat() * vRange.y + vMin.y;
+        v.z = g_oInitV4Random.GetFloat() * vRange.z + vMin.z;
         v.w = 1.0f;
     }
 }
@@ -37,9 +37,9 @@ void TParticleInitV4::InitRandDir(TParticleV4Buffer *a_pBuffer, TINT a_iStart, T
 {
     for (TINT i = a_iStart; i < a_iEnd; i++) {
         TVector4 &v = (*a_pBuffer)[i];
-        v.x = lbl_800CD074.GetFloatSigned();
-        v.y = lbl_800CD074.GetFloatSigned();
-        v.z = lbl_800CD074.GetFloatSigned();
+        v.x = g_oInitV4Random.GetFloatSigned();
+        v.y = g_oInitV4Random.GetFloatSigned();
+        v.z = g_oInitV4Random.GetFloatSigned();
         v.Normalise();
         v.Multiply(a_pData->m_afValues[0]);
         v.w = 1.0f;
@@ -50,11 +50,11 @@ void TParticleInitV4::InitSphereArea(TParticleV4Buffer *a_pBuffer, TINT a_iStart
 {
     for (TINT i = a_iStart; i < a_iEnd; i++) {
         TVector4 &v = (*a_pBuffer)[i];
-        v.x = lbl_800CD074.GetFloatSigned();
-        v.y = lbl_800CD074.GetFloatSigned();
-        v.z = lbl_800CD074.GetFloatSigned();
+        v.x = g_oInitV4Random.GetFloatSigned();
+        v.y = g_oInitV4Random.GetFloatSigned();
+        v.z = g_oInitV4Random.GetFloatSigned();
         v.Normalise();
-        v.Multiply(a_pData->m_afValues[0] * lbl_800CD074.GetFloat());
+        v.Multiply(a_pData->m_afValues[0] * g_oInitV4Random.GetFloat());
         v.w = 1.0f;
     }
 }
@@ -65,8 +65,8 @@ void TParticleInitV4::InitCircleArea(TParticleV4Buffer *a_pBuffer, TINT a_iStart
     for (TINT i = a_iStart; i < a_iEnd; i++) {
         TVector4 &d = (*a_pBuffer)[i];
         d = v;
-        d.x = a_pData->m_afValues[0] * lbl_800CD074.GetFloat();
-        d.RotateY(lbl_800CD074.GetFloatSigned() * lbl_80136CAC);
+        d.x = a_pData->m_afValues[0] * g_oInitV4Random.GetFloat();
+        d.RotateY(g_oInitV4Random.GetFloatSigned() * g_fPi);
         d.w = 1.0f;
     }
 }
@@ -77,7 +77,7 @@ void TParticleInitV4::InitCircleSurface(TParticleV4Buffer *a_pBuffer, TINT a_iSt
     for (TINT i = a_iStart; i < a_iEnd; i++) {
         TVector4 &d = (*a_pBuffer)[i];
         d = v;
-        d.RotateY(lbl_800CD074.GetFloatSigned() * lbl_80136CAC);
+        d.RotateY(g_oInitV4Random.GetFloatSigned() * g_fPi);
         d.w = 1.0f;
     }
 }
@@ -89,12 +89,12 @@ void TParticleInitV4::InitConeArea(TParticleV4Buffer *a_pBuffer, TINT a_iStart, 
     TVector4 v(fRadius, 0.0f, 0.0f, 1.0f);
     for (TINT i = a_iStart; i < a_iEnd; i++) {
         TVector4 &d = (*a_pBuffer)[i];
-        TFLOAT fRand = lbl_800CD074.GetFloat();
+        TFLOAT fRand = g_oInitV4Random.GetFloat();
         d.x = fRadius * fRand;
         d.y = 0.0f;
         d.z = 0.0f;
         d.w = 1.0f;
-        d.RotateY(lbl_800CD074.GetFloatSigned() * lbl_80136CAC);
+        d.RotateY(g_oInitV4Random.GetFloatSigned() * g_fPi);
         d.w = 1.0f;
         fRand = 1.0f - fRand;
         fRand *= fRand;
@@ -107,31 +107,31 @@ void TParticleInitV4::InitCubeSurface(TParticleV4Buffer *a_pBuffer, TINT a_iStar
 {
     for (TINT i = a_iStart; i < a_iEnd; i++) {
         TVector4 &v = (*a_pBuffer)[i];
-        TINT iFace = lbl_800CD074.GetInt(6);
+        TINT iFace = g_oInitV4Random.GetInt(6);
         if (iFace == 0) {
-            v.x = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[0];
-            v.y = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[1];
+            v.x = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[0];
+            v.y = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[1];
             v.z = a_pData->m_afValues[2];
         } else if (iFace == 1) {
-            v.x = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[0];
-            v.y = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[1];
+            v.x = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[0];
+            v.y = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[1];
             v.z = -a_pData->m_afValues[2];
         } else if (iFace == 2) {
-            v.x = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[0];
+            v.x = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[0];
             v.y = a_pData->m_afValues[1];
-            v.z = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[2];
+            v.z = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[2];
         } else if (iFace == 3) {
-            v.x = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[0];
+            v.x = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[0];
             v.y = -a_pData->m_afValues[1];
-            v.z = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[2];
+            v.z = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[2];
         } else if (iFace == 4) {
             v.x = a_pData->m_afValues[0];
-            v.y = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[1];
-            v.z = lbl_800CD074.GetFloatSigned() * a_pData->m_afValues[2];
+            v.y = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[1];
+            v.z = g_oInitV4Random.GetFloatSigned() * a_pData->m_afValues[2];
         } else if (iFace == 5) {
             v.x = -a_pData->m_afValues[0];
-            v.y = lbl_800CD074.GetFloat() * a_pData->m_afValues[1];
-            v.z = lbl_800CD074.GetFloat() * a_pData->m_afValues[2];
+            v.y = g_oInitV4Random.GetFloat() * a_pData->m_afValues[1];
+            v.z = g_oInitV4Random.GetFloat() * a_pData->m_afValues[2];
         }
         v.w = 1.0f;
     }
@@ -173,16 +173,16 @@ void TParticleInitV4::InitDirInCone2(TParticleV4Buffer *a_pBuffer, TINT a_iStart
     TFLOAT fUpper = a_pData->m_afValues[3];
     TFLOAT fRange = fUpper - fLower;
     for (TINT i = a_iStart; i < a_iEnd; i++) {
-        TFLOAT fRand = lbl_800CD074.GetFloat();
+        TFLOAT fRand = g_oInitV4Random.GetFloat();
         TVector4 &v = (*a_pBuffer)[i];
         v.x = fParam0C * fRand;
         v.y = 0.0f;
         v.z = 0.0f;
         v.w = 1.0f;
-        v.RotateY(lbl_800CD074.GetFloatSigned() * lbl_80136CAC);
+        v.RotateY(g_oInitV4Random.GetFloatSigned() * g_fPi);
         v.y = fParam10;
         v.Normalise();
-        v.Multiply(lbl_800CD074.GetFloat() * fRange + fLower);
+        v.Multiply(g_oInitV4Random.GetFloat() * fRange + fLower);
         v.w = 1.0f;
     }
 }
@@ -194,13 +194,13 @@ void TParticleInitV4::InitDirInCone(TParticleV4Buffer *a_pBuffer, TINT a_iStart,
     TFLOAT fMinSpeed = a_pData->m_afValues[2];
     TFLOAT fSpeedRange = a_pData->m_afValues[3] - fMinSpeed;
     for (TINT i = a_iStart; i < a_iEnd; i++) {
-        TFLOAT fAngle = lbl_800CD074.GetFloat() * (fMaxAngle - fMinAngle) + fMinAngle;
+        TFLOAT fAngle = g_oInitV4Random.GetFloat() * (fMaxAngle - fMinAngle) + fMinAngle;
         TVector4 &v = (*a_pBuffer)[i];
         v.Set(0.0f, -1.0f, 0.0f, 1.0f);
         v.RotateZ(fAngle);
-        v.RotateY(lbl_800CD074.GetFloatSigned() * lbl_80136CAC);
+        v.RotateY(g_oInitV4Random.GetFloatSigned() * g_fPi);
         v.Normalise();
-        v.Multiply(lbl_800CD074.GetFloat() * fSpeedRange + fMinSpeed);
+        v.Multiply(g_oInitV4Random.GetFloat() * fSpeedRange + fMinSpeed);
         v.w = 1.0f;
     }
 }

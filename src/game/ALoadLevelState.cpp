@@ -49,14 +49,13 @@
 #include "game/AGameStateController.h"
 #include "game/AEntityFramework.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern TINT lbl_801352E8 __asm__("lbl_801352E8");
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern TINT g_iNumLosses;
+extern const TFLOAT g_fPi;
 
 void LoadModelSounds() __asm__("LoadModelSounds__Fv");
 
 // The one that is loading, or TNULL.
-ALoadLevelState *g_pLoadLevelState __asm__("lbl_801351A0") = TNULL;
+ALoadLevelState *g_pLoadLevelState = TNULL;
 
 TDEFINE_CLASS(ALoadLevelState, AGameState, 0x10000, 16);
 
@@ -71,8 +70,8 @@ static const TCHAR *s_aszLevelsWithoutCharacters[] = {
 // The models that turn on the loading screen: the first that there is.
 static const TCHAR *s_aszModels[] = { "patrick.trb", "bob.trb" };
 
-TINT lbl_801351AC = 0; // no code uses it
-static TFLOAT s_fModelDistance __asm__("lbl_801351B0") = 6.0f;
+TINT g_iUnusedLoadLevel = 0; // no code uses it
+static TFLOAT s_fModelDistance = 6.0f;
 
 ALoadLevelState::ALoadLevelState(const TCHAR *a_szLevel)
     : m_bNoCharacters(TFALSE), m_pModels(TNULL), m_pCharacters(TNULL), m_eState(STATE_CreatePicture), m_pEntities(TNULL), m_strLevel(a_szLevel),
@@ -155,7 +154,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             if (m_pJob->m_bIsFinished) {
                 AAssetStreaming::ms_pSingleton->FreeJob(m_pJob);
                 m_pJob = TNULL;
-                lbl_801352EC->LoadCollision();
+                ATerrainInterface::ms_pSingleton->LoadCollision();
                 SetState(STATE_WaitForCollision);
             }
         } else {
@@ -163,7 +162,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         }
         break;
     case STATE_WaitForCollision:
-        lbl_801352EC->Update(0.0f);
+        ATerrainInterface::ms_pSingleton->Update(0.0f);
         if (!AAssetStreaming::ms_pSingleton->HasActiveJobs())
             SetState(STATE_WaitForTerrainTextures);
         break;
@@ -171,12 +170,12 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         LoadTerrain(a_fDeltaTime);
         break;
     case STATE_WaitForTerrain:
-        lbl_801352EC->Update(0.0f);
+        ATerrainInterface::ms_pSingleton->Update(0.0f);
         if (!AAssetStreaming::ms_pSingleton->HasActiveJobs())
             SetState(STATE_LoadCollision);
         break;
     case STATE_WaitForTerrainTextures:
-        if (!AAssetStreaming::ms_pSingleton->HasActiveJobs() && !lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued())
+        if (!AAssetStreaming::ms_pSingleton->HasActiveJobs() && !ATerrainInterface::ms_pSingleton->HasAnyLODsLoading() && !ATerrainInterface::ms_pSingleton->HasAnyLODsQueued())
             SetState(STATE_LoadParticles);
         break;
     case STATE_LoadParticles:
@@ -204,7 +203,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         UpdateNetwork(a_fDeltaTime);
         break;
     case STATE_WaitForPaths:
-        if (lbl_80135554->Update()) {
+        if (g_pWaypointData->Update()) {
             TString8 strPath("data/");
             strPath += m_strLevel;
             strPath += "/fxdata.trb";
@@ -221,7 +220,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case STATE_WaitForProjectiles:
         if (TSingleton<AProjectileManager>::ms_pSingleton->UpdateLoading()) {
-            TINT iLevel = lbl_801352C8->GetCurrentLevelNumber();
+            TINT iLevel = AGameEventManager::ms_pSingleton->GetCurrentLevelNumber();
             if (iLevel == -1)
                 iLevel = 1;
             StartLevelSoundLoad(iLevel);
@@ -241,7 +240,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
             AGUIManager::ms_pSingleton->LoadLibrary(2);
             AGUIManager::ms_pSingleton->LoadLibrary(3);
             AGUIManager::ms_pSingleton->LoadLibrary(4);
-            if (lbl_801352C8->IsInBaseCamp())
+            if (AGameEventManager::ms_pSingleton->IsInBaseCamp())
                 AGUIManager::ms_pSingleton->LoadLibrary(5);
             SetState(STATE_WaitForLibraries);
         }
@@ -255,7 +254,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         GetPath("Lighting.trb", strLighting);
         AWorldLight *pLight = new AWorldLight();
         pLight->Load(strLighting);
-        lbl_801352E8 = 0;
+        g_iNumLosses = 0;
         TString8 strFolder("data/");
         strFolder += m_strLevel;
         strFolder += "/";
@@ -287,7 +286,7 @@ TBOOL ALoadLevelState::OnUpdate(TFLOAT a_fDeltaTime)
         m_pModel->Update(a_fDeltaTime);
         m_pModel->SetAmbientColour(0xD68EE2FF);
         m_pModel->SetUseOwnAmbient(TTRUE);
-        TMatrix44 oMatrix = lbl_80135134->GetCurrentCamera()->GetMatrix();
+        TMatrix44 oMatrix = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix();
         oMatrix.GetTranslation() += oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * s_fModelDistance;
         m_pModel->SetMatrix(oMatrix);
         if (m_eState <= STATE_CreateEntities) {
@@ -388,17 +387,17 @@ void ALoadLevelState::OnInsertion()
 void ALoadLevelState::OnRemoval()
 {
     AMenuVortex::ms_pSingleton->m_bShown = TFALSE;
-    lbl_80135134->GetCurrentCamera()->Lock(TFALSE);
-    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Game);
+    TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->Lock(TFALSE);
+    TSingleton<ACameraManager>::ms_pSingleton->SetCurrentCamera(ACameraManager::CAMERA_Game);
     if (IsTestLevel(m_strLevel) == TTRUE) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
         AGameStateController::ms_pSingleton->PushState(pState);
-    } else if (lbl_801352C8->m_iContinuing == 1) {
+    } else if (AGameEventManager::ms_pSingleton->m_iContinuing == 1) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
         AGameStateController::ms_pSingleton->PushState(pState);
-        lbl_801352C8->Unk7F08A2F8();
+        AGameEventManager::ms_pSingleton->Unk7F08A2F8();
     } else {
-        lbl_801352C8->StartLevel();
+        AGameEventManager::ms_pSingleton->StartLevel();
     }
 }
 
@@ -443,7 +442,7 @@ void ALoadLevelState::LoadTerrain(TFLOAT a_fDeltaTime)
         strLevel = "TestWorld_02";
     pFile->Destroy();
     TStringManager::String8Format(szPath, sizeof(szPath), "Data/Terrain/%s/%s.trb", strLevel.GetBuffer(), strLevel.GetBuffer());
-    m_pTerrainTRB = lbl_801352EC->LoadFromFile(szPath, m_bCollision);
+    m_pTerrainTRB = ATerrainInterface::ms_pSingleton->LoadFromFile(szPath, m_bCollision);
     m_pTRB = TNULL;
     SetState(STATE_WaitForTerrain);
 }
@@ -451,10 +450,10 @@ void ALoadLevelState::LoadTerrain(TFLOAT a_fDeltaTime)
 void ALoadLevelState::LoadCameras(TFLOAT a_fDeltaTime)
 {
     TCHAR szPath[0x80];
-    AGameCamera *pCamera = (AGameCamera *)lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game];
+    AGameCamera *pCamera = (AGameCamera *)TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Game];
     TStringManager::String8Format(szPath, sizeof(szPath), "Data/%s/Camera.trb", m_strLevel.GetBuffer());
     pCamera->Load(szPath);
-    AScriptedCamera *pScripted = (AScriptedCamera *)lbl_80135134->m_apCameras[ACameraManager::CAMERA_Scripted];
+    AScriptedCamera *pScripted = (AScriptedCamera *)TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Scripted];
     TStringManager::String8Format(szPath, sizeof(szPath), "%s_cam.trb", m_strLevel.GetBuffer());
     pScripted->InitialiseActor(szPath);
     SetState(STATE_FindCollision);
@@ -489,7 +488,7 @@ void ALoadLevelState::UpdateNetwork(TFLOAT a_fDeltaTime)
 void ALoadLevelState::CreatePicture()
 {
     TFLOAT fWidth, fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
     m_oPicture.Create(fWidth, fHeight);
@@ -547,7 +546,7 @@ void ALoadLevelState::CreateModel()
     m_pModel->m_pSceneObject->SetOpacity(0.0f);
     m_pModel->m_uiFlags |= 0xC00;
     PlayAnimation("load");
-    ACameraManager *pCameras = lbl_80135134;
+    ACameraManager *pCameras = TSingleton<ACameraManager>::ms_pSingleton;
     pCameras->SetCurrentCamera(ACameraManager::CAMERA_Free);
     pCameras->GetCurrentCamera()->Lock(TTRUE);
     pCameras->GetCurrentCamera()->LookAt(TVector4(-3.5f, -1.5f, -4.0f, 1.0f), TVector4(-2.0f, -1.5f, 0.0f, 1.0f));
@@ -660,7 +659,7 @@ void ALoadLevelState::GetTexts(TINT &a_riName, TINT &a_riHint)
         if (m_strLevel.CompareNoCase(s_aLevels[i].m_szLevel) == 0) {
             a_riName = s_aLevels[i].m_iName;
             if (a_riName == 0xC7) {
-                TINT iHint = lbl_801352C8->GetLastDoneLevel() - 1;
+                TINT iHint = AGameEventManager::ms_pSingleton->GetLastDoneLevel() - 1;
                 if (iHint >= 0 && iHint < 8)
                     a_riHint = s_aiBaseCampHints[iHint];
                 else

@@ -19,7 +19,7 @@
 #include "toshi/TModelAnimInterface.h"
 #include "game/AModelFactory.h"
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fHalfPi;
 
 TDEFINE_CLASS(ACrustyArmoured, AEnemy, 0x10000, 16);
 
@@ -570,7 +570,7 @@ void ACrustyArmoured::CreateShells(TINT a_iNumCrabs)
         ms_iNumShells = a_iNumCrabs + 3;
         ms_ppShells = new APropCrustyShell *[ms_iNumShells];
         for (TINT i = 0; i < ms_iNumShells; i++) {
-            ms_ppShells[i] = (APropCrustyShell *)lbl_8013552C->CreateEntity("APropCrustyShell");
+            ms_ppShells[i] = (APropCrustyShell *)AEntityFactory::ms_pSingleton->CreateEntity("APropCrustyShell");
             ms_ppShells[i]->Initialise(TNULL);
         }
     }

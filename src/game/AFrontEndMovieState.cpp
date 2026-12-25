@@ -14,7 +14,6 @@
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 TDEFINE_CLASS(AFrontEndMovieState, AGameState, 0x10000, 4);
 
@@ -63,9 +62,9 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
             AEntityData::ms_pSingleton->Load("data/entities/eDataMap.trb");
             m_bEntityDataLoaded = TTRUE;
             new ACharacterStreamer(1);
-            lbl_80135090->ReadFileList("data/Common");
-            lbl_80135090->StartLoading();
-        } else if (!lbl_80135090->UpdateLoading(a_fDeltaTime)) {
+            g_pCommonStreamer->ReadFileList("data/Common");
+            g_pCommonStreamer->StartLoading();
+        } else if (!g_pCommonStreamer->UpdateLoading(a_fDeltaTime)) {
             if (HasBackgroundStoppedShowing() == TTRUE)
                 GoToNextMovie(STATE_NICK);
         }
@@ -138,10 +137,10 @@ void AFrontEndMovieState::InitState(STATE a_eState)
 void AFrontEndMovieState::OnActivate()
 {
     AGameState::OnActivate();
-    lbl_80135098->SetContext(7);
+    AInputManager2::ms_pSingleton->SetContext(7);
     m_oInput.AddMapping(0x27, 0, -1.0f);
     m_oInput.AddMapping(0x28, 0, -1.0f);
-    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
+    T2GUIElement *pRoot = g_pGUI->GetRootElement();
     pRoot->AddChildHead(&m_oBackground);
     TFLOAT fWidth;
     TFLOAT fHeight;
@@ -153,7 +152,7 @@ void AFrontEndMovieState::OnActivate()
 void AFrontEndMovieState::OnDeactivate()
 {
     AGameState::OnDeactivate();
-    lbl_80135098->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
     if (AMoviePlayer::GetSingleton()->IsMoviePlaying())
         AMoviePlayer::GetSingleton()->StopMovie();
     m_oBackground.RemoveSelf();

@@ -25,8 +25,7 @@
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
 
-extern T2GlobalAllocator lbl_80136388;
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 TINT MakeMask(TINT a_iIndex1, TINT a_iIndex2);
@@ -36,7 +35,7 @@ static inline TBOOL IsCreated(void *a_pObject) { return a_pObject != TNULL; }
 TDEFINE_CLASS_NORUNTIME(AMovieState, AGameState, 0x10000, 1);
 
 AMovieState::AMovieState(const TCHAR *a_szName, TBOOL a_bSound, TBOOL a_bOfLanguage, AGameState *a_pNext)
-    : m_aMovies(&lbl_80136388, 1, 0), m_bSound(a_bSound), m_bOfLanguage(a_bOfLanguage), m_iMovie(0), m_pNext(a_pNext), m_iState(STATE_Loading),
+    : m_aMovies(&g_oGlobalAllocator, 1, 0), m_bSound(a_bSound), m_bOfLanguage(a_bOfLanguage), m_iMovie(0), m_pNext(a_pNext), m_iState(STATE_Loading),
       m_pSubtitles(TNULL), m_iOldMode(AInputManager2::ms_pSingleton->m_iContext), m_bAnyButton(TFALSE), m_bShowBackground(TTRUE), m_bAutosaves(TFALSE),
       m_bCredits(TFALSE), m_fTime(0.0f)
 {
@@ -45,7 +44,7 @@ AMovieState::AMovieState(const TCHAR *a_szName, TBOOL a_bSound, TBOOL a_bOfLangu
 }
 
 AMovieState::AMovieState(const TCHAR **a_pszNames, TINT a_iNumMovies, TBOOL a_bSound, TBOOL a_bOfLanguage, AGameState *a_pNext)
-    : m_aMovies(&lbl_80136388, a_iNumMovies, 0), m_bSound(a_bSound), m_bOfLanguage(a_bOfLanguage), m_iMovie(0), m_pNext(a_pNext),
+    : m_aMovies(&g_oGlobalAllocator, a_iNumMovies, 0), m_bSound(a_bSound), m_bOfLanguage(a_bOfLanguage), m_iMovie(0), m_pNext(a_pNext),
       m_iState(STATE_Loading), m_pSubtitles(TNULL), m_iOldMode(AInputManager2::ms_pSingleton->m_iContext), m_bAnyButton(TFALSE),
       m_bShowBackground(TTRUE), m_bAutosaves(TFALSE), m_bCredits(TFALSE), m_fTime(0.0f)
 {
@@ -65,10 +64,10 @@ void AMovieState::OnActivate()
 {
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     m_iOldMode = pInput->m_iContext;
-    m_iOldGroups = lbl_80135764;
+    m_iOldGroups = g_iRenderMask;
     SetRenderMask(16);
     TFLOAT fWidth, fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
     AInputManager2::ms_pSingleton->SetContext(3);
@@ -87,7 +86,7 @@ TBOOL AMovieState::OnUpdate(TFLOAT a_fDeltaTime)
     switch (m_iState) {
     case STATE_Loading:
         if (!AAssetStreaming::ms_pSingleton->HasActiveJobs()
-            && (!IsCreated(lbl_801352EC) || !lbl_801352EC->HasVIS() || (!lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued()))) {
+            && (!IsCreated(ATerrainInterface::ms_pSingleton) || !ATerrainInterface::ms_pSingleton->HasVIS() || (!ATerrainInterface::ms_pSingleton->HasAnyLODsLoading() && !ATerrainInterface::ms_pSingleton->HasAnyLODsQueued()))) {
             m_oText.RemoveSelf();
             g_oTheApp.SetRenderWorld(TFALSE);
             AMusicManager::ms_pSingleton->PauseNow();
@@ -174,13 +173,13 @@ void AMovieState::OnDeactivate()
 void AMovieState::OnRemoval()
 {
     AMusicManager::ms_pSingleton->QueuePause(TFALSE, 1.0f, 0);
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     TString8 strName(m_aMovies[0]);
     if (strName.Find("Hub", 0) != -1 && AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass))
         pGame->ShowLoading(1);
     if (m_pNext)
         AGameStateController::ms_pSingleton->PushState(m_pNext);
-    else if (lbl_801352C8->IsLastEvent())
+    else if (AGameEventManager::ms_pSingleton->IsLastEvent())
         pGame->DoNextEvent();
     if (m_bCredits == TTRUE) {
         ACreditsMenuState *pState = new (g_apPoolBlocks[0]) ACreditsMenuState();

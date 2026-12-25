@@ -54,17 +54,16 @@
 #include "game/AGameStateController.h"
 #include "game/AEntityFramework.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 
 TDEFINE_CLASS(AInGameState, AGameState, 0x0, 16);
 
 AInGameState::AInGameState()
-    : m_bEnd(TFALSE), m_iUnk30(0), m_iUnk34(0), m_iState(STATE_Start), m_strLevel(lbl_801352C8->GetCurrentLevelName()), m_bHasTarget(TFALSE),
+    : m_bEnd(TFALSE), m_iUnk30(0), m_iUnk34(0), m_iState(STATE_Start), m_strLevel(AGameEventManager::ms_pSingleton->GetCurrentLevelName()), m_bHasTarget(TFALSE),
       m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bLastMovie(TFALSE), m_bFadedIn(TFALSE)
 {
     AInputManager2::ms_pSingleton->SetContext(2);
-    if (!lbl_801352C8->IsInBonusLevel() || APlayerManager::ms_pSingleton->m_oPlayers.Size() == 0 || lbl_801352C8->IsInSecretBonusLevel())
+    if (!AGameEventManager::ms_pSingleton->IsInBonusLevel() || APlayerManager::ms_pSingleton->m_oPlayers.Size() == 0 || AGameEventManager::ms_pSingleton->IsInSecretBonusLevel())
         APlayerManager::ms_pSingleton->AssignCharacters();
 }
 
@@ -74,7 +73,7 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_bWaiting) {
         m_fWait -= a_fDeltaTime;
-        if (m_fWait <= 0.0f && lbl_801352EC->IsLoaded()) {
+        if (m_fWait <= 0.0f && ATerrainInterface::ms_pSingleton->IsLoaded()) {
             m_bWaiting = TFALSE;
             if (AGameStateController::ms_pSingleton->GetFade() >= 0.98f)
                 AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
@@ -85,7 +84,7 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
 
     TBOOL bResult;
     if (AStaticCVars::cvPauseGame.GetBool()) {
-        lbl_801350EC->Update();
+        ACheatManager::ms_pSingleton->Update();
         bResult = AGameState::OnUpdate(a_fDeltaTime);
     } else {
         switch (m_iState) {
@@ -111,20 +110,20 @@ TBOOL AInGameState::OnUpdate(TFLOAT a_fDeltaTime)
         }
 
         if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGamePauseState::ms_oClass)) {
-            lbl_8013552C->Tick(a_fDeltaTime, 0);
+            AEntityFactory::ms_pSingleton->Tick(a_fDeltaTime, 0);
             APlayerManager::ms_pSingleton->Update(a_fDeltaTime);
             TSingleton<AProjectileManager>::ms_pSingleton->Tick(a_fDeltaTime);
             AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
-            lbl_8013530C->Update(a_fDeltaTime);
+            g_pLevelEffects->Update(a_fDeltaTime);
             APickupManager::ms_pSingleton->Update(a_fDeltaTime);
-            lbl_801355BC->UpdateNextLight(a_fDeltaTime);
+            g_pLightManager->UpdateNextLight(a_fDeltaTime);
             AGndMotorManager::ms_pSingleton->Update(a_fDeltaTime);
             AJobQueue::ms_Instance->Update(a_fDeltaTime);
-            lbl_801350EC->Update();
-            lbl_8013524C->Update(a_fDeltaTime);
-            lbl_80135248->Update(a_fDeltaTime);
-            lbl_80135254->Update(a_fDeltaTime);
-            lbl_80135250->Update(a_fDeltaTime);
+            ACheatManager::ms_pSingleton->Update();
+            APlayerHud::ms_pSingleton->Update(a_fDeltaTime);
+            AMessageBox::ms_pSingleton->Update(a_fDeltaTime);
+            AEntityIconManager::ms_pSingleton->Update(a_fDeltaTime);
+            AUsePromptManager::ms_pSingleton->Update(a_fDeltaTime);
             bResult = AGameState::OnUpdate(a_fDeltaTime);
         } else {
             bResult = TFALSE;
@@ -147,8 +146,8 @@ void AInGameState::OnInsertion()
 {
     AMenuVortex::ms_pSingleton->ShowInFront();
     AGameState::OnInsertion();
-    if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass)) {
-        AGameCamera *pCamera = (AGameCamera *)lbl_80135134->GetCurrentCamera();
+    if (TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass)) {
+        AGameCamera *pCamera = (AGameCamera *)TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
         pCamera->LookAt(TVector4(0.0f, -5.0f, 13.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
         pCamera->Lock(TFALSE);
         pCamera->m_bReset = TTRUE;
@@ -159,15 +158,15 @@ void AInGameState::OnInsertion()
     m_pPlayerDebug->SetAnchors(0, 0);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pPlayerDebug);
     APickupData::ms_pSingleton->CreatePickups();
-    lbl_801350EC->Enable(TTRUE, TTRUE);
-    lbl_8013524C->Show();
-    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(lbl_8013524C);
-    ABonusGame::ms_pSingleton->SetLevel(lbl_801352C8->m_iLevel);
+    ACheatManager::ms_pSingleton->Enable(TTRUE, TTRUE);
+    APlayerHud::ms_pSingleton->Show();
+    AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(APlayerHud::ms_pSingleton);
+    ABonusGame::ms_pSingleton->SetLevel(AGameEventManager::ms_pSingleton->m_iLevel);
     ABonusGame::ms_pSingleton->Start(1);
     new AMessageBox();
     APickupManager::ms_pSingleton->ClearLevelCounts();
-    lbl_801352C8->Unk7F088530();
-    if (lbl_801352C8->IsInBonusLevel() == TTRUE) {
+    AGameEventManager::ms_pSingleton->Unk7F088530();
+    if (AGameEventManager::ms_pSingleton->IsInBonusLevel() == TTRUE) {
         AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
         m_bWaiting = TFALSE;
     } else {
@@ -186,23 +185,23 @@ void AInGameState::OnRemoval()
     AGameStateController::ms_pSingleton->SetFade(0.0f);
     AMenuVortex::ms_pSingleton->m_bBehindWorld = TTRUE;
     AMenuVortex::ms_pSingleton->m_fAlpha = 1.0f;
-    delete lbl_80135248;
-    lbl_801350EC->Enable(TFALSE, TTRUE);
+    delete AMessageBox::ms_pSingleton;
+    ACheatManager::ms_pSingleton->Enable(TFALSE, TTRUE);
     AMusicManager::ms_pSingleton->StopAll();
     ASimpleVOManager::ms_pSingleton->Stop();
     UnloadLevelSounds();
     delete AGndMotorManager::ms_pSingleton;
     TParticleSystem::s_pSingleton->StopAllParticles();
     AEnemyManager::ms_pSingleton->DestroyPools();
-    lbl_8013552C->DestroyAllEntities();
-    lbl_80135134->Unload();
+    AEntityFactory::ms_pSingleton->DestroyAllEntities();
+    TSingleton<ACameraManager>::ms_pSingleton->Unload();
     TSingleton<AProjectileManager>::ms_pSingleton->DeletePools();
-    lbl_8013530C->DestroyEffects();
-    lbl_80135084->ReleaseAll();
-    delete lbl_80135084;
-    if (lbl_8013508C) {
-        lbl_8013508C->Unload();
-        delete lbl_8013508C;
+    g_pLevelEffects->DestroyEffects();
+    g_pLevelCharacters->ReleaseAll();
+    delete g_pLevelCharacters;
+    if (g_pLevelStreamer) {
+        g_pLevelStreamer->Unload();
+        delete g_pLevelStreamer;
     }
     AEntityFramework::Shutdown();
     TSingleton<AFXCompositionManager>::ms_pSingleton->UnLoad();
@@ -211,7 +210,7 @@ void AInGameState::OnRemoval()
     m_pPlayerDebug->RemoveSelf();
     delete m_pPlayerDebug;
     TParticleSystem::s_pSingleton->Destroy();
-    lbl_801352EC->Destroy();
+    ATerrainInterface::ms_pSingleton->Destroy();
     delete AWorldLight::ms_pSingleton;
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
@@ -224,9 +223,9 @@ void AInGameState::OnRemoval()
     AGUIManager::ms_pSingleton->UnloadLibrary(3);
     AGUIManager::ms_pSingleton->UnloadLibrary(4);
     AGUIManager::ms_pSingleton->UnloadLibrary(5);
-    lbl_801352C8->ShowLoading(0);
+    AGameEventManager::ms_pSingleton->ShowLoading(0);
 
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     if (pGame->PlayLastMovie()) {
         ARenderer::ms_pSingleton->m_bSkipFrame = TTRUE;
         m_bLastMovie = TTRUE;
@@ -285,7 +284,7 @@ void AInGameState::UpdateMouseClick()
         AInputManager2::ms_pSingleton->GetCursorXY(&iX, &iY);
         vScreen.x = iX;
         vScreen.y = iY;
-        ARenderer::ms_pSingleton->GetScreenRay(lbl_80135134->GetCurrentCamera(), vScreen, vOrigin.AsVector3(), vDirection.AsVector3());
+        ARenderer::ms_pSingleton->GetScreenRay(TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera(), vScreen, vOrigin.AsVector3(), vDirection.AsVector3());
         TFLOAT fDistance = 1000.0f;
         if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOrigin, vDirection, fDistance, TNULL, TNULL, 0, -177, 0x27)) {
             m_vTarget = vOrigin + vDirection * fDistance;

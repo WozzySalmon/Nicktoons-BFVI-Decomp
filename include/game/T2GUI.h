@@ -21,7 +21,7 @@ public:
     T2GUIElement m_oElement; // 0x0
 };
 
-// The GUI (0xC bytes; OpenBarnyard's T2GUI), kept in lbl_80135760. Code in
+// The GUI (0xC bytes; OpenBarnyard's T2GUI), kept in g_pGUI. Code in
 // game/T2GUI.cpp.
 class T2GUI {
 public:
@@ -44,10 +44,10 @@ public:
     T2GUIContext *m_pDefaultRoot; // 0x8: the one the constructor makes
 };
 
-extern T2GUI *lbl_80135760 __asm__("lbl_80135760");
+extern T2GUI *g_pGUI;
 
 // Which of the root's elements are drawn (made from their T2GUIElement::m_iUnk50).
-extern TINT lbl_80135764 __asm__("lbl_80135764");
+extern TINT g_iRenderMask;
 void SetRenderMask(TINT a_iMask);
 
 #endif

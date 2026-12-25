@@ -62,7 +62,7 @@ struct APlayerHudData {
     TFLOAT m_fJoinFadeOut;           // 0x1FC
 };
 
-// The players' display (0x3808 bytes), kept in lbl_8013524C. Code in
+// The players' display (0x3808 bytes), kept in APlayerHud::ms_pSingleton. Code in
 // game/APlayerHud.cpp.
 class APlayerHud : public T2GUIElement, public TStaticSingleton<APlayerHud> {
 public:
@@ -107,7 +107,7 @@ public:
     void AddFlash(T2GUIElement *a_pElement, TINT a_iFlash);
     void RemoveFlash(T2GUIElement *a_pElement, TINT a_iFlash);
 
-    static APlayerHud *ms_pSingleton __asm__("lbl_8013524C");
+    static APlayerHud *ms_pSingleton;
 
     TTRB *m_pTRB;                                // 0x58
     APlayerHudData *m_pData;                   // 0x5C
@@ -119,6 +119,5 @@ public:
     TFLOAT m_fJoinTime;                          // 0x3804
 };
 
-extern APlayerHud *lbl_8013524C __asm__("lbl_8013524C");
 
 #endif

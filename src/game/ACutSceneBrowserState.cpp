@@ -28,10 +28,8 @@ struct TCutsceneData {
     Entry *m_pEntries;
 };
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
-extern TCutsceneData *lbl_801351D0 __asm__("lbl_801351D0");
-extern TTRB *lbl_801351D4 __asm__("lbl_801351D4");
+extern TCutsceneData *g_pCutsceneData;
+extern TTRB *g_pCutsceneTRB;
 
 TDEFINE_CLASS(ACutSceneBrowserState, ABaseMenuState, 0x10000, 4);
 
@@ -47,18 +45,18 @@ ACutSceneBrowserState::~ACutSceneBrowserState() {}
 void ACutSceneBrowserState::LoadData()
 {
     TString8 strFile("data/GEMData/Cutscenes.trb");
-    lbl_801351D4 = new TTRB;
-    if (lbl_801351D4->Load(strFile.GetBuffer(), 0) != 0)
+    g_pCutsceneTRB = new TTRB;
+    if (g_pCutsceneTRB->Load(strFile.GetBuffer(), 0) != 0)
         return;
-    lbl_801351D0 = (TCutsceneData *)lbl_801351D4->GetSymbolAddress("CutsceneData");
+    g_pCutsceneData = (TCutsceneData *)g_pCutsceneTRB->GetSymbolAddress("CutsceneData");
 }
 
 void ACutSceneBrowserState::FreeData()
 {
-    if (lbl_801351D4)
-        delete lbl_801351D4;
-    lbl_801351D4 = TNULL;
-    lbl_801351D0 = TNULL;
+    if (g_pCutsceneTRB)
+        delete g_pCutsceneTRB;
+    g_pCutsceneTRB = TNULL;
+    g_pCutsceneData = TNULL;
 }
 
 void ACutSceneBrowserState::OnInsertion()
@@ -67,14 +65,14 @@ void ACutSceneBrowserState::OnInsertion()
     m_oMenu.AddText(pLocale->GetString(0x98), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
     m_pList = m_oMenu.AddList(TNULL, 4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk2A4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
 
-    for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
+    for (TINT i = 0; i < g_pCutsceneData->m_iCount; i++) {
         TINT iMovie = GetMovie(i);
         if (iMovie != -1) {
             const TCHAR *szLevel;
-            if (lbl_801352C8->IsBaseCamp(lbl_801351D0->m_pEntries[iMovie].m_szLevel))
+            if (AGameEventManager::ms_pSingleton->IsBaseCamp(g_pCutsceneData->m_pEntries[iMovie].m_szLevel))
                 szLevel = GetLevel(iMovie);
             else
-                szLevel = lbl_801351D0->m_pEntries[iMovie].m_szLevel;
+                szLevel = g_pCutsceneData->m_pEntries[iMovie].m_szLevel;
             if (IsLevelDone(szLevel) == 1)
                 m_pList->AddValue(pLocale->GetString(iMovie + 0x99), TTRUE);
         }
@@ -109,17 +107,17 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
         if (iSelected > -1) {
             AMusicManager::ms_pSingleton->QueuePause(1, 0.0f, 0);
             const TCHAR *szMovie = TNULL;
-            for (TINT i = 0; i < lbl_801351D0->m_iCount; i++) {
+            for (TINT i = 0; i < g_pCutsceneData->m_iCount; i++) {
                 TINT iMovie = GetMovie(i);
                 if (iMovie != -1) {
                     const TCHAR *szLevel;
-                    if (lbl_801352C8->IsBaseCamp(lbl_801351D0->m_pEntries[iMovie].m_szLevel))
+                    if (AGameEventManager::ms_pSingleton->IsBaseCamp(g_pCutsceneData->m_pEntries[iMovie].m_szLevel))
                         szLevel = GetLevel(iMovie);
                     else
-                        szLevel = lbl_801351D0->m_pEntries[iMovie].m_szLevel;
+                        szLevel = g_pCutsceneData->m_pEntries[iMovie].m_szLevel;
                     if (IsLevelDone(szLevel) == 1) {
                         if (--iSelected < 0) {
-                            szMovie = lbl_801351D0->m_pEntries[iMovie].m_szMovie;
+                            szMovie = g_pCutsceneData->m_pEntries[iMovie].m_szMovie;
                             break;
                         }
                     }
@@ -133,14 +131,14 @@ TBOOL ACutSceneBrowserState::OnUpdate(TFLOAT a_fDeltaTime)
 
 TBOOL ACutSceneBrowserState::IsLevelDone(const TCHAR *a_szLevel)
 {
-    AGameEventManager *pLevels = lbl_801352C8;
+    AGameEventManager *pLevels = AGameEventManager::ms_pSingleton;
     TString8 strLevel(a_szLevel);
     return pLevels->IsLevelDone(strLevel);
 }
 
 void ACutSceneBrowserState::OnDeactivate()
 {
-    lbl_801351E8->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     ABaseMenuState::OnDeactivate();
 }
 
@@ -152,9 +150,9 @@ void ACutSceneBrowserState::OnRemoval()
 
 void ACutSceneBrowserState::OnActivate()
 {
-    lbl_801351E8->Show();
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
     m_bButtonHeld = TTRUE;
-    SetRenderMask(lbl_80135764 & ~1);
+    SetRenderMask(g_iRenderMask & ~1);
     AMusicManager::ms_pSingleton->QueuePause(0, 0.0f, 0);
     ABaseMenuState::OnActivate();
 }

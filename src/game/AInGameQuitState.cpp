@@ -10,12 +10,12 @@
 #include "game/InGameMenuStates.h"
 #include "game/AGUIManager.h"
 
-extern void *lbl_801351E8 __asm__("lbl_801351E8");
+extern void *g_pMenuBackground __asm__("_t10TSingleton1Z15AMenuBackground.ms_pSingleton");
 
 void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("Unk7F050D14__15AMenuBackgroundii");
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
+extern AGameEventManager *g_pGameEventManager __asm__("_17AGameEventManager.ms_pSingleton");
+extern AInputManager2 *g_pInputManager2 __asm__("_14AInputManager2.ms_pSingleton");
 
 TClass *AInGameQuitState::GetClass() const { return &ms_oClass; }
 TObject *AInGameQuitState::CreateTObject() { return (TObject *)new AInGameQuitState(); }
@@ -50,15 +50,15 @@ void AInGameQuitState::OnRemoval()
 {
     switch (m_iChosen) {
     case 0: {
-        lbl_80135098->m_oActiveDevice = AInputDeviceHandle();
-        AGameEventManager *pUnk = lbl_801352C8;
+        g_pInputManager2->m_oActiveDevice = AInputDeviceHandle();
+        AGameEventManager *pUnk = g_pGameEventManager;
         if (pUnk->IsInBaseCamp() == 0 && pUnk->IsInBonusLevel() == 0)
-            fn_7F050D14(lbl_801351E8, 1, 0);
+            fn_7F050D14(g_pMenuBackground, 1, 0);
         pUnk->SaveSubQuests(TNULL);
         pUnk->LeaveLevel();
         ABaseMenuState::OnRemoval();
         AGameStateController::ms_pSingleton->PopCurrentState();
-        lbl_801352C8->m_iUnk494 = 0;
+        g_pGameEventManager->m_iUnk494 = 0;
         return;
     }
     case 1:

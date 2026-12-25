@@ -14,7 +14,6 @@ static AFullScreenPicture *s_pPicture = TNULL;
 static AGUIPicture *s_pText = TNULL;
 static const TCHAR *s_szPicture = "bkg_GCHealthScreen_ENG";
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 void CreateHealthText();
 
@@ -128,7 +127,7 @@ TBOOL AHealthMenuState::ShowTextAfterDelay(TFLOAT a_fDeltaTime)
 // Waits for a button or the end of the timer, then takes the text away.
 TBOOL AHealthMenuState::WaitForButton(TFLOAT a_fDeltaTime)
 {
-    if (lbl_80135098->IsAnyButtonPressed() == TTRUE || m_fTimer < 0.0f) {
+    if (AInputManager2::ms_pSingleton->IsAnyButtonPressed() == TTRUE || m_fTimer < 0.0f) {
         s_pText->RemoveSelf();
         return TFALSE;
     }
@@ -143,7 +142,7 @@ void CreateHealthPicture()
 
 void ShowHealthScreen()
 {
-    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
+    T2GUIElement *pRoot = g_pGUI->GetRootElement();
     pRoot->AddChildTail(s_pPicture);
     CreateHealthText();
     pRoot->AddChildTail(s_pText);
@@ -153,7 +152,7 @@ void CreateHealthText()
 {
     TFLOAT fWidth;
     TFLOAT fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
 
     s_pText = new AGUIPicture();
     s_pText->SetDimensions(fWidth + 1.0f, 100.0f);

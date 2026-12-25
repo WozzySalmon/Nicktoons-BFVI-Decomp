@@ -13,7 +13,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TModelSceneObject.h"
 
-extern TRandom lbl_800CD108;
+extern TRandom g_oKeyframeRandom;
 
 void TParticleKeyframeEventRandomiseVelDirs::Link(TParticleKeyframe *a_pKey)
 {
@@ -28,7 +28,7 @@ void TParticleKeyframeEventRandomiseVelDirs::Update(TParticleKeyframe *a_pKey, T
 
 void TParticleKeyframeEventRandomiseVelDirs::UpdateParticle(TParticleKeyframe *a_pKey, TGenericParticles *a_pParticles, TFLOAT a_fT, TINT a_iParticle)
 {
-    a_pParticles->m_avVelocity[a_iParticle].x = lbl_800CD108.GetFloatSigned();
-    a_pParticles->m_avVelocity[a_iParticle].y = lbl_800CD108.GetFloatSigned();
-    a_pParticles->m_avVelocity[a_iParticle].z = lbl_800CD108.GetFloatSigned();
+    a_pParticles->m_avVelocity[a_iParticle].x = g_oKeyframeRandom.GetFloatSigned();
+    a_pParticles->m_avVelocity[a_iParticle].y = g_oKeyframeRandom.GetFloatSigned();
+    a_pParticles->m_avVelocity[a_iParticle].z = g_oKeyframeRandom.GetFloatSigned();
 }

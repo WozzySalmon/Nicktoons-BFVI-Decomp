@@ -138,8 +138,8 @@ public:
 
     AEntityHashBucket *GetCell(TINT a_iX, TINT a_iZ) TSTRIPPED;
 
-    static AEntityHash *ms_pSingleton __asm__("lbl_80135530");
-    static TUINT sm_uiSearch __asm__("lbl_80135534");
+    static AEntityHash *ms_pSingleton;
+    static TUINT sm_uiSearch;
 
     // 0x0 is the empty base.
     AEntityFactory *m_pSystem; // 0x4
@@ -170,6 +170,5 @@ inline AEntityHashBucket *AEntityHash::GetCell(TINT a_iX, TINT a_iZ)
     return &m_aCells[iHash];
 }
 
-extern AEntityHash *lbl_80135530 __asm__("lbl_80135530");
 
 #endif

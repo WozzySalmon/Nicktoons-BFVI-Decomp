@@ -17,12 +17,12 @@
 AGUIManager *AGUIManager::ms_pSingleton = TNULL;
 
 // The margins of the screens.
-TINT lbl_80135228 = 16;
-TINT lbl_8013522C = 16;
-TINT lbl_80135230 = 16;
-TINT lbl_80135234 = 16;
+TINT g_iSafeAreaTop = 16;
+TINT g_iSafeAreaLeft = 16;
+TINT g_iSafeAreaRight = 16;
+TINT g_iSafeAreaBottom = 16;
 
-const TCHAR *lbl_8007C3D8[AGUIManager::NUM_LIBRARIES] = {
+const TCHAR *g_apszGUILibraries[AGUIManager::NUM_LIBRARIES] = {
     "data/matlibs/GUI_Fonts.ttl",
     "data/matlibs/GUI_Dialogs.ttl",
     "data/matlibs/GUI_InGame.ttl",
@@ -40,7 +40,7 @@ AGUIManager::AGUIManager()
         m_aJobs[i].m_pJob = new AMatLibLoaderJob();
     }
     m_pViewportLines = new AViewportBorders(ARenderer::ms_pSingleton->m_pViewportManager);
-    lbl_80135760->GetRootElement()->AddChildTail(m_pViewportLines);
+    g_pGUI->GetRootElement()->AddChildTail(m_pViewportLines);
     CreateSafeArea();
     SetRenderMask(0xFD);
 }
@@ -91,7 +91,7 @@ void AGUIManager::Update(TFLOAT a_fDeltaTime)
 
 void AGUIManager::LoadLibrary(TINT a_iLibrary)
 {
-    m_aJobs[a_iLibrary].m_pJob->InitJob(lbl_8007C3D8[a_iLibrary], new TTRB());
+    m_aJobs[a_iLibrary].m_pJob->InitJob(g_apszGUILibraries[a_iLibrary], new TTRB());
     m_aJobs[a_iLibrary].m_bLoading = TTRUE;
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_aJobs[a_iLibrary].m_pJob);
 }
@@ -110,11 +110,11 @@ void AGUIManager::CreateSafeArea()
     m_pRootElement = new T2GUIElement();
     m_pRootElement->SetVisible(TTRUE);
     m_pRootElement->SetAnchors(4, 4);
-    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
+    T2GUIElement *pRoot = g_pGUI->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pRootElement->SetDimensions(fWidth - (TFLOAT)lbl_8013522C - (TFLOAT)lbl_80135230,
-                                  fHeight - (TFLOAT)lbl_80135228 - (TFLOAT)lbl_80135234);
+    m_pRootElement->SetDimensions(fWidth - (TFLOAT)g_iSafeAreaLeft - (TFLOAT)g_iSafeAreaRight,
+                                  fHeight - (TFLOAT)g_iSafeAreaTop - (TFLOAT)g_iSafeAreaBottom);
     pRoot->AddChildTail(m_pRootElement);
     m_pRootElement->SetGroups(0xFD);
 }

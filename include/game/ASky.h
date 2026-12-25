@@ -16,7 +16,7 @@ struct ASkyModels {
     const TCHAR *m_aszNames[4]; // the dome, then the others
 };
 
-// The sky (0x1C bytes), kept in lbl_8013514C: it stays around the camera.
+// The sky (0x1C bytes), kept in ASky::ms_pSingleton: it stays around the camera.
 // Code in game/ASky.cpp.
 class ASky : public TStaticSingleton<ASky> {
 public:
@@ -30,7 +30,7 @@ public:
     void Destroy() TSTRIPPED;
     void Render();
 
-    static ASky *ms_pSingleton __asm__("lbl_8013514C");
+    static ASky *ms_pSingleton;
 
     AModelInstance *m_pDome;                 // 0x4
     AModelInstance *m_apBreezes[NUM_BREEZES]; // 0x8

@@ -55,7 +55,7 @@ void AMemoryScreen::UpdateTextWidths()
     for (TINT i = 0; i < NUM_LINES; i++) {
         const TWCHAR *wszText = m_aLines[i].m_strText.GetString(0);
         m_aLines[i].m_oElement.SetText(wszText);
-        m_aLines[i].m_oElement.SetWidth(lbl_80135214->GetTextWidth(wszText, 1.0f));
+        m_aLines[i].m_oElement.SetWidth(g_pRekordFont->GetTextWidth(wszText, 1.0f));
     }
 }
 

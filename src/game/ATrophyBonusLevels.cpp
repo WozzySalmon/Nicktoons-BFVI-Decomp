@@ -17,7 +17,6 @@
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 ABonusLevelBestTime::ABonusLevelBestTime()
 {
@@ -98,7 +97,7 @@ void ABonusLevelPlaces::Init()
 
 void ABonusLevelPlaces::ShowLevel(TINT a_iLevel)
 {
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     SetDimensions(0.0f, 0.0f);
     AddRight(&m_oText1);
     T2GUITextureSection *pFound = TNULL;
@@ -194,7 +193,7 @@ void ATrophyBonusLevels::Init()
 
 TBOOL ATrophyBonusLevels::IsOpen(TINT a_iTrophy)
 {
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     TINT iLevel = pGame->GetBonusLevel(a_iTrophy);
     return pGame->IsBonusLevelOpen(iLevel);
 }
@@ -264,7 +263,7 @@ void ATrophyBonusLevels::UpdateInput(TFLOAT a_fDeltaTime)
         TINT iTrophy = m_iRow * NUM_COLUMNS + m_iColumn;
         if (iTrophy < NUM_LEVELS) {
             if (IsOpen(iTrophy) == TTRUE) {
-                TINT iLevel = lbl_801352C8->GetBonusLevel(iTrophy);
+                TINT iLevel = AGameEventManager::ms_pSingleton->GetBonusLevel(iTrophy);
                 TString8 strLevel;
                 strLevel.Format("BON%d", iLevel + 1);
                 AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmLoadLevelState(strLevel.GetBuffer()));

@@ -39,7 +39,7 @@ public:
     T2DList<ALightNode> m_oFreeNodes; // 0x1D8
 };
 
-extern ALightManager *lbl_801355BC __asm__("lbl_801355BC");
+extern ALightManager *g_pLightManager;
 
 // The base of the lights (0xB0 bytes; code in game/ALight.cpp).
 class ALight : public ABaseEntity {

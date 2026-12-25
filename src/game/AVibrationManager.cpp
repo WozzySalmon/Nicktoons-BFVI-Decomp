@@ -6,7 +6,6 @@
 #include "game/APlayerManager.h"
 #include "toshi/TMemory.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 AVibrationManager *AVibrationManager::ms_pSingleton = TNULL;
 
@@ -93,13 +92,13 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
         }
     }
 
-    AInputManager2 *pInput = lbl_80135098;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     TBOOL bInput = pInput != TNULL;
     if (bInput == TTRUE) {
         APlayerManager *pPlayers = TNULL;
-        TBOOL bPlayers = lbl_8013558C != TNULL;
+        TBOOL bPlayers = APlayerManager::ms_pSingleton != TNULL;
         if (bPlayers == TTRUE)
-            pPlayers = lbl_8013558C;
+            pPlayers = APlayerManager::ms_pSingleton;
         for (TINT k = 0; k < NUM_MOTORS; k++) {
             if (aiPlayers[k] != -1 && pPlayers) {
                 APlayer *pPlayer = pPlayers->GetPlayerAt(aiPlayers[k]);
@@ -166,7 +165,7 @@ TINT AVibrationManager::Play(TINT a_iController, TINT a_iEffect, TINT a_iPlayer,
         return -1;
 
     Request oRequest;
-    oRequest.m_pController = lbl_80135098->GetDeviceHandle(a_iController);
+    oRequest.m_pController = AInputManager2::ms_pSingleton->GetDeviceHandle(a_iController);
     oRequest.m_iPlayer = a_iPlayer;
     oRequest.m_iPriority = a_iPriority;
     oRequest.m_iEffect = a_iEffect;
@@ -332,7 +331,7 @@ TVibrator *AVibrationManager::GetMotor(TINT a_iMotor)
 
 void AVibrationManager::PlayForPlayers(TINT a_iEffect)
 {
-    APlayerManager *pPlayers = lbl_8013558C;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     TINT iNumPlayers = pPlayers->m_oPlayers.Size();
     APlayer *pPlayer;
     for (TINT i = 0; i < iNumPlayers; i++) {
@@ -342,7 +341,7 @@ void AVibrationManager::PlayForPlayers(TINT a_iEffect)
                 AInputDeviceHandle oController = pPlayer->m_oController;
                 Play(oController.GetIndex(), a_iEffect, -1, 0, TFALSE);
             }
-            if ((m_iPlayers == 1 || m_iPlayers == 2) && lbl_8013558C->m_oPlayers.Size() == 2 && i == 1) {
+            if ((m_iPlayers == 1 || m_iPlayers == 2) && APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2 && i == 1) {
                 AInputDeviceHandle oController = pPlayer->m_oController;
                 Play(oController.GetIndex(), a_iEffect, -1, 0, TFALSE);
             }

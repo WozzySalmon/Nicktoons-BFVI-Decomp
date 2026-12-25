@@ -67,7 +67,7 @@ ASky::~ASky()
 
 void ASky::Render()
 {
-    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+    ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     TVector4 vPosition = pCamera->GetMatrix().GetTranslation();
     if (m_bFixed)
         vPosition.y = m_fHeight;

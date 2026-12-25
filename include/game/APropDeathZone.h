@@ -61,7 +61,7 @@ public:
     static void DeleteVictims();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    static T2DList<Victim> ms_oFreeVictims __asm__("lbl_801362C4");
+    static T2DList<Victim> ms_oFreeVictims;
 
     T2DList<Victim> m_oVictims;                // 0xA0
     TVector4 m_vRespawnPoint;                  // 0xB0

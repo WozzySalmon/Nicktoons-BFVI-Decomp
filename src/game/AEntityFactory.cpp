@@ -15,13 +15,13 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TTRB.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Prepares what an enemy of this kind needs.
 void Unk7F0D7710(TINT a_iKind) __asm__("GetEnemyClass__Fi");
 
 AEntityFactory::AEntityFactory()
-    : m_oTypes(-1), m_oEnemyCounts(&lbl_80136388), m_iFlagsCount(0)
+    : m_oTypes(-1), m_oEnemyCounts(&g_oGlobalAllocator), m_iFlagsCount(0)
 {
     m_pFlags = (AEntityFlags *)TMemalign(16, MAX_ENTITIES * sizeof(AEntityFlags));
 }
@@ -47,7 +47,7 @@ ABaseEntity *AEntityFactory::CreateEntity(const TCHAR *a_szName)
     pEntity->Create();
     pEntity->OnDataLoad();
     AddEntity(pEntity);
-    lbl_80135530->Add(pEntity, 0);
+    AEntityHash::ms_pSingleton->Add(pEntity, 0);
     return pEntity;
 }
 
@@ -101,7 +101,7 @@ void AEntityFactory::Tick(TFLOAT a_fDelta, TUINT a_uiFlags)
 {
     UpdateEntitiesLOD();
     AEntityFramework::PreTick();
-    AEntityHash *pGrid = lbl_80135530;
+    AEntityHash *pGrid = AEntityHash::ms_pSingleton;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
         AEntityFlags &rFlags = TUnk7F0CFlagsAt(m_pFlags, i);
         if (!rFlags.m_iUnk08)
@@ -216,11 +216,11 @@ void AEntityFactory::UpdateEntitiesLOD()
 {
     m_oOctree.Cull();
     TVector4 vCentre = TVector4::VEC_ZERO;
-    TINT iPlayer = lbl_8013558C->m_iMainPlayer;
-    if (lbl_8013558C->GetPlayerAt(iPlayer) && lbl_8013558C->GetPlayerAt(iPlayer)->m_pPlayer)
-        vCentre = ((ABaseEntity *)lbl_8013558C->GetPlayerAt(iPlayer)->m_pPlayer)->GetPosition();
+    TINT iPlayer = APlayerManager::ms_pSingleton->m_iMainPlayer;
+    if (APlayerManager::ms_pSingleton->GetPlayerAt(iPlayer) && APlayerManager::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer)
+        vCentre = ((ABaseEntity *)APlayerManager::ms_pSingleton->GetPlayerAt(iPlayer)->m_pPlayer)->GetPosition();
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Query(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (pEntity->IsFlagged(0x1000))

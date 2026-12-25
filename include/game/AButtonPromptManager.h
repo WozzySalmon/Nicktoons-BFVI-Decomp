@@ -37,7 +37,7 @@ public:
     void LoadTRB();
     void UnloadTRB();
 
-    static AButtonPromptManager *ms_pSingleton __asm__("lbl_8013523C");
+    static AButtonPromptManager *ms_pSingleton;
 
     TTRB *m_pTRB;  // 0x4
     Data *m_pData;// 0x8

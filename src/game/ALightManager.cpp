@@ -7,14 +7,14 @@ ALightNode::ALightNode() {}
 ALightManager::ALightManager()
     : m_iNumLights(0), m_iLightIndex(0)
 {
-    lbl_801355BC = this;
+    g_pLightManager = this;
     for (TINT i = 0; i < MAX_NODES; i++)
         m_oFreeNodes.PushBack(&m_aNodes[i]);
 }
 
 ALightManager::~ALightManager()
 {
-    lbl_801355BC = TNULL;
+    g_pLightManager = TNULL;
     m_oFreeNodes.RemoveAll();
 }
 

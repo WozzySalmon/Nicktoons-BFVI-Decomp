@@ -3,39 +3,39 @@
 #include "game/T2GUIFontManager.h"
 #include "game/AFontManager.h"
 
-T2GUIFont *lbl_80135214 = TNULL;
-T2GUIFont *lbl_80135218 = TNULL;
-T2GUIFont *lbl_8013521C = TNULL;
-TBOOL lbl_80135220 = TFALSE; // they are loaded
+T2GUIFont *g_pRekordFont = TNULL;
+T2GUIFont *g_pDebugFont = TNULL;
+T2GUIFont *g_pCartoonFont = TNULL;
+TBOOL g_bFontsLoaded = TFALSE; // they are loaded
 
 void AFontManager::Create()
 {
-    lbl_80135214 = T2GUIFontManager::FindFont("Rekord_16");
-    lbl_80135218 = T2GUIFontManager::FindFont("DebugFont");
-    lbl_8013521C = T2GUIFontManager::FindFont("CCThatsAllFolks_18");
-    lbl_80135220 = TTRUE;
+    g_pRekordFont = T2GUIFontManager::FindFont("Rekord_16");
+    g_pDebugFont = T2GUIFontManager::FindFont("DebugFont");
+    g_pCartoonFont = T2GUIFontManager::FindFont("CCThatsAllFolks_18");
+    g_bFontsLoaded = TTRUE;
 }
 
 void AFontManager::Destroy()
 {
-    T2GUIFontManager::ReleaseFont(lbl_80135214);
-    lbl_80135214 = TNULL;
-    T2GUIFontManager::ReleaseFont(lbl_80135218);
-    lbl_80135218 = TNULL;
-    T2GUIFontManager::ReleaseFont(lbl_8013521C);
-    lbl_8013521C = TNULL;
-    lbl_80135220 = TFALSE;
+    T2GUIFontManager::ReleaseFont(g_pRekordFont);
+    g_pRekordFont = TNULL;
+    T2GUIFontManager::ReleaseFont(g_pDebugFont);
+    g_pDebugFont = TNULL;
+    T2GUIFontManager::ReleaseFont(g_pCartoonFont);
+    g_pCartoonFont = TNULL;
+    g_bFontsLoaded = TFALSE;
 }
 
 T2GUIFont *AFontManager::GetFont(TINT a_iFont)
 {
     switch (a_iFont) {
     case 0:
-        return lbl_80135214;
+        return g_pRekordFont;
     case 1:
-        return lbl_80135218;
+        return g_pDebugFont;
     case 2:
-        return lbl_8013521C;
+        return g_pCartoonFont;
     }
     return TNULL;
 }

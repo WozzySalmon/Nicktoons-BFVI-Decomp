@@ -16,7 +16,6 @@
 #include "toshi/TString16.h"
 #include "toshi/TString8.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 class APropDecoration : public AProp {
     TDECLARE_CLASS();
@@ -41,7 +40,7 @@ public:
     // Removed by the linker; its -1.0f is left.
     TFLOAT UnkStripped() TSTRIPPED;
 
-    static TINT ms_iEffect __asm__("lbl_801355A4");
+    static TINT ms_iEffect;
 
     TBOOL m_bFound;          // 0x140
     AUsePrompt *m_pTarget; // 0x144
@@ -70,7 +69,7 @@ TFLOAT APropDecoration::UnkStripped0() { return 0.0f; }
 void APropDecoration::PostCreate()
 {
     AProp::PostCreate();
-    if (lbl_801352C8->IsSubQuestDone(m_pUnlockEvent->m_pBuffer))
+    if (AGameEventManager::ms_pSingleton->IsSubQuestDone(m_pUnlockEvent->m_pBuffer))
         m_bFound = TTRUE;
     UpdateVisibility(m_bFound);
     ms_iEffect = TParticleSystem::s_pSingleton->GetEffectManager()->FindEffect("Chr_MagicPoof");
@@ -80,7 +79,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
 {
     switch (a_rcPacket.m_iMessage) {
     case 2:
-        if (!m_bFound && (a_pCaller->GetFlags() & 0x10) && !lbl_801352C8->IsInBaseCamp() && ((ACharEntity *)a_pCaller)->m_bHuman) {
+        if (!m_bFound && (a_pCaller->GetFlags() & 0x10) && !AGameEventManager::ms_pSingleton->IsInBaseCamp() && ((ACharEntity *)a_pCaller)->m_bHuman) {
             TParticleEffectManager *pManager = TParticleSystem::s_pSingleton->GetEffectManager();
             if (ms_iEffect >= 0) {
                 TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(ms_iEffect));
@@ -101,7 +100,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
             SetTargetable(TFALSE);
             ShowMessage();
             ASimpleVOManager::ms_pSingleton->Play(0x2FE);
-            lbl_801352C8->SaveAndAutosave();
+            AGameEventManager::ms_pSingleton->SaveAndAutosave();
         }
         break;
     case 9:
@@ -115,7 +114,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
 
 void APropDecoration::UpdateVisibility(TBOOL a_bFound)
 {
-    if (lbl_801352C8->IsInBaseCamp()) {
+    if (AGameEventManager::ms_pSingleton->IsInBaseCamp()) {
         SetVisible(a_bFound);
         SetHash(a_bFound);
         if (!a_bFound)
@@ -150,17 +149,17 @@ void APropDecoration::OnLODChanging(TINT a_iLOD)
 void APropDecoration::SetTargetable(TBOOL a_bTargetable)
 {
     if (a_bTargetable) {
-        m_pTarget = lbl_80135250->AddPicture(0);
+        m_pTarget = AUsePromptManager::ms_pSingleton->AddPicture(0);
         m_pTarget->m_pOwner = this;
     } else if (m_pTarget) {
-        lbl_80135250->RemovePicture(m_pTarget);
+        AUsePromptManager::ms_pSingleton->RemovePicture(m_pTarget);
         m_pTarget = TNULL;
     }
 }
 
 void APropDecoration::ShowMessage()
 {
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     TINT iKind;
     TINT iLevel = pGame->FindBonusItem(m_pUnlockEvent->m_pBuffer, &iKind);
     if (iLevel != -1) {
@@ -179,7 +178,7 @@ void APropDecoration::ShowMessage()
         TString16 strLevel(T2Locale::ms_pSingleton->GetString(iText));
         strMessage.Concat(TString16(" "));
         strMessage.Concat(strLevel);
-        lbl_80135248->ShowText(strMessage.GetString(), AGUIManager::ms_pSingleton->m_pData->m_fUnk894);
+        AMessageBox::ms_pSingleton->ShowText(strMessage.GetString(), AGUIManager::ms_pSingleton->m_pData->m_fUnk894);
     }
 }
 

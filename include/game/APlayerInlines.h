@@ -13,7 +13,7 @@
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue);              // sqrtf
 extern "C" TFLOAT fn_7F1E7C20(TFLOAT a_fY, TFLOAT a_fX);     // atan2f
 extern "C" TFLOAT fn_7F1E79F4(TFLOAT a_fValue);              // asinf
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fEpsilon;
 
 // Does its player move the stick?
 static inline TBOOL HasStick(APlayerEntity *a_pPlayer)

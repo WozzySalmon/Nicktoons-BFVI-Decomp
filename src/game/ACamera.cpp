@@ -11,8 +11,8 @@
 extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
 
-extern TVector4 lbl_800CA960 __asm__("lbl_800CA960");
-extern TVector4 lbl_800CA970 __asm__("lbl_800CA970"); // down
+extern TVector4 g_vUnusedCameraPoint;
+extern TVector4 g_vWorldUp; // down
 
 TDEFINE_CLASS_NORUNTIME(ACamera, TObject, 0x10001, 1);
 
@@ -20,9 +20,9 @@ static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
 static inline void MakePoint(TVector4 &a_rVec) { a_rVec.w = 1.0f; }
 
-TFLOAT lbl_801361C0 = DegToRad(60.0f);
-TVector4 lbl_800CA960(1339.0f, -10.0f, 1495.0f, 1.0f);
-TVector4 lbl_800CA970(0.0f, -1.0f, 0.0f, 1.0f);
+TFLOAT g_fDefaultFOV = DegToRad(60.0f);
+TVector4 g_vUnusedCameraPoint(1339.0f, -10.0f, 1495.0f, 1.0f);
+TVector4 g_vWorldUp(0.0f, -1.0f, 0.0f, 1.0f);
 
 void ACameraShake::Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TFLOAT a_fNear, TFLOAT a_fFar, TINT a_iMode)
 {
@@ -88,12 +88,12 @@ void ACamera::LookAt(const TVector4 &a_rcFrom, const TVector4 &a_rcAt)
 
 void ACamera::LookAtDirection(const TVector4 &a_rcVec)
 {
-    m_oMatrix.m_mMatrix.LookAtDirection(a_rcVec, lbl_800CA970);
+    m_oMatrix.m_mMatrix.LookAtDirection(a_rcVec, g_vWorldUp);
 }
 
 void ACamera::RotateAroundWorldUp(TFLOAT a_fAngle)
 {
-    RotateAroundAxis(lbl_800CA970, a_fAngle);
+    RotateAroundAxis(g_vWorldUp, a_fAngle);
 }
 
 void ACamera::RotateAroundRight(TFLOAT a_fAngle, TFLOAT a_fLimit)
@@ -102,17 +102,17 @@ void ACamera::RotateAroundRight(TFLOAT a_fAngle, TFLOAT a_fLimit)
     MakePoint(vDirection);
     TVector4 vAxis;
     TQuaternion oRotation;
-    vAxis.CrossProduct(vDirection, lbl_800CA970);
+    vAxis.CrossProduct(vDirection, g_vWorldUp);
     vAxis.Normalise();
     oRotation.SetRotation(vAxis.AsVector3(), a_fAngle);
     TQuaternion::RotateVector(vDirection, oRotation, vDirection);
-    TFLOAT fDot = TVector4::DotProduct3(vDirection, lbl_800CA970);
+    TFLOAT fDot = TVector4::DotProduct3(vDirection, g_vWorldUp);
     TFLOAT fLimit = 1.0f - a_fLimit;
     if (fDot > fLimit) {
         oRotation.SetRotation(vAxis.AsVector3(), -fn_7F1E77A8(fLimit));
-        TQuaternion::RotateVector(vDirection, oRotation, lbl_800CA970);
+        TQuaternion::RotateVector(vDirection, oRotation, g_vWorldUp);
     } else if (fDot < a_fLimit + -1.0f) {
-        TVector4 vUp = lbl_800CA970;
+        TVector4 vUp = g_vWorldUp;
         vUp.Negate3(vUp);
         oRotation.SetRotation(vAxis.AsVector3(), fn_7F1E77A8(fLimit));
         TQuaternion::RotateVector(vDirection, oRotation, vUp);
@@ -126,7 +126,7 @@ void ACamera::RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fAngle)
     TVector4 vDirection = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     MakePoint(vDirection);
     TQuaternion oRotation;
-    oRotation.SetRotation(lbl_800CA970.AsVector3(), a_fAngle);
+    oRotation.SetRotation(g_vWorldUp.AsVector3(), a_fAngle);
     TQuaternion::RotateVector(vDirection, oRotation, vDirection);
     LookAtDirection(vDirection);
 }

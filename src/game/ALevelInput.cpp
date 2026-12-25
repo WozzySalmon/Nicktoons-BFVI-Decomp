@@ -14,7 +14,6 @@
 #include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 ALevelInput::ALevelInput() {}
 
@@ -22,7 +21,7 @@ ALevelInput::~ALevelInput() {}
 
 TBOOL ALevelInput::Update(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801352C8->m_bShowLoading)
+    if (AGameEventManager::ms_pSingleton->m_bShowLoading)
         return TFALSE;
     m_oInput.Update(a_fDeltaTime);
 
@@ -40,7 +39,7 @@ TBOOL ALevelInput::Update(TFLOAT a_fDeltaTime)
     }
 
     AInputHelperResult oTrophies = m_oInput.IsJustDownWithResult(7);
-    if (oTrophies.m_iPressed == TTRUE && lbl_801352C8->IsInBaseCamp() == TTRUE) {
+    if (oTrophies.m_iPressed == TTRUE && AGameEventManager::ms_pSingleton->IsInBaseCamp() == TTRUE) {
         APlayer *pPlayer = APlayerManager::ms_pSingleton->FindPlayer(&oTrophies.m_oController);
         if (pPlayer && pPlayer->m_pPlayer->m_bHuman == TTRUE) {
             g_oTheApp.SetPaused(TTRUE);
@@ -55,7 +54,7 @@ void ALevelInput::Start()
 {
     m_oInput.AddMapping(6, TFALSE, -1.0f);
     m_oInput.AddMapping(7, TFALSE, -1.0f);
-    lbl_801352C8->Unk7F08BAA8();
+    AGameEventManager::ms_pSingleton->Unk7F08BAA8();
 }
 
 // A removed function; only its number is left.
@@ -64,7 +63,7 @@ static TSTRIPPED TFLOAT ALevelInput_Stripped() { return -1.0f; }
 void ALevelInput::Stop()
 {
     m_oInput.Destroy();
-    lbl_801352C8->Unk7F08BAE8();
+    AGameEventManager::ms_pSingleton->Unk7F08BAE8();
 }
 
 void ALevelInput::Reset()

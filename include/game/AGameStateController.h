@@ -7,7 +7,7 @@
 class AGameState;
 class T2GUIRectangle;
 
-// The stack of game states (0x64 bytes), kept in lbl_801351C8. It also fades
+// The stack of game states (0x64 bytes), kept in AGameStateController::ms_pSingleton. It also fades
 // the screen and shows the black bars of the cut scenes. Code in
 // game/AGameStateController.cpp.
 class AGameStateController : public TStaticSingleton<AGameStateController> {
@@ -45,7 +45,7 @@ public:
     void SetWidescreen(TBOOL a_bShow, TFLOAT a_fDuration);
     void UpdateWidescreen(TFLOAT a_fDeltaTime);
 
-    static AGameStateController *ms_pSingleton __asm__("lbl_801351C8");
+    static AGameStateController *ms_pSingleton;
 
     States m_vStates;            // 0x4
     TBOOL m_bPushing;            // 0x30

@@ -7,7 +7,7 @@
 #include "toshi/TMemory.h"
 
 // The free nodes.
-T2SList<ATriggerUtilNode> lbl_801362A0;
+T2SList<ATriggerUtilNode> g_oFreeTriggerNodes;
 
 void AddFreeTriggerNodes();
 ATriggerUtilNode *GetFreeTriggerNode();
@@ -19,7 +19,7 @@ ATriggerUtil::ATriggerUtil()
 ATriggerUtil::~ATriggerUtil()
 {
     while (!m_oList.IsEmpty())
-        lbl_801362A0.PushBack(m_oList.PopBack());
+        g_oFreeTriggerNodes.PushBack(m_oList.PopBack());
 }
 
 void ATriggerUtil::ProcessParams(AEntityParams *a_pProperties)
@@ -59,20 +59,20 @@ void InitialiseTriggerNodes()
 void AddFreeTriggerNodes()
 {
     for (TINT i = 0; i < 0x80; i++)
-        lbl_801362A0.PushBack(new ATriggerUtilNode);
+        g_oFreeTriggerNodes.PushBack(new ATriggerUtilNode);
 }
 
 void DestroyTriggerNodes()
 {
-    while (!lbl_801362A0.IsEmpty())
-        delete static_cast<ATriggerUtilNode *>(lbl_801362A0.PopBack());
+    while (!g_oFreeTriggerNodes.IsEmpty())
+        delete static_cast<ATriggerUtilNode *>(g_oFreeTriggerNodes.PopBack());
 }
 
 ATriggerUtilNode *GetFreeTriggerNode()
 {
-    if (lbl_801362A0.IsEmpty())
+    if (g_oFreeTriggerNodes.IsEmpty())
         AddFreeTriggerNodes();
-    return static_cast<ATriggerUtilNode *>(lbl_801362A0.PopBack());
+    return static_cast<ATriggerUtilNode *>(g_oFreeTriggerNodes.PopBack());
 }
 
 void ATriggerUtil::TriggerAllTargets(ABaseEntity *a_pEntity)

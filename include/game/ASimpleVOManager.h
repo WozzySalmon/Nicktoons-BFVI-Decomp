@@ -42,7 +42,7 @@ public:
 
     TBOOL IsReady() const TSTRIPPED;
 
-    static ASimpleVOManager *ms_pSingleton __asm__("lbl_801350C0");
+    static ASimpleVOManager *ms_pSingleton;
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
 
     TINT m_iStream;           // 0x4

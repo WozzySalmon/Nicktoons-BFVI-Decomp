@@ -30,8 +30,6 @@
 #include "game/AGUIManager.h"
 #include "game/APlayerManager.h"
 
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 // The players' faces.
 static const TCHAR *s_aszFaces[] = {
@@ -117,7 +115,7 @@ void AEndLevelMenuState::CreatePickups()
     m_pTitle->SetAnchors(1, 1);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     m_pLevelName = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
     m_pLevelName->ShowText(pGame->GetLevelName(pGame->GetLevelIndex(m_strLevel)), TTRUE);
     m_pLevelName->SetAnchors(1, 1);
@@ -341,7 +339,7 @@ void AEndLevelMenuState::CreateFinds()
     m_pTitle->SetAnchors(1, 1);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     m_pLevelName = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
     m_pLevelName->ShowText(pGame->GetLevelName(pGame->GetLevelIndex(m_strLevel)), TTRUE);
     m_pLevelName->SetAnchors(1, 1);
@@ -454,40 +452,40 @@ void AEndLevelMenuState::OnRemoval()
     AGUIManager::ms_pSingleton->UnloadLibrary(3);
     AGUIManager::ms_pSingleton->UnloadLibrary(4);
 
-    AGameEventManager *pMgr = lbl_801352C8;
-    if (lbl_801351E8->m_oUnk04.m_iUnk8 == 2) {
+    AGameEventManager *pMgr = AGameEventManager::ms_pSingleton;
+    if (TSingleton<AMenuBackground>::ms_pSingleton->m_oUnk04.m_iUnk8 == 2) {
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
         pMgr->DoLastEvent();
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
-    } else if (lbl_801351E8->m_oUnk04.m_iUnk8 == 1) {
+    } else if (TSingleton<AMenuBackground>::ms_pSingleton->m_oUnk04.m_iUnk8 == 1) {
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
         pMgr->GoToBaseCamp();
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
-    } else if (lbl_801351E8->m_oUnk04.m_iUnk8 == 0) {
+    } else if (TSingleton<AMenuBackground>::ms_pSingleton->m_oUnk04.m_iUnk8 == 0) {
         AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
         pState->Enter(0);
     }
 
-    lbl_801351E8->Unk7F050D14(0, 2);
+    TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(0, 2);
     m_oRoot.RemoveSelf();
     AGameState::OnRemoval();
 }
 
 void AEndLevelMenuState::OnActivate()
 {
-    lbl_801351E8->ShowForState(0x3B);
-    lbl_801351E8->Show();
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x3B);
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oRoot);
 }
 
 void AEndLevelMenuState::OnDeactivate()
 {
     m_oRoot.RemoveSelf();
-    lbl_801351E8->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
 }
 
 void AEndLevelMenuState::Unk7F04C818()
 {
     m_iUnkC8 = 1;
-    lbl_801351E8->Unk7F050D14(1, 0);
+    TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(1, 0);
 }

@@ -126,7 +126,7 @@ void ACheatCode::CheckCode()
         TINT iCode = 0;
         for (TINT i = NUM_DIGITS - 1; i >= 0; i--)
             iCode += m_aDigits[i].m_iValue * TMath::Round(powf(10.0f, NUM_DIGITS - 1 - i));
-        ACheatManager *pCheats = lbl_801350EC;
+        ACheatManager *pCheats = ACheatManager::ms_pSingleton;
         TBOOL bFound = TFALSE;
         for (TINT i = 0; i < NUM_CHEATS; i++) {
             if (pCheats->GetCode(i) == iCode) {
@@ -151,7 +151,7 @@ void ACheatCode::UpdateName()
 void ACheatCode::ShowName(TINT a_iCheat)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
-    TINT iText = lbl_801350EC->GetText(a_iCheat);
+    TINT iText = ACheatManager::ms_pSingleton->GetText(a_iCheat);
     m_oName.ShowText(T2Locale::ms_pSingleton->GetString(iText), TTRUE);
     m_oBox.AddChildTail(&m_oName);
     m_oName.SetWidth(pData->m_fCheatNameWidth);

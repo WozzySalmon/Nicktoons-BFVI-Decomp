@@ -77,4 +77,4 @@ TUINT32 TParticleKeyframe::GetColour(TGenericParticles *a_pParticles, TINT a_iPa
     return (iB & 0xFF) | ((iG & 0xFF) << 8) | ((iR & 0xFF) << 16) | (iA << 24);
 }
 
-TRandom lbl_800CD19C;
+TRandom g_oKeyframeColourRandom;

@@ -21,14 +21,14 @@ T2GUI::~T2GUI()
 
 T2GUI *T2GUI::CreateSingleton()
 {
-    return lbl_80135760 = new T2GUI();
+    return g_pGUI = new T2GUI();
 }
 
 void T2GUI::DestroySingleton()
 {
-    if (lbl_80135760)
-        delete lbl_80135760;
-    lbl_80135760 = TNULL;
+    if (g_pGUI)
+        delete g_pGUI;
+    g_pGUI = TNULL;
 }
 
 void T2GUI::SetRenderer(T2GUIRenderer *a_pRenderer)

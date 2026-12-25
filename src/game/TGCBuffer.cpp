@@ -5,7 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TDList.h"
 
-TGenericDList lbl_801363A0;
+TGenericDList g_oGCBuffers;
 
 extern "C" void fn_80013F34(void *a_pAddr, TUINT a_uiSize); // DCFlushRange
 
@@ -18,8 +18,8 @@ void TGCBuffer::Unk28() {}
 // Puts the buffer on the list of those to delete.
 void TGCBuffer::Release()
 {
-    m_pNext = lbl_801363A0.End();
-    m_pPrev = lbl_801363A0.Tail();
+    m_pNext = g_oGCBuffers.End();
+    m_pPrev = g_oGCBuffers.Tail();
     m_pNext->m_pPrev = this;
     m_pPrev->m_pNext = this;
 }
@@ -27,8 +27,8 @@ void TGCBuffer::Release()
 // Deletes the buffers on the list.
 void TGCBuffer::DestroyBuffers()
 {
-    TGenericDList::TNode *pNode = lbl_801363A0.Begin();
-    while (pNode != lbl_801363A0.End()) {
+    TGenericDList::TNode *pNode = g_oGCBuffers.Begin();
+    while (pNode != g_oGCBuffers.End()) {
         TGenericDList::TNode *pNext = pNode->Next();
         delete static_cast<TGCBuffer *>(pNode);
         pNode = pNext;

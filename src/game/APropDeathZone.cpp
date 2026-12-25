@@ -20,7 +20,6 @@
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 inline TBOOL APropDeathZone::IsZoneFlag(TUINT a_uiFlag) const { return (m_uiZoneFlags & a_uiFlag) != 0; }
 inline void APropDeathZone::SetActive(TBOOL a_bActive)
@@ -53,7 +52,7 @@ void APropDeathZone::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
     if (a_pProperties->m_iPairCount > 0) {
-        AWaypointDataPath oPath = lbl_80135554->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
+        AWaypointDataPath oPath = g_pWaypointData->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
         m_vRespawnPoint = oPath.GetPoint(0).m_pNode->m_vPosition;
         m_uiZoneFlags |= FLAG_HasRespawnPoint;
     }
@@ -66,7 +65,7 @@ void APropDeathZone::ProcessParams(AEntityParams *a_pProperties)
 
 void APropDeathZone::PostCreate()
 {
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     if ((TStringManager::String8Compare(m_szLevelEndDependency, "", -1) != 0 &&
          (pGame->HasLevelFlags(m_szLevelEndDependency, 4) == TTRUE || !pGame->HasLevelFlags(m_szLevelCompleteDependency, 4))) == TTRUE) {
         // Not in this level's state: it is switched off.
@@ -161,8 +160,8 @@ void APropDeathZone::UpdateWaiting(Victim *a_pVictim, TFLOAT a_fDeltaTime)
         a_pVictim->m_eState = Victim::STATE_Respawned;
         TVector4 vPosition = a_pVictim->m_pPlayer->m_vRespawnPoint;
         if (a_pVictim->m_pPlayer->m_bHuman) {
-            APlayerEntity *pMain = lbl_8013558C->GetPlayerAt(lbl_8013558C->m_iMainPlayer)->m_pPlayer;
-            if (pMain != a_pVictim->m_pPlayer && !lbl_80135134->GetCurrentCamera()->IsPointInsideFrustum(vPosition) &&
+            APlayerEntity *pMain = APlayerManager::ms_pSingleton->GetPlayerAt(APlayerManager::ms_pSingleton->m_iMainPlayer)->m_pPlayer;
+            if (pMain != a_pVictim->m_pPlayer && !TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->IsPointInsideFrustum(vPosition) &&
                 a_pVictim->m_pPlayer->TeleportTo(pMain, 0))
                 return;
         }

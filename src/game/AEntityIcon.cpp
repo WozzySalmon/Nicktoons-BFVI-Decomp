@@ -11,8 +11,8 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
 
-extern const TFLOAT lbl_80136CAC; // pi
-extern const TFLOAT lbl_80136CB0; // half pi
+extern const TFLOAT g_fPi; // pi
+extern const TFLOAT g_fHalfPi; // half pi
 
 AEntityIcon::AEntityIcon()
 {
@@ -66,7 +66,7 @@ void AEntityIcon::UpdateShape()
     pCorners[3].Set(m_fPictureWidth * 0.5f, m_fPictureHeight * 0.5f);
     if (m_bTurns == TTRUE) {
         for (TINT i = 0; i < 4; i++)
-            pCorners[i].Rotate(-lbl_80136CB0);
+            pCorners[i].Rotate(-g_fHalfPi);
     }
 }
 
@@ -115,7 +115,7 @@ void AEntityIcon::UpdatePosition()
 
 void AEntityIcon::Turn(TINT a_iRegion)
 {
-    static TFLOAT s_fQuarterPi = lbl_80136CB0 * 0.5f;
+    static TFLOAT s_fQuarterPi = g_fHalfPi * 0.5f;
     TFLOAT fAngle = 0.0f;
     switch (a_iRegion) {
     case 0:
@@ -123,19 +123,19 @@ void AEntityIcon::Turn(TINT a_iRegion)
         fAngle = 0.0f;
         break;
     case 1:
-        fAngle = -lbl_80136CB0;
+        fAngle = -g_fHalfPi;
         break;
     case 2:
-        fAngle = lbl_80136CB0;
+        fAngle = g_fHalfPi;
         break;
     case 3:
-        fAngle = -lbl_80136CAC;
+        fAngle = -g_fPi;
         break;
     case 5:
-        fAngle = -lbl_80136CB0 - s_fQuarterPi;
+        fAngle = -g_fHalfPi - s_fQuarterPi;
         break;
     case 6:
-        fAngle = lbl_80136CB0 + s_fQuarterPi;
+        fAngle = g_fHalfPi + s_fQuarterPi;
         break;
     case 7:
         fAngle = -s_fQuarterPi;

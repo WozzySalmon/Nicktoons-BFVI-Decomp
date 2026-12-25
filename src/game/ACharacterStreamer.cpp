@@ -15,8 +15,8 @@
 
 extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...); // sprintf
 
-ACharacterStreamer *lbl_8013508C = TNULL;
-ACharacterStreamer *lbl_80135090 = TNULL;
+ACharacterStreamer *g_pLevelStreamer = TNULL;
+ACharacterStreamer *g_pCommonStreamer = TNULL;
 
 ACharacterStreamer::ACharacterStreamer(TBOOL a_bCommon) : m_pKeyLibraryJob(TNULL), m_pTRBJob(TNULL), m_iUnk8(-1)
 {
@@ -24,17 +24,17 @@ ACharacterStreamer::ACharacterStreamer(TBOOL a_bCommon) : m_pKeyLibraryJob(TNULL
     m_iCurrent = 0;
     m_eState = STATE_None;
     if (a_bCommon)
-        lbl_80135090 = this;
+        g_pCommonStreamer = this;
     else
-        lbl_8013508C = this;
+        g_pLevelStreamer = this;
 }
 
 ACharacterStreamer::~ACharacterStreamer()
 {
-    if (this == lbl_8013508C)
-        lbl_8013508C = TNULL;
-    else if (this == lbl_80135090)
-        lbl_80135090 = TNULL;
+    if (this == g_pLevelStreamer)
+        g_pLevelStreamer = TNULL;
+    else if (this == g_pCommonStreamer)
+        g_pCommonStreamer = TNULL;
 }
 
 void ACharacterStreamer::ReadFileList(const TCHAR *a_szFolder)
@@ -101,7 +101,7 @@ void ACharacterStreamer::Unload()
 
 const TCHAR *ACharacterStreamer::GetName(const TCHAR *a_szFile)
 {
-    static TCHAR s_szName[0x100] __asm__("lbl_800AD5C0");
+    static TCHAR s_szName[0x100];
 
     TString8 strFile(a_szFile);
     TINT iSlash = strFile.FindReverse('/');

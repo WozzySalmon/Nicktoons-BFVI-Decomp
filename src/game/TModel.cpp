@@ -13,8 +13,8 @@
 // SN's C library: sprintf.
 extern "C" int fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...);
 
-extern const TCHAR *lbl_8013571C __asm__("lbl_8013571C");
-extern TCHAR lbl_800D32B0[] __asm__("lbl_800D32B0");
+extern const TCHAR *g_szLoadingAsset;
+extern TCHAR g_szSymbolName[];
 
 // What the model's TRB file has (the names are OpenBarnyard's).
 struct TTMDSkeletonHeader {
@@ -265,9 +265,9 @@ void TModelInstance::Render()
 // The names in a model's file start with the prefix, if there is one.
 const TCHAR *TModel::TranslateSymbolName(const TCHAR *a_szName)
 {
-    if (lbl_8013571C) {
-        fn_80007FF0(lbl_800D32B0, "%s_%s", lbl_8013571C, a_szName);
-        return lbl_800D32B0;
+    if (g_szLoadingAsset) {
+        fn_80007FF0(g_szSymbolName, "%s_%s", g_szLoadingAsset, a_szName);
+        return g_szSymbolName;
     }
     return a_szName;
 }

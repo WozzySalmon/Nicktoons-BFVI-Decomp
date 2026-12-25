@@ -21,7 +21,7 @@ void AViewportBorders::Tick(TFLOAT a_fDeltaTime)
 
 void AViewportBorders::Render()
 {
-    T2GUIRenderer *pRenderer = lbl_80135760->GetRenderer();
+    T2GUIRenderer *pRenderer = g_pGUI->GetRenderer();
 
     for (TINT i = 0; i < 4; i++) {
         TViewport *pViewport = m_pViewports->GetViewport(i);

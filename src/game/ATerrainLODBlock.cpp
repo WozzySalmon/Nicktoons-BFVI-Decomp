@@ -5,13 +5,13 @@
 #include "toshi/TScheduler.h"
 #include "game/ATerrainInterface.h"
 
-extern const TFLOAT lbl_80136CD0; // the largest number
+extern const TFLOAT g_fMaxFloat; // the largest number
 
 TMemory::MemBlock *Unk7F175EFC() __asm__("fn_7F175EFC");
 
 ATerrainLODBlock *ATerrainInterface::AllocateLODBlock(TINT a_eLODType, ATerrainVISGroup *a_pGroup)
 {
-    TFLOAT fOldest = lbl_80136CD0;
+    TFLOAT fOldest = g_fMaxFloat;
     TINT iFound = -1;
     TINT iNumBlocks;
     ATerrainLODBlock **ppBlocks;

@@ -11,8 +11,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
 
-extern AInputManager2 *lbl_80135098;
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fEpsilon;
 
 ACameraManager::ACameraManager()
 {
@@ -59,7 +58,7 @@ void ACameraManager::Unload()
 
 TDEFINE_CLASS(AFreeCamera, ACamera, 0x10001, 16);
 
-AFreeCamera::AFreeCamera() : m_bDisabled(TFALSE), m_fSpeed(6.0f), m_oController(lbl_80135098->m_aControllers[0])
+AFreeCamera::AFreeCamera() : m_bDisabled(TFALSE), m_fSpeed(6.0f), m_oController(AInputManager2::ms_pSingleton->m_aControllers[0])
 {
 }
 
@@ -70,7 +69,7 @@ AFreeCamera::~AFreeCamera()
 void AFreeCamera::Update(TFLOAT a_fDeltaTime)
 {
     if (!m_bDisabled) {
-        AInputManager2 *pInput = lbl_80135098;
+        AInputManager2 *pInput = AInputManager2::ms_pSingleton;
         TVector2 vTurn;
         pInput->GetCameraAimAxis(&vTurn, &GetController());
         TVector2 vMove;

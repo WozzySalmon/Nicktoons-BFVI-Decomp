@@ -50,21 +50,21 @@
 
 extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue);              // sinf
 
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
-extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
-extern const TFLOAT g_fMinSlope __asm__("lbl_80136C44");
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
-extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
+extern const TFLOAT g_fOnGroundTime;
+extern const TFLOAT g_fMinSpeed;
+extern const TFLOAT g_fGroundCos;
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fTwoPi;
+extern const TFLOAT g_fMaxFloat;
 
 void Unk7F08C204();
 TBOOL Unk7F163754(TINT a_iType);
 
 // How it turns, from the settings: while it attacks, else, and in the wind.
-extern ACharEntity::TurnSettings s_oAttackTurnSettings __asm__("lbl_8011F864");
-extern ACharEntity::TurnSettings s_oTurnSettings __asm__("lbl_8011F850");
-extern ACharEntity::TurnSettings s_oFloatTurnSettings __asm__("lbl_8011F878");
+extern ACharEntity::TurnSettings s_oAttackTurnSettings;
+extern ACharEntity::TurnSettings s_oTurnSettings;
+extern ACharEntity::TurnSettings s_oFloatTurnSettings;
 
 // Doesn't hit what can be climbed.
 class ANotClimbableFunctor : public ACollisionFunctor {
@@ -2439,7 +2439,7 @@ inline TBOOL ANotClimbableFunctor::HitIgnorableObject(ACollisionObject *a_pObjec
     return bResult;
 }
 
-inline TBOOL AGroundFunctor::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) { return a_rcNormal.y > -g_fMinSlope; }
+inline TBOOL AGroundFunctor::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) { return a_rcNormal.y > -g_fGroundCos; }
 
 inline TBOOL ATargetFilter::Accept(ABaseEntity *a_pEntity) { return a_pEntity->IsTargetable(); }
 

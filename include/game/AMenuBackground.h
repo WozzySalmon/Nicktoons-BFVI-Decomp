@@ -13,7 +13,7 @@ public:
     TSingleton();
     ~TSingleton();
 
-    static AMenuBackground *ms_pSingleton __asm__("lbl_801351E8");
+    static AMenuBackground *ms_pSingleton;
 };
 
 struct TUnk7F050228 {

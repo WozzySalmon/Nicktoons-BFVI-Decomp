@@ -179,7 +179,7 @@ void T2GUIElement::PreRender()
         vecPivotPos.y -= fHeight * 0.5f;
         break;
     }
-    lbl_80135760->GetRenderer()->PushTransform(m_oTransform, vecAnchorPos, vecPivotPos);
+    g_pGUI->GetRenderer()->PushTransform(m_oTransform, vecAnchorPos, vecPivotPos);
 }
 
 void T2GUIElement::Render()
@@ -199,7 +199,7 @@ void T2GUIElement::Render()
 
 void T2GUIElement::PostRender()
 {
-    lbl_80135760->GetRenderer()->PopTransform();
+    g_pGUI->GetRenderer()->PopTransform();
 }
 
 void T2GUIElement::SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fAngle)
@@ -285,5 +285,5 @@ void T2GUIElement::SetAlpha(TFLOAT a_fAlpha)
 
 void SetRenderMask(TINT a_iMask)
 {
-    lbl_80135764 = a_iMask;
+    g_iRenderMask = a_iMask;
 }

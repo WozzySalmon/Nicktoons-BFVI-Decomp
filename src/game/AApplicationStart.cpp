@@ -19,9 +19,9 @@
 #include "toshi/TMemory.h"
 #include "toshi/TObject.h"
 
-extern T2MemoryAllocator g_aPoolAllocators[2] __asm__("lbl_800ADA48");
-extern T2Allocator *(*lbl_801356E4)();
-extern T2Allocator *(*lbl_801356EC)();
+extern T2MemoryAllocator g_aPoolAllocators[2];
+extern T2Allocator *(*g_cbString16Allocator)();
+extern T2Allocator *(*g_cbString8Allocator)();
 
 void CreatePool(TINT a_iPool);
 void ExitApplication() __asm__("ExitApplication__Fv"); // exits
@@ -51,8 +51,8 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     TResetMonitor::GetSingleton()->ExitOnReset(1);
     Unk7F004D64();
     CreatePool(0);
-    lbl_801356EC = GetStringAllocator;
-    lbl_801356E4 = GetStringAllocator;
+    g_cbString8Allocator = GetStringAllocator;
+    g_cbString16Allocator = GetStringAllocator;
     TResetMonitor::GetSingleton()->ExitOnReset(1);
 
     m_pRenderer = new ARenderer();
@@ -74,7 +74,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 
     new AGUIManager();
     TResetMonitor::GetSingleton()->ExitOnReset(1);
-    lbl_80135760->SetRenderer(new A2GUIRenderer());
+    g_pGUI->SetRenderer(new A2GUIRenderer());
     TResetMonitor::GetSingleton()->ExitOnReset(1);
     CreateHealthPicture();
     TResetMonitor::GetSingleton()->ExitOnReset(1);

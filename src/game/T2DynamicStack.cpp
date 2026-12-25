@@ -5,11 +5,11 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/T2GenericDynamicStack.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 T2GenericDynamicStack::T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize)
     : m_pAllocator(a_pAllocator), m_iItemSize(0), m_iBlockItems(0), m_iCount(0),
-      m_vBlocks(&lbl_80136388, 0x40, 0x40)
+      m_vBlocks(&g_oGlobalAllocator, 0x40, 0x40)
 {
     Init(a_pAllocator, a_iBlockItems, a_iItemSize);
 }

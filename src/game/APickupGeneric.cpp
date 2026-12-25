@@ -71,5 +71,5 @@ TINT APickupGeneric::GetAmount()
 
 const TCHAR *APickupGeneric::GetModelName()
 {
-    return lbl_801355B4->GetModelName(m_uiPickupType);
+    return APickupData::ms_pSingleton->GetModelName(m_uiPickupType);
 }

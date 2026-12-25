@@ -97,8 +97,8 @@ public:
     void Splash();
     void SetPickupType(TINT a_iPickupType, TBOOL a_bLoadModel);
 
-    static TFLOAT ms_fRangeSq __asm__("lbl_801355A8");
-    static TINT ms_iNextRotationIndex __asm__("lbl_801355AC");
+    static TFLOAT ms_fRangeSq;
+    static TINT ms_iNextRotationIndex;
 
     TVector4 m_vVelocity;          // 0xA0
     TVector4 m_vSpawnPosition;     // 0xB0

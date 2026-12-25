@@ -21,7 +21,7 @@ public:
     TSingleton();
     ~TSingleton();
 
-    static ASpriteShader *ms_pSingleton __asm__("lbl_80135160");
+    static ASpriteShader *ms_pSingleton;
 };
 
 class ASpriteMeshNode : public TNodeList<ASpriteMeshNode>::TNode {

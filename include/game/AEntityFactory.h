@@ -80,7 +80,7 @@ public:
         return pFlags;
     }
 
-    static AEntityFactory *ms_pSingleton __asm__("lbl_8013552C");
+    static AEntityFactory *ms_pSingleton;
 
     // 0x0 is the empty base.
     T2DList<ABaseEntity> m_oEntities; // 0x4
@@ -91,6 +91,5 @@ public:
     TINT m_iFlagsCount;               // 0x332BC
 };
 
-extern AEntityFactory *lbl_8013552C __asm__("lbl_8013552C");
 
 #endif

@@ -15,8 +15,8 @@
 // sqrtf.
 TFLOAT Unk7F1E897C(TFLOAT a_fValue) __asm__("fn_7F1E897C");
 
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+extern const TFLOAT g_fEpsilon;
+extern const TFLOAT g_fOnGroundTime;
 
 static AConsoleVar s_cvShowTrajectory("ai_jump_trajectory", false);
 

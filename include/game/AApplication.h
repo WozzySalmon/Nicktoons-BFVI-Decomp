@@ -50,6 +50,6 @@ public:
     TBOOL m_bFXView;            // 0x60
 };
 
-extern AApplication g_oTheApp __asm__("lbl_800AD55C");
+extern AApplication g_oTheApp;
 
 #endif

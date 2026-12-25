@@ -11,7 +11,6 @@
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *ALoadGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *ALoadGameMenuState::CreateTObject() { return (TObject *)new ALoadGameMenuState(); }
@@ -59,7 +58,7 @@ void ALoadGameMenuState::LoadSlot(TINT a_iSlot)
     TUtil::MemCopy(g_oTheApp.m_pCurrentGame, &m_pFile->m_pData->GetSlot(a_iSlot).m_oGame, sizeof(ASavedGame));
     g_oTheApp.SetSlot(a_iSlot);
     FreeSaveFile();
-    lbl_801352C8->ContinueGame();
+    AGameEventManager::ms_pSingleton->ContinueGame();
 }
 
 void ALoadGameMenuState::FreeSaveFile()

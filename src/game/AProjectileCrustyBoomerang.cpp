@@ -8,10 +8,10 @@
 #include "game/AProjectileCrustyBoomerang.h"
 #include "toshi/TMemory.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
-extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fTwoPi;
+extern const TFLOAT g_fMaxFloat;
 
 TDEFINE_CLASS(AProjectileCrustyBoomerang, AGenericProjectile, 0x10000, 16);
 

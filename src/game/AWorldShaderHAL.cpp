@@ -9,11 +9,11 @@
 #include "game/GXDraw.h"
 #include "game/TTextureResourceHAL.h"
 
-extern TINT lbl_8007C310[];
-extern TINT lbl_8007C330[];
+extern TINT g_aiTexMatrices[];
+extern TINT g_aiTexCoords[];
 
 // The depth flags of the last material.
-static TUINT8 s_uiDepthFlags __asm__("lbl_80135180") = 0;
+static TUINT8 s_uiDepthFlags = 0;
 
 TClass *AWorldShaderHAL::GetClass() const { return &ms_oClass; }
 TObject *AWorldShaderHAL::CreateTObject() { return (TObject *)new AWorldShaderHAL(); }
@@ -261,10 +261,10 @@ void AWorldMaterialHAL::PreRender()
 
             GXMatrix oMatrix;
             fn_8001F104(&oMatrix, m_afOffsetU[i], m_afOffsetV[i], 0.0f);
-            fn_8003EC28(&oMatrix, lbl_8007C310[i], 1);
-            fn_8003ADCC(lbl_8007C330[i], 1, 4, lbl_8007C310[i], 0, 0x7D);
+            fn_8003EC28(&oMatrix, g_aiTexMatrices[i], 1);
+            fn_8003ADCC(g_aiTexCoords[i], 1, 4, g_aiTexMatrices[i], 0, 0x7D);
             fn_8003DFD8(iStage, 0, 0);
-            fn_8003E170(iStage, lbl_8007C330[i], i, 4);
+            fn_8003E170(iStage, g_aiTexCoords[i], i, 4);
 
             switch (m_aiStageModes[i]) {
             case 0:

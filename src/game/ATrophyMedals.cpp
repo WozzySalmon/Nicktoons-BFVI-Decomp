@@ -14,7 +14,6 @@
 #include "game/AGameEventManager.h"
 #include "game/AGUIManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
@@ -200,10 +199,10 @@ void ATrophyMedals::CreateMedals()
             bWon = bAll;
         } else {
             TBOOL bHasAll = TTRUE;
-            bHasAll = bHasAll && lbl_801352C8->IsSubQuestDone(s_aItemMedals[i].m_aszItems[0]);
-            bHasAll = bHasAll && lbl_801352C8->IsSubQuestDone(s_aItemMedals[i].m_aszItems[1]);
-            bHasAll = bHasAll && lbl_801352C8->IsSubQuestDone(s_aItemMedals[i].m_aszItems[2]);
-            bHasAll = bHasAll && lbl_801352C8->IsSubQuestDone(s_aItemMedals[i].m_aszItems[3]);
+            bHasAll = bHasAll && AGameEventManager::ms_pSingleton->IsSubQuestDone(s_aItemMedals[i].m_aszItems[0]);
+            bHasAll = bHasAll && AGameEventManager::ms_pSingleton->IsSubQuestDone(s_aItemMedals[i].m_aszItems[1]);
+            bHasAll = bHasAll && AGameEventManager::ms_pSingleton->IsSubQuestDone(s_aItemMedals[i].m_aszItems[2]);
+            bHasAll = bHasAll && AGameEventManager::ms_pSingleton->IsSubQuestDone(s_aItemMedals[i].m_aszItems[3]);
             bWon = bHasAll;
             bAll = bAll && bWon;
         }

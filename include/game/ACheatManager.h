@@ -6,7 +6,7 @@
 #include "game/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 
-// The cheats (0x13C bytes), kept in lbl_801350EC: whether each is found and
+// The cheats (0x13C bytes), kept in ACheatManager::ms_pSingleton: whether each is found and
 // whether it is on, and the codes on the pad for the debug functions. Code in
 // game/ACheatManager.cpp.
 class ACheatManager : public TStaticSingleton<ACheatManager> {
@@ -49,7 +49,7 @@ public:
     TBOOL IsFound(TINT a_iCheat);
     TINT GetValue(TINT a_iCheat);
 
-    static ACheatManager *ms_pSingleton __asm__("lbl_801350EC");
+    static ACheatManager *ms_pSingleton;
 
     T2Array<TINT, MAX_KEYS> m_aiKeys1; // 0x4: what the first controller pressed last,
     T2Array<TINT, MAX_KEYS> m_aiKeys2; // 0x2C: and the second
@@ -66,6 +66,5 @@ public:
     T2Array<Cheat, NUM_CHEATS> m_aCheats;                            // 0xD8
 };
 
-extern ACheatManager *lbl_801350EC __asm__("lbl_801350EC");
 
 #endif

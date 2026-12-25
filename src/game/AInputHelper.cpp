@@ -10,8 +10,7 @@ typedef AInputHelper::Entries Entries;
 typedef AInputMap::ActionMap ActionMap;
 typedef AInputMap::Buttons Buttons;
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern T2MemoryAllocator g_aPoolAllocators[2] __asm__("lbl_800ADA48");
+extern T2MemoryAllocator g_aPoolAllocators[2];
 
 template <> EntryTree::T2RedBlackTree(T2Allocator *a_pAllocator);
 template <> EntryTree::~T2RedBlackTree();
@@ -47,7 +46,7 @@ void AInputHelper::AddMapping(TINT a_iAction, TINT a_iPort, TBOOL a_bRepeat, TFL
 {
     AInputHelperButton oEntry;
     Entries oEntries;
-    AInputManager2 *pInput = lbl_80135098;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     if (m_iMode == ANY_MODE)
         m_iMode = pInput->m_iContext;
 
@@ -122,7 +121,7 @@ void AInputHelper::Update(TFLOAT a_fDeltaTime)
 void AInputHelper::UpdateButtonInfo(TInputDevice *a_pDevice, AInputHelperButton &a_rEntry)
 {
     TBOOL bDown = a_pDevice->IsDown(a_rEntry.m_iButton);
-    if (m_iMode != lbl_80135098->m_iContext)
+    if (m_iMode != AInputManager2::ms_pSingleton->m_iContext)
         bDown = TFALSE;
 
     a_rEntry.SetPressed(!a_rEntry.IsFlag(AInputHelperButton::FLAG_Down) && bDown == TTRUE);
@@ -139,7 +138,7 @@ void AInputHelper::UpdateButtonInfo(TInputDevice *a_pDevice, AInputHelperButton 
 
 TBOOL AInputHelper::IsJustDown(TINT a_iAction, TINT a_iPort)
 {
-    AInputManager2 *pInput = lbl_80135098;
+    AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     if (a_iPort != PORT_Any && !pInput->CheckIfValidDevice(pInput->GetControllerHandle(a_iPort)))
         return TFALSE;
 

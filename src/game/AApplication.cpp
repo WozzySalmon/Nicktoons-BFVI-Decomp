@@ -65,7 +65,6 @@
 #include "toshi/T2GenericDynamicStack.h"
 #include "game/AFontManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 // The console's library.
 void fn_8003B2E4() __asm__("fn_8003B2E4");
@@ -172,8 +171,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
     if (pKernel->m_iUnk24)
         return TTRUE;
     if (TApplication::OnUpdate(a_fDeltaTime)) {
-        if (lbl_80135760 != TNULL)
-            lbl_80135760->Tick(a_fDeltaTime);
+        if (g_pGUI != TNULL)
+            g_pGUI->Tick(a_fDeltaTime);
         if (IsCreated(AAssetStreaming::ms_pSingleton))
             AAssetStreaming::ms_pSingleton->Update(a_fDeltaTime);
         AModelFactory *pModels = AModelFactory::ms_pSingleton;
@@ -185,18 +184,18 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
             AInputManager2::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AVibrationManager::ms_pSingleton))
             AVibrationManager::ms_pSingleton->Update(a_fDeltaTime);
-        if (IsCreated(lbl_801352C8))
-            lbl_801352C8->Update(a_fDeltaTime);
-        if (IsCreated(lbl_80135134))
-            lbl_80135134->Update(a_fDeltaTime);
+        if (IsCreated(AGameEventManager::ms_pSingleton))
+            AGameEventManager::ms_pSingleton->Update(a_fDeltaTime);
+        if (IsCreated(TSingleton<ACameraManager>::ms_pSingleton))
+            TSingleton<ACameraManager>::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AGUIManager::ms_pSingleton))
             AGUIManager::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AMenuBackground::ms_pSingleton))
             AMenuBackground::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AFXCompositionManager::ms_pSingleton))
             AFXCompositionManager::ms_pSingleton->Update(a_fDeltaTime);
-        if (IsCreated(lbl_801352EC))
-            lbl_801352EC->Update(a_fDeltaTime);
+        if (IsCreated(ATerrainInterface::ms_pSingleton))
+            ATerrainInterface::ms_pSingleton->Update(a_fDeltaTime);
         if (IsCreated(AMoviePlayer::ms_pSingleton))
             AMoviePlayer::ms_pSingleton->OnUpdate(a_fDeltaTime);
         if (IsCreated(ASubtitleManager::ms_pSingleton))
@@ -235,9 +234,9 @@ TBOOL AApplication::OnDestroy()
         delete AAutosaveManager::GetSingleton();
         if (TRenderInterface::ms_pSingleton != TNULL)
             TRenderInterface::ms_pSingleton->FlushDyingResources();
-        delete lbl_801352EC;
+        delete ATerrainInterface::ms_pSingleton;
         UnloadLevelSounds(0);
-        delete lbl_8013558C;
+        delete APlayerManager::ms_pSingleton;
         AMusicManager::ms_pSingleton->StopAll();
         delete ASimpleVOManager::ms_pSingleton;
         delete AMusicManager::ms_pSingleton;
@@ -254,10 +253,10 @@ TBOOL AApplication::OnDestroy()
         SaveLoadSKU::FreeIcons();
         AMenuBackground::ms_pSingleton->Destroy();
         ACollisionModel::DestroyStaticCache();
-        lbl_80135090->Unload();
-        delete lbl_80135090;
+        g_pCommonStreamer->Unload();
+        delete g_pCommonStreamer;
         delete ACollisionManager2::ms_pSingleton;
-        delete lbl_80135134;
+        delete TSingleton<ACameraManager>::ms_pSingleton;
         delete AModelFactory::ms_pSingleton;
         delete AModelLoader::ms_pSingleton;
         delete AMaterialManager::ms_pSingleton;
@@ -289,12 +288,12 @@ TBOOL AApplication::OnDestroy()
             delete m_pStates;
             m_pStates = TNULL;
         }
-        delete lbl_80135760->GetRenderer();
+        delete g_pGUI->GetRenderer();
         delete ARandom::GetSingleton();
-        delete lbl_801350EC;
+        delete ACheatManager::ms_pSingleton;
         delete AInputManager2::ms_pSingleton;
         delete AVibrationManager::ms_pSingleton;
-        delete lbl_801352C8;
+        delete AGameEventManager::ms_pSingleton;
         delete ACostumeManager::ms_pSingleton;
         delete APickupManager::ms_pSingleton;
         delete ABonusGame::ms_pSingleton;
@@ -331,7 +330,7 @@ void AApplication::SetPaused(TBOOL a_bPaused)
     TBOOL bCreated = AMaterialManager::ms_pSingleton != TNULL;
     if (bCreated)
         AMaterialManager::ms_pSingleton->m_bPaused = a_bPaused;
-    TINT iFlags = lbl_80135764;
+    TINT iFlags = g_iRenderMask;
     if (a_bPaused == 0)
         iFlags |= 1;
     else

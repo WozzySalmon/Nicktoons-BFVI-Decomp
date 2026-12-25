@@ -10,7 +10,7 @@ class ATextureLibrary;
 class TKeyframeLibrary;
 class AKeyLibLoaderJob;
 
-// The turning vortex behind the menus (0x24 bytes), kept in lbl_80135240. Code
+// The turning vortex behind the menus (0x24 bytes), kept in AMenuVortex::ms_pSingleton. Code
 // in game/AMenuVortex.cpp.
 class AMenuVortex {
 public:
@@ -32,7 +32,7 @@ public:
         m_fAlpha = 0.8f;
     }
 
-    static AMenuVortex *ms_pSingleton __asm__("lbl_80135240");
+    static AMenuVortex *ms_pSingleton;
 
     AMatLibLoaderJob *m_pTexturesJob; // 0x0
     AKeyLibLoaderJob *m_pKeyframesJob;    // 0x4

@@ -15,8 +15,8 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
 
-extern const TFLOAT lbl_80136CAC; // pi
-extern const TFLOAT lbl_80136CB0; // half pi
+extern const TFLOAT g_fPi; // pi
+extern const TFLOAT g_fHalfPi; // half pi
 
 ALocationIcon::ALocationIcon()
 {
@@ -125,26 +125,26 @@ void ALocationIcon::UpdatePosition()
     TVector4 vPos = m_pOwner->GetEyePosition();
     vPos.y -= 0.5f;
     TINT iRegion = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(vPos, vScreen, m_fSize * 0.5f, m_fSize * 0.5f, m_fSize * 0.5f, m_fSize * 0.5f);
-    static TFLOAT s_fQuarterPi = lbl_80136CB0 * 0.5f;
+    static TFLOAT s_fQuarterPi = g_fHalfPi * 0.5f;
     switch (iRegion) {
     case 0:
     case 4:
         UpdateShape(0.0f);
         break;
     case 1:
-        UpdateShape(-lbl_80136CB0);
+        UpdateShape(-g_fHalfPi);
         break;
     case 2:
-        UpdateShape(lbl_80136CB0);
+        UpdateShape(g_fHalfPi);
         break;
     case 3:
-        UpdateShape(-lbl_80136CAC);
+        UpdateShape(-g_fPi);
         break;
     case 5:
-        UpdateShape(-lbl_80136CB0 - s_fQuarterPi);
+        UpdateShape(-g_fHalfPi - s_fQuarterPi);
         break;
     case 6:
-        UpdateShape(lbl_80136CB0 + s_fQuarterPi);
+        UpdateShape(g_fHalfPi + s_fQuarterPi);
         break;
     case 7:
         UpdateShape(-s_fQuarterPi);

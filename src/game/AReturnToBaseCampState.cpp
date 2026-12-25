@@ -13,9 +13,6 @@
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 TClass *AReturnToBaseCampState::GetClass() const { return &ms_oClass; }
 TObject *AReturnToBaseCampState::CreateTObject() { return (TObject *)new AReturnToBaseCampState(); }
@@ -51,21 +48,21 @@ void AReturnToBaseCampState::OnRemoval()
         ABaseMenuState::OnRemoval();
 
         AInputDeviceHandle oZero;
-        lbl_80135098->m_oActiveDevice = oZero;
+        AInputManager2::ms_pSingleton->m_oActiveDevice = oZero;
 
-        AGameEventManager *pUnk = lbl_801352C8;
+        AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
         if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel()) {
-            lbl_801351E8->Unk7F050D14(1, 1);
+            TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(1, 1);
         } else {
-            lbl_801352C8->SkipToEndLevel();
-            lbl_801351E8->Unk7F050D14(0, 0);
+            AGameEventManager::ms_pSingleton->SkipToEndLevel();
+            TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(0, 0);
             g_oTheApp.SetPaused(0);
             return;
         }
         pUnk->SaveLevel(pUnk->GetLastBaseCamp(), TNULL, 1, 0);
         pUnk->LeaveLevel();
         AGameStateController::ms_pSingleton->PopCurrentState();
-        lbl_801352C8->m_iUnk494 = 0;
+        AGameEventManager::ms_pSingleton->m_iUnk494 = 0;
         return;
     }
     case 1:

@@ -16,9 +16,9 @@
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
-extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fTwoPi;
+extern const TFLOAT g_fEpsilon;
 
 static inline TFLOAT SignOf(TFLOAT a_fValue)
 {

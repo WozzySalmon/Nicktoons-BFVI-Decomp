@@ -10,7 +10,7 @@
 #include "game/ACameraManager.h"
 #include "toshi/TTextureNames.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi;
 
 AWildBoarSchedule::AWildBoarSchedule(ABaseEntity *a_pEntity)
     : AEnemySchedule(a_pEntity),
@@ -157,7 +157,7 @@ TBOOL AWildBoarSchedule::GetFleePoint(TVector4 &a_rvOut)
     TVector4 vFromCamera;
     TFLOAT fDistance = TVector4::Distance(vForward, GetEntity()->GetPosition());
     GetEnemy()->GetFleeRange();
-    const TMatrix44 &rcCamera = lbl_80135134->GetCurrentCamera()->GetMatrix();
+    const TMatrix44 &rcCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix();
     rcCamera.GetTranslation(vCamera);
     Get1(vForward, rcCamera.AsBasisVector4(BASISVECTOR_FORWARD));
     Get1(vRight, rcCamera.AsBasisVector4(BASISVECTOR_RIGHT));

@@ -11,7 +11,7 @@
 #include "game/AGndMotorComponent.h"
 #include "game/AAIClimb.h"
 
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fEpsilon;
 
 // TTRUE for an entity's collision object (a static or a moving one).
 static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)

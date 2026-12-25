@@ -22,22 +22,22 @@ static inline void *TAlignPointerUp(void *a_pPtr, TUINT a_uiAlignment)
     return (void *)(((TUINT)a_pPtr + a_uiAlignment - 1) & ~(a_uiAlignment - 1));
 }
 
-const TCHAR *lbl_801356AC = "_unused";
+const TCHAR *g_szFreeBlockName = "_unused";
 
-const TCHAR *lbl_801356B0 = "xxxxxxx";
+const TCHAR *g_szFreeBlockSignature = "xxxxxxx";
 
-const TCHAR *lbl_801356B4 = "#MB_uID";
+const TCHAR *g_szBlockSignature = "#MB_uID";
 
 template <> TMemory *TSingleton<TMemory>::ms_pSingleton = TNULL;
 
 TMutex *TMemory::ms_pGlobalMutex = TNULL;
 
-T2GlobalAllocator lbl_80136388;
+T2GlobalAllocator g_oGlobalAllocator;
 
 // Called with the block, the size and the alignment when a block is full.
 typedef void (*t_OutOfMemoryCallback)(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAlignment);
 
-t_OutOfMemoryCallback lbl_801356C0 = TNULL;
+t_OutOfMemoryCallback g_cbOutOfMemory = TNULL;
 
 TMemory::TMemory()
 {
@@ -151,16 +151,16 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
 
     if (a_uiAlignment < 4) {
         TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName);
-        if (lbl_801356C0)
-            lbl_801356C0(a_pMemBlock, a_uiSize, a_uiAlignment);
+        if (g_cbOutOfMemory)
+            g_cbOutOfMemory(a_pMemBlock, a_uiSize, a_uiAlignment);
         return TNULL;
     }
     if (a_pMemBlock == TNULL)
         a_pMemBlock = m_pGlobalBlock;
     if (a_uiSize == 0) {
         TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName);
-        if (lbl_801356C0)
-            lbl_801356C0(a_pMemBlock, a_uiSize, a_uiAlignment);
+        if (g_cbOutOfMemory)
+            g_cbOutOfMemory(a_pMemBlock, a_uiSize, a_uiAlignment);
         return TNULL;
     }
 
@@ -252,8 +252,8 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
 
     if (pMemNode == TNULL) {
         TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName);
-        if (lbl_801356C0)
-            lbl_801356C0(a_pMemBlock, uiAlignedSize, a_uiAlignment);
+        if (g_cbOutOfMemory)
+            g_cbOutOfMemory(a_pMemBlock, uiAlignedSize, a_uiAlignment);
         pAllocatedAddress = TNULL;
     }
     return pAllocatedAddress;
@@ -362,7 +362,7 @@ TMemory::MemBlock *TMemory::CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, 
 
         pBlock->m_pNextBlock = pBlock;
         pBlock->m_uiTotalSize2 = a_uiSize;
-        TStringManager::String8Copy(pMemBlock->m_szSignature, lbl_801356B4, -1);
+        TStringManager::String8Copy(pMemBlock->m_szSignature, g_szBlockSignature, -1);
         TStringManager::String8Copy(pMemBlock->m_szName, a_szName, -1);
     }
     else
@@ -377,8 +377,8 @@ TBOOL TMemory::FreeMemBlock(MemBlock *a_pMemBlock)
 
     a_pMemBlock->m_pSlot->Remove();
     m_FreeBlocks.InsertHead(a_pMemBlock->m_pSlot);
-    CreateMemBlockInPlace(a_pMemBlock, a_pMemBlock->m_uiTotalSize1, lbl_801356AC);
-    TStringManager::String8Copy(a_pMemBlock->m_szSignature, lbl_801356B0, -1);
+    CreateMemBlockInPlace(a_pMemBlock, a_pMemBlock->m_uiTotalSize1, g_szFreeBlockName);
+    TStringManager::String8Copy(a_pMemBlock->m_szSignature, g_szFreeBlockSignature, -1);
 
     a_pMemBlock->m_pSlot->Remove();
     m_FreeBlocks.InsertHead(a_pMemBlock->m_pSlot);

@@ -8,7 +8,7 @@
 #include "game/AModelInstance.h"
 #include "game/AModelFactory.h"
 
-extern const TFLOAT lbl_80136CB0;
+extern const TFLOAT g_fHalfPi;
 
 TINT fn_7F0269B4(AModelInstance *a_pModel, const TCHAR *a_szBone) __asm__("GetNode__14AModelInstancePCc");
 void UpdateAnimation(AModelInstance *a_pModel, TFLOAT a_fDeltaTime) __asm__("UpdateAnimation__14AModelInstancef");
@@ -69,7 +69,7 @@ void AScriptedCamera::Update(TFLOAT a_fDeltaTime)
 
             pSkeleton = m_pModelInstance->m_pAnimInterface->m_pSkeleton;
             TMatrix44 mMatrix = pSkeleton->GetBoneTransformCurrent(m_iBone);
-            fn_7F16CFA4(&mMatrix, lbl_80136CB0);
+            fn_7F16CFA4(&mMatrix, g_fHalfPi);
             SetMatrix(mMatrix);
 
             if (m_pModelInstance->m_pAnimInterface->IsAnimationFinished((TINT16)m_iSequence))

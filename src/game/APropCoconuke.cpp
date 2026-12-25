@@ -148,11 +148,11 @@ void APropCoconuke::ShowIcon(TBOOL a_bShow)
 {
     if (a_bShow) {
         if (m_pUsePrompt == TNULL) {
-            m_pUsePrompt = lbl_80135250->AddPicture(0);
+            m_pUsePrompt = AUsePromptManager::ms_pSingleton->AddPicture(0);
             m_pUsePrompt->m_pOwner = this;
         }
     } else if (m_pUsePrompt != TNULL) {
-        lbl_80135250->RemovePicture(m_pUsePrompt);
+        AUsePromptManager::ms_pSingleton->RemovePicture(m_pUsePrompt);
         m_pUsePrompt = TNULL;
     }
 }

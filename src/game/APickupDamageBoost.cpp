@@ -19,11 +19,10 @@ struct TPickupData {
     TINT m_iUnk14;
 };
 
-extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 inline TINT APickupDamageBoost::GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
 inline TINT APickupDamageBoost::GetFadeTime() { return ((TPickupData *)GetTypeData())->m_iUnk14; }
-inline TFLOAT APickupDamageBoost::GetFactor() { return lbl_801355B4->m_pData->m_fDamageFactor; }
+inline TFLOAT APickupDamageBoost::GetFactor() { return APickupData::ms_pSingleton->m_pData->m_fDamageFactor; }
 inline const TCHAR *APickupDamageBoost::GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
 inline TFLOAT APickupDamageBoost::GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
 inline TINT APickupDamageBoost::GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
@@ -72,7 +71,7 @@ void APickupDamageBoost::Hide()
     APickup::Hide();
     if (m_uiFlashes == 0) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
-        TINT iIndex = lbl_801355B4->m_iParticleEffect;
+        TINT iIndex = APickupData::ms_pSingleton->m_iParticleEffect;
         if (iIndex >= 0) {
             TParticleEffectInstance *pInstance = pManager->StartEffect(pManager->GetEffect(iIndex));
             if (pInstance != TNULL) {

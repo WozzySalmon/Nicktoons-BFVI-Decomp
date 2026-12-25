@@ -40,7 +40,6 @@ public:
     TFLOAT m_fTimeChange;   // 0x210
 };
 
-extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 TClass *APickupBonusLevelTime::GetClass() const { return &ms_oClass; }
 
@@ -97,7 +96,7 @@ void APickupBonusLevelTime::Hide()
     APickup::Hide();
     if (m_uiFlashes == 0) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
-        TINT iIndex = lbl_801355B4->m_iParticleEffect;
+        TINT iIndex = APickupData::ms_pSingleton->m_iParticleEffect;
         if (iIndex >= 0) {
             TParticleEffectInstance *pInstance = pManager->StartEffect(pManager->GetEffect(iIndex));
             if (pInstance != TNULL) {

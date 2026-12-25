@@ -12,11 +12,11 @@
 
 class APickupStatsViewer;
 
-// Its pointer is lbl_80135198.
+// Its pointer is TSingleton<APickupStatsViewer>::ms_pSingleton.
 template <> class TSingleton<APickupStatsViewer> {
 public:
     ~TSingleton();
-    static APickupStatsViewer *ms_pSingleton __asm__("lbl_80135198");
+    static APickupStatsViewer *ms_pSingleton;
 };
 
 class APickupStatsViewer : public TSingleton<APickupStatsViewer> {

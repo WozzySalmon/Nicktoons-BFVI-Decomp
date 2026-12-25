@@ -13,9 +13,6 @@
 #include "game/AGUIManager.h"
 #include "game/APlayerManager.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelPlayerReadyState, ABaseMenuState, 0x10000, 1);
 
@@ -23,13 +20,13 @@ ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_i
     : m_oPrompt(&AGUIManager::ms_pSingleton->m_pData->m_oUnkAC)
 {
     m_iNoBack = 1;
-    lbl_80135098->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
     m_oButtons.AddMapping(1, 0, -1.0f);
     m_oButtons.Update(0.0f);
-    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
+    TString16 strLevel(T2Locale::ms_pSingleton->GetString(AGameEventManager::ms_pSingleton->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(140), strLevel.GetString(), a_iRound + 1);
     m_strText.Format(T2Locale::ms_pSingleton->GetString(141), a_iPlayer + 1);
-    m_oController = lbl_8013558C->GetPlayerAt(a_iPlayer)->m_oController;
+    m_oController = APlayerManager::ms_pSingleton->GetPlayerAt(a_iPlayer)->m_oController;
 }
 
 ABonusLevelPlayerReadyState::~ABonusLevelPlayerReadyState()

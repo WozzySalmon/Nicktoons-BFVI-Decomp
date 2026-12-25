@@ -13,8 +13,8 @@
 #include "toshi/TMath.h"
 
 // The largest TFLOAT.
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+extern const TFLOAT g_fMaxFloat;
+extern const TFLOAT g_fOnGroundTime;
 
 static AConsoleVar s_cvBehaviourShowEnemy("behaviour_show_enemy", false);
 

@@ -49,10 +49,10 @@ public:
     TSingleton();
     ~TSingleton();
     static ACollisionManager2 *GetSingleton() { return ms_pSingleton; }
-    static ACollisionManager2 *ms_pSingleton __asm__("lbl_80135258");
+    static ACollisionManager2 *ms_pSingleton;
 };
 
-// The object at lbl_80135258: the collision world.
+// The object at TSingleton<ACollisionManager2>::ms_pSingleton: the collision world.
 class ACollisionManager2 : public TSingleton<ACollisionManager2> {
 public:
     ACollisionManager2();

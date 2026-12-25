@@ -18,7 +18,6 @@ public:
     virtual void OnRemoval();
 };
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 TClass *AInGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *AInGameMenuState::CreateTObject() { return (TObject *)new AInGameMenuState(); }
@@ -46,7 +45,7 @@ void AInGameMenuState::OnInsertion()
 
 void AInGameMenuState::OnRemoval()
 {
-    lbl_80135098->SetContext(2);
+    AInputManager2::ms_pSingleton->SetContext(2);
     ABaseMenuState::OnRemoval();
     if (m_iChosen == 0)
         AGameStateController::ms_pSingleton->PopCurrentState();

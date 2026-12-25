@@ -10,7 +10,7 @@
 #include "game/AAttackMessage.h"
 #include "toshi/TMemory.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(ARockMonster, AEnemy, 0x10000, 16);
 

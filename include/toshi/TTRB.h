@@ -80,9 +80,9 @@ public:
     static TUINT32 GetHeaderSize(TUINT32 a_uiCount);
     static TUINT32 GetSymbolTableSize(TUINT32 a_uiCount);
 
-    static t_MemoryFuncAlloc s_cbDefAllocator __asm__("lbl_8013568C");
-    static t_MemoryFuncDealloc s_cbDefDeallocator __asm__("lbl_80135690");
-    static void *s_pDefAllocatorUserData __asm__("lbl_80135694");
+    static t_MemoryFuncAlloc s_cbDefAllocator;
+    static t_MemoryFuncDealloc s_cbDefDeallocator;
+    static void *s_pDefAllocatorUserData;
 
     TTSFI m_oTTSFI;                       // 0x0
     TUINT32 m_uiUnk;                      // 0x1A8

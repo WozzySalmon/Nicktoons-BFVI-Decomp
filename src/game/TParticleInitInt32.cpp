@@ -4,7 +4,7 @@
 #include "toshi/TParticleInit.h"
 #include "toshi/TRandom.h"
 
-TRandom lbl_800CCEB8;
+TRandom g_oInitInt32Random;
 
 void TParticleInitInt32::InitFixed(TParticleUIntBuffer *a_pBuffer, TINT a_iStart, TINT a_iEnd, Data *a_pData)
 {
@@ -18,5 +18,5 @@ void TParticleInitInt32::InitMinMax(TParticleUIntBuffer *a_pBuffer, TINT a_iStar
     TINT iMin = a_pData->m_uiValue;
     TINT iMax = a_pData->m_uiMax;
     for (TINT i = a_iStart; i < a_iEnd; i++)
-        a_pBuffer->At(i) = lbl_800CCEB8.GetInt(iMax - iMin) + iMin;
+        a_pBuffer->At(i) = g_oInitInt32Random.GetInt(iMax - iMin) + iMin;
 }

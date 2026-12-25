@@ -18,7 +18,7 @@
 #include "game/AGndMotorComponent.h"
 #include "game/APlayerManager.h"
 
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
+extern const TFLOAT g_fMaxFloat;
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 

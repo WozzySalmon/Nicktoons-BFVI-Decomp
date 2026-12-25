@@ -33,7 +33,7 @@
 #include "game/AWaypointData.h"
 #include "game/APlayerManager.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 template <> void T2DynamicStack<TString8>::PopBack();
 template <> void T2DynamicStack<TString8>::Clear();
@@ -124,7 +124,7 @@ void AVortexMonster::ProcessParams(AEntityParams *a_pParams)
     m_iTrailNode = pInstance->GetNode("ch_trail");
     if (a_pParams->m_iPairCount > 0) {
         m_iPath = a_pParams->m_pPairs->m_iUnk0;
-        m_pPath = &lbl_80135554->GetPath(m_iPath);
+        m_pPath = &g_pWaypointData->GetPath(m_iPath);
     }
 
     // The points of the path, for each phase and health stage.
@@ -160,7 +160,7 @@ void AVortexMonster::ProcessParams(AEntityParams *a_pParams)
         sPoints20 = GetData()->m_aszFloor3[3];
     }
 
-    StringStack oStrings(&lbl_80136388, 0x40);
+    StringStack oStrings(&g_oGlobalAllocator, 0x40);
     SplitString(sPoints00, oStrings);
     for (TINT i = 0; i < MAX_POINTS && i < oStrings.Size(); i++)
         m_aiPoints[m_iFloor][0][0][i] = oStrings.At(i).ToInt();

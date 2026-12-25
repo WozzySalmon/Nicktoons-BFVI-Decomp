@@ -25,11 +25,11 @@ void fn_7F16A050(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("Sin
 // (0, 0, 0, 1), the identity, which the game uses as a quaternion; the
 // second is (0, 0, 1) and the third (0, 0, 1, 1), which the game passes to
 // RotateVector as a TVector4. Their names are unknown.
-extern TVector3 lbl_800CFE50 __asm__("lbl_800CFE50");
-extern TVector4 lbl_800CFE60 __asm__("lbl_800CFE60");
+extern TVector3 g_vUnitZ3;
+extern TVector4 g_vUnitZ4;
 const TQuaternion TQuaternion::IDENTITY(0.0f, 0.0f, 0.0f, 1.0f);
-TVector3 lbl_800CFE50(0.0f, 0.0f, 1.0f);
-TVector4 lbl_800CFE60(0.0f, 0.0f, 1.0f, 1.0f);
+TVector3 g_vUnitZ3(0.0f, 0.0f, 1.0f);
+TVector4 g_vUnitZ4(0.0f, 0.0f, 1.0f, 1.0f);
 
 void TPlane::Set(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3)
 {

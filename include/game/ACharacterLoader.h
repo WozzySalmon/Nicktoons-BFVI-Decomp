@@ -28,8 +28,8 @@ public:
 template <> void T2DynamicVector<ACharacterFiles>::Clear();
 
 // Loads the characters' files that a folder lists in its FileList.txt (0x1574
-// bytes). There is one for the level (lbl_80135084) and one for what is always
-// there (lbl_80135088). Code in game/ACharacterFiles.cpp.
+// bytes). There is one for the level (g_pLevelCharacters) and one for what is always
+// there (g_pCommonCharacters). Code in game/ACharacterFiles.cpp.
 class ACharacterLoader {
 public:
     ACharacterLoader(TBOOL a_bCommon);
@@ -68,7 +68,7 @@ private:
 // Whether a file belongs to a character that the player can be.
 TBOOL IsPlayerFile(const TCHAR *a_szFile);
 
-extern ACharacterLoader *lbl_80135084 __asm__("lbl_80135084");
-extern ACharacterLoader *lbl_80135088 __asm__("lbl_80135088");
+extern ACharacterLoader *g_pLevelCharacters;
+extern ACharacterLoader *g_pCommonCharacters;
 
 #endif

@@ -8,9 +8,9 @@
 #include "toshi/TMemory.h"
 
 // The memory-card library's work area.
-extern TUINT8 lbl_801153E0[];
+extern TUINT8 g_aCardWorkArea[];
 // Set when another card than the last one was found.
-extern TBOOL g_bCardChanged __asm__("lbl_801354D0");
+extern TBOOL g_bCardChanged;
 // No card's serial number (defined at the end of the file, so the compiler
 // loads it instead of using the number).
 extern const TUINT64 g_uiNoSerial;
@@ -55,7 +55,7 @@ GCSaveLoadState *GCCheckCardState::Run(TFLOAT a_fDeltaTime)
                 m_pSKU->m_iCardResult = -2;
                 m_iStep = 4;
             } else if (!m_pSKU->m_bUnmount) {
-                m_pSKU->m_iCardResult = CARDMountAsync(0, lbl_801153E0, SaveLoadSKU::OnCardRemoved, SaveLoadSKU::OnCardMounted);
+                m_pSKU->m_iCardResult = CARDMountAsync(0, g_aCardWorkArea, SaveLoadSKU::OnCardRemoved, SaveLoadSKU::OnCardMounted);
                 m_iStep = 1;
             } else {
                 m_pSKU->m_iCardResult = CARDCheckAsync(0, TNULL);

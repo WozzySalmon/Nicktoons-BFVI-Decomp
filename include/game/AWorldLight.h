@@ -5,7 +5,7 @@
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
 
-// The world's own light, from a TRB file (0x170 bytes), kept in lbl_80135150.
+// The world's own light, from a TRB file (0x170 bytes), kept in AWorldLight::ms_pSingleton.
 // Code in game/AWorldLight.cpp.
 class AWorldLight {
 public:
@@ -24,7 +24,7 @@ public:
     void SetDirection(const TVector4 &a_rcDirection);
     void SetColour(TUINT32 a_uiColour);
 
-    static AWorldLight *ms_pSingleton __asm__("lbl_80135150");
+    static AWorldLight *ms_pSingleton;
 
     TTRB m_oTRB;           // 0x0
     Main *m_pMain;         // 0x140

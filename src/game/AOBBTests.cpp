@@ -9,11 +9,8 @@
 
 void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
 
-extern TMatrix44 lbl_800CFD90 __asm__("_9TMatrix44.IDENTITY");
-extern TVector4 lbl_800CFFF0 __asm__("_8TVector4.VEC_ZERO");
-extern const TFLOAT lbl_80136CAC;
+extern const TFLOAT g_fPi;
 
-extern ACollisionManager2 *lbl_80135258;
 
 TINT fn_7F07C420(void *a_p1, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,
                  const TFLOAT &a_rF2, const TVector4 &a_rV4, TFLOAT a_f1, TFLOAT *a_pFOut,
@@ -50,10 +47,10 @@ AOBBTests::AOBBTests()
     m_pUnk->m_iGroups = -1;
     m_pUnk->m_vCenter = TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     m_pUnk->SetHalfSize(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
-    m_pUnk->SetMatrix(lbl_800CFD90);
+    m_pUnk->SetMatrix(TMatrix44::IDENTITY);
     m_pUnk->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     m_pUnk->SetRadius(1000.0f);
-    lbl_80135258->AddObject(m_pUnk);
+    TSingleton<ACollisionManager2>::ms_pSingleton->AddObject(m_pUnk);
 }
 
 AOBBTests::~AOBBTests()
@@ -161,59 +158,59 @@ static TSTRIPPED void AOBBTests_Stripped7(TFLOAT *a_pOut)
 void AOBBTests::RunTests()
 {
     AOBBTestFunctor unk(m_pUnk);
-    m_pUnk->m_vCenter = lbl_800CFFF0;
-    TVector4 v4 = lbl_800CFFF0;
+    m_pUnk->m_vCenter = TVector4::VEC_ZERO;
+    TVector4 v4 = TVector4::VEC_ZERO;
     TFLOAT fOut;
     TFLOAT fUnk1;
     fOut = 0.0f;
     fUnk1 = 0.0f;
-    TMatrix44 mat = lbl_800CFD90;
+    TMatrix44 mat = TMatrix44::IDENTITY;
     m_pUnk->SetMatrix(mat);
 
     fUnk1 = 2.0f;
-    fn_7F07C420(lbl_80135258, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
+    fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
                 TVector4(0.5f, 0.5f, 0.5f, 1.0f),
                 TVector4(-1.0f, 0.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                 0x27);
 
     for (TINT i = 0; i < 8; i++) {
-        mat.RotateY(lbl_80136CAC * 0.25f);
+        mat.RotateY(g_fPi * 0.25f);
         m_pUnk->SetMatrix(mat);
         fUnk1 = 2.0f;
-        fn_7F07C420(lbl_80135258, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
+        fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
                     TVector4(-1.0f, 0.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                     0x27);
     }
 
-    mat = lbl_800CFD90;
+    mat = TMatrix44::IDENTITY;
     for (TINT i = 0; i < 8; i++) {
-        mat.RotateX(lbl_80136CAC * 0.25f);
+        mat.RotateX(g_fPi * 0.25f);
         m_pUnk->SetMatrix(mat);
         fUnk1 = 2.0f;
-        fn_7F07C420(lbl_80135258, TVector4(0.0f, 3.0f, 0.0f, 1.0f),
+        fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(0.0f, 3.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
                     TVector4(0.0f, -1.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                     0x27);
     }
 
-    mat = lbl_800CFD90;
+    mat = TMatrix44::IDENTITY;
     for (TINT i = 0; i < 8; i++) {
-        mat.RotateZ(lbl_80136CAC * 0.25f);
+        mat.RotateZ(g_fPi * 0.25f);
         m_pUnk->SetMatrix(mat);
         fUnk1 = 2.0f;
-        fn_7F07C420(lbl_80135258, TVector4(0.0f, -3.0f, 0.0f, 1.0f),
+        fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(0.0f, -3.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
                     TVector4(0.0f, 1.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                     0x27);
     }
 
-    mat = lbl_800CFD90;
+    mat = TMatrix44::IDENTITY;
     for (TINT i = 0; i < 8; i++) {
-        mat.RotateZ(lbl_80136CAC * 0.25f);
+        mat.RotateZ(g_fPi * 0.25f);
         m_pUnk->SetMatrix(mat);
         fUnk1 = 2.0f;
-        fn_7F07C420(lbl_80135258, TVector4(0.0f, 0.0f, 0.0f, 1.0f),
+        fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(0.0f, 0.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
                     TVector4(0.0f, 1.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                     0x27);

@@ -13,7 +13,7 @@ public:
     ~TLoadingCallback();
     void InvokeCallback();
 
-    static TLoadingCallback *ms_pInstance __asm__("lbl_80135778");
+    static TLoadingCallback *ms_pInstance;
 
     // The empty first word (what it is for is unknown).
     TINT m_iUnk00;           // 0x0

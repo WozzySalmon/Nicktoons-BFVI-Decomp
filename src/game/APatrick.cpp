@@ -17,10 +17,10 @@
 #include "game/APlayerManager.h"
 #include "toshi/TMath.h"
 
-extern const TFLOAT g_fMinSpeed __asm__("lbl_80136BA8");
-extern const TFLOAT g_fMinSlope __asm__("lbl_80136C44");
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fMinSpeed;
+extern const TFLOAT g_fGroundCos;
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
 
 TDEFINE_CLASS(APatrick, APlayerEntity, 0x10000, 16);
 
@@ -305,7 +305,7 @@ void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
                 if (rTouched.GetItem(i).m_pObject->IsInGroup(GetCollisionMask())) {
                     ABaseEntity *pEntity = rTouched.GetItem(i).m_pObject->GetEntity();
                     if (rTouched.GetItem(i).m_pObject->m_iType == 0 || !CanHit(pEntity)) {
-                        if (-rTouched.GetItem(i).m_vNormal.y < g_fMinSlope) {
+                        if (-rTouched.GetItem(i).m_vNormal.y < g_fGroundCos) {
                             // He bounces off a wall.
                             SetState(STATE_SlideEnd);
                             GetMotor()->Launch(m_vSlideDirection * -GetData()->m_fCrashSpeed, m_fStateLength, GetData()->m_fCrashDrag, TFALSE);

@@ -11,8 +11,6 @@
 #include "game/ACollisionManager2.h"
 #include "game/APlayerManager.h"
 
-extern ACollisionManager2 *lbl_80135258 __asm__("lbl_80135258");
-extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 TClass *APickupParrotFeather::GetClass() const { return &ms_oClass; }
 
@@ -96,13 +94,13 @@ void APickupParrotFeather::UpdateDrop(TFLOAT a_fDeltaTime)
     vPosition = TVector4(m_vOrigin.x + fX, vPosition.y + fSway * fSway * s_fDrop, m_vOrigin.z + fZ);
     vPosition.y += s_fDrop * a_fDeltaTime;
 
-    ACollisionObject *pHit = lbl_80135258->CollideAABB(GetBasePosition(), m_oVec50, m_pIgnoredEntity->GetCollisionObject(), 0, 0, -177, 39);
+    ACollisionObject *pHit = TSingleton<ACollisionManager2>::ms_pSingleton->CollideAABB(GetBasePosition(), m_oVec50, m_pIgnoredEntity->GetCollisionObject(), 0, 0, -177, 39);
     if (pHit) {
         m_uiPickupState = 5;
         m_fTimeLeft = GetLifeTime();
         if (pHit->m_iType == 1 || pHit->m_iType == 2) {
             if (pHit->m_pOwner->IsA(&APlayerEntity::ms_oClass)) {
-                m_uiPlayer = lbl_8013558C->GetPlayerIndex(pHit->m_pOwner);
+                m_uiPlayer = APlayerManager::ms_pSingleton->GetPlayerIndex(pHit->m_pOwner);
                 ReachPlayer();
             }
         }

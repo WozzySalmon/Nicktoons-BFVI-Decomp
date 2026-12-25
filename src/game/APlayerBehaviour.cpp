@@ -19,8 +19,7 @@ public:
     static TClass ms_oClass;
 };
 
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
-extern APlayerSettings *lbl_80135580;
+extern const TFLOAT g_fOnGroundTime;
 
 // game/ATeleportSearch.cpp
 TINT TryStartTeleport(ABaseEntity *a_pEntity);
@@ -55,13 +54,13 @@ void APlayerBehaviour::ResetComponent()
 
 void APlayerBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
-    m_fTeleportTimer = !IsPlaying(GetEntity()) ? m_fTeleportTimer - a_fDeltaTime : lbl_80135580->m_fTeleportTime;
+    m_fTeleportTimer = !IsPlaying(GetEntity()) ? m_fTeleportTimer - a_fDeltaTime : APlayerEntity::ms_pData->m_fTeleportTime;
     AAIBehaviour::Tick(a_fDeltaTime);
 }
 
 void APlayerBehaviour::UpdateEnvironment()
 {
-    if (lbl_80135134->m_iCurrentCamera == 1) {
+    if (TSingleton<ACameraManager>::ms_pSingleton->m_iCurrentCamera == 1) {
         m_uiUnk10 &= ~1;
         return;
     }
@@ -71,7 +70,7 @@ void APlayerBehaviour::UpdateEnvironment()
         return;
     }
 
-    APlayerEntity *pPlayer = lbl_8013558C->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
+    APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
     if (pPlayer == TNULL) {
         m_uiUnk10 &= ~1;
         return;
@@ -82,7 +81,7 @@ void APlayerBehaviour::UpdateEnvironment()
     TVector4 vGoal;
     TBOOL bFollow = TFALSE;
     if (GetAttackPoint(pPlayer, &vGoal, 4.5f) && vGoal.IsEqual(m_vFollowedPosition) != TTRUE) {
-        APlayerSettings *pSettings = lbl_80135580;
+        APlayerSettings *pSettings = APlayerEntity::ms_pData;
         TFLOAT fDistanceSq = TVector4::DistanceSq(vGoal, vPosition);
         TFLOAT fFar = pSettings->m_fFollowFarDistance;
         if (fDistanceSq <= fFar * fFar) {
@@ -117,8 +116,8 @@ TBOOL APlayerBehaviour::TryTeleport()
 TBOOL APlayerBehaviour::StartTeleportSearch()
 {
     if (AAINetwork::IsSingletonCreated()) {
-        m_fTeleportTimer = lbl_80135580->m_fTeleportTime;
-        APlayerEntity *pPlayer = lbl_8013558C->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
+        m_fTeleportTimer = APlayerEntity::ms_pData->m_fTeleportTime;
+        APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
         if (pPlayer != TNULL) {
             m_oTeleport.StartSearch(pPlayer->GetPosition(), 100, GetTeleportSearchRange(pPlayer->GetPosition()), pPlayer, GetPlayer());
             return TTRUE;
@@ -129,7 +128,7 @@ TBOOL APlayerBehaviour::StartTeleportSearch()
 
 TFLOAT APlayerBehaviour::GetTeleportViewDistance()
 {
-    return lbl_80135580->m_fTeleportViewDistance;
+    return APlayerEntity::ms_pData->m_fTeleportViewDistance;
 }
 
 void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
@@ -213,12 +212,12 @@ void APlayerBehaviour::JustBeenAttacked(ABaseEntity *a_pAttacker)
 TBOOL APlayerBehaviour::GetFollowPoint(TVector4 &a_rvPosition, APlayerEntity *a_pPlayer)
 {
     if (a_pPlayer == TNULL)
-        a_pPlayer = lbl_8013558C->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
+        a_pPlayer = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
     if (a_pPlayer == TNULL)
         return TFALSE;
 
     GetAttackPoint(a_pPlayer, &m_vFollowedPosition, 4.5f);
-    a_rvPosition = lbl_8013558C->GetFollowPosition(a_pPlayer, GetPlayer());
+    a_rvPosition = APlayerManager::ms_pSingleton->GetFollowPosition(a_pPlayer, GetPlayer());
     return !TVector4::VEC_ZERO.IsEqual(a_rvPosition);
 }
 
@@ -226,12 +225,12 @@ TBOOL APlayerBehaviour::HasClosePlayerMoved()
 {
     TVector4 vPosition = GetEntity()->GetPosition();
     APlayerEntity *apPlayers[4];
-    lbl_8013558C->GetCharacters(apPlayers);
+    APlayerManager::ms_pSingleton->GetCharacters(apPlayers);
 
     APlayerEntity *pClosest = TNULL;
     TBOOL bNear = TFALSE;
     TFLOAT fClosest = 3.4028235e38f;
-    TFLOAT fNear = lbl_80135580->m_fFollowNearDistance;
+    TFLOAT fNear = APlayerEntity::ms_pData->m_fFollowNearDistance;
     fNear *= fNear;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = apPlayers[i];
@@ -268,7 +267,7 @@ void APlayerBehaviour::SelectSchedule()
         GetPlayer()->GetSchedule()->StartSchedule(BASESCHEDULE_Idle);
         return;
     }
-    if (GetPlayer()->m_bMoved || lbl_80135134->m_iCurrentCamera == 1)
+    if (GetPlayer()->m_bMoved || TSingleton<ACameraManager>::ms_pSingleton->m_iCurrentCamera == 1)
         return;
     if (TryForcedSchedule() || TryHint() || TryTeleport())
         return;
@@ -361,7 +360,7 @@ TBOOL APlayerBehaviour::CanUseHint(AAIHint *a_pHint)
 {
     // The same flag twice, as in the original.
     if (a_pHint->IsFlagged(AAIHint::Flag_Condition1) || a_pHint->IsFlagged(AAIHint::Flag_Condition1)) {
-        APlayerEntity *pPlayer = lbl_8013558C->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
+        APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
         if (pPlayer == TNULL)
             return TFALSE;
         if (pPlayer->m_pHint != a_pHint)

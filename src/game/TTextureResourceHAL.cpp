@@ -30,7 +30,7 @@ void fn_8003DE58(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i
 void fn_80013F34(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F34");
 void fn_80013F08(void *a_pData, TUINT a_uiSize) __asm__("fn_80013F08");
 
-extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
+extern TTextureFactoryHAL *g_pTextureFactory;
 
 TTextureResourceHAL::~TTextureResourceHAL()
 {
@@ -496,7 +496,7 @@ void TTextureResourceHAL::Unlock()
 
 TTextureFactoryHAL::TTextureFactoryHAL()
 {
-    lbl_80135748 = this;
+    g_pTextureFactory = this;
     m_pWhite = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     m_pChecker = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     TUINT16 *p0 = (TUINT16 *)m_pWhite->Lock();
@@ -523,7 +523,7 @@ TTextureFactoryHAL::TTextureFactoryHAL()
 
 TTextureFactoryHAL::~TTextureFactoryHAL()
 {
-    lbl_80135748 = TNULL;
+    g_pTextureFactory = TNULL;
 }
 
 TTextureResourceHAL *TTextureFactoryHAL::CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3,

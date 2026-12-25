@@ -16,8 +16,6 @@
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) __asm__("ShowBackgroundPicture__FPCci");
 void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
@@ -86,7 +84,7 @@ TBOOL ASplashScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ASplashScreenState::OnDeactivate()
 {
-    lbl_801351E8->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     m_oText.RemoveSelf();
     ABaseMenuState::OnDeactivate();
 }
@@ -95,8 +93,8 @@ void ASplashScreenState::OnActivate()
 {
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
-    lbl_80135098->SetContext(4);
+    AInputManager2::ms_pSingleton->SetContext(4);
     PlaceButtonPrompts(13, 7, 0.0f, 0.0f);
-    lbl_801351E8->ShowForState(0x40);
-    lbl_801351E8->Show();
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x40);
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
 }

@@ -148,4 +148,4 @@ TThread *TThreadManager::FindThread(OSThread *a_hThreadHnd)
 static TSTRIPPED TThread *TThread_Stripped(void *a_pPtr, const TResetThread &a_rcThread) { return new (a_pPtr) TResetThread(a_rcThread); }
 
 TThreadManager *TThreadManager::ms_pSingleton;
-TThreadManager g_oThreadManager __asm__("lbl_800D00C0");
+TThreadManager g_oThreadManager;

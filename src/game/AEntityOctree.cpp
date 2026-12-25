@@ -117,7 +117,7 @@ void AEntityOctree::Remove(ABaseEntity *a_pEntity)
 
 void AEntityOctree::Cull()
 {
-    const TPlane *pPlanes = lbl_80135134->GetCurrentCamera()->m_aViewPlanes;
+    const TPlane *pPlanes = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->m_aViewPlanes;
     Cull(&m_oRoot, 0x3F, pPlanes);
 }
 

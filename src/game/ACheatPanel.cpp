@@ -78,7 +78,7 @@ void ACheatPanel::Tick(TFLOAT a_fDeltaTime)
         if (m_oInput.IsJustDown(0x2E) == TTRUE) {
             m_bAccepted = TTRUE;
             TINT iCheat = rCode.m_iCheat;
-            lbl_801350EC->SetFound(iCheat, TTRUE);
+            ACheatManager::ms_pSingleton->SetFound(iCheat, TTRUE);
             AGameSettings &rSettings = g_oTheApp.m_pSaveFile->m_pData->m_oSettings;
             rSettings.SetFoundCheats(rSettings.m_uiFoundCheats | (1 << iCheat));
         }

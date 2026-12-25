@@ -13,7 +13,6 @@
 #include "toshi/TVector4.h"
 #include "game/ASaveFile.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 
 void SetMusicVolume(TFLOAT a_fValue) __asm__("SetMusicVolume__Ff");
@@ -140,8 +139,8 @@ void AGameSettings::Apply()
     if (bHasManager) {
         AVibrationManager::ms_pSingleton->SetEnabled(m_uiVibration == 1);
     }
-    lbl_80135098->LoadDeviceButtonConfigFromSave(m_uiButtonConfig);
-    lbl_801350EC->SetFoundFlags(m_uiFoundCheats);
+    AInputManager2::ms_pSingleton->LoadDeviceButtonConfigFromSave(m_uiButtonConfig);
+    ACheatManager::ms_pSingleton->SetFoundFlags(m_uiFoundCheats);
 }
 
 TBOOL AGameSettings::IsValid()

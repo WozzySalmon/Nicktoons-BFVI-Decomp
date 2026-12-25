@@ -37,9 +37,9 @@ public:
     static void DestroyMaterials();
     static void UpdateMaterials();
 
-    static TTRB *g_trb __asm__("lbl_80135768");
-    static TRBHeader *g_defblock __asm__("lbl_8013576C");
-    static T2GUITextureSection *g_sections __asm__("lbl_80135770");
+    static TTRB *g_trb;
+    static TRBHeader *g_defblock;
+    static T2GUITextureSection *g_sections;
 };
 
 #endif

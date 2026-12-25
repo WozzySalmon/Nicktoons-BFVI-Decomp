@@ -64,7 +64,7 @@ public:
 
     static AInstanceRenderer *GetSingleton() { return ms_pSingleton; }
 
-    static AInstanceRenderer *ms_pSingleton __asm__("lbl_801350F4");
+    static AInstanceRenderer *ms_pSingleton;
 
 private:
     void RenderModel(AModelInstance *a_pInstance, Buffer *a_pBuffer, TINT a_iCount);

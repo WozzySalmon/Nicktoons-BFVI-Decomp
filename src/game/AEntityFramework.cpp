@@ -42,8 +42,8 @@ void Unk7F12D1E0() __asm__("DeinitialiseStatic__13APropWindZone");
 void Unk7F136094() __asm__("InitialiseStatic__14APropFXSurface");
 void Unk7F1360FC() __asm__("DeinitialiseStatic__14APropFXSurface");
 
-extern TINT lbl_80135310 __asm__("lbl_80135310");
-extern TINT lbl_80135314 __asm__("lbl_80135314");
+extern TINT g_iNumShadows;
+extern TINT g_iNumShadowRays;
 
 
 void AEntityFramework::Startup()
@@ -59,7 +59,7 @@ void AEntityFramework::Startup()
     AEntityFactory *pSystem = new AEntityFactory();
     TINT iCellsX = TMath::Round((fMax - fMin) / 16.0f);
     TINT iCellsZ = TMath::Round((fMax - fMin) / 16.0f);
-    lbl_80135530->Init(pSystem, fMin, fMin, fMax, fMax, iCellsX, iCellsZ);
+    AEntityHash::ms_pSingleton->Init(pSystem, fMin, fMin, fMax, fMax, iCellsX, iCellsZ);
     Unk7F0BEBB0();
     APickupableComponent::LoadData();
     AShakerComponent::LoadData();
@@ -78,8 +78,8 @@ void AEntityFramework::Startup()
     new ALightManager();
     new AGndMotorManager();
     new APlatformManager();
-    lbl_801355B0->LoadCounts();
-    lbl_801355B0->LoadDemolitionCounts();
+    APickupManager::ms_pSingleton->LoadCounts();
+    APickupManager::ms_pSingleton->LoadDemolitionCounts();
     new APlayerHud();
     new ADebrisSoundData();
     new AUsePromptManager();
@@ -88,12 +88,12 @@ void AEntityFramework::Startup()
 
 void AEntityFramework::Shutdown()
 {
-    delete lbl_80135254;
-    delete lbl_80135250;
+    delete AEntityIconManager::ms_pSingleton;
+    delete AUsePromptManager::ms_pSingleton;
     delete ADebrisSoundData::ms_pSingleton;
-    delete lbl_8013524C;
-    lbl_801355B0->SaveCounts(TNULL);
-    lbl_801355B0->SaveDemolitionCounts(TNULL);
+    delete APlayerHud::ms_pSingleton;
+    APickupManager::ms_pSingleton->SaveCounts(TNULL);
+    APickupManager::ms_pSingleton->SaveDemolitionCounts(TNULL);
     delete AProjectileManager::ms_pSingleton;
     AAIJumpTrajectory::Destroy();
     AAIMoveProbe::Destroy();
@@ -111,22 +111,22 @@ void AEntityFramework::Shutdown()
     delete AAINetwork::ms_pSingleton;
     delete AJobQueue::ms_Instance;
     Unk7F07B410();
-    delete lbl_8013552C;
+    delete AEntityFactory::ms_pSingleton;
     delete AAnimationPoseFactory::ms_pSingleton;
-    delete lbl_80135530;
+    delete AEntityHash::ms_pSingleton;
     delete ATRBResourceFactory::ms_pSingleton;
-    delete lbl_801355B4;
-    delete lbl_8013530C;
-    delete lbl_801355BC;
-    delete lbl_80135554;
-    delete lbl_8013559C;
+    delete APickupData::ms_pSingleton;
+    delete g_pLevelEffects;
+    delete g_pLightManager;
+    delete g_pWaypointData;
+    delete g_pPlatformManager;
 }
 
 void AEntityFramework::PreTick()
 {
-    lbl_8013559C->Update();
-    lbl_80135310 = 0;
-    lbl_80135314 = 0;
+    g_pPlatformManager->Update();
+    g_iNumShadows = 0;
+    g_iNumShadowRays = 0;
 }
 
 // Left out by the original linker; only its constant is left.

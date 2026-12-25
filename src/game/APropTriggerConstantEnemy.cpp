@@ -109,7 +109,7 @@ AWaypointDataPath *APropTriggerConstantEnemy::PickPath()
             if (iFree == iPick) {
                 m_iNumFreePaths--;
                 m_abPathUsed[i] = TTRUE;
-                return &lbl_80135554->GetPath(m_aiPaths[i]);
+                return &g_pWaypointData->GetPath(m_aiPaths[i]);
             }
             iFree++;
         }

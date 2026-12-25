@@ -78,9 +78,9 @@ extern "C" void fn_80007DB0(const TCHAR *a_szFormat, ...);
 
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 // The largest TINT, in .sdata2.
-extern const TINT lbl_80136CDC;
+extern const TINT g_iMaxInt;
 
 template <> ASoundManager *TSingleton<ASoundManager>::ms_pSingleton = TNULL;
 TFileSystem *ASoundManager::ms_pFileSystem = TNULL;
@@ -114,8 +114,8 @@ static inline void CheckFMODError()
 }
 
 ASoundManager::ASoundManager()
-    : m_oCommandPool(&lbl_80136388, 0x100), m_oStreamPool(&lbl_80136388, 0x40), m_oPartPool(&lbl_80136388, 0x80),
-      m_oCallbackPool(&lbl_80136388, 0x100, sizeof(ASoundCallback)), m_iLastVoice(-1), m_fTime(0.0f), m_iMute(0),
+    : m_oCommandPool(&g_oGlobalAllocator, 0x100), m_oStreamPool(&g_oGlobalAllocator, 0x40), m_oPartPool(&g_oGlobalAllocator, 0x80),
+      m_oCallbackPool(&g_oGlobalAllocator, 0x100, sizeof(ASoundCallback)), m_iLastVoice(-1), m_fTime(0.0f), m_iMute(0),
       m_iUnk7ADC(1), m_iUnk7AE0(0x20), m_iUnk7AE4(0x20), m_iUnk7AE8(22050), m_iSpeakerMode(4), m_iUnk7B00(0),
       m_iLevel(-1), m_iLoadState(2), m_iLoadBank(-1), m_iLoadLevel(-1), m_bLoaded(TTRUE)
 {
@@ -230,9 +230,9 @@ TBOOL ASoundManager::OnUpdate(TFLOAT a_fDeltaTime)
                 pVoice->Reset();
         }
     }
-    TBOOL bHasCamera = lbl_80135134 != TNULL;
-    if (bHasCamera == TTRUE && lbl_80135134->GetCurrentCamera() != TNULL) {
-        ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+    TBOOL bHasCamera = TSingleton<ACameraManager>::ms_pSingleton != TNULL;
+    if (bHasCamera == TTRUE && TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera() != TNULL) {
+        ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
         m_oCameraData.m_vPosition = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
         CopyAxis(m_oCameraData.m_vForward, pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD));
         CopyAxis(m_oCameraData.m_vUp, pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_UP));
@@ -352,7 +352,7 @@ TINT ASoundManager::PlayCueAtPosition(TINT a_iSound, const TVector4 &a_rcPositio
 TINT ASoundManager::PlayCueAtPositionEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay,
                                 TFLOAT a_fDistanceSq, TINT a_iTrack)
 {
-    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+    ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     if (a_fDistanceSq != -1.0f && a_fDistanceSq < TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), a_rcPosition))
         return -1;
     TINT iVoice = PlayCueEx(a_iSound, a_fVolume, a_i0, a_fDelay, -1, -2, -1, a_iTrack);
@@ -1024,7 +1024,7 @@ TINT ASoundManager::StealChannel()
 {
     TINT iChannel = -1;
     ASoundVoice *pBest = TNULL;
-    TINT iBestPriority = lbl_80136CDC;
+    TINT iBestPriority = g_iMaxInt;
     ASoundVoice *pVoices = m_oVoices.m_aVoices;
     for (TINT i = 0; i < 128; i++) {
         for (T2DList<ASoundVoicePart>::Iterator it = pVoices[i].m_oParts.Begin(); it != pVoices[i].m_oParts.End(); ++it) {
@@ -1248,7 +1248,7 @@ struct ASoundFile {
 #define SOUND_FILE "Z:/Nicktoons06/Source/Sound/ASoundManager.cpp"
 
 // A buffer for the last block of a file.
-extern void *lbl_801357B4;
+extern void *g_pSoundFileBuffer;
 
 // Reads a_iSize bytes from the file's position.
 extern "C" TINT fn_7F1AB5C8(ASoundFile *a_pFile, void *a_pBuffer, TINT a_iSize, TINT a_iPosition);
@@ -1309,15 +1309,15 @@ TINT SoundFileRead(void *a_pBuffer, TINT a_iSize, TINT a_iCount, void *a_pFile)
         return -1;
     pFile->m_uiPosition += iRead;
     if (iTail != 0) {
-        if (lbl_801357B4 == TNULL) {
-            lbl_801357B4 = fn_7F1AADE4(TNULL, 0x20, SOUND_FILE, 3379);
-            if (lbl_801357B4 == TNULL)
+        if (g_pSoundFileBuffer == TNULL) {
+            g_pSoundFileBuffer = fn_7F1AADE4(TNULL, 0x20, SOUND_FILE, 3379);
+            if (g_pSoundFileBuffer == TNULL)
                 return -1;
         }
-        if (fn_7F1AB5C8(pFile, lbl_801357B4, 0x20, pFile->m_uiPosition) < 0)
+        if (fn_7F1AB5C8(pFile, g_pSoundFileBuffer, 0x20, pFile->m_uiPosition) < 0)
             return -1;
         TCHAR *pDst = (TCHAR *)a_pBuffer + iRead;
-        TCHAR *pSrc = (TCHAR *)lbl_801357B4;
+        TCHAR *pSrc = (TCHAR *)g_pSoundFileBuffer;
         memcpy(pDst, pSrc, iTail);
         pFile->m_uiPosition += iTail;
         return iRead + iTail;

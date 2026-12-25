@@ -14,8 +14,6 @@
 
 TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("String8Copy__14TStringManagerPcPCci");
 
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AEndLevelWaitState::GetClass() const { return &ms_oClass; }
 TObject *AEndLevelWaitState::CreateTObject() { return (TObject *)new AEndLevelWaitState(); }
@@ -64,25 +62,25 @@ AEndLevelWaitState::~AEndLevelWaitState()
 
 void AEndLevelWaitState::OnActivate()
 {
-    m_iOldRenderMask = lbl_80135764;
+    m_iOldRenderMask = g_iRenderMask;
     SetRenderMask(0x80);
-    lbl_80135760->GetRootElement()->AddChildTail(&m_oLoadingText);
+    g_pGUI->GetRootElement()->AddChildTail(&m_oLoadingText);
     AGameState::OnActivate();
-    lbl_801351E8->ShowForState(0x41);
-    lbl_801351E8->Show();
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x41);
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
 }
 
 void AEndLevelWaitState::OnDeactivate()
 {
     SetRenderMask(m_iOldRenderMask);
-    lbl_801351E8->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     m_oLoadingText.RemoveSelf();
     AGameState::OnDeactivate();
 }
 
 void AEndLevelWaitState::OnRemoval()
 {
-    AGameEventManager *pUnk = lbl_801352C8;
+    AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
     switch (m_iAction) {
     case ACTION_EndLevel:
         pUnk->EndLevel(m_pEvent);
@@ -99,7 +97,7 @@ void AEndLevelWaitState::OnRemoval()
 
 TBOOL AEndLevelWaitState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801352EC->IsLoaded() != 0)
+    if (ATerrainInterface::ms_pSingleton->IsLoaded() != 0)
         return TTRUE;
     return AGameState::OnUpdate(a_fDeltaTime);
 }

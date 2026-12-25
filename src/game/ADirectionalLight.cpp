@@ -10,7 +10,7 @@
 
 class AEntityParams;
 
-extern TINT32 lbl_801355B8;
+extern TINT32 g_iNumDirectionalLights;
 
 class ABaseEntity : public TObject {
 public:
@@ -96,13 +96,13 @@ void ADirectionalLight::InitialiseClass() {}
 void ADirectionalLight::DeinitialiseClass() {}
 
 ADirectionalLight::ADirectionalLight() {
-    lbl_801355B8++;
+    g_iNumDirectionalLights++;
     *m_pUnk70 |= 0x4000;
 }
 
 ADirectionalLight::~ADirectionalLight() {
     AWorldLight::ms_pSingleton->Reset();
-    lbl_801355B8--;
+    g_iNumDirectionalLights--;
 }
 
 void ADirectionalLight::PostCreate() {

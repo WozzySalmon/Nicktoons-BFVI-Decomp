@@ -19,12 +19,12 @@
 #include "toshi/TTRB.h"
 #include "toshi/TModelSceneObject.h"
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fHalfPi;
 void fn_800259D8(TINT a_iArg) __asm__("fn_800259D8");
 
 AMenuVortex *AMenuVortex::ms_pSingleton = TNULL;
 // How often it was drawn (only the first time counts).
-static TINT s_iRendered __asm__("lbl_80135244") = 0;
+static TINT s_iRendered = 0;
 
 AMenuVortex::AMenuVortex()
     : m_pTexturesJob(TNULL), m_pKeyframesJob(TNULL), m_pModel(TNULL), m_pInstance(TNULL), m_pTextures(TNULL), m_pKeyframes(TNULL),
@@ -84,7 +84,7 @@ void AMenuVortex::Render(TFLOAT a_fDistance)
         fn_800259D8(0);
     }
     ACamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
-    if (lbl_801361C0 < pCamera->m_oMatrix.m_fFOV)
+    if (g_fDefaultFOV < pCamera->m_oMatrix.m_fFOV)
         a_fDistance -= 2.0f;
     TMatrix44 oMatrix = pCamera->GetMatrix();
     oMatrix.GetTranslation() += oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * a_fDistance;

@@ -20,7 +20,6 @@ public:
     virtual void OnRemoval();
 };
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *ABonus1MenuState::GetClass() const { return &ms_oClass; }
 TObject *ABonus1MenuState::CreateTObject() { return (TObject *)new ABonus1MenuState(); }
@@ -55,34 +54,34 @@ void ABonus1MenuState::OnRemoval()
         g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_iUsed = 1;
     switch (m_iChosen) {
     case 0:
-        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
-        lbl_801352C8->SetRequiredDone(TString8("BON1"));
-        lbl_801352C8->DoEvent(TString8("BON1-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON1"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("BON1-001"), 0);
         break;
     case 1:
-        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
-        lbl_801352C8->SetRequiredDone(TString8("BON2"));
-        lbl_801352C8->DoEvent(TString8("BON2-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON2"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("BON2-001"), 0);
         break;
     case 2:
-        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
-        lbl_801352C8->SetRequiredDone(TString8("BON3"));
-        lbl_801352C8->DoEvent(TString8("BON3-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON3"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("BON3-001"), 0);
         break;
     case 3:
-        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
-        lbl_801352C8->SetRequiredDone(TString8("BON4"));
-        lbl_801352C8->DoEvent(TString8("BON4-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON4"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("BON4-001"), 0);
         break;
     case 4:
-        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
-        lbl_801352C8->SetRequiredDone(TString8("BON5"));
-        lbl_801352C8->DoEvent(TString8("BON5-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON5"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("BON5-001"), 0);
         break;
     case 5:
-        lbl_801352C8->SetRequiredDone(TString8("HUB3"));
-        lbl_801352C8->SetRequiredDone(TString8("BON6"));
-        lbl_801352C8->DoEvent(TString8("BON6-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON6"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("BON6-001"), 0);
         break;
     default:
         GoBack();

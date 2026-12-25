@@ -13,7 +13,6 @@
 #include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *ACreateSaveGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *ACreateSaveGameMenuState::CreateTObject() { return (TObject *)new ACreateSaveGameMenuState(); }
@@ -58,7 +57,7 @@ void ACreateSaveGameMenuState::StartNewGame()
     ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(0);
     rSlot.m_oGame.Reset();
     rSlot.m_iUsed = 1;
-    lbl_801352C8->SaveLevel(0, &rSlot.m_oGame, 1, 0);
+    AGameEventManager::ms_pSingleton->SaveLevel(0, &rSlot.m_oGame, 1, 0);
     // The file in memory becomes this one, but keeps its settings.
     AGameSettings oSettings = g_oTheApp.m_pSaveFile->m_pData->m_oSettings;
     g_oTheApp.m_pSaveFile->CopyFrom(m_pFile);
@@ -95,7 +94,7 @@ void ACreateSaveGameMenuState::OnRemoval()
     }
     default:
         if (!AAutosaveManager::GetSingleton()->WasCardChanged())
-            lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
+            AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
         break;
     }
     m_oMenu.Show();

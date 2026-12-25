@@ -8,7 +8,6 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TTRB.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 ADebrisSoundData::ADebrisSoundData()
     : m_pLoadJob(TNULL), m_pTRB(TNULL), m_pData(TNULL)
@@ -55,7 +54,7 @@ void ADebrisSoundData::Unload()
 
 const TCHAR *ADebrisSoundData::GetSound(const TCHAR *a_szName)
 {
-    TINT iLevel = lbl_801352C8->m_iLevel;
+    TINT iLevel = AGameEventManager::ms_pSingleton->m_iLevel;
     THashTable::HashNode *pNode;
     if (iLevel != -1) {
         TCHAR szName[0x80];

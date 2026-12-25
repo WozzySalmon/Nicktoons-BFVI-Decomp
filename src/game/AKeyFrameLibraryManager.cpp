@@ -4,14 +4,14 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRenderInterface.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(AKeyFrameLibraryManager, TObject, 0x10000, 4);
 
 template <>
 AKeyFrameLibraryManager *TSingleton<AKeyFrameLibraryManager>::ms_pSingleton = TNULL;
 
-AKeyFrameLibraryManager::AKeyFrameLibraryManager() : m_oLibraries(&lbl_80136388)
+AKeyFrameLibraryManager::AKeyFrameLibraryManager() : m_oLibraries(&g_oGlobalAllocator)
 {
     m_oMutex.Create();
 }

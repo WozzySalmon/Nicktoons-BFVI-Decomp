@@ -10,7 +10,6 @@
 #include "game/ATerrainInterface.h"
 #include "game/ATerrainLoadingStallState.h"
 
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 TClass *ATerrainLoadingStallState::GetClass() const { return &ms_oClass; }
 TObject *ATerrainLoadingStallState::CreateTObject() { return (TObject *)new ATerrainLoadingStallState(); }
@@ -33,25 +32,25 @@ ATerrainLoadingStallState::~ATerrainLoadingStallState() {}
 
 void ATerrainLoadingStallState::OnActivate()
 {
-    m_iOldMask = lbl_80135764;
+    m_iOldMask = g_iRenderMask;
     SetRenderMask(0x80);
-    lbl_801351E8->ShowForState(0x41);
-    lbl_801351E8->Show();
-    lbl_80135760->GetRootElement()->AddChildTail(&m_oText);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x41);
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
+    g_pGUI->GetRootElement()->AddChildTail(&m_oText);
     AGameState::OnActivate();
 }
 
 void ATerrainLoadingStallState::OnDeactivate()
 {
     SetRenderMask(m_iOldMask);
-    lbl_801351E8->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     m_oText.RemoveSelf();
     AGameState::OnDeactivate();
 }
 
 TBOOL ATerrainLoadingStallState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801352EC->IsLoaded())
+    if (ATerrainInterface::ms_pSingleton->IsLoaded())
         return TTRUE;
     return AGameState::OnUpdate(a_fDeltaTime);
 }

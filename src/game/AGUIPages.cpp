@@ -31,7 +31,7 @@ void AGUIPages::Init()
     m_oInput.AddMapping(1, TFALSE, -1.0f);
 
     TFLOAT fWidth, fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fContentWidth, fContentHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fContentWidth, fContentHeight);
     for (TINT i = 0; i < MAX_PAGES; i++) {
@@ -49,7 +49,7 @@ void AGUIPages::Init()
 void AGUIPages::InitAnimation()
 {
     TFLOAT fWidth, fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     AAnimatedValueSettings oSettings;
     oSettings.m_iHasStopValue = 1;
     oSettings.m_iMode = 0;
@@ -125,7 +125,7 @@ void AGUIPages::UpdateSlide(TFLOAT a_fDeltaTime)
 {
     m_oSlide.Update(a_fDeltaTime);
     TFLOAT fWidth, fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     if (m_iState == STATE_ToNext) {
         TFLOAT fX = fWidth - m_oSlide.GetValue();
         TINT iOldPage = m_iPage - 1;

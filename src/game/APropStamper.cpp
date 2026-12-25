@@ -105,7 +105,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
 void APropStamper::Stamp()
 {
     TUINT32 uiCount = 0;
-    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), GetHalfSize().Magnitude(), &uiCount, TNULL,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), GetHalfSize().Magnitude(), &uiCount, TNULL,
                                                                             TFALSE, 500, 0, TTRUE);
     for (TUINT i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;

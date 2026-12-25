@@ -8,7 +8,7 @@ class AAnimationPoseList;
 class AModel;
 
 // The pose lists of the entity types (0x20C bytes; OpenToshi's), kept in
-// lbl_80135120. Code in game/AAnimationPose.cpp.
+// AAnimationPoseFactory::ms_pSingleton. Code in game/AAnimationPose.cpp.
 class AAnimationPoseFactory : public TStaticSingleton<AAnimationPoseFactory> {
 public:
     struct PoseList {
@@ -24,7 +24,7 @@ public:
     AAnimationPoseList *GetPoseList(const TCHAR *a_szName, AModel *a_pModel);
     void Update();
 
-    static AAnimationPoseFactory *ms_pSingleton __asm__("lbl_80135120");
+    static AAnimationPoseFactory *ms_pSingleton;
 
     TStack<PoseList *, 128> m_oPoseLists; // 0x4
 };

@@ -38,7 +38,6 @@ public:
     AFXCompositionInstance m_oEffect; // 0x140
 };
 
-extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 TClass *APickupHealth::GetClass() const { return &ms_oClass; }
 TObject *APickupHealth::CreateTObject() { return (TObject *)(ABaseEntity *)new APickupHealth(); }
@@ -87,7 +86,7 @@ void APickupHealth::Hide()
     APickup::Hide();
     if (m_uiFlashes == 0) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->m_pEffectManager;
-        TINT iIndex = lbl_801355B4->m_iParticleEffect;
+        TINT iIndex = APickupData::ms_pSingleton->m_iParticleEffect;
         if (iIndex >= 0) {
             TParticleEffectInstance *pInstance = pManager->StartEffect(pManager->GetEffect(iIndex));
             if (pInstance != TNULL) {

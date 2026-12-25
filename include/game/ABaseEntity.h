@@ -101,8 +101,8 @@ public:
     void DeleteLevelEvent();
 
     // The entities by their ID, and the IDs of the ones with a name.
-    static ABaseEntity *sm_EntityHash[1024] __asm__("lbl_8007C5F8");
-    static NameMap sm_oNameMap __asm__("lbl_800CD3E4");
+    static ABaseEntity *sm_EntityHash[1024];
+    static NameMap sm_oNameMap;
 
     TINT16 m_iEntityState; // the state
     TINT16 m_iEntityID; // the ID

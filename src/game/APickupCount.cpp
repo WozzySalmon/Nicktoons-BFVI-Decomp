@@ -10,7 +10,7 @@
 #include "game/APickupCount.h"
 #include "game/AFontManager.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The pictures of the kinds of pickups, small and large. Two kinds, worth 1
 // and 5, have the same.
@@ -61,7 +61,7 @@ APickupCount::APickupCount(TINT a_iType, TINT a_iCount, TINT a_iLarge)
         break;
     }
     m_pText->ShowText(m_strCount.GetBuffer(), TTRUE);
-    m_pText->SetWidth(lbl_80135214->GetTextWidth(TS16_LITERAL("\0009\0009\0009\000"), 1.0f));
+    m_pText->SetWidth(g_pRekordFont->GetTextWidth(TS16_LITERAL("\0009\0009\0009\000"), 1.0f));
     m_pText->SetFlag170(AGUIText::FLAG170_Fades, TTRUE);
     m_pText->SetAnchors(5, 5);
     m_pText->SetAlign(0);
@@ -106,7 +106,7 @@ TUnk7F062B04::~TUnk7F062B04()
 }
 
 APickupCountTable::APickupCountTable(TINT a_iNumRows, TINT a_iNumColumns, TINT a_iLarge, TFLOAT a_fRowGap, TFLOAT a_fColumnGap)
-    : AGUITable(a_iNumRows, a_iNumColumns, a_fRowGap, a_fColumnGap), m_aCounts(&lbl_80136388, a_iNumRows * a_iNumColumns, 1),
+    : AGUITable(a_iNumRows, a_iNumColumns, a_fRowGap, a_fColumnGap), m_aCounts(&g_oGlobalAllocator, a_iNumRows * a_iNumColumns, 1),
       m_iLarge(a_iLarge)
 {
 }

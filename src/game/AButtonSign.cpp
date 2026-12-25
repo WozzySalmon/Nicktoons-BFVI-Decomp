@@ -27,7 +27,7 @@ void AButtonSign::Init(TINT a_iAction, TFLOAT a_fScale, TINT a_iMode)
     AInputMap &rActions = AInputManager2::ms_pSingleton->m_oActions;
     TINT iText = rActions.GetText(rActions.GetActions(a_iMode), a_iAction);
     TStringManager::String16Copy(m_awText, T2Locale::ms_pSingleton->GetString(iText), 0x20);
-    T2GUIFont *pFont = lbl_80135214;
+    T2GUIFont *pFont = g_pRekordFont;
     m_oText.SetFont(pFont, pFont->GetTextWidth(m_awText, 1.0f));
     m_oText.ShowText(m_awText, TTRUE);
     m_oText.SetAnchors(4, 4);

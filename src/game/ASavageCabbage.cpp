@@ -34,9 +34,9 @@
 #include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fHalfPi;
+extern const TFLOAT g_fOnGroundTime;
 
 TDEFINE_CLASS(ASavageCabbage, ABaseEntity, 0x10000, 16);
 

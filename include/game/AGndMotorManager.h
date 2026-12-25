@@ -16,7 +16,7 @@ public:
     void Remove(AGndMotorComponent *a_pMotor);
     void Update(TFLOAT a_fDeltaTime);
 
-    static AGndMotorManager *ms_pSingleton __asm__("lbl_80135548");
+    static AGndMotorManager *ms_pSingleton;
 
     T2DList<AGndMotorComponent> m_oMotors;         // 0x4
     T2DList<AGndMotorComponent>::Iterator m_itTurn; // 0xC: the last one that had its turn

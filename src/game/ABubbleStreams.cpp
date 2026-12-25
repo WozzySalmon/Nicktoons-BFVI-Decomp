@@ -114,7 +114,7 @@ void ABubbleStreams::Update(TFLOAT a_fDeltaTime)
                     vDirection.NormaliseXZ();
                     oHit.m_vPosition = vPosition;
                     oHit.m_vDirection = vDirection;
-                    pStream->m_pHit->HandleEntityIO(lbl_8013558C->FindCharacter(0), oPacket);
+                    pStream->m_pHit->HandleEntityIO(APlayerManager::ms_pSingleton->FindCharacter(0), oPacket);
                 }
             }
             pStream->LimitFront();

@@ -12,7 +12,7 @@ public:
     TVector4 m_vPosition;
 };
 
-extern void *lbl_80135134;
+extern void *g_pCameraManager __asm__("_t10TSingleton1Z14ACameraManager.ms_pSingleton");
 
 TINT FindSound(void *a_pName) __asm__("FindSound__FPCc");
 TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
@@ -125,7 +125,7 @@ void AAmbientSound::Tick(TFLOAT a_fDelta)
     static const TFLOAT s_fMaxDistanceSq = 2500.0f;
 
     ABaseEntity::Tick(a_fDelta);
-    TUnkCamera *pCamera = fn_7F029DBC(lbl_80135134);
+    TUnkCamera *pCamera = fn_7F029DBC(g_pCameraManager);
     if (fn_7F1726F4(pCamera->m_vPosition, m_vPosition) > s_fMaxDistanceSq) {
         StopSound(m_iHandle, 0.0f);
         m_iHandle = -1;

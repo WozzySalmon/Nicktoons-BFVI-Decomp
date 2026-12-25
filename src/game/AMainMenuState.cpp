@@ -14,10 +14,6 @@
 #include "game/AGUIManager.h"
 #include "game/APlayerManager.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern APickupManager *lbl_801355B0 __asm__("lbl_801355B0");
-extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 void PlayMenuMusic() __asm__("PlayMenuMusic__Fv");
 
@@ -67,12 +63,12 @@ void AMainMenuState::OnInsertion()
     ABaseMenuState::OnInsertion();
     PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
     PlayMenuMusic();
-    lbl_80135098->ResetPerDeviceButtonConfig();
-    lbl_801352C8->Reset();
-    lbl_801355B0->ClearCounts();
-    lbl_801355B0->ClearDemolitionCounts();
-    lbl_8013558C->RemoveAllPlayers();
-    lbl_80135098->RemoveAllInGameControllers();
+    AInputManager2::ms_pSingleton->ResetPerDeviceButtonConfig();
+    AGameEventManager::ms_pSingleton->Reset();
+    APickupManager::ms_pSingleton->ClearCounts();
+    APickupManager::ms_pSingleton->ClearDemolitionCounts();
+    APlayerManager::ms_pSingleton->RemoveAllPlayers();
+    AInputManager2::ms_pSingleton->RemoveAllInGameControllers();
 }
 
 void AMainMenuState::OnRemoval()

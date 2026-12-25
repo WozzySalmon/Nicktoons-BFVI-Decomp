@@ -11,7 +11,5 @@
 #include "game/AEnemyManager.h"
 #include "game/APlayerManager.h"
 
-extern APickupManager *lbl_801355B0 __asm__("lbl_801355B0");
-extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 #endif

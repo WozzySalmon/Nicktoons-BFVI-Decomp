@@ -10,7 +10,7 @@
 #include "game/ACollisionObject.h"
 #include "game/AEnemyManager.h"
 
-extern TScheduleTable<AEnemySchedule::NUM_SCHEDULES> s_aSchedules __asm__("lbl_800CD530");
+extern TScheduleTable<AEnemySchedule::NUM_SCHEDULES> g_oEnemySchedules;
 
 AEnemySchedule::AEnemySchedule(ABaseEntity *a_pEntity)
     : AAISchedule(a_pEntity)
@@ -36,17 +36,17 @@ const TScheduleTask AEnemySchedule::ms_aChargeWayPoints[] = { { 37, -1.0f } };
 
 void AEnemySchedule::InitialiseStatic()
 {
-    s_aSchedules.m_iBase = 25;
-    s_aSchedules.m_aEntries[25 - s_aSchedules.m_iBase].Set(25, ms_aSpawn, 2, 3, "ENEMYSCHEDULE_Spawn");
-    s_aSchedules.m_aEntries[26 - s_aSchedules.m_iBase].Set(26, ms_aStationaryAttack, 4, 2, "ENEMYSCHEDULE_StationaryAttack");
-    s_aSchedules.m_aEntries[27 - s_aSchedules.m_iBase].Set(27, ms_aSurroundEnemy, 4, 1, "ENEMYSCHEDULE_SurroundEnemy");
-    s_aSchedules.m_aEntries[29 - s_aSchedules.m_iBase].Set(29, ms_aTaunt, 3, 0, "ENEMYSCHEDULE_Taunt");
-    s_aSchedules.m_aEntries[28 - s_aSchedules.m_iBase].Set(28, ms_aStareAtEnemy, 1, 0, "ENEMYSCHEDULE_StareAtEnemy");
-    s_aSchedules.m_aEntries[30 - s_aSchedules.m_iBase].Set(30, ms_aGotoScout, 1, 1, "ENEMYSCHEDULE_GotoScout");
-    s_aSchedules.m_aEntries[31 - s_aSchedules.m_iBase].Set(31, ms_aHidden, 1, 2, "ENEMYSCHEDULE_Hidden");
-    s_aSchedules.m_aEntries[32 - s_aSchedules.m_iBase].Set(32, ms_aStunned, 1, 0, "ENEMYSCHEDULE_Stunned");
-    s_aSchedules.m_aEntries[33 - s_aSchedules.m_iBase].Set(33, ms_aFall, 1, 3, "ENEMYSCHEDULE_Fall");
-    s_aSchedules.m_aEntries[34 - s_aSchedules.m_iBase].Set(34, ms_aChargeWayPoints, 1, 1, "ENEMYSCHEDULE_ChargeWayPoints");
+    g_oEnemySchedules.m_iBase = 25;
+    g_oEnemySchedules.m_aEntries[25 - g_oEnemySchedules.m_iBase].Set(25, ms_aSpawn, 2, 3, "ENEMYSCHEDULE_Spawn");
+    g_oEnemySchedules.m_aEntries[26 - g_oEnemySchedules.m_iBase].Set(26, ms_aStationaryAttack, 4, 2, "ENEMYSCHEDULE_StationaryAttack");
+    g_oEnemySchedules.m_aEntries[27 - g_oEnemySchedules.m_iBase].Set(27, ms_aSurroundEnemy, 4, 1, "ENEMYSCHEDULE_SurroundEnemy");
+    g_oEnemySchedules.m_aEntries[29 - g_oEnemySchedules.m_iBase].Set(29, ms_aTaunt, 3, 0, "ENEMYSCHEDULE_Taunt");
+    g_oEnemySchedules.m_aEntries[28 - g_oEnemySchedules.m_iBase].Set(28, ms_aStareAtEnemy, 1, 0, "ENEMYSCHEDULE_StareAtEnemy");
+    g_oEnemySchedules.m_aEntries[30 - g_oEnemySchedules.m_iBase].Set(30, ms_aGotoScout, 1, 1, "ENEMYSCHEDULE_GotoScout");
+    g_oEnemySchedules.m_aEntries[31 - g_oEnemySchedules.m_iBase].Set(31, ms_aHidden, 1, 2, "ENEMYSCHEDULE_Hidden");
+    g_oEnemySchedules.m_aEntries[32 - g_oEnemySchedules.m_iBase].Set(32, ms_aStunned, 1, 0, "ENEMYSCHEDULE_Stunned");
+    g_oEnemySchedules.m_aEntries[33 - g_oEnemySchedules.m_iBase].Set(33, ms_aFall, 1, 3, "ENEMYSCHEDULE_Fall");
+    g_oEnemySchedules.m_aEntries[34 - g_oEnemySchedules.m_iBase].Set(34, ms_aChargeWayPoints, 1, 1, "ENEMYSCHEDULE_ChargeWayPoints");
 }
 
 TBOOL AEnemySchedule::StartTask(TINT a_eTask)
@@ -423,14 +423,14 @@ TBOOL AEnemySchedule::StartSchedule(TINT a_eSchedule)
 TScheduleEntry *AEnemySchedule::TranslateSchedule(TINT a_eSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_eSchedule >= s_aSchedules.m_iBase)
-        bInRange = a_eSchedule < s_aSchedules.m_iBase + NUM_SCHEDULES;
+    if (a_eSchedule >= g_oEnemySchedules.m_iBase)
+        bInRange = a_eSchedule < g_oEnemySchedules.m_iBase + NUM_SCHEDULES;
     if (bInRange)
-        return &s_aSchedules.m_aEntries[a_eSchedule - s_aSchedules.m_iBase];
+        return &g_oEnemySchedules.m_aEntries[a_eSchedule - g_oEnemySchedules.m_iBase];
     return AAISchedule::TranslateSchedule(a_eSchedule);
 }
 
-TScheduleTable<AEnemySchedule::NUM_SCHEDULES> s_aSchedules;
+TScheduleTable<AEnemySchedule::NUM_SCHEDULES> g_oEnemySchedules;
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.

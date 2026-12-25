@@ -10,7 +10,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMath.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The factors from half a side of an entity's box to its diagonal.
 static TFLOAT s_fEntityDiagonal = 1.414f;
@@ -26,7 +26,7 @@ static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)
 }
 
 AAISteer::AAISteer(ABaseEntity *a_pEntity)
-    : AEntityComponent(a_pEntity), m_lSuggestions(&lbl_80136388, 4, 4), m_pBlocker(TNULL), m_pLastBlocker(TNULL),
+    : AEntityComponent(a_pEntity), m_lSuggestions(&g_oGlobalAllocator, 4, 4), m_pBlocker(TNULL), m_pLastBlocker(TNULL),
       m_fLastSolution(-10000.0f)
 {
 }

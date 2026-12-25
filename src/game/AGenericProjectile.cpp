@@ -13,7 +13,7 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS_NORUNTIME(AGenericProjectile, AProjectile, 0x0, 1);
 
@@ -239,7 +239,7 @@ void AGenericProjectile::ParticleEffectFinished(TParticleEffectInstance *a_pEffe
 void AGenericProjectile::DamageAround(const TVector4 &a_rcPosition)
 {
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Query(a_rcPosition, m_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(a_rcPosition, m_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
         if (m_pOwner == pEntity || !pEntity->GetCollisionObject())

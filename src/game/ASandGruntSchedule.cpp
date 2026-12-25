@@ -6,7 +6,7 @@
 #include "game/APathfindingComponent.h"
 #include "toshi/TScheduleTable.h"
 
-TScheduleTable<1> lbl_800CD678;
+TScheduleTable<1> g_oSandGruntSchedules;
 
 ASandGruntSchedule::ASandGruntSchedule(ABaseEntity *a_pEntity)
     : AEnemySchedule(a_pEntity)
@@ -19,8 +19,8 @@ const TScheduleTask ASandGruntSchedule::ms_aTeleport[] = { { TASK_Teleport, -1.0
 
 void ASandGruntSchedule::InitialiseStatic()
 {
-    lbl_800CD678.m_iBase = SANDGRUNTSCHEDULE_Teleport;
-    lbl_800CD678.m_aEntries[SANDGRUNTSCHEDULE_Teleport - lbl_800CD678.m_iBase].Set(SANDGRUNTSCHEDULE_Teleport, ms_aTeleport, 1, 1,
+    g_oSandGruntSchedules.m_iBase = SANDGRUNTSCHEDULE_Teleport;
+    g_oSandGruntSchedules.m_aEntries[SANDGRUNTSCHEDULE_Teleport - g_oSandGruntSchedules.m_iBase].Set(SANDGRUNTSCHEDULE_Teleport, ms_aTeleport, 1, 1,
                                                                                 "SANDGRUNTSCHEDULE_Teleport");
 }
 
@@ -105,10 +105,10 @@ void ASandGruntSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 TScheduleEntry *ASandGruntSchedule::TranslateSchedule(TINT a_eSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_eSchedule >= lbl_800CD678.m_iBase)
-        bInRange = a_eSchedule < lbl_800CD678.m_iBase + 1;
+    if (a_eSchedule >= g_oSandGruntSchedules.m_iBase)
+        bInRange = a_eSchedule < g_oSandGruntSchedules.m_iBase + 1;
     if (bInRange)
-        return &lbl_800CD678.m_aEntries[a_eSchedule - lbl_800CD678.m_iBase];
+        return &g_oSandGruntSchedules.m_aEntries[a_eSchedule - g_oSandGruntSchedules.m_iBase];
     return AEnemySchedule::TranslateSchedule(a_eSchedule);
 }
 

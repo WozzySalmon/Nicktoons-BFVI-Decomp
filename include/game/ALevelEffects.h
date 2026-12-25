@@ -13,6 +13,6 @@ public:
     void DestroyEffects();
 };
 
-extern ALevelEffects *lbl_8013530C __asm__("lbl_8013530C");
+extern ALevelEffects *g_pLevelEffects;
 
 #endif

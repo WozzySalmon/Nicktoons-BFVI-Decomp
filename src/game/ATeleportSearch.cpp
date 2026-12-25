@@ -19,7 +19,7 @@
 #include "toshi/TMath.h"
 
 // The largest TFLOAT.
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
+extern const TFLOAT g_fMaxFloat;
 
 // tanf.
 extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue);
@@ -58,7 +58,7 @@ void ATeleportSearch::StartSearch(const TVector4 &a_rcPosition, TINT a_iMaxNodes
     AAINetwork::GetSingleton()->GetClosestNodes(a_rcPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
     m_pPlayerNode = AAINetwork::GetSingleton()->GetClosestNode(a_pPlayer->GetPosition(), 5.0f, TNULL, 0);
     if (m_pPlayerNode != TNULL) {
-        if (!lbl_80135134->GetCurrentCamera()->IsPointInsideFrustum(m_pPlayerNode->m_vPosition))
+        if (!TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->IsPointInsideFrustum(m_pPlayerNode->m_vPosition))
             m_pPlayerNode = TNULL;
         else if (m_pPlayerNode->IsFlagged(0x100))
             m_pPlayerNode = TNULL;
@@ -94,7 +94,7 @@ TBOOL ATeleportSearch::UpdateSearch()
 
     AAINetwork::ClosestNodes::Iterator itEnd = m_oNodes.End();
     TINT iTries = 0;
-    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+    ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     // Not used.
     TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vCameraForward = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -174,7 +174,7 @@ TINT TryStartTeleport(ABaseEntity *a_pEntity)
         return 0;
 
     APlayerBehaviour *pBehaviour = (APlayerBehaviour *)((ACharEntity *)a_pEntity)->GetBehaviour();
-    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+    ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     TFLOAT fFarthest = 0.0f;
     for (TINT i = 0; i < 4; i++)
         fFarthest = TMath::Max(pCamera->m_aViewPlanes[i].GetDistance(a_pEntity->GetPosition()), fFarthest);
@@ -185,7 +185,7 @@ TINT TryStartTeleport(ABaseEntity *a_pEntity)
 
 TFLOAT GetTeleportSearchRange(const TVector4 &a_rcPosition)
 {
-    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+    ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     TFLOAT fHalfFOV = pCamera->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fDistance = TVector4::Distance(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), a_rcPosition);
     return fDistance * s_fRangeScale * fn_7F1E8EE8(fHalfFOV);

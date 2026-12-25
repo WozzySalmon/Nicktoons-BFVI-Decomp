@@ -6,7 +6,7 @@
 #include "toshi/TMath.h"
 
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
-extern const TFLOAT lbl_80136CD0 __asm__("lbl_80136CD0"); // the largest float
+extern const TFLOAT g_fMaxFloat; // the largest float
 
 // 1.0f, -1.0f or 0.0f.
 static inline TFLOAT GetSign(TFLOAT a_fValue)
@@ -43,8 +43,8 @@ TBOOL TCollision::AABBSweptvsAABB(const TVector4 &a_rcCenter1, const TVector4 &a
                   const TVector4 &a_rcCenter2, const TVector4 &a_rcHalfSize2, TVector4 &a_rNormal,
                   TFLOAT &a_rfDistance)
 {
-    TFLOAT fEnter = -lbl_80136CD0;
-    TFLOAT fExit = lbl_80136CD0;
+    TFLOAT fEnter = -g_fMaxFloat;
+    TFLOAT fExit = g_fMaxFloat;
     TINT iAxis = -1;
 
     for (TINT i = 0; i < 3; i++) {

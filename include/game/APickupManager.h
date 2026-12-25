@@ -7,11 +7,11 @@
 class ASavedGame;
 
 // What the players have collected, and the spin of the pickups (OpenToshi's
-// APickupManager has that): 0x390 bytes, the object at lbl_801355B0. Code in
+// APickupManager has that): 0x390 bytes, the object at APickupManager::ms_pSingleton. Code in
 // game/APickupManager.cpp.
 class APickupManager : public TStaticSingleton<APickupManager> {
 public:
-    static APickupManager *ms_pSingleton __asm__("lbl_801355B0");
+    static APickupManager *ms_pSingleton;
 
     enum {
         ROTATION_COUNT = 4,

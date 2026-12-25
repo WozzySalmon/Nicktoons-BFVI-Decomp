@@ -71,7 +71,7 @@ public:
     void RemoveSelf() TSTRIPPED;
     void Hide() TSTRIPPED;
     void Show() TSTRIPPED;
-    // Visible, and in one of the groups that are drawn now (lbl_80135764).
+    // Visible, and in one of the groups that are drawn now (g_iRenderMask).
     TBOOL IsVisible() const TSTRIPPED;
     // How it is placed in its parent.
     void SetAnchors(TINT a_iAnchor, TINT a_iPivot) TSTRIPPED;
@@ -92,7 +92,7 @@ public:
 };
 
 // The groups of elements that are drawn now.
-extern TINT lbl_80135764 __asm__("lbl_80135764");
+extern TINT g_iRenderMask;
 
 // Inline: they come after the static initialiser in the original, and calls on
 // objects are inlined.
@@ -163,7 +163,7 @@ inline void T2GUIElement::SetGroups(TINT a_iUnk)
 
 inline TBOOL T2GUIElement::IsVisible() const
 {
-    return (m_uiFlags & FLAG_VISIBLE) && (m_iGroups & lbl_80135764);
+    return (m_uiFlags & FLAG_VISIBLE) && (m_iGroups & g_iRenderMask);
 }
 
 #endif

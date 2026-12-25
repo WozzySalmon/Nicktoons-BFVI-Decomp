@@ -13,7 +13,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TModelSceneObject.h"
 
-TRandom lbl_800CD230;
+TRandom g_oParticlesRandom;
 
 TParticles::TParticles()
 {

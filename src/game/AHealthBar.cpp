@@ -4,7 +4,7 @@
 #include "game/GUICommon.h"
 #include "game/AHealthBar.h"
 
-static TUINT32 s_auiColours[AHealthBar::NUM_BARS] __asm__("lbl_80136220");
+static TUINT32 s_auiColours[AHealthBar::NUM_BARS];
 
 AHealthBar::AHealthBar() {}
 

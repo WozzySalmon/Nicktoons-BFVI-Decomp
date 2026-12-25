@@ -2,7 +2,6 @@
 #include <new>
 #include "game/AInputHelper.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 void AInputHelper::AddMapping(TINT a_iAction, TBOOL a_bRepeat, TFLOAT a_fRepeatTime)
 {
@@ -28,7 +27,7 @@ AInputHelperResult AInputHelper::IsJustDownWithResult(TINT a_iAction)
         TBOOL bPressed = IsJustDown(a_iAction, i);
         if (bPressed == TTRUE) {
             oResult.m_iPressed = bPressed;
-            oResult.m_oController = *lbl_80135098->GetControllerHandle(i);
+            oResult.m_oController = *AInputManager2::ms_pSingleton->GetControllerHandle(i);
             return oResult;
         }
     }
@@ -37,7 +36,7 @@ AInputHelperResult AInputHelper::IsJustDownWithResult(TINT a_iAction)
 
 void AInputHelper::UpdateButtonInfo(AInputHelperButton &a_rEntry, TINT a_iPort)
 {
-    TInputDevice *pDevice = (TInputDevice *)lbl_80135098->GetControllerHandle(a_iPort)->GetPointer();
+    TInputDevice *pDevice = (TInputDevice *)AInputManager2::ms_pSingleton->GetControllerHandle(a_iPort)->GetPointer();
     if (pDevice != TNULL)
         UpdateButtonInfo(pDevice, a_rEntry);
 }

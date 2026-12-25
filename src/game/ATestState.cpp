@@ -6,7 +6,7 @@
 #include "game/T2GUITextBox.h"
 #include "game/AGUIManager.h"
 
-extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
+extern T2GUIFont *g_pRekordFont;
 
 class ATestState : public AGameState {
     TDECLARE_CLASS();
@@ -40,7 +40,7 @@ void ATestState::OnInsertion()
     pRectangle->SetColour(0x00FF003F);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(pRectangle);
     T2GUITextBox *pText = new T2GUITextBox;
-    pText->SetFont(lbl_80135214, 300.0f);
+    pText->SetFont(g_pRekordFont, 300.0f);
     pText->SetText(TS16_LITERAL("\000N\000i\000c\000k\000t\000o\000o\000n\000s\0000\0006\000"));
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(pText);
     AGameState::OnInsertion();

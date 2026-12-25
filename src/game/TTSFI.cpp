@@ -14,11 +14,11 @@ int memcmp(const void *a_pA, const void *a_pB, unsigned int a_uiSize);
 void fn_80013F34(void *a_pData, TUINT a_uiSize);
 }
 
-extern const TCHAR lbl_80136CFC[4] = { 'T', 'S', 'F', 'L' };
+extern const TCHAR g_acMagicTSFL[4] = { 'T', 'S', 'F', 'L' };
 
-extern const TCHAR lbl_80136D00[4] = { 'T', 'S', 'F', 'B' };
+extern const TCHAR g_acMagicTSFB[4] = { 'T', 'S', 'F', 'B' };
 
-TCHAR lbl_80135698[4] = { 0, 0, 0, 0 };
+TCHAR g_acTSFIPad[4] = { 0, 0, 0, 0 };
 
 TTSFI::TTSFI()
 {
@@ -56,11 +56,11 @@ TUINT32 TTSFI::Open(TFile *a_pFile)
     m_pFile->Read(&m_oHeader, sizeof(m_oHeader));
     m_uiReadPos = 0;
 
-    if (memcmp(&m_oHeader, lbl_80136CFC, 4) == 0) {
+    if (memcmp(&m_oHeader, g_acMagicTSFL, 4) == 0) {
         m_eEndianess = Endianess_Little;
         m_oHeader.m_uiMagic = TFOURCC('T', 'S', 'F', 'L');
     } else {
-        if (memcmp(&m_oHeader, lbl_80136D00, 4) != 0)
+        if (memcmp(&m_oHeader, g_acMagicTSFB, 4) != 0)
             return 7;
         m_eEndianess = Endianess_Big;
         m_oHeader.m_uiMagic = TFOURCC('T', 'S', 'F', 'B');
@@ -123,7 +123,7 @@ TUINT32 TTSFI::ReadAlignmentPad()
     TUINT32 uiPad = m_pFile->Tell() & 3;
     if (uiPad != 0) {
         uiPad = 4 - uiPad;
-        m_uiReadPos += m_pFile->Read(lbl_80135698, uiPad);
+        m_uiReadPos += m_pFile->Read(g_acTSFIPad, uiPad);
     }
     return uiPad;
 }

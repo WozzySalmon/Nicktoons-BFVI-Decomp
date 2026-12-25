@@ -44,7 +44,7 @@ public:
 
 inline ACollisionDoneJob::ACollisionDoneJob() {}
 
-// Loads and draws the level's terrain (0xC480 bytes), kept in lbl_801352EC.
+// Loads and draws the level's terrain (0xC480 bytes), kept in ATerrainInterface::ms_pSingleton.
 // The class's functions have OpenBarnyard's names. Code in
 // game/ATerrainSection.cpp and game/ATerrainLODBlock.cpp.
 class ATerrainInterface : public TStaticSingleton<ATerrainInterface> {
@@ -58,7 +58,7 @@ public:
         NUM_TOTAL_JOBS = 244
     };
 
-    // What the current group is found by (lbl_80135304).
+    // What the current group is found by (g_iTerrainPositionSource).
     enum POSITION {
         POSITION_Camera = 1,
         POSITION_Player,
@@ -111,9 +111,9 @@ public:
 
     TBOOL HasVIS() const TSTRIPPED;
 
-    static ATerrainInterface *ms_pSingleton __asm__("lbl_801352EC");
-    static TINT ms_iForcedGroup __asm__("lbl_801352FC");
-    static t_GetCurrentVISGroup ms_fnUnforcedGetCurrentVISGroup __asm__("lbl_80135300");
+    static ATerrainInterface *ms_pSingleton;
+    static TINT ms_iForcedGroup;
+    static t_GetCurrentVISGroup ms_fnUnforcedGetCurrentVISGroup;
 
 private:
     void MoveAllFinishedJobs(JobList &a_rFreeJobs, JobList &a_rUsedJobs);
@@ -158,6 +158,5 @@ public:
 
 inline TBOOL ATerrainInterface::HasVIS() const { return m_pVIS != TNULL; }
 
-extern ATerrainInterface *lbl_801352EC __asm__("lbl_801352EC");
 
 #endif

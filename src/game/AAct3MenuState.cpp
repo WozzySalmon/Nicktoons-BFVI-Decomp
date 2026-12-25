@@ -23,7 +23,6 @@ public:
     TBOOL CloseWithParent();
 };
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AAct3MenuState::GetClass() const { return &ms_oClass; }
 TObject *AAct3MenuState::CreateTObject() { return (TObject *)new AAct3MenuState(); }
@@ -57,18 +56,18 @@ void AAct3MenuState::OnRemoval()
     switch (m_iChosen) {
     case 0:
         bLeft = CloseWithParent();
-        lbl_801352C8->SetLevelDone(TString8("A2L4"));
-        lbl_801352C8->DoEvent(TString8("HUB3-001"), 0);
+        AGameEventManager::ms_pSingleton->SetLevelDone(TString8("A2L4"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("HUB3-001"), 0);
         break;
     case 1:
         bLeft = CloseWithParent();
-        lbl_801352C8->SetRequiredDone(TString8("A3L2"));
-        lbl_801352C8->DoEvent(TString8("A3L2-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A3L2"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("A3L2-001"), 0);
         break;
     case 2:
         bLeft = CloseWithParent();
-        lbl_801352C8->SetRequiredDone(TString8("A3L3"));
-        lbl_801352C8->DoEvent(TString8("A3L3-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A3L3"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("A3L3-001"), 0);
         break;
     default:
         GoBack();

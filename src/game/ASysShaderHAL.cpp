@@ -48,8 +48,8 @@ public:
 
 void fn_8003E334(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ,
                  GXColor a_oColour) __asm__("fn_8003E334");
-extern TINT lbl_8013515C __asm__("lbl_8013515C");
-extern TINT lbl_80135158 __asm__("lbl_80135158");
+extern TINT g_iSkipSysMeshes;
+extern TINT g_iSysStateSet;
 
 
 TClass *ASysShaderHAL::GetClass() const { return &ms_oClass; }
@@ -170,7 +170,7 @@ void ASysShaderHAL::Flush()
 
 void ASysShaderHAL::StartFlush()
 {
-    lbl_80135158 = 1;
+    g_iSysStateSet = 1;
     fn_8003E718(1, 3, 0);
     fn_8003E6C0(1);
     fn_8003E880(1, 0);
@@ -251,7 +251,7 @@ void ASysMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable)
 void ASysMaterialHAL::PreRender()
 {
     TTextureResourceHAL *pTexture = (TTextureResourceHAL *)m_pTextures[0];
-    lbl_80135158 = 1;
+    g_iSysStateSet = 1;
 
     if (pTexture) {
         fn_8003DCDC(0, 0);
@@ -317,7 +317,7 @@ ASysMeshHAL::~ASysMeshHAL() {}
 
 TBOOL ASysMeshHAL::Render()
 {
-    if (lbl_8013515C != 1) {
+    if (g_iSkipSysMeshes != 1) {
         TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
         TRegMaterial *pRegMaterial = m_pMaterial->m_pRegMaterial;
         TRenderPacket *pPacket = pRegMaterial->AddRenderPacket(this);

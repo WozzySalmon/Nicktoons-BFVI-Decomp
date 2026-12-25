@@ -21,8 +21,7 @@
 #include "toshi/TRenderPacket.h"
 
 
-extern TMatrix44 lbl_800CFD90 __asm__("_9TMatrix44.IDENTITY");
-TMatrix44 s_oSkinMatrix __asm__("lbl_800CB0C0") = lbl_800CFD90;
+TMatrix44 s_oSkinMatrix = TMatrix44::IDENTITY;
 
 TClass *ASkinShaderHAL::GetClass() const { return &ms_oClass; }
 TObject *ASkinShaderHAL::CreateTObject() { return (TObject *)new ASkinShaderHAL(); }

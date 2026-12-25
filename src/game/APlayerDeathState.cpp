@@ -10,7 +10,7 @@
 #include "game/AGameStateController.h"
 #include "game/ATerrainInterface.h"
 
-extern TINT lbl_80135304 __asm__("lbl_80135304");
+extern TINT g_iTerrainPositionSource;
 
 TDEFINE_CLASS(APlayerDeathState, AGameState, 0x10000, 4);
 
@@ -45,24 +45,24 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_fTime >= m_fFadeTime) {
             m_iState = State_Restarting;
             m_fTime = 0.0f;
-            lbl_80135304 = 3;
+            g_iTerrainPositionSource = 3;
         }
         break;
     case State_Restarting:
         if (m_fTime > 0.55f) {
             m_iState = State_Loading;
             m_fTime = 0.0f;
-            if (lbl_801352EC->HasAnyLODsLoading() == TTRUE || lbl_801352EC->HasAnyLODsQueued() == TTRUE)
+            if (ATerrainInterface::ms_pSingleton->HasAnyLODsLoading() == TTRUE || ATerrainInterface::ms_pSingleton->HasAnyLODsQueued() == TTRUE)
                 AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
         }
         break;
     case State_Loading:
-        if (!lbl_801352EC->HasAnyLODsLoading() && !lbl_801352EC->HasAnyLODsQueued()) {
+        if (!ATerrainInterface::ms_pSingleton->HasAnyLODsLoading() && !ATerrainInterface::ms_pSingleton->HasAnyLODsQueued()) {
             m_iState = State_FadingIn;
             m_fTime = 0.0f;
             m_oText.RemoveSelf();
             AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
-            lbl_80135304 = 2;
+            g_iTerrainPositionSource = 2;
         }
         break;
     case State_FadingIn:
@@ -73,13 +73,13 @@ TBOOL APlayerDeathState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
     if (m_iState == State_FadingOut || m_iState == State_FadingIn) {
-        lbl_8013552C->Tick(a_fDeltaTime, 0);
-        lbl_8013558C->Update(a_fDeltaTime);
+        AEntityFactory::ms_pSingleton->Tick(a_fDeltaTime, 0);
+        APlayerManager::ms_pSingleton->Update(a_fDeltaTime);
         AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
         AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
-        lbl_8013530C->Update(a_fDeltaTime);
-        lbl_801355B0->Update(a_fDeltaTime);
-        lbl_801355BC->UpdateNextLight(a_fDeltaTime);
+        g_pLevelEffects->Update(a_fDeltaTime);
+        APickupManager::ms_pSingleton->Update(a_fDeltaTime);
+        g_pLightManager->UpdateNextLight(a_fDeltaTime);
     }
     return AGameState::OnUpdate(a_fDeltaTime);
 }

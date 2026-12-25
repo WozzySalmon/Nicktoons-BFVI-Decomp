@@ -7,7 +7,7 @@
 #include "game/TTextureResourceHAL.h"
 #include "game/GXDraw.h"
 
-extern const TVector2 lbl_80136360[] __asm__("_8TVector2.VEC_ZERO");
+extern const TVector2 g_avZero[] __asm__("_8TVector2.VEC_ZERO");
 
 // The transform-enabled flag is bit 26 of m_uiFlags.
 TDEFINE_CLASS_NORUNTIME(ASpriteShader, TShader, 0x10000, 1);
@@ -346,7 +346,7 @@ void ASpriteShader::RenderFilledRectangle(const TVector2 &a_rMin, const TVector2
 {
     ASpriteMaterial *pOldMaterial = m_pMaterial;
     SetMaterial(m_pFillMaterial);
-    RenderRectangle(a_rMin, lbl_80136360[0], a_rMax, lbl_80136360[0], a_fZ);
+    RenderRectangle(a_rMin, g_avZero[0], a_rMax, g_avZero[0], a_fZ);
     SetMaterial(pOldMaterial);
 }
 

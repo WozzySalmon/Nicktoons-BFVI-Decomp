@@ -107,7 +107,7 @@ void AParrot::DropFeather(TBOOL a_bGolden)
     TINT iType = 3;
     if (!a_bGolden)
         iType = 2;
-    APickupParrotFeather *pFeather = (APickupParrotFeather *)lbl_801355B4->GetPickup(iType);
+    APickupParrotFeather *pFeather = (APickupParrotFeather *)APickupData::ms_pSingleton->GetPickup(iType);
     TVector4 vVelocity = TVector4::VEC_ZERO;
     if (pFeather) {
         pFeather->SetPosition(GetPosition());

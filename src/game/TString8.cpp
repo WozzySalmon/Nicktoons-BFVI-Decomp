@@ -10,25 +10,25 @@
 #include <string.h>
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // An empty string's buffer, and the callback that gives the allocator.
-TCHAR lbl_801356E8[4] = { 0 };
-T2Allocator *(*lbl_801356EC)() = TString8::GetDefaultAllocatorCB;
+TCHAR g_szNullString[4] = { 0 };
+T2Allocator *(*g_cbString8Allocator)() = TString8::GetDefaultAllocatorCB;
 
 T2Allocator *TString8::GetDefaultAllocatorCB()
 {
-    return &lbl_80136388;
+    return &g_oGlobalAllocator;
 }
 
 T2Allocator *TString8::GetAllocator()
 {
-    return lbl_801356EC();
+    return g_cbString8Allocator();
 }
 
 TString8::TString8(T2Allocator *a_pAllocator)
 {
-    m_pBuffer = lbl_801356E8;
+    m_pBuffer = g_szNullString;
     m_iStrLen = 0;
     m_iExcessLen = 0;
     m_pAllocator = a_pAllocator == TNULL ? GetAllocator() : a_pAllocator;
@@ -37,7 +37,7 @@ TString8::TString8(T2Allocator *a_pAllocator)
 
 TString8::TString8(TINT a_iLength, T2Allocator *a_pAllocator)
 {
-    m_pBuffer = lbl_801356E8;
+    m_pBuffer = g_szNullString;
     m_iStrLen = 0;
     m_iExcessLen = 0;
     m_pAllocator = a_pAllocator == TNULL ? GetAllocator() : a_pAllocator;
@@ -82,7 +82,7 @@ TBOOL TString8::AllocBuffer(TINT a_iLength, TBOOL a_bFreeMemory)
             if (a_bFreeMemory == TTRUE) {
                 m_pAllocator->Free(m_pBuffer);
             }
-            m_pBuffer = lbl_801356E8;
+            m_pBuffer = g_szNullString;
             m_iExcessLen = 0;
             bAllocated = TTRUE;
         } else {
@@ -120,7 +120,7 @@ void TString8::FreeBuffer()
 
 void TString8::Reset()
 {
-    m_pBuffer = lbl_801356E8;
+    m_pBuffer = g_szNullString;
     m_iStrLen = 0;
     m_iExcessLen = 0;
 }

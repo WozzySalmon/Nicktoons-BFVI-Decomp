@@ -50,8 +50,8 @@ private:
     // Which axis the direction is closest to: 0 +X, 1 -X, 2 -Z, 3 +Z.
     TINT GetDirection(TVector4 a_vDirection);
 
-    static TTRB *sm_pTRB __asm__("lbl_80136980");
-    static Data *sm_pData __asm__("lbl_80136984");
+    static TTRB *sm_pTRB;
+    static Data *sm_pData;
 
 public:
     TINT m_iSwing;        // 0x0C: the current swing, -1: none

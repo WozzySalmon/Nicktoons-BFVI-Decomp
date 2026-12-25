@@ -15,12 +15,12 @@
 #include "game/T2GUI.h"
 
 // Never set: with 1 the libraries with "16" in their names are loaded.
-TINT lbl_80135208 = 0;
-TFLOAT lbl_8013520C = 0.0f;
-TFLOAT lbl_80135210 = 0.0f;
+TINT g_iUse16BitPictures = 0;
+TFLOAT g_fPictureOffsetX = 0.0f;
+TFLOAT g_fPictureOffsetY = 0.0f;
 
 // The sizes of the textures; the last row is only used to 192 of its 256.
-extern const TINT lbl_80050A20[AFullScreenPicture::NUM_COLUMNS] = { 256, 256, 128 };
+extern const TINT g_aiPictureColumnWidths[AFullScreenPicture::NUM_COLUMNS] = { 256, 256, 128 };
 static const TINT s_aiRowHeights[AFullScreenPicture::NUM_ROWS] = { 256, 192 };
 
 AFullScreenPicture::AFullScreenPicture()
@@ -53,7 +53,7 @@ void AFullScreenPicture::Unload()
 {
     for (TINT i = 0; i < NUM_ROWS * NUM_COLUMNS; i++) {
         if (m_apPictures[i]) {
-            lbl_80135760->GetRenderer()->DestroyMaterial(m_apPictures[i]->m_pMaterial);
+            g_pGUI->GetRenderer()->DestroyMaterial(m_apPictures[i]->m_pMaterial);
             m_apPictures[i]->RemoveSelf();
             delete m_apPictures[i];
             m_apPictures[i] = TNULL;
@@ -75,7 +75,7 @@ void AFullScreenPicture::LoadLibrary(const TCHAR *a_szName, TBOOL a_bInBackgroun
     TString8 strName(a_szName);
     ATextureLibraryManager *pLibraries = ATextureLibraryManager::ms_pSingleton;
     TCHAR szPath[0x100];
-    if (lbl_80135208 == 1) {
+    if (g_iUse16BitPictures == 1) {
         TINT iDot = strName.FindReverse('.', -1);
         TStringManager::String8Format(szPath, sizeof(szPath), "data/matlibs/%s%s%s.ttl", strName.Mid(0, iDot).GetBuffer(),
                                       strSuffix.GetBuffer(), strName.Mid(iDot, strName.Length()).GetBuffer());
@@ -121,25 +121,25 @@ void AFullScreenPicture::CreatePictures()
     TINT iPicture = 0;
     TString8 strTexture;
     TFLOAT fWidth, fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth, fHeight);
     TFLOAT fTotalHeight = 0.0f;
     TFLOAT fTotalWidth = 0.0f;
     for (TINT i = 0; i < NUM_ROWS; i++)
         fTotalHeight += s_aiRowHeights[i];
     for (TINT i = 0; i < NUM_COLUMNS; i++)
-        fTotalWidth += lbl_80050A20[i];
+        fTotalWidth += g_aiPictureColumnWidths[i];
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
         TINT iHeight = TMath::Round(fHeight * (s_aiRowHeights[iRow] / fTotalHeight));
         TINT iX = 0;
         for (TINT iColumn = 0; iColumn < NUM_COLUMNS; iColumn++) {
-            TINT iWidth = TMath::Round(fWidth * (lbl_80050A20[iColumn] / fTotalWidth));
+            TINT iWidth = TMath::Round(fWidth * (g_aiPictureColumnWidths[iColumn] / fTotalWidth));
             strTexture.Format("%s_%d.tga", m_szName, iPicture + 1);
             m_apPictures[iPicture] = new (g_apPoolBlocks[0]) T2GUIPolygon();
             m_apPictures[iPicture]->CreateBuffers(4);
             m_apPictures[iPicture]->SetAnchors(0, 4);
             A2GUIMaterial *pMaterial =
-                (A2GUIMaterial *)lbl_80135760->GetRenderer()->CreateMaterial(strTexture.GetBuffer());
+                (A2GUIMaterial *)g_pGUI->GetRenderer()->CreateMaterial(strTexture.GetBuffer());
             pMaterial->SetBlendMode(1);
             m_apPictures[iPicture]->m_pMaterial = (T2GUIMaterial *)pMaterial;
             ((TTextureResourceHAL *)pMaterial->m_pTextures[0])->SetWrap(0, 0);
@@ -152,8 +152,8 @@ void AFullScreenPicture::CreatePictures()
             pUVs[2].Set(0.0f, fV);
             pUVs[3].Set(1.0f, fV);
             TINT iRight = iX + iWidth;
-            TFLOAT fLeft = iX - lbl_8013520C;
-            TFLOAT fTop = iY - lbl_80135210;
+            TFLOAT fLeft = iX - g_fPictureOffsetX;
+            TFLOAT fTop = iY - g_fPictureOffsetY;
             TFLOAT fRight = iRight;
             TINT iBottom = iY + iHeight;
             TFLOAT fBottom = iBottom;

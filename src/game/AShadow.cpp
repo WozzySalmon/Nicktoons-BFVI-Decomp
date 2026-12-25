@@ -25,11 +25,11 @@ struct ShadowType {
     ShadowColour m_oColour; // 0x4
 };
 
-TMatrix44 lbl_800CC420[AShadow::MAX_SHADOWS];
+TMatrix44 g_amShadowMatrices[AShadow::MAX_SHADOWS];
 
 // Const, so the constructor can read a name before it stores the position.
-extern const ShadowType lbl_800CC820[];
-const ShadowType lbl_800CC820[] = {
+extern const ShadowType g_aShadowTypes[];
+const ShadowType g_aShadowTypes[] = {
     { "Fx_Shadow.trb", ShadowColour(0xFFFFFFFF) },
     { "Fx_ShadowBright.trb", ShadowColour(0x0094E6FF) },
     { "Fx_ShadowBright.trb", ShadowColour(0xFAA000FF) },
@@ -40,9 +40,9 @@ const ShadowType lbl_800CC820[] = {
 };
 
 // The shadows of this frame, and how many rays were cast in it.
-extern AShadow *lbl_8011F810[AShadow::MAX_SHADOWS];
-TINT lbl_80135310 = 0;
-TINT lbl_80135314 = 0;
+extern AShadow *g_apShadows[AShadow::MAX_SHADOWS];
+TINT g_iNumShadows = 0;
+TINT g_iNumShadowRays = 0;
 
 AShadow::AShadow(TINT a_iType, TFLOAT a_fUnk)
 {
@@ -51,7 +51,7 @@ AShadow::AShadow(TINT a_iType, TFLOAT a_fUnk)
     m_uiType = a_iType;
     m_uiFrames = 1;
     m_fOpacity = 0.0f;
-    m_iModel = AInstanceRenderer::ms_pSingleton->AddModel(lbl_800CC820[a_iType].m_szModel);
+    m_iModel = AInstanceRenderer::ms_pSingleton->AddModel(g_aShadowTypes[a_iType].m_szModel);
     AInstanceRenderer::ms_pSingleton->SetMaterials(m_iModel);
 }
 
@@ -70,11 +70,11 @@ void AShadow::Update(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, 
 
 void AShadow::UpdateVisibility(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate)
 {
-    if (lbl_80135314 < MAX_RAYS) {
+    if (g_iNumShadowRays < MAX_RAYS) {
         m_uiFrames--;
         if (m_uiFrames == 0) {
             a_bUpdate = TTRUE;
-            lbl_80135314++;
+            g_iNumShadowRays++;
         }
     }
     if (a_bUpdate || (m_ucFlags & FLAG_UPDATE)) {
@@ -83,8 +83,8 @@ void AShadow::UpdateVisibility(const TVector4 &a_rcPosition, ACollisionObject *a
     }
     if (m_ucFlags & FLAG_VISIBLE) {
         if (m_ucFlags & FLAG_ON_GROUND) {
-            if (lbl_80135310 < MAX_SHADOWS)
-                lbl_8011F810[lbl_80135310++] = this;
+            if (g_iNumShadows < MAX_SHADOWS)
+                g_apShadows[g_iNumShadows++] = this;
         }
     }
 }
@@ -138,11 +138,11 @@ void AShadow::FindGround(const TVector4 &a_rcPosition, ACollisionObject *a_pObje
 
 void AShadow::DrawAll()
 {
-    if (lbl_80135310 == 0)
+    if (g_iNumShadows == 0)
         return;
-    TMatrix44 *pMatrices = lbl_800CC420;
-    for (TINT i = 0; i < lbl_80135310; i++) {
-        AShadow *pShadow = lbl_8011F810[i];
+    TMatrix44 *pMatrices = g_amShadowMatrices;
+    for (TINT i = 0; i < g_iNumShadows; i++) {
+        AShadow *pShadow = g_apShadows[i];
         TMatrix44 &rMatrix = pMatrices[i];
         rMatrix.AsBasisVector4(BASISVECTOR_UP).Set(pShadow->m_fNormalX, pShadow->m_fNormalY, pShadow->m_fNormalZ, 0.0f);
         rMatrix.AsBasisVector4(BASISVECTOR_RIGHT).Set(-1.0f, 0.0f, 0.0f, 0.0f);
@@ -154,12 +154,12 @@ void AShadow::DrawAll()
         rTranslation.x = 0.0f;
         rTranslation.w = 1.0f;
     }
-    for (TINT i = 0; i < lbl_80135310; i++) {
-        AShadow *pShadow = lbl_8011F810[i];
-        AInstanceRenderer::ms_pSingleton->Add(pShadow->m_iModel, &lbl_800CC420[i], &pShadow->m_vPosition, pShadow->m_fOpacity,
-                                         lbl_800CC820[pShadow->m_uiType].m_oColour.m_uiColour);
+    for (TINT i = 0; i < g_iNumShadows; i++) {
+        AShadow *pShadow = g_apShadows[i];
+        AInstanceRenderer::ms_pSingleton->Add(pShadow->m_iModel, &g_amShadowMatrices[i], &pShadow->m_vPosition, pShadow->m_fOpacity,
+                                         g_aShadowTypes[pShadow->m_uiType].m_oColour.m_uiColour);
     }
-    lbl_80135310 = 0;
+    g_iNumShadows = 0;
 }
 
 inline TBOOL AShadowGroundFunctor::HitIgnorableObject(ACollisionObject *a_pObject)

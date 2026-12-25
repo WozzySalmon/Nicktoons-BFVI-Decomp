@@ -24,8 +24,8 @@ static TFLOAT s_fStuckDistanceSq = 0.0001f;
 
 // Read from .sdata2: how long ago the motor may have left the ground to
 // build a path, and the local search's range (squared).
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
-extern const TFLOAT g_fLocalRangeSq __asm__("lbl_80136C3C");
+extern const TFLOAT g_fOnGroundTime;
+extern const TFLOAT g_fLocalRangeSq;
 
 // An entity's path finding component (a helper in OpenToshi's file too).
 static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)

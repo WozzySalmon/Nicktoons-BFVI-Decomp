@@ -42,7 +42,7 @@ AProjectileOozeSpit::~AProjectileOozeSpit() {}
 void AProjectileOozeSpit::OnHitWorld(AProjectileHit *a_pHit)
 {
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), 1.0f, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), 1.0f, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++)
         Damage(pResults[i].m_pEntity);
     Deactivate(TTRUE);

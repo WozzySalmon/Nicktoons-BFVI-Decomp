@@ -334,8 +334,8 @@ public:
     void SetRespawnPoint(const TVector4 &a_rcPosition) TSTRIPPED;
 
     // What all characters share.
-    static APlayerSettings *ms_pData __asm__("lbl_80135580");
-    static TTRB *ms_pPlayerTRB __asm__("lbl_8013557C");
+    static APlayerSettings *ms_pData;
+    static TTRB *ms_pPlayerTRB;
 
     TFLOAT m_fStateLength;       // 0x170: of the fidget or of using something
     TUINT m_uiButtons;           // 0x174

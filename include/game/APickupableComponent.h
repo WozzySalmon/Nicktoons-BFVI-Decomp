@@ -54,8 +54,8 @@ private:
     void UpdateOrientation(TFLOAT a_fDeltaTime);
     void DamageNearbyEntities(TVector4 a_vDirection);
 
-    static TTRB *sm_pTRB __asm__("lbl_80136978");
-    static Data *sm_pData __asm__("lbl_8013697C");
+    static TTRB *sm_pTRB;
+    static Data *sm_pData;
 
 public:
     TINT m_iState;              // 0xC

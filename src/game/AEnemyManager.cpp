@@ -34,8 +34,8 @@ AEnemyManager::AEnemyManager()
 }
 
 AEnemyManager *AEnemyManager::ms_pSingleton = TNULL;
-TINT lbl_80135564 = 0;
-TINT lbl_80135568 = 0;
+TINT g_iUnusedEnemyManager0 = 0;
+TINT g_iUnusedEnemyManager1 = 0;
 
 AEnemyManager::~AEnemyManager()
 {
@@ -210,11 +210,11 @@ void AEnemyManager::InitEnemyPool(TINT a_iType, TINT a_iCount)
 
     for (TINT i = 0; i < a_iCount; i++) {
         AEnemyListNode *pNode = new AEnemyListNode();
-        pNode->m_pEnemy = static_cast<AEnemy *>(lbl_8013552C->CreateEntity(szName));
+        pNode->m_pEnemy = static_cast<AEnemy *>(AEntityFactory::ms_pSingleton->CreateEntity(szName));
         pNode->m_pEnemy->SetActive(TFALSE, TFALSE);
         pNode->m_pEnemy->SetHash(0);
         pNode->m_pEnemy->SetVisible(TFALSE);
-        lbl_8013552C->RemoveEntity(pNode->m_pEnemy);
+        AEntityFactory::ms_pSingleton->RemoveEntity(pNode->m_pEnemy);
         m_aFreeLists[a_iType].PushBack(pNode);
     }
 }
@@ -232,7 +232,7 @@ AEnemy *AEnemyManager::FindTimedOutEnemy(TINT a_iType)
             pEnemy->m_pTrigger->HandleEntityIO(pEnemy, oPacket);
             pFound = pEnemy;
             pNode->Remove();
-            lbl_8013552C->AddEntity(pFound);
+            AEntityFactory::ms_pSingleton->AddEntity(pFound);
             m_aActiveLists[a_iType].PushBack(pNode);
             break;
         }
@@ -246,7 +246,7 @@ AEnemy *AEnemyManager::CreateEnemy(TINT a_iType, const TVector4 &a_rcPosition, c
     AEnemy *pEnemy = TNULL;
     if (!m_aFreeLists[a_iType].IsEmpty()) {
         AEnemyListNode *pNode = m_aFreeLists[a_iType].PopBack();
-        lbl_8013552C->AddEntity(pNode->m_pEnemy);
+        AEntityFactory::ms_pSingleton->AddEntity(pNode->m_pEnemy);
         m_aActiveLists[a_iType].PushBack(pNode);
         pEnemy = pNode->m_pEnemy;
     }
@@ -297,7 +297,7 @@ void AEnemyManager::ReleaseEnemy(AEnemy *a_pEnemy)
         a_pEnemy->SetActive(TFALSE, TFALSE);
         RemoveFromUpdateList(m_oEnvironmentList, a_pEnemy);
         RemoveFromUpdateList(m_oEnemyListList, a_pEnemy);
-        lbl_8013552C->RemoveEntity(a_pEnemy);
+        AEntityFactory::ms_pSingleton->RemoveEntity(a_pEnemy);
         m_aFreeLists[a_pEnemy->GetSquad()].PushBack(pNode);
     }
 }

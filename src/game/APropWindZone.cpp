@@ -9,7 +9,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TVector3.h"
 
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+extern const TFLOAT g_fOnGroundTime;
 
 TDEFINE_CLASS(APropWindZone, AInvisibleEntity, 0x10000, 16);
 T2DList<APropWindZone::Victim> APropWindZone::ms_oFreeVictims;

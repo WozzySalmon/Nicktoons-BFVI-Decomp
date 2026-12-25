@@ -17,10 +17,10 @@
 #include "string.h"
 
 extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...); // sprintf
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
-ACharacterLoader *lbl_80135084 = TNULL;
-ACharacterLoader *lbl_80135088 = TNULL;
+ACharacterLoader *g_pLevelCharacters = TNULL;
+ACharacterLoader *g_pCommonCharacters = TNULL;
 
 typedef T2DynamicVector<ACharacterFile> FileVector;
 typedef T2DynamicVector<ACharacterFiles> CharacterVector;
@@ -57,26 +57,26 @@ template <> TBOOL TextureJobsStack::IsEmpty() const;
 template <> AMatLibLoaderJob *&TextureJobsStack::Pop();
 template <> void TexturesStack::Push(ATextureLibrary *const &a_rItem);
 
-ACharacterFiles::ACharacterFiles() : m_aModels(&lbl_80136388, 0, 4), m_iNumModels(0)
+ACharacterFiles::ACharacterFiles() : m_aModels(&g_oGlobalAllocator, 0, 4), m_iNumModels(0)
 {
 }
 
 ACharacterLoader::ACharacterLoader(TBOOL a_bCommon)
     : m_oKeyLibraryJobs(-1), m_oTextureJobs(-1), m_oKeyLibraries(-1), m_oTextures(-1), m_oModels(-1),
-      m_aCharacters(&lbl_80136388, 4, 4), m_iNumCharacters(0)
+      m_aCharacters(&g_oGlobalAllocator, 4, 4), m_iNumCharacters(0)
 {
     if (a_bCommon)
-        lbl_80135088 = this;
+        g_pCommonCharacters = this;
     else
-        lbl_80135084 = this;
+        g_pLevelCharacters = this;
 }
 
 ACharacterLoader::~ACharacterLoader()
 {
-    if (this == lbl_80135084)
-        lbl_80135084 = TNULL;
-    else if (this == lbl_80135088)
-        lbl_80135088 = TNULL;
+    if (this == g_pLevelCharacters)
+        g_pLevelCharacters = TNULL;
+    else if (this == g_pCommonCharacters)
+        g_pCommonCharacters = TNULL;
 }
 
 void ACharacterLoader::LoadFileList(const TCHAR *a_szFolder)

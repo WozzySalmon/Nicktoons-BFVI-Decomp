@@ -18,8 +18,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TCollision.h"
 
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
-extern APlayerSettings *lbl_80135580;
+extern const TFLOAT g_fOnGroundTime;
 
 extern TScheduleTable<APlayerSchedule::NUM_SCHEDULES> s_aPlayerSchedules;
 
@@ -181,9 +180,9 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         m_fGotoAttackTimer -= a_fDeltaTime;
         if (TVector4::DistanceSq(m_pLeader->GetPosition(), GetEntity()->GetPosition()) > s_fRunDistance * s_fRunDistance)
-            GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fCatchUpSpeed;
+            GetPlayer()->GetMotor()->m_fSpeed = APlayerEntity::ms_pData->m_fCatchUpSpeed;
         else
-            GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fRunSpeed;
+            GetPlayer()->GetMotor()->m_fSpeed = APlayerEntity::ms_pData->m_fRunSpeed;
         if (m_pNavigator->IsNearEndGoal(2.0f) && !m_bNextPath && GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime) == TTRUE) {
             APlayerEntity *pLeader = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
             if (pLeader && pLeader->GetPosition().IsEqual(m_pPlayerBehaviour->m_vFollowedPosition) != TTRUE) {
@@ -249,7 +248,7 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 void APlayerSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
     if (a_eTask == 1)
-        GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fRunSpeed;
+        GetPlayer()->GetMotor()->m_fSpeed = APlayerEntity::ms_pData->m_fRunSpeed;
     CancelPathBuildJob();
     AAISchedule::OnTaskFinished(a_eTask, a_bNoAdvance);
 }
@@ -258,7 +257,7 @@ void APlayerSchedule::OnTaskFailed(TINT a_eTask)
 {
     switch (a_eTask) {
     case 1:
-        GetPlayer()->GetMotor()->m_fSpeed = lbl_80135580->m_fRunSpeed;
+        GetPlayer()->GetMotor()->m_fSpeed = APlayerEntity::ms_pData->m_fRunSpeed;
         break;
     case 8:
         if (m_pPlayerBehaviour->GetSelectedEnemy() &&

@@ -19,9 +19,7 @@ inline TBOOL IsFlag4(const ABaseEntity *a_pEntity)
     return bFlag;
 }
 
-extern ACollisionManager2 *lbl_80135258 __asm__("lbl_80135258");
-extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
-extern TFLOAT lbl_80136C44 __asm__("lbl_80136C44");
+extern TFLOAT g_fGroundCos;
 
 TClass *AProjectileGroundEruption::GetClass() const { return &ms_oClass; }
 TObject *AProjectileGroundEruption::CreateTObject() { return (TObject *)new AProjectileGroundEruption(); }
@@ -55,7 +53,7 @@ void AProjectileGroundEruption::Deactivate(TBOOL a_bExplode)
     if (a_bExplode) {
         APlayerEntity *apPlayers[4];
         ATurfGruntMelee *pOwner = (ATurfGruntMelee *)m_pOwner;
-        lbl_8013558C->GetCharacters(apPlayers);
+        APlayerManager::ms_pSingleton->GetCharacters(apPlayers);
         TFLOAT fRange = pOwner->Unk7F0DD5F8();
         TFLOAT fRangeSq = fRange * fRange;
         for (TINT i = 0; i < 4; i++) {
@@ -95,13 +93,13 @@ TBOOL AProjectileGroundEruption::FollowGround(TFLOAT a_fDeltaTime)
 {
     const TFLOAT fMaxDistance = 0.1f;
     static TVector4 s_vHalfSize(0.279f, 0.279f, 0.279f);
-    ACollisionManager2 *pWorld = lbl_80135258;
+    ACollisionManager2 *pWorld = TSingleton<ACollisionManager2>::ms_pSingleton;
     TFLOAT fDistance = fMaxDistance;
     TVector4 vNormal;
     TFLOAT fUnk;
     if (pWorld->CollideSweptAABB(GetPosition(), s_vHalfSize, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fUnk,
                                   (m_pOwner)->GetCollisionObject(), 0, 0, 64, 39) &&
-        vNormal.y <= -lbl_80136C44) {
+        vNormal.y <= -g_fGroundCos) {
         TVector4 vVelocity = m_vVelocity;
         TFLOAT fSpeed = vVelocity.Magnitude();
         m_fDistance += fSpeed * a_fDeltaTime;

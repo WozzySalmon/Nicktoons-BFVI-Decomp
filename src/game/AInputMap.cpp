@@ -9,7 +9,7 @@ typedef AInputMap::ActionMap::Tree ActionTree;
 typedef AInputMap::TextMap TextMap;
 typedef AInputMap::TextMap::Tree TextTree;
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 template <> ActionTree::T2RedBlackTree(T2Allocator *a_pAllocator);
 template <> ActionTree::~T2RedBlackTree();
@@ -28,9 +28,9 @@ template <> void TextTree::DeleteNodes(Iterator *a_pIt, Iterator *a_pEnd);
 template <> void TextMap::Clear();
 
 AInputMap::AInputMap()
-    : m_oActions0(&lbl_80136388), m_oActions1(&lbl_80136388), m_oActions2(&lbl_80136388), m_oActions3(&lbl_80136388),
-      m_oActions4(&lbl_80136388), m_oActions5(&lbl_80136388), m_oActions6(&lbl_80136388), m_oActions7(&lbl_80136388),
-      m_oActions8(&lbl_80136388), m_oActions9(&lbl_80136388), m_oTexts(&lbl_80136388)
+    : m_oActions0(&g_oGlobalAllocator), m_oActions1(&g_oGlobalAllocator), m_oActions2(&g_oGlobalAllocator), m_oActions3(&g_oGlobalAllocator),
+      m_oActions4(&g_oGlobalAllocator), m_oActions5(&g_oGlobalAllocator), m_oActions6(&g_oGlobalAllocator), m_oActions7(&g_oGlobalAllocator),
+      m_oActions8(&g_oGlobalAllocator), m_oActions9(&g_oGlobalAllocator), m_oTexts(&g_oGlobalAllocator)
 {
     CreateActions();
     CheckActions();

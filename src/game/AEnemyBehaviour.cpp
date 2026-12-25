@@ -21,9 +21,8 @@
 #include "game/APlayerSettings.h"
 #include "toshi/TMath.h"
 
-extern const TFLOAT lbl_80136CAC __asm__("lbl_80136CAC"); // pi
-extern const TFLOAT lbl_80136C48 __asm__("lbl_80136C48");
-extern APlayerSettings *lbl_80135580;
+extern const TFLOAT g_fPi; // pi
+extern const TFLOAT g_fProbeSkin;
 
 // How many players are playing.
 
@@ -173,7 +172,7 @@ void AEnemyBehaviour::UpdateEnvironment()
         APlayerEntity *apPlayers[4];
         TFLOAT fRange = GetEnemyOwner()->GetVisualRange();
         fRange *= fRange;
-        lbl_8013558C->GetCharacters(apPlayers);
+        APlayerManager::ms_pSingleton->GetCharacters(apPlayers);
         for (TINT i = 0; i < 4; i++) {
             if (apPlayers[i] != TNULL && apPlayers[i]->IsFlagged(4) &&
                 TVector4::DistanceSq(GetEntity()->GetPosition(), apPlayers[i]->GetPosition()) <= fRange &&
@@ -670,11 +669,11 @@ TFLOAT AEnemyBehaviour::CalculateEnemyThreat(Enemy *a_pEnemy, TFLOAT a_fMaxDista
     else
         fFrustration = 0.0f;
 
-    if (lbl_8013558C->m_oPlayers.Size() == 2 && pPlayer->m_bHuman) {
-        APlayerManager *pPlayers = lbl_8013558C;
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 2 && pPlayer->m_bHuman) {
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         APlayer *pData = pPlayers->GetPlayerAt(pPlayers->GetPlayerIndex(pPlayer));
-        fHits = fHitFactor * ((TFLOAT)pData->m_iHealth / (TFLOAT)lbl_80135580->m_iMaxHealth);
-        fHealth = fHealthFactor * (pData->m_fEnergy / lbl_80135580->m_fMaxEnergy);
+        fHits = fHitFactor * ((TFLOAT)pData->m_iHealth / (TFLOAT)APlayerEntity::ms_pData->m_iMaxHealth);
+        fHealth = fHealthFactor * (pData->m_fEnergy / APlayerEntity::ms_pData->m_fMaxEnergy);
     }
 
     TFLOAT fTarget;
@@ -785,7 +784,7 @@ TINT AEnemyBehaviour::GetSurroundPoint(TVector4 &a_rvOutPoint, ABaseEntity *a_pE
     TVector4 vSize = pOwner->GetScaledHalfSize();
     TVector4 vTarget;
     TINT iNumPoints = GetNumSurroundPoints(a_fDistance, vSize.z * 2.0f);
-    TFLOAT fAngle = (lbl_80136CAC * 2.0f) / (TFLOAT)iNumPoints;
+    TFLOAT fAngle = (g_fPi * 2.0f) / (TFLOAT)iNumPoints;
     if (!GetAttackPoint(a_pEnemy, &vTarget, 6.0f)) {
         m_iSurroundResult = SURROUNDRESULT_NoEnemy;
         return SURROUNDRESULT_NoEnemy;
@@ -844,7 +843,7 @@ TBOOL AEnemyBehaviour::GetGroundPoint(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint
     TVector4 vPoint = a_rvPoint;
     vPoint.y -= fHeight * 2.0f;
     vStart = vPoint;
-    if (!EntityGroundPosition(&vPoint, fHeight * 4.0f + lbl_80136C48 * 2.0f, GetEntity()->GetCollisionObject(), 0)) {
+    if (!EntityGroundPosition(&vPoint, fHeight * 4.0f + g_fProbeSkin * 2.0f, GetEntity()->GetCollisionObject(), 0)) {
         Unk7F0D2794(&TVector4(a_pEnemy->GetPosition()), &a_rvPoint, 0, 0);
         return TFALSE;
     }
@@ -885,7 +884,7 @@ TINT AEnemyBehaviour::GetNumSurroundPoints(TFLOAT &a_rfDistance, TFLOAT a_fWidth
 {
     if (a_rfDistance == -1.0f)
         a_rfDistance = GetAttackRangeOptimal();
-    TINT iCount = (TINT)(lbl_80136CAC * 2.0f * a_rfDistance / (a_fWidth * 2.0f));
+    TINT iCount = (TINT)(g_fPi * 2.0f * a_rfDistance / (a_fWidth * 2.0f));
     if (iCount & 1)
         iCount--;
     if (iCount <= 1)

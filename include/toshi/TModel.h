@@ -18,7 +18,7 @@ class TTRB;
 struct TTMD;
 
 // The global allocator object, in toshi/TMemory.cpp.
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 
 // A model's collision mesh (0x2C bytes), as in OpenBarnyard. Its vectors
@@ -37,7 +37,7 @@ public:
 
     class S1Vector : public T2GenericDynamicVector {
     public:
-        S1Vector() : T2GenericDynamicVector(&lbl_80136388, 0x40, 0x40, sizeof(S1)) {}
+        S1Vector() : T2GenericDynamicVector(&g_oGlobalAllocator, 0x40, 0x40, sizeof(S1)) {}
         ~S1Vector()
         {
             Clear();
@@ -75,7 +75,7 @@ public:
 
     class CollGroupVector : public T2GenericDynamicVector {
     public:
-        CollGroupVector() : T2GenericDynamicVector(&lbl_80136388, 0x40, 0x40, sizeof(CollGroup)) {}
+        CollGroupVector() : T2GenericDynamicVector(&g_oGlobalAllocator, 0x40, 0x40, sizeof(CollGroup)) {}
         ~CollGroupVector()
         {
             Clear();
@@ -191,7 +191,7 @@ public:
     // No inline member functions: ~TModel is the class's first non-inline
     // virtual, so TModel.cpp would emit every inline member out of line,
     // and the original's TModel.cpp has none (callers read m_LODs).
-    static t_ModelLoaderTRBCallback ms_cbModelLoaderTRB __asm__("lbl_80135710");
+    static t_ModelLoaderTRBCallback ms_cbModelLoaderTRB;
 
     TUINT32 m_eFlags;                          // 0x0
     TINT m_iNumInstances;                      // 0x4

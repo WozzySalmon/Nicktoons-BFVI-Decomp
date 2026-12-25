@@ -33,7 +33,7 @@ public:
         return pResource;
     }
 
-    static ATRBResourceFactory *ms_pSingleton __asm__("lbl_80135550");
+    static ATRBResourceFactory *ms_pSingleton;
 
     Files m_oFiles; // 0x4
 };

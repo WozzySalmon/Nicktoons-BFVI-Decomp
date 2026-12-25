@@ -90,7 +90,7 @@ TINT ACostumeManager::GetCount(TINT a_iCostume)
 
 TINT ACostumeManager::GetPrice(TINT a_iCostume)
 {
-    return lbl_801355B4->GetPrice(m_aEntries[a_iCostume].m_iPickupType, 3);
+    return APickupData::ms_pSingleton->GetPrice(m_aEntries[a_iCostume].m_iPickupType, 3);
 }
 
 TINT ACostumeManager::GetPickupType(TINT a_iCostume)

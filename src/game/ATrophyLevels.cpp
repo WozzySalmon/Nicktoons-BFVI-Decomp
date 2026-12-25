@@ -21,7 +21,6 @@
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
@@ -92,7 +91,7 @@ void ATrophyLevels::Create()
     TFLOAT fMaxWidth = 0.0f;
     TFLOAT fMaxHeight = 0.0f;
     TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pData->m_fTrophyAlpha;
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     m_pRows = new Row[NUM_ROWS];
     for (TINT iRow = 0; iRow < NUM_ROWS; iRow++) {
         const ActInfo &rAct = s_aActs[iRow];
@@ -148,7 +147,7 @@ void ATrophyLevels::Create()
         fY += fMaxHeight + 10.0f;
     }
 
-    m_oName.SetFont(lbl_80135214, fScreenWidth);
+    m_oName.SetFont(g_pRekordFont, fScreenWidth);
     m_oName.SetAlign(1);
     m_oName.SetAnchors(1, 4);
     m_oName.SetTransform(0.0f, fY, 0.0f);
@@ -221,7 +220,7 @@ ATrophyLevels::Level *ATrophyLevels::GetSelected()
 void ATrophyLevels::SelectLevel(TINT a_iColumn, TINT a_iRow)
 {
     TFLOAT fAlpha = AGUIManager::ms_pSingleton->m_pData->m_fTrophyAlpha;
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     Level *pLevel = &m_pRows[m_iRow].m_pLevels[m_iColumn];
     m_oName.SetText(T2Locale::ms_pSingleton->GetString(pLevel->m_iName));
     pLevel->m_oPicture.SetAlpha(fAlpha);

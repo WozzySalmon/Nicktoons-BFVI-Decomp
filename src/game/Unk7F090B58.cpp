@@ -13,7 +13,7 @@ public:
     TSingleton();
     ~TSingleton();
 
-    static TUnk7F090B58 *ms_pSingleton __asm__("lbl_80135318");
+    static TUnk7F090B58 *ms_pSingleton;
 };
 
 class TUnk7F090B58 : public TSingleton<TUnk7F090B58> {

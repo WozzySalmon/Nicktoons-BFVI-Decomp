@@ -21,7 +21,7 @@ public:
     // The number of a text by its name, or -1.
     TINT GetStringID(const TCHAR *a_szName);
 
-    static ALocaleEnumMap *ms_pSingleton __asm__("lbl_801352C0");
+    static ALocaleEnumMap *ms_pSingleton;
 
     void *m_pUnk00;  // 0x0
     Names *m_pNames; // 0x4

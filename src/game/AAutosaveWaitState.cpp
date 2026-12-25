@@ -11,7 +11,6 @@
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
 
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 
 TClass *AAutosaveWaitState::GetClass() const { return &ms_oClass; }
@@ -54,18 +53,18 @@ void AAutosaveWaitState::OnRemoval()
 
 void AAutosaveWaitState::OnActivate()
 {
-    m_iOldMask = lbl_80135764;
+    m_iOldMask = g_iRenderMask;
     SetRenderMask(0x40);
-    lbl_801351E8->ShowForState(0x42);
-    lbl_801351E8->Show();
-    lbl_80135760->GetRootElement()->AddChildTail(&m_oText);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x42);
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
+    g_pGUI->GetRootElement()->AddChildTail(&m_oText);
     AGameState::OnActivate();
 }
 
 void AAutosaveWaitState::OnDeactivate()
 {
     SetRenderMask(m_iOldMask);
-    lbl_801351E8->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     m_oText.RemoveSelf();
     AGameState::OnDeactivate();
 }

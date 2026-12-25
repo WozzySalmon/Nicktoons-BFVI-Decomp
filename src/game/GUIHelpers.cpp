@@ -7,7 +7,7 @@
 #include "game/T2GUIElement.h"
 #include "game/T2GUIPolygon.h"
 
-extern const TFLOAT lbl_80136CD0 __asm__("lbl_80136CD0"); // the largest float
+extern const TFLOAT g_fMaxFloat; // the largest float
 
 void GetElementColour(T2GUIElement *a_pElement, TFLOAT &a_rfR, TFLOAT &a_rfG, TFLOAT &a_rfB, TFLOAT &a_rfA)
 {
@@ -59,21 +59,21 @@ TBOOL StepColour(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 &a_ruiOut, TBOO
     TFLOAT fTargetA = (TFLOAT)(TINT)(a_uiTarget & 0xFF) / 255.0f;
     if (!(fR <= fTargetR)) {
         fR -= a_fStep;
-        TMath::Clip(fR, fTargetR, lbl_80136CD0);
+        TMath::Clip(fR, fTargetR, g_fMaxFloat);
     } else {
         fR += a_fStep;
         TMath::Clip(fR, 0.0f, fTargetR);
     }
     if (!(fG <= fTargetG)) {
         fG -= a_fStep;
-        TMath::Clip(fG, fTargetG, lbl_80136CD0);
+        TMath::Clip(fG, fTargetG, g_fMaxFloat);
     } else {
         fG += a_fStep;
         TMath::Clip(fG, 0.0f, fTargetG);
     }
     if (!(fB <= fTargetB)) {
         fB -= a_fStep;
-        TMath::Clip(fB, fTargetB, lbl_80136CD0);
+        TMath::Clip(fB, fTargetB, g_fMaxFloat);
     } else {
         fB += a_fStep;
         TMath::Clip(fB, 0.0f, fTargetB);
@@ -81,7 +81,7 @@ TBOOL StepColour(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 &a_ruiOut, TBOO
     if (a_bAlpha == TTRUE) {
         if (!(fA <= fTargetA)) {
             fA -= a_fStep;
-            TMath::Clip(fA, fTargetA, lbl_80136CD0);
+            TMath::Clip(fA, fTargetA, g_fMaxFloat);
         } else {
             fA += a_fStep;
             TMath::Clip(fA, 0.0f, fTargetA);

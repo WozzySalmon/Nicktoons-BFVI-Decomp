@@ -209,7 +209,7 @@ void AEntityHash::DumpBucketCounts(const TCHAR *a_szFileName)
 
 void AEntityHash::DebugRenderBucketCounts()
 {
-    T2GUIRenderer *pRenderer = lbl_80135760->GetRenderer();
+    T2GUIRenderer *pRenderer = g_pGUI->GetRenderer();
     TINT iX = -256;
     for (TINT i = 0; i < NUM_CELLS; i++) {
         AEntityHashBucket &rCell = m_aCells[i];

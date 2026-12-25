@@ -27,8 +27,8 @@ static inline const T &AnimMin(const T &a_rA, const T &a_rB)
 }
 
 // The bones' matrices and states while TSkeletonInstance::UpdateState runs.
-TMatrix44 g_aForwardMatrices[128] __asm__("lbl_800D0220");
-TSkeletonBoneState g_aBoneStates[128] __asm__("lbl_800D2220");
+TMatrix44 g_aForwardMatrices[128];
+TSkeletonBoneState g_aBoneStates[128];
 
 // Decompress a key.
 void UnpackQuaternion(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut);
@@ -52,7 +52,7 @@ TSTRIPPED void fn_7F179638_Compress(TAnimQuaternionKey *a_pOut, const TQuaternio
 // defined as plain data under the same name.
 struct TSkeletonScaleData {
     TFLOAT x, y, z, w;
-} s_vTranslationScale __asm__("lbl_8007D630") = { 1.0f / 256, 1.0f / 256, 1.0f / 256, 0.0f };
+} s_vTranslationScale __asm__("_9TSkeleton.ms_vTranslationScale") = { 1.0f / 256, 1.0f / 256, 1.0f / 256, 0.0f };
 
 void UnpackTranslation(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut);
 void UnpackTranslation(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut)

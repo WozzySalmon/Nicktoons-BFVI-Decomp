@@ -16,9 +16,9 @@ void OnOutOfMemory(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAli
 void DestroyPool(TINT a_iPool);
 void LinkAllClasses() __asm__("LinkAllClasses__Fv"); // keeps the classes that are made by name
 
-extern void (*lbl_801356C0)(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAlignment); // when no memory is left
-extern T2Allocator *(*lbl_801356E4)();
-extern T2Allocator *(*lbl_801356EC)();
+extern void (*g_cbOutOfMemory)(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAlignment); // when no memory is left
+extern T2Allocator *(*g_cbString16Allocator)();
+extern T2Allocator *(*g_cbString8Allocator)();
 
 
 TBOOL DeinitialiseClassCallback(TClass *a_pClass, void *a_pData);
@@ -35,7 +35,7 @@ int GameMain(int argc, char **argv)
     fn_80010A7C();
     InitialiseGC(argc, argv);
     TUtil::ToshiCreate("", 0, 0);
-    lbl_801356C0 = OnOutOfMemory;
+    g_cbOutOfMemory = OnOutOfMemory;
     LinkAllClasses();
     if (g_oTheApp.Create("NickToons06 - (c) Blue Tongue Software", argc, argv) == TTRUE) {
         TMemory::DebugPrintHALMemInfo(TNULL);
@@ -43,8 +43,8 @@ int GameMain(int argc, char **argv)
     }
     TObject::ms_oClass.RecurseTree(TNULL, TNULL, DeinitialiseClassCallback, TNULL);
     TFreeList::DeinitialiseAll();
-    lbl_801356EC = TString8::GetDefaultAllocatorCB;
-    lbl_801356E4 = TString8::GetDefaultAllocatorCB;
+    g_cbString8Allocator = TString8::GetDefaultAllocatorCB;
+    g_cbString16Allocator = TString8::GetDefaultAllocatorCB;
     DestroyPool(0);
     TUtil::ToshiDestroy();
     return 0;

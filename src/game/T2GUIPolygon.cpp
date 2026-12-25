@@ -7,8 +7,8 @@
 #include "game/T2GUI.h"
 
 // The largest TFLOAT and its negative.
-extern const TFLOAT lbl_80136CCC __asm__("lbl_80136CCC");
-extern const TFLOAT lbl_80136CD0 __asm__("lbl_80136CD0");
+extern const TFLOAT g_fMinFloat;
+extern const TFLOAT g_fMaxFloat;
 
 T2GUIPolygon::T2GUIPolygon()
 {
@@ -42,10 +42,10 @@ TBOOL T2GUIPolygon::IsPointInside(const TFLOAT *a_pfPoint)
 void T2GUIPolygon::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     if (!m_bHasDimensions) {
-        TFLOAT fMinX = lbl_80136CD0;
-        TFLOAT fMaxX = lbl_80136CCC;
-        TFLOAT fMinY = lbl_80136CD0;
-        TFLOAT fMaxY = lbl_80136CCC;
+        TFLOAT fMinX = g_fMaxFloat;
+        TFLOAT fMaxX = g_fMinFloat;
+        TFLOAT fMinY = g_fMaxFloat;
+        TFLOAT fMaxY = g_fMinFloat;
         TVector2 *pPoint = m_pPoints;
         for (TINT i = 0; i < m_iNumPoints; i++) {
             if (fMinX > pPoint->x)
@@ -75,7 +75,7 @@ void T2GUIPolygon::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 void T2GUIPolygon::Render()
 {
-    T2GUIRenderer *pRenderer = lbl_80135760->GetRenderer();
+    T2GUIRenderer *pRenderer = g_pGUI->GetRenderer();
     pRenderer->SetMaterial(m_pMaterial);
     pRenderer->SetColour(m_uiColour);
     pRenderer->RenderTriStrip(m_pPoints, m_pUVs, m_iNumPoints);

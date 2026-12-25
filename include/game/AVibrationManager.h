@@ -6,7 +6,7 @@
 #include "game/TStaticSingleton.h"
 
 // The vibration of the controllers (0x49C bytes; TUnk801956B8 in Nicktoons
-// Unite!), kept in lbl_8013509C. Code in game/AVibrationManager.cpp.
+// Unite!), kept in AVibrationManager::ms_pSingleton. Code in game/AVibrationManager.cpp.
 class AVibrationManager : public TStaticSingleton<AVibrationManager> {
 public:
     typedef TInputGCDeviceController::MotorCommand MotorCommand;
@@ -96,7 +96,7 @@ public:
 
     TBOOL IsFlagged(TUINT32 a_uiFlag) const TSTRIPPED;
 
-    static AVibrationManager *ms_pSingleton __asm__("lbl_8013509C");
+    static AVibrationManager *ms_pSingleton;
 
     Request m_aRequests[MAX_REQUESTS]; // 0x4
     TINT m_iLastRequest;               // 0x484

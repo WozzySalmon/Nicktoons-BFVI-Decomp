@@ -20,7 +20,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fHalfPi;
 extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue); // tan
 
 #include "game/ATRBResourceFactory.h"

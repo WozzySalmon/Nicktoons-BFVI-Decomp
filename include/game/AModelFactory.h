@@ -5,7 +5,7 @@
 #include "game/TStaticSingleton.h"
 
 // Makes the model instances by file name, with one AModel for each file (0x10
-// bytes; OpenToshi's), kept in lbl_80135124. Code in game/AModelFactory.cpp.
+// bytes; OpenToshi's), kept in AModelFactory::ms_pSingleton. Code in game/AModelFactory.cpp.
 class AModelFactory : public TStaticSingleton<AModelFactory> {
 public:
     AModelFactory();
@@ -26,7 +26,7 @@ public:
     void AddModel(const TCHAR *a_szFileName, const TCHAR *a_szName, TTRB *a_pTRB);
     void RemoveModel(const TCHAR *a_szFileName);
 
-    static AModelFactory *ms_pSingleton __asm__("lbl_80135124");
+    static AModelFactory *ms_pSingleton;
 
     T2DList<AModel> m_lModels; // 0x4
 };

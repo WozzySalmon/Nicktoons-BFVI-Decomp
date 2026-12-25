@@ -88,7 +88,7 @@ public:
     MemBlock *SetGlobalBlock(MemBlock *a_pMemBlock);
     MemBlock *GetGlobalBlock() const { return m_pGlobalBlock; }
 
-    static TMutex *ms_pGlobalMutex __asm__("lbl_801356BC");
+    static TMutex *ms_pGlobalMutex;
 
     TUINT m_uiTotalAllocatedSize;           // 0x004 (TSingleton takes 0x000)
     TUINT m_uiReservedSize;                 // 0x008

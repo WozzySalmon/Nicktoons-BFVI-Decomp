@@ -9,8 +9,8 @@
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fMaxFloat;
+extern const TFLOAT g_fEpsilon;
 
 // A box's axes, and the directions of its corners.
 static const TVector4 s_avAxes[3] = {

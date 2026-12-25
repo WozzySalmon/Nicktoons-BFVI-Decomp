@@ -90,7 +90,7 @@ public:
     // Whether the current command is of this type.
     TBOOL IsCurrentCommand(TINT a_iType) ;
 
-    static AMusicManager *ms_pSingleton __asm__("lbl_801350BC");
+    static AMusicManager *ms_pSingleton;
 
     TINT m_iVoice;                          // 0x4: the voice, or -1
     TINT m_iTrack;                          // 0x8: the track

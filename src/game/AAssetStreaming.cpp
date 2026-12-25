@@ -8,7 +8,6 @@
 #include "game/AMusicManager.h"
 #include "toshi/TMemory.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 // How many jobs of each type there are.
 enum { NUM_JOBS = 0x100 };
@@ -85,7 +84,7 @@ void AAssetStreaming::Update(TFLOAT a_fDeltaTime)
             }
         }
     } else if (!m_oJobs.IsEmpty()) {
-        AGameEventManager *pLevel = lbl_801352C8;
+        AGameEventManager *pLevel = AGameEventManager::ms_pSingleton;
         if (IsCreated(pLevel) == TTRUE) {
             // In a level it waits until nobody notices.
             switch (pLevel->m_iInLevel) {

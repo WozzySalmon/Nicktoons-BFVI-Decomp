@@ -10,7 +10,7 @@
 #include "game/APlayerManager.h"
 #include "toshi/TMatrix44.h"
 
-extern const TFLOAT lbl_80136B44 __asm__("lbl_80136B44");
+extern const TFLOAT g_fOnGroundTime;
 
 // Which of some numbers these are is unknown.
 TBOOL Unk7F163754(TINT a_iUnk)
@@ -117,11 +117,11 @@ void ASandBreath::Update(TFLOAT a_fDeltaTime)
 void ASandBreath::CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius)
 {
     APlayerEntity *apPlayers[4];
-    lbl_8013558C->GetCharacters(apPlayers);
+    APlayerManager::ms_pSingleton->GetCharacters(apPlayers);
     TFLOAT fRadiusSq = a_fRadius * a_fRadius;
     for (TINT i = 0; i < 4; i++) {
         if (apPlayers[i] && TVector4::DistanceSqXZ(apPlayers[i]->GetPosition(), a_rcPosition) < fRadiusSq && !IsVictim(apPlayers[i]) &&
-            !apPlayers[i]->IsJumpState(apPlayers[i]->GetState()) && apPlayers[i]->GetMotor()->IsOnGround(lbl_80136B44) &&
+            !apPlayers[i]->IsJumpState(apPlayers[i]->GetState()) && apPlayers[i]->GetMotor()->IsOnGround(g_fOnGroundTime) &&
             apPlayers[i]->GetMotor()->m_iState == 1) {
             AEntityIOPacket oPacket(6, &m_oCatch);
             apPlayers[i]->HandleEntityIO(m_pOwner, oPacket);

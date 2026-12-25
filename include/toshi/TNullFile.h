@@ -14,7 +14,7 @@ public:
     virtual void DestroyFile(TFile *a_pFile);
     virtual TString8 MakeInternalPath(const TString8 &a_rcPath);
 
-    static TNullFileSystem *ms_pInstance __asm__("lbl_8013578C");
+    static TNullFileSystem *ms_pInstance;
 };
 
 class TNullFile : public TFile {

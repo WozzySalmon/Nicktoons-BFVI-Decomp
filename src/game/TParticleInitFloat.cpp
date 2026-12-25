@@ -5,7 +5,7 @@
 #include "toshi/TParticleInit.h"
 #include "toshi/TRandom.h"
 
-TRandom lbl_800CCE24;
+TRandom g_oInitFloatRandom;
 
 void TParticleInitFloat::InitFixed(TParticleFloatBuffer *a_pBuffer, TINT a_iStart, TINT a_iEnd, Data *a_pData)
 {
@@ -20,7 +20,7 @@ void TParticleInitFloat::InitMinMax(TParticleFloatBuffer *a_pBuffer, TINT a_iSta
     TFLOAT fMax = a_pData->m_fMax;
     TFLOAT fRange = fMax - fMin;
     for (TINT i = a_iStart; i < a_iEnd; i++)
-        a_pBuffer->At(i) = lbl_800CCE24.GetFloat() * fRange + fMin;
+        a_pBuffer->At(i) = g_oInitFloatRandom.GetFloat() * fRange + fMin;
 }
 
 void TParticleInitFloat::InitFromSize(TParticleFloatBuffer *a_pBuffer, TINT a_iStart, TINT a_iEnd, Data *a_pData)

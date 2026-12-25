@@ -11,8 +11,8 @@
 
 extern "C" TFLOAT fn_7F1E8C84(TFLOAT a_fValue); // cosf
 
-extern const TFLOAT lbl_80136CAC; // pi
-extern const TFLOAT lbl_80136CB4; // 2 pi
+extern const TFLOAT g_fPi; // pi
+extern const TFLOAT g_fTwoPi; // 2 pi
 
 // Plays the particle effect with this number.
 static inline TParticleEffectInstance *StartEffect(TINT a_iEffect)
@@ -250,7 +250,7 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
             return TTRUE;                                                                                                       \
         TMatrix44 oTransform;                                                                                                   \
         a_rInstance.m_apModels[m_oSpinParams.m_iModel]->GetMatrix(oTransform);                                                \
-        oTransform.ROTATE(lbl_80136CB4 * m_oSpinParams.m_fSpeed * a_fDeltaTime);                                                \
+        oTransform.ROTATE(g_fTwoPi * m_oSpinParams.m_fSpeed * a_fDeltaTime);                                                \
         a_rInstance.m_apModels[m_oSpinParams.m_iModel]->SetMatrix(oTransform);                                                  \
         return TFALSE;                                                                                                          \
     }
@@ -370,6 +370,6 @@ TBOOL AFXCompositionCommand::IsPersistentCommand()
 TFLOAT AFXCompositionCommand::CalculateBlendValue(TFLOAT a_fPercent)
 {
     if (m_uiFlags & FLAGS_SMOOTH)
-        return 1.0f - (fn_7F1E8C84(a_fPercent * lbl_80136CAC) + 1.0f) * 0.5f;
+        return 1.0f - (fn_7F1E8C84(a_fPercent * g_fPi) + 1.0f) * 0.5f;
     return a_fPercent;
 }

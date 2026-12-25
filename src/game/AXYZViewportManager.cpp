@@ -6,8 +6,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
-extern const TFLOAT lbl_80136A54; // 1.0f
-extern const TFLOAT lbl_80136A58; // 0.2f
+extern const TFLOAT g_fViewportMaxZ; // 1.0f
+extern const TFLOAT g_fViewportMinZ; // 0.2f
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
@@ -92,8 +92,8 @@ TViewport *AXYZViewportManager::CreateViewport(TFLOAT a_fX, TFLOAT a_fY, TFLOAT 
     pViewport->SetY(a_fY);
     pViewport->SetWidth(a_fWidth);
     pViewport->SetHeight(a_fHeight);
-    pViewport->SetMinZ(lbl_80136A58);
-    pViewport->SetMaxZ(lbl_80136A54);
+    pViewport->SetMinZ(g_fViewportMinZ);
+    pViewport->SetMaxZ(g_fViewportMaxZ);
     pViewport->AllowBackgroundClear(TTRUE);
     pViewport->AllowDepthClear(TTRUE);
     pViewport->m_aUnk18 = TTRUE;

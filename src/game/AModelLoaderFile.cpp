@@ -8,8 +8,8 @@
 #include "game/ASkinShader.h"
 
 
-extern AModelFileMaterials lbl_801153C0 __asm__("lbl_801153C0");
-extern AModelFileMaterial s_aFileMaterials[] __asm__("lbl_800ADBC0");
+extern AModelFileMaterials g_oFileMaterials;
+extern AModelFileMaterial s_aFileMaterials[];
 
 extern "C" void fn_7F024474() {}
 
@@ -21,7 +21,7 @@ TBOOL AModelLoader::LoadTRB(TTRB *a_pTRB, TModel *a_pModel)
     AModelFileHeader *pHeader = static_cast<AModelFileHeader *>(a_pTRB->GetSymbolAddress(TModel::TranslateSymbolName("Header")));
     AModelFileMaterials *pMaterials = static_cast<AModelFileMaterials *>(a_pTRB->GetSymbolAddress(TModel::TranslateSymbolName("Materials")));
     TUtil::MemCopy(s_aFileMaterials, pMaterials + 1, pMaterials->m_uiSize);
-    lbl_801153C0 = *pMaterials;
+    g_oFileMaterials = *pMaterials;
     a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;
     a_pModel->m_fUnk0C = pHeader->m_fUnk04;
     AModelFileLOD *pInfo = pHeader->m_pLODs;

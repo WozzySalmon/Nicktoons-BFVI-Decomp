@@ -6,10 +6,10 @@
 class T2GUIFont;
 
 // The GUI's three fonts. Code in game/AFontManager.cpp.
-extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214"); // Rekord_16
-extern T2GUIFont *lbl_80135218 __asm__("lbl_80135218"); // DebugFont
-extern T2GUIFont *lbl_8013521C __asm__("lbl_8013521C"); // CCThatsAllFolks_18
-extern TBOOL lbl_80135220 __asm__("lbl_80135220");
+extern T2GUIFont *g_pRekordFont; // Rekord_16
+extern T2GUIFont *g_pDebugFont; // DebugFont
+extern T2GUIFont *g_pCartoonFont; // CCThatsAllFolks_18
+extern TBOOL g_bFontsLoaded;
 
 // OpenToshi's class of this name does the same with its three fonts.
 class AFontManager {

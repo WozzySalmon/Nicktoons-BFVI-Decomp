@@ -112,7 +112,7 @@ public:
 
     static AAINodeHash *GetSingleton() { return ms_pSingleton; }
 
-    static AAINodeHash *ms_pSingleton __asm__("lbl_8013561C");
+    static AAINodeHash *ms_pSingleton;
 };
 
 // The 2D (x and z) hash of the network's nodes (OpenToshi's), 0x4FC0 bytes:

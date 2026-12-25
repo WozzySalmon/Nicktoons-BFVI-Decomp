@@ -62,7 +62,7 @@ public:
 
     void SetName(const TCHAR *a_szName) { m_Name.Set(a_szName, TStringManager::String8Length(a_szName)); }
 
-    static TVector4 ms_vTranslationScale __asm__("lbl_8007D630");
+    static TVector4 ms_vTranslationScale __asm__("_9TSkeleton.ms_vTranslationScale");
 
     TSkeletonName m_Name;                 // 0x8
     TVector3 m_SomeVector;                // 0x28

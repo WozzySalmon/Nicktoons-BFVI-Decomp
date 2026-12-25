@@ -16,7 +16,7 @@ class TTexture;
 
 class TRenderGCInterface {
 public:
-    static TRenderGCInterface *ms_pSingleton __asm__("lbl_80136944");
+    static TRenderGCInterface *ms_pSingleton __asm__("_16TRenderInterface.ms_pSingleton");
 
     TUINT8 m_aPad[0x6A8];
     TPriList<TOrderTable> m_oOrderTables; // 0x6A8

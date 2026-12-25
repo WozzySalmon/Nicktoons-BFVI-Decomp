@@ -11,7 +11,7 @@
 #include "game/AGUIManager.h"
 
 // The controller that pressed a button last.
-void *lbl_80135238 = TNULL;
+void *g_pLastButtonController = TNULL;
 
 AGUIButton::AGUIButton()
     : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame),
@@ -142,7 +142,7 @@ void AGUIButton::Tick(TFLOAT a_fDeltaTime)
             break;
         case STATE_Ready:
             if (pInput->GetButtonDown(1) == TTRUE) {
-                lbl_80135238 = pInput->m_pLastController;
+                g_pLastButtonController = pInput->m_pLastController;
                 m_iState = STATE_Pressed;
                 if (m_pfnCallback)
                     m_pfnCallback(this, m_pUserData);

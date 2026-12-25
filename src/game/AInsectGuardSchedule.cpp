@@ -2,7 +2,7 @@
 #include <new>
 #include "game/AInsectGuardBehaviour.h"
 
-TScheduleTable<1> lbl_800CD864;
+TScheduleTable<1> g_oInsectGuardSchedules;
 
 AInsectGuardSchedule::AInsectGuardSchedule(ABaseEntity *a_pEntity)
     : AEnemySchedule(a_pEntity)
@@ -15,8 +15,8 @@ const TScheduleTask AInsectGuardSchedule::ms_aWarnEnemy[] = { { 5, 0.0f }, { 9, 
 
 void AInsectGuardSchedule::InitialiseStatic()
 {
-    lbl_800CD864.m_iBase = INSECTGUARDSCHEDULE_WarnEnemy;
-    lbl_800CD864.m_aEntries[INSECTGUARDSCHEDULE_WarnEnemy - lbl_800CD864.m_iBase].Set(INSECTGUARDSCHEDULE_WarnEnemy, ms_aWarnEnemy, 3, 2,
+    g_oInsectGuardSchedules.m_iBase = INSECTGUARDSCHEDULE_WarnEnemy;
+    g_oInsectGuardSchedules.m_aEntries[INSECTGUARDSCHEDULE_WarnEnemy - g_oInsectGuardSchedules.m_iBase].Set(INSECTGUARDSCHEDULE_WarnEnemy, ms_aWarnEnemy, 3, 2,
                                                                                    "INSECTGUARDSCHEDULE_WarnEnemy");
 }
 
@@ -68,10 +68,10 @@ TFLOAT AInsectGuardSchedule::GetGotoAttackTimeUpdate() { return GetData()->m_fGo
 TScheduleEntry *AInsectGuardSchedule::TranslateSchedule(TINT a_eSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_eSchedule >= lbl_800CD864.m_iBase)
-        bInRange = a_eSchedule < lbl_800CD864.m_iBase + 1;
+    if (a_eSchedule >= g_oInsectGuardSchedules.m_iBase)
+        bInRange = a_eSchedule < g_oInsectGuardSchedules.m_iBase + 1;
     if (bInRange)
-        return &lbl_800CD864.m_aEntries[a_eSchedule - lbl_800CD864.m_iBase];
+        return &g_oInsectGuardSchedules.m_aEntries[a_eSchedule - g_oInsectGuardSchedules.m_iBase];
     return AEnemySchedule::TranslateSchedule(a_eSchedule);
 }
 

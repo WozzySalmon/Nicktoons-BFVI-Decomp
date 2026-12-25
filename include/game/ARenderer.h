@@ -18,7 +18,7 @@ public:
     TSingleton();
     ~TSingleton();
 
-    static ARenderer *ms_pSingleton __asm__("lbl_80135138");
+    static ARenderer *ms_pSingleton;
 };
 
 // The game's renderer (OpenToshi's ARenderer; TUnk7F055728 in Nicktoons

@@ -14,7 +14,7 @@ typedef AInputMap::ActionMap ActionMap;
 typedef AInputMap::Buttons Buttons;
 
 
-TINT lbl_80135094 = 0; // nothing uses it
+TINT g_iUnusedInputManager = 0; // nothing uses it
 AInputManager2 *AInputManager2::ms_pSingleton = TNULL;
 
 template <> TUnk801350A0::Iterator TUnk801350A0::End();

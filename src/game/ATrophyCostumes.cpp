@@ -15,7 +15,6 @@
 #include "game/ACostumeManager.h"
 #include "game/AGUIManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 ACostumePrice::ACostumePrice()
 {
@@ -144,7 +143,7 @@ TBOOL ATrophyCostumes::IsUnlocked(TINT a_iTrophy)
     aiLevels[4] = 2;
     aiLevels[5] = 3;
     aiLevels[3] = 5;
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     TINT iLevel = aiLevels[a_iTrophy];
     if (iLevel == -1)
         return TTRUE;

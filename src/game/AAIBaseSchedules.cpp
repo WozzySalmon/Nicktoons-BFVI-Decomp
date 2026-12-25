@@ -26,7 +26,7 @@ public:
 TClass *AAIBaseSchedules::GetClass() const { return &ms_oClass; }
 TObject *AAIBaseSchedules::CreateTObject() { return (TObject *)new AAIBaseSchedules(); }
 TObject *AAIBaseSchedules::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAIBaseSchedules(); }
-extern TScheduleTable<10> s_aSchedules __asm__("lbl_800CF9EC");
+extern TScheduleTable<10> g_oBaseSchedules;
 
 // Each schedule's tasks: the task's number and its time (-1: no limit).
 const TScheduleTask AAIBaseSchedules::ms_aIdle[] = { { 13, 0.3f } };
@@ -42,17 +42,17 @@ const TScheduleTask AAIBaseSchedules::ms_aDeath[] = { { 5, 0.0f }, { 17, -1.0f }
 
 void AAIBaseSchedules::InitialiseClass()
 {
-    s_aSchedules.m_iBase = 1;
-    s_aSchedules.m_aEntries[1 - s_aSchedules.m_iBase].Set(1, ms_aIdle, 1, 0, "BASE_Idle");
-    s_aSchedules.m_aEntries[2 - s_aSchedules.m_iBase].Set(2, ms_aFidget, 1, 0, "BASE_Fidget");
-    s_aSchedules.m_aEntries[3 - s_aSchedules.m_iBase].Set(3, ms_aPatrol, 3, 1, "BASE_Patrol");
-    s_aSchedules.m_aEntries[4 - s_aSchedules.m_iBase].Set(4, ms_aRecoil, 3, 4, "BASE_Recoil");
-    s_aSchedules.m_aEntries[5 - s_aSchedules.m_iBase].Set(5, ms_aAttack, 5, 2, "BASE_Attack");
-    s_aSchedules.m_aEntries[6 - s_aSchedules.m_iBase].Set(6, ms_aBlock, 2, 5, "BASE_Block");
-    s_aSchedules.m_aEntries[7 - s_aSchedules.m_iBase].Set(7, ms_aGotoLeader, 1, 1, "BASE_GotoLeader");
-    s_aSchedules.m_aEntries[8 - s_aSchedules.m_iBase].Set(8, ms_aGotoGoal, 1, 1, "BASE_GotoGoal");
-    s_aSchedules.m_aEntries[9 - s_aSchedules.m_iBase].Set(9, ms_aFlee, 2, 1, "BASE_Flee");
-    s_aSchedules.m_aEntries[10 - s_aSchedules.m_iBase].Set(10, ms_aDeath, 2, 6, "BASE_Death");
+    g_oBaseSchedules.m_iBase = 1;
+    g_oBaseSchedules.m_aEntries[1 - g_oBaseSchedules.m_iBase].Set(1, ms_aIdle, 1, 0, "BASE_Idle");
+    g_oBaseSchedules.m_aEntries[2 - g_oBaseSchedules.m_iBase].Set(2, ms_aFidget, 1, 0, "BASE_Fidget");
+    g_oBaseSchedules.m_aEntries[3 - g_oBaseSchedules.m_iBase].Set(3, ms_aPatrol, 3, 1, "BASE_Patrol");
+    g_oBaseSchedules.m_aEntries[4 - g_oBaseSchedules.m_iBase].Set(4, ms_aRecoil, 3, 4, "BASE_Recoil");
+    g_oBaseSchedules.m_aEntries[5 - g_oBaseSchedules.m_iBase].Set(5, ms_aAttack, 5, 2, "BASE_Attack");
+    g_oBaseSchedules.m_aEntries[6 - g_oBaseSchedules.m_iBase].Set(6, ms_aBlock, 2, 5, "BASE_Block");
+    g_oBaseSchedules.m_aEntries[7 - g_oBaseSchedules.m_iBase].Set(7, ms_aGotoLeader, 1, 1, "BASE_GotoLeader");
+    g_oBaseSchedules.m_aEntries[8 - g_oBaseSchedules.m_iBase].Set(8, ms_aGotoGoal, 1, 1, "BASE_GotoGoal");
+    g_oBaseSchedules.m_aEntries[9 - g_oBaseSchedules.m_iBase].Set(9, ms_aFlee, 2, 1, "BASE_Flee");
+    g_oBaseSchedules.m_aEntries[10 - g_oBaseSchedules.m_iBase].Set(10, ms_aDeath, 2, 6, "BASE_Death");
 }
 
 void AAIBaseSchedules::DeinitialiseClass() {}
@@ -60,4 +60,4 @@ TClass AAIBaseSchedules::ms_oClass("AAIBaseSchedules", &TObject::ms_oClass, AAIB
                        AAIBaseSchedules::InitialiseClass, AAIBaseSchedules::DeinitialiseClass, 0x10000,
                        sizeof(AAIBaseSchedules), 4);
 
-TScheduleTable<10> s_aSchedules;
+TScheduleTable<10> g_oBaseSchedules;

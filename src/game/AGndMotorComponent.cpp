@@ -19,12 +19,12 @@
 #include "toshi/TVector2.h"
 
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
-extern const TFLOAT g_fGroundCos __asm__("lbl_80136C44");
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fGroundCos;
+extern const TFLOAT g_fMaxFloat;
+extern const TFLOAT g_fEpsilon;
 
 // The steepest ground it stands on.
-static TFLOAT s_fMinGroundDot __asm__("lbl_80136258") = g_fGroundCos;
+static TFLOAT s_fMinGroundDot = g_fGroundCos;
 
 // Collects what UpdateTouches' sweeps touch (0x48 bytes; OpenToshi's).
 class EntityContactFunctor : public ACollisionFunctor {

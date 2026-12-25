@@ -19,7 +19,7 @@ public:
 
     static const TINT MAX_PICTURES;
 
-    static AUsePromptManager *ms_pSingleton __asm__("lbl_80135250");
+    static AUsePromptManager *ms_pSingleton;
 
     AUsePromptManager();
     ~AUsePromptManager();
@@ -34,6 +34,5 @@ public:
     Functor m_oFunctor;             // 0x14
 };
 
-extern AUsePromptManager *lbl_80135250 __asm__("lbl_80135250");
 
 #endif

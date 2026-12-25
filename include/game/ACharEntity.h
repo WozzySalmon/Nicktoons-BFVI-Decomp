@@ -143,8 +143,8 @@ public:
     // Whether the states of this AI task have ended.
     TBOOL HasFinishedTask(TINT a_eTask) const TSTRIPPED;
 
-    static EntityData *ms_pEntityData __asm__("lbl_80135520");
-    static TTRB *ms_pTRB __asm__("lbl_80135524");
+    static EntityData *ms_pEntityData;
+    static TTRB *ms_pTRB;
 
     TBOOL m_bHuman;                    // 0x120: a player moves it, not the AI
     TINT m_iHealth;                     // 0x124

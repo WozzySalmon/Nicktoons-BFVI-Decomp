@@ -11,7 +11,7 @@
 
 class APlayerEntity;
 
-// The players (0x54 bytes), kept in lbl_8013558C. Code in
+// The players (0x54 bytes), kept in APlayerManager::ms_pSingleton. Code in
 // game/APlayerManager.cpp.
 class APlayerManager : public TStaticSingleton<APlayerManager> {
 public:
@@ -82,7 +82,7 @@ private:
     void UpdateNextEnvironment();
 
 public:
-    static APlayerManager *ms_pSingleton __asm__("lbl_8013558C");
+    static APlayerManager *ms_pSingleton;
 
     Players m_oPlayers;                    // 0x4: the players
     T2DList<APlayer> m_oUnusedPlayers; // 0x1C: the unused ones
@@ -100,6 +100,5 @@ inline APlayer *APlayerManager::GetPlayer(TINT a_iOther)
     return GetPlayerAt(a_iOther == 0 ? m_iMainPlayer : GetOtherPlayer());
 }
 
-extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 #endif

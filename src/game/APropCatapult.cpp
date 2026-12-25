@@ -56,7 +56,7 @@ APropCatapult::APropCatapult()
         m_apModels[i] = TNULL;
         m_aiNodes[i] = -1;
     }
-    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
+    T2GUIElement *pRoot = g_pGUI->GetRootElement();
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("bg1");
     m_oCrosshair.Create(32.0f, 32.0f);
     m_oCrosshair.SetColour(s_auiCrosshairColours[0]);

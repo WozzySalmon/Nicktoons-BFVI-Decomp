@@ -14,9 +14,8 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVector3.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS(ATurretBob, AVisibleEntity, 0x10000, 16);
 
@@ -89,14 +88,14 @@ void ATurretBob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
 
 TBOOL ATurretBob::IsLeavePressed()
 {
-    return lbl_80135098->GetButtonDown(15, m_oController);
+    return AInputManager2::ms_pSingleton->GetButtonDown(15, m_oController);
 }
 
 TBOOL ATurretBob::IsSquirtPressed()
 {
     TBOOL bResult = TFALSE;
-    if (lbl_80135098->GetButtonDown(13, m_oController) || lbl_80135098->GetButtonDown(14, m_oController) ||
-        lbl_80135098->GetButtonDown(12, m_oController))
+    if (AInputManager2::ms_pSingleton->GetButtonDown(13, m_oController) || AInputManager2::ms_pSingleton->GetButtonDown(14, m_oController) ||
+        AInputManager2::ms_pSingleton->GetButtonDown(12, m_oController))
         bResult = TTRUE;
     return bResult;
 }
@@ -105,10 +104,10 @@ TBOOL ATurretBob::ReadStick(TVector4 &a_rvDirection)
 {
     TBOOL bResult;
     TVector2 vStick;
-    lbl_80135098->GetStick(&vStick, m_oController);
+    AInputManager2::ms_pSingleton->GetStick(&vStick, m_oController);
     if (vStick.x * vStick.x + vStick.y * vStick.y >= g_fEpsilon) {
-        TVector3 vForward = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector3(BASISVECTOR_FORWARD);
-        TVector3 vRight = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector3(BASISVECTOR_RIGHT);
+        TVector3 vForward = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector3(BASISVECTOR_FORWARD);
+        TVector3 vRight = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector3(BASISVECTOR_RIGHT);
         vRight.y = 0.0f;
         vForward.y = 0.0f;
         vForward.Normalize();

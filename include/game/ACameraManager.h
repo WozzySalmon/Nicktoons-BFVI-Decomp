@@ -11,7 +11,7 @@ public:
     TSingleton();
     ~TSingleton();
 
-    static ACameraManager *ms_pSingleton __asm__("lbl_80135134");
+    static ACameraManager *ms_pSingleton;
 };
 
 // The camera manager (0x18 bytes). Code in game/AFreeCamera.cpp.
@@ -51,6 +51,5 @@ inline TSingleton<ACameraManager>::~TSingleton()
     ms_pSingleton = TNULL;
 }
 
-extern ACameraManager *lbl_80135134;
 
 #endif

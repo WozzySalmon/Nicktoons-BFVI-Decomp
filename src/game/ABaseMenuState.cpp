@@ -11,8 +11,6 @@
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 void EnterParentMenuState(TINT a_iId) __asm__("EnterParentMenuState__Fi");
 
@@ -25,17 +23,17 @@ TClass ABaseMenuState::ms_oClass("ABaseMenuState", &AGameState::ms_oClass, ABase
                        ABaseMenuState::InitialiseClass, ABaseMenuState::DeinitialiseClass, 0x10000,
                        sizeof(ABaseMenuState), 4);
 
-TINT lbl_801351B4 = 24;     // the menus' music
-TBOOL lbl_801351B8 = TTRUE; // whether no picture is behind the menu
+TINT g_iMenuMusic = 24;     // the menus' music
+TBOOL g_bNoMenuPicture = TTRUE; // whether no picture is behind the menu
 
-AFullScreenPicture lbl_800CB640; // the picture behind the menu
+AFullScreenPicture g_oMenuPicture; // the picture behind the menu
 
-static inline void SetBackgroundUnk50(TINT a_iUnk) { lbl_800CB640.SetGroups(a_iUnk); }
+static inline void SetBackgroundUnk50(TINT a_iUnk) { g_oMenuPicture.SetGroups(a_iUnk); }
 
 ABaseMenuState::ABaseMenuState()
     : m_iChosen(-1), m_iNoBack(0), m_iShowPrompts(1), m_iMenuID(-1)
 {
-    lbl_80135098->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
     m_oMenuInput.AddMapping(0, 0, -1.0f);
     m_oMenuInput.Update(0.0f);
     m_oMenu.SetGroups(4);
@@ -75,17 +73,17 @@ void ABaseMenuState::OnRemoval()
 {
     m_oMenu.RemoveSelf();
     m_oPrompts.Dismiss();
-    if (lbl_801351B8 == TTRUE)
-        lbl_800CB640.RemoveSelf();
+    if (g_bNoMenuPicture == TTRUE)
+        g_oMenuPicture.RemoveSelf();
     m_oMenu.RemoveAll();
     AGameState::OnRemoval();
 }
 
 void ABaseMenuState::OnActivate()
 {
-    lbl_801351E8->ShowForState(m_iMenuID);
-    lbl_801351E8->Show();
-    lbl_80135098->SetContext(0);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(m_iMenuID);
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
+    AInputManager2::ms_pSingleton->SetContext(0);
     m_oMenu.RemoveSelf();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oMenu);
     if (m_iShowPrompts == 1)
@@ -95,7 +93,7 @@ void ABaseMenuState::OnActivate()
 
 void ABaseMenuState::OnDeactivate()
 {
-    lbl_801351E8->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     m_oMenu.RemoveSelf();
     m_oPrompts.Dismiss();
     AGameState::OnDeactivate();
@@ -114,24 +112,24 @@ void PlayMenuMusic() ;
 // Shows a picture behind the menu.
 void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk)
 {
-    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
-    pRoot->AddChildHead(&lbl_800CB640);
-    if (lbl_801351B8 == TTRUE) {
-        lbl_800CB640.SetPicture(a_szName, a_iUnk);
-        lbl_801351B8 = TFALSE;
+    T2GUIElement *pRoot = g_pGUI->GetRootElement();
+    pRoot->AddChildHead(&g_oMenuPicture);
+    if (g_bNoMenuPicture == TTRUE) {
+        g_oMenuPicture.SetPicture(a_szName, a_iUnk);
+        g_bNoMenuPicture = TFALSE;
     }
     TFLOAT fWidth;
     TFLOAT fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
-    lbl_800CB640.T2GUIElement::SetDimensions(fWidth, fHeight);
+    g_oMenuPicture.T2GUIElement::SetDimensions(fWidth, fHeight);
 }
 
 // Takes it away again.
 void HideBackgroundPicture()
 {
-    lbl_800CB640.RemoveSelf();
-    lbl_800CB640.Unload();
-    lbl_801351B8 = TTRUE;
+    g_oMenuPicture.RemoveSelf();
+    g_oMenuPicture.Unload();
+    g_bNoMenuPicture = TTRUE;
 }
 
 void ABaseMenuState::ShowButtonPrompts(TBOOL a_bUnk)
@@ -158,18 +156,18 @@ void ABaseMenuState::PlaceButtonPrompts(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fAr
 // Plays the menus' music if it isn't playing.
 void PlayMenuMusic()
 {
-    if (lbl_801351B4 != AMusicManager::ms_pSingleton->m_iTrack) {
+    if (g_iMenuMusic != AMusicManager::ms_pSingleton->m_iTrack) {
         AMusicManager::ms_pSingleton->StopAll();
-        AMusicManager::ms_pSingleton->QueuePlay(lbl_801351B4, 1.0f, 30.0f);
+        AMusicManager::ms_pSingleton->QueuePlay(g_iMenuMusic, 1.0f, 30.0f);
     }
 }
 
 TINT ABaseMenuState::CheckForControllerRemoval()
 {
-    return !lbl_80135098->m_oInGameControllers.IsEmpty();
+    return !AInputManager2::ms_pSingleton->m_oInGameControllers.IsEmpty();
 }
 
 void ABaseMenuState::Unk7F045AF8()
 {
-    lbl_801351E8->Unk7F05100C();
+    TSingleton<AMenuBackground>::ms_pSingleton->Unk7F05100C();
 }

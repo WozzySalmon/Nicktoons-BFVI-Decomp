@@ -13,7 +13,6 @@
 #include "game/AGUIManager.h"
 #include "game/PoolBlocks.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AConfirmCreateSaveGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *AConfirmCreateSaveGameMenuState::CreateTObject() { return (TObject *)new AConfirmCreateSaveGameMenuState(); }
@@ -68,7 +67,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
             ASaveFileData *pData = g_oTheApp.m_pSaveFile->m_pData;
             pData->GetSlot(0).m_oGame.Reset();
             pData->GetSlot(0).m_iUsed = iChoice;
-            lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
+            AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
             AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
             pMenu->m_iGoBackOnLeave = bFlag;
             pMenu->Enter(0xa);

@@ -16,7 +16,6 @@ public:
     virtual TBOOL DoLevelEvent();
 };
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *APropHUBCheckpoint::GetClass() const { return &ms_oClass; }
 TObject *APropHUBCheckpoint::CreateTObject() { return (TObject *)new APropHUBCheckpoint(); }
@@ -35,7 +34,7 @@ APropHUBCheckpoint::~APropHUBCheckpoint() {}
 TBOOL APropHUBCheckpoint::DoLevelEvent()
 {
     if (m_pUnlockEvent) {
-        if (lbl_801352C8->DoEvent(*m_pUnlockEvent, 1)) {
+        if (AGameEventManager::ms_pSingleton->DoEvent(*m_pUnlockEvent, 1)) {
             delete m_pUnlockEvent;
             m_pUnlockEvent = TNULL;
             return TTRUE;

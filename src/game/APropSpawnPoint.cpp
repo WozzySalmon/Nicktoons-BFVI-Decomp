@@ -20,8 +20,8 @@ public:
     TBOOL m_bActive; // 0xA0
 };
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern void *lbl_8013558C __asm__("lbl_8013558C");
+extern AGameEventManager *g_pGameEventManager __asm__("_17AGameEventManager.ms_pSingleton");
+extern void *g_pPlayerManager __asm__("_14APlayerManager.ms_pSingleton");
 
 void fn_7F10D620(void *a_pObj, const TVector4 *a_pVec) __asm__("SetPosition__14APlayerManagerRC8TVector4");
 
@@ -47,12 +47,12 @@ void APropSpawnPoint::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szLevel;
     a_pProperties->GetString(&szLevel, "ActivateAfterLevel");
-    AGameEventManager *pUnk = lbl_801352C8;
+    AGameEventManager *pUnk = g_pGameEventManager;
     m_bActive = pUnk->GetLastDoneLevel() == pUnk->GetLevelIndex(TString8(szLevel));
 }
 
 void APropSpawnPoint::PostCreate()
 {
     if (m_bActive == TTRUE)
-        fn_7F10D620(lbl_8013558C, &GetPosition());
+        fn_7F10D620(g_pPlayerManager, &GetPosition());
 }

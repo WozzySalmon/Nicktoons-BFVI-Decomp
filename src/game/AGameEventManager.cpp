@@ -40,13 +40,12 @@
 
 void MovePlayersTo(const TVector4 &a_rcPosition);
 
-extern T2MemoryAllocator g_aPoolAllocators[2] __asm__("lbl_800ADA48");
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
+extern T2MemoryAllocator g_aPoolAllocators[2];
 
 template <> void T2Vector<TINT, 11>::PushBack(const TINT &a_rItem);
 
 // How often the players lost (at most 4), kept for each level.
-extern TINT lbl_801352E8 __asm__("lbl_801352E8");
+extern TINT g_iNumLosses;
 
 struct ActionName {
     const TCHAR *m_szName;
@@ -310,7 +309,7 @@ void AGameEventManager::DoNextEvent()
 void AGameEventManager::GoToLevel(TString8 &a_rLevel, TBOOL a_bQuiet)
 {
     ReplaceBaseCampName(a_rLevel);
-    if (lbl_801352EC->IsLoaded() == 0) {
+    if (ATerrainInterface::ms_pSingleton->IsLoaded() == 0) {
         AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
         pState->SetAction(AEndLevelWaitState::ACTION_EnterLevel);
         pState->SetLevel(a_rLevel.m_pBuffer, a_bQuiet);
@@ -552,8 +551,8 @@ void AGameEventManager::MoveTo(const TVector4 &a_rcPosition)
 {
     if (!IsInBaseCamp()) {
         MovePlayersTo(a_rcPosition);
-        if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
-            ((AGameCamera *)lbl_80135134->GetCurrentCamera())->m_bReset = TTRUE;
+        if (TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
+            ((AGameCamera *)TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
     }
 }
 
@@ -671,7 +670,7 @@ void AGameEventManager::StartEvent(Event *a_pEvent)
         }
         break;
     case ACTION_LoadLevel:
-        if (!lbl_801352EC->IsLoaded()) {
+        if (!ATerrainInterface::ms_pSingleton->IsLoaded()) {
             AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
             pState->SetAction(AEndLevelWaitState::ACTION_LoadNextLevel);
             pState->SetNextLevel(a_pEvent, m_bQuiet);
@@ -681,7 +680,7 @@ void AGameEventManager::StartEvent(Event *a_pEvent)
         }
         break;
     case ACTION_EndLevel:
-        if (!lbl_801352EC->IsLoaded()) {
+        if (!ATerrainInterface::ms_pSingleton->IsLoaded()) {
             AEndLevelWaitState *pState = new (g_apPoolBlocks[0]) AEndLevelWaitState();
             pState->SetAction(AEndLevelWaitState::ACTION_EndLevel);
             pState->SetEvent(a_pEvent);
@@ -915,7 +914,7 @@ void AGameEventManager::SaveLevel(TINT a_iLevel, ASavedGame *a_pGame, TBOOL a_bE
             bNew = TFALSE;
         if (!ALoadLevelState::IsBonusLevel(TString8(rLevel.m_szFile))) {
             if (m_iLevel != -1) {
-                TINT iLosses = lbl_801352E8;
+                TINT iLosses = g_iNumLosses;
                 a_pGame->m_auiUnkD8[m_iLevel] = iLosses;
             }
             if (bNew == TTRUE || a_bAlways == TTRUE) {
@@ -994,9 +993,9 @@ void AGameEventManager::QuickSave()
     SaveProgress(&m_oSaved, TTRUE);
     ASavedGame *pGame = g_oTheApp.m_pCurrentGame;
     static_cast<AGameProgress &>(*pGame) = m_oSaved;
-    pGame->m_iTerrainGroup = lbl_801352EC->m_iCurrentGroup;
+    pGame->m_iTerrainGroup = ATerrainInterface::ms_pSingleton->m_iCurrentGroup;
     if (!IsInBonusLevel()) {
-        TINT iLosses = lbl_801352E8;
+        TINT iLosses = g_iNumLosses;
         pGame->m_auiUnkD8[m_iLevel] = iLosses;
     }
     APickupManager::ms_pSingleton->SaveCounts(TNULL);
@@ -1045,8 +1044,8 @@ void AGameEventManager::RestoreSaved()
 void AGameEventManager::MoveToStart()
 {
     APlayerManager::ms_pSingleton->TeleportToStart();
-    if (lbl_80135134->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
-        ((AGameCamera *)lbl_80135134->GetCurrentCamera())->m_bReset = TTRUE;
+    if (TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
+        ((AGameCamera *)TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
 }
 
 const TVector4 &AGameEventManager::GetStartPosition()
@@ -1382,7 +1381,7 @@ void AGameEventManager::ShowEndLevelSave()
 void AGameEventManager::EndLevel(Event *a_pEvent)
 {
     if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
-        lbl_801351E8->Unk7F050D20(1);
+        TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D20(1);
         EndInGame();
     }
     TString8 strLevel(a_pEvent->m_szArgument);
@@ -1458,7 +1457,7 @@ void AGameEventManager::CreateLoadingText()
 
 void AGameEventManager::ShowLoading(TBOOL a_bShow)
 {
-    AMenuBackground *pBackground = lbl_801351E8;
+    AMenuBackground *pBackground = TSingleton<AMenuBackground>::ms_pSingleton;
     if (a_bShow == TTRUE) {
         AMenuVortex::ms_pSingleton->m_bBehindWorld = TFALSE;
         AMenuVortex::ms_pSingleton->m_fAlpha = 1.0f;
@@ -1466,7 +1465,7 @@ void AGameEventManager::ShowLoading(TBOOL a_bShow)
         pBackground->SetType(1);
         pBackground->Show();
         AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pLoadingText);
-        m_iOldGroups = lbl_80135764;
+        m_iOldGroups = g_iRenderMask;
         SetRenderMask(0x80);
         m_bShowLoading = TTRUE;
     } else {

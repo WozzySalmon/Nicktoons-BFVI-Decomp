@@ -13,7 +13,6 @@
 #include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *APreNewGameMenuState::GetClass() const { return &ms_oClass; }
 TObject *APreNewGameMenuState::CreateTObject() { return (TObject *)new APreNewGameMenuState(); }
@@ -130,7 +129,7 @@ void APreNewGameMenuState::OnRemoval()
             ASaveSlot &rSlot = g_oTheApp.m_pSaveFile->m_pData->GetSlot(0);
             rSlot.m_oGame.Reset();
             rSlot.m_iUsed = 1;
-            lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
+            AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
         }
         break;
     case 7:

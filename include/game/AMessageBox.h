@@ -10,7 +10,7 @@ class TTRB;
 struct AAnimatedValueSettings;
 
 // The box at the bottom of the screen with a message or what something still
-// costs (0xFBC bytes), kept in lbl_80135248. Code in game/AMessageBox.cpp.
+// costs (0xFBC bytes), kept in AMessageBox::ms_pSingleton. Code in game/AMessageBox.cpp.
 class AMessageBox : public TStaticSingleton<AMessageBox> {
 public:
     enum STATE {
@@ -62,7 +62,7 @@ public:
 
     TBOOL IsShown() const TSTRIPPED;
 
-    static AMessageBox *ms_pSingleton __asm__("lbl_80135248");
+    static AMessageBox *ms_pSingleton;
 
     AGUIMessageMenu m_oText;        // 0x4
     TFLOAT m_fTime;              // 0x26C: that it is still shown
@@ -78,6 +78,5 @@ public:
 
 inline TBOOL AMessageBox::IsShown() const { return m_eState != STATE_Hidden; }
 
-extern AMessageBox *lbl_80135248 __asm__("lbl_80135248");
 
 #endif

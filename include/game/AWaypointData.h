@@ -94,6 +94,6 @@ inline AWaypointDataPoint &AWaypointDataPath::GetPoint(TINT a_iIndex) const { re
 inline AWaypointDataPath &AWaypointData::GetPath(TINT a_iIndex) const { return m_pFile->m_pPaths[a_iIndex]; }
 inline void AWaypointData::ToggleFlag(TINT a_iPoint, TINT a_iPath) { GetPath(a_iPath).GetPoint(a_iPoint).ToggleFlag(); }
 
-extern AWaypointData *lbl_80135554 __asm__("lbl_80135554");
+extern AWaypointData *g_pWaypointData;
 
 #endif

@@ -35,11 +35,10 @@
 
 void MovePlayersToEntity(ABaseEntity *a_pEntity);
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 ABonusGame *ABonusGame::ms_pSingleton = TNULL;
 // Stops the time of a round.
-static TBOOL s_bStopTime __asm__("lbl_80135500") = TFALSE;
+static TBOOL s_bStopTime = TFALSE;
 
 ABonusGame::ABonusGame()
     : m_pLoadJob(TNULL), m_pTRB(TNULL), m_pMain(TNULL), m_pLevel(TNULL), m_iRound(0), m_iFrames(0), m_bKeepRound(TFALSE), m_bRoundOver(TFALSE),
@@ -49,7 +48,7 @@ ABonusGame::ABonusGame()
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
 
     TStringManager::String16Copy(m_wszText1, TS16_LITERAL("\000"), -1);
-    m_oText1.SetFont(lbl_80135214, 0.0f);
+    m_oText1.SetFont(g_pRekordFont, 0.0f);
     m_oText1.SetText(m_wszText1);
     m_oText1.SetAnchors(2, 2);
     m_oText1.GetTransform().SetTranslation(0.0f, 20.0f);
@@ -61,7 +60,7 @@ ABonusGame::ABonusGame()
     m_oText1.Show();
 
     TStringManager::String16Copy(m_wszText2, TS16_LITERAL("\000"), -1);
-    m_oText2.SetFont(lbl_80135214, 0.0f);
+    m_oText2.SetFont(g_pRekordFont, 0.0f);
     m_oText2.SetText(m_wszText2);
     m_oText2.SetAnchors(2, 2);
     m_oText2.GetTransform().SetTranslation(0.0f, 20.0f);
@@ -104,7 +103,7 @@ void ABonusGame::SetLevel(TINT a_iLevel)
         return;
     }
     m_pLevel = &m_pMain->m_aRecords[a_iLevel];
-    m_iBonusLevel = lbl_801352C8->m_iLevel - 13;
+    m_iBonusLevel = AGameEventManager::ms_pSingleton->m_iLevel - 13;
     if (m_iBonusLevel >= 0) {
         ABonusLevelRecord &rBest = g_oTheApp.m_pCurrentGame->m_aoBonusRecords[m_iBonusLevel];
         rBest.m_iUnk8 = 1;
@@ -129,7 +128,7 @@ void ABonusGame::Start(TBOOL a_bFirst)
                 m_aafTimes[i][j] = -1.0f;
     }
     if (m_pLevel && m_pLevel->m_bBonusLevel) {
-        lbl_801352C8->ClearSaved();
+        AGameEventManager::ms_pSingleton->ClearSaved();
         if (a_bFirst == TTRUE && APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
             m_iPlayer = 1;
             ChangePlayer();
@@ -188,7 +187,7 @@ void ABonusGame::Update(TFLOAT a_fDeltaTime)
         break;
     case STATE_SkipToRound:
         for (TINT i = 0; i < m_iRound; i++)
-            lbl_801352C8->SkipToEvent(6);
+            AGameEventManager::ms_pSingleton->SkipToEvent(6);
         m_eState = STATE_Wait;
         m_iFrames = 0;
         break;
@@ -267,7 +266,7 @@ void ABonusGame::Next()
         m_bRoundOver = TFALSE;
         m_iRound++;
         ResetPlayers();
-        lbl_801352C8->SkipToEvent(6);
+        AGameEventManager::ms_pSingleton->SkipToEvent(6);
         if (ACameraManager::ms_pSingleton->m_iCurrentCamera == ACameraManager::CAMERA_Game)
             ((AGameCamera *)ACameraManager::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
         if (m_iRound < NUM_ROUNDS) {
@@ -277,7 +276,7 @@ void ABonusGame::Next()
             if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
                 PushMenuState(new (g_apPoolBlocks[0]) ABonusLevelResultsMenuState(), 0x37);
             } else {
-                lbl_801352C8->SkipToEndLevel();
+                AGameEventManager::ms_pSingleton->SkipToEndLevel();
                 AMenuBackground::ms_pSingleton->Unk7F050D14(0, 1);
             }
         }
@@ -302,7 +301,7 @@ void ABonusGame::NextPlayer()
 
 void ABonusGame::ResetRound()
 {
-    MovePlayersToEntity(lbl_801352C8->GetCurrentEvent()->m_pEntity);
+    MovePlayersToEntity(AGameEventManager::ms_pSingleton->GetCurrentEvent()->m_pEntity);
     if (ACameraManager::ms_pSingleton->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
         ((AGameCamera *)ACameraManager::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
     AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
@@ -342,7 +341,7 @@ void ABonusGame::SaveTime()
 
 void ABonusGame::GetBestTime(TINT a_iTrophy, TINT &a_riMinutes, TINT &a_riSeconds)
 {
-    TINT iLevel = lbl_801352C8->GetBonusLevel(a_iTrophy);
+    TINT iLevel = AGameEventManager::ms_pSingleton->GetBonusLevel(a_iTrophy);
     TFLOAT fTime = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame.m_aoBonusRecords[iLevel].m_fBestTime;
     a_riMinutes = fTime / 60.0f;
     a_riSeconds = fTime - a_riMinutes * 60.0f;
@@ -414,7 +413,7 @@ TBOOL ABonusGame::GetWinner()
 
 void ABonusGame::Restart()
 {
-    lbl_801352C8->SetCurrentEvent(1);
+    AGameEventManager::ms_pSingleton->SetCurrentEvent(1);
     Start(TTRUE);
     ResetRound();
 }

@@ -120,8 +120,8 @@ public:
     void SetCustomTraction(const TVector4 &a_rcTraction) TSTRIPPED;
     void SetCustomFriction(const TVector4 &a_rcFriction) TSTRIPPED;
 
-    static Data *sm_pData __asm__("lbl_80135518");
-    static TTRB *sm_pTRB __asm__("lbl_8013551C");
+    static Data *sm_pData;
+    static TTRB *sm_pTRB;
 
 private:
     ABaseEntity *GetEntity() const TSTRIPPED;

@@ -15,7 +15,7 @@
 #include "string.h"
 
 // The name of the model that is loaded now, in front of its symbols.
-extern const TCHAR *lbl_8013571C;
+extern const TCHAR *g_szLoadingAsset;
 
 AKeyframeLibLoaderJob::AKeyframeLibLoaderJob()
 {
@@ -77,11 +77,11 @@ TBOOL AModelLoaderJob::RunJob()
 {
     if (!m_bStream || m_oStreamJob.m_bIsProcessed) {
         if (!m_bStream)
-            lbl_8013571C = m_szAssetName;
+            g_szLoadingAsset = m_szAssetName;
 
         m_pModel->LoadTRB(!m_bStream ? m_pTRB : m_oStreamJob.m_pTRB, m_bStream);
         m_pModelRef->SetModel(m_pModel);
-        lbl_8013571C = TNULL;
+        g_szLoadingAsset = TNULL;
         return TTRUE;
     }
     return TFALSE;

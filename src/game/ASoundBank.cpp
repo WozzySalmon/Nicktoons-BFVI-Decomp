@@ -8,11 +8,11 @@
 #include "game/ASoundBankFSB.h"
 #include "game/ASoundManager.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 extern const TCHAR *g_szSoundPath __asm__("g_szSoundPath");
 
 ASoundBank::ASoundBank(TINT a_iBank, const TCHAR *a_szPath, TINT a_iStream)
-    : m_iLoading(0), m_iBank(a_iBank), m_iStream(a_iStream), m_pEntries(TNULL), m_iFSB(0), m_oNames(&lbl_80136388),
+    : m_iLoading(0), m_iBank(a_iBank), m_iStream(a_iStream), m_pEntries(TNULL), m_iFSB(0), m_oNames(&g_oGlobalAllocator),
       m_bLoaded(TFALSE)
 {
     m_strName = ASoundManager::ms_pSingleton->m_oData.GetBank(a_iBank).m_szName;
@@ -34,8 +34,8 @@ ASoundBank::~ASoundBank()
 }
 
 TString8 ASoundBank::ms_strExtension;
-ASoundBank::BankMap ASoundBank::ms_oBanks(&lbl_80136388);
-ASoundBank::BankNameMap ASoundBank::ms_oBankNames(&lbl_80136388);
+ASoundBank::BankMap ASoundBank::ms_oBanks(&g_oGlobalAllocator);
+ASoundBank::BankNameMap ASoundBank::ms_oBankNames(&g_oGlobalAllocator);
 
 ASoundBank *ASoundBank::LoadBank(TINT a_iBank, TBOOL a_bUnk)
 {

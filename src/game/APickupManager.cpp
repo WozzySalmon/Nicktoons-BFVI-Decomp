@@ -11,7 +11,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 
-extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
+extern const TFLOAT g_fTwoPi;
 
 APickupManager::APickupManager()
 {
@@ -103,13 +103,13 @@ void APickupManager::AddPickups(TINT a_iType, TINT a_iPlayer, TINT a_iCount)
 
 void APickupManager::CheckUnlock(TINT a_iType)
 {
-    if (GetCount(a_iType) != lbl_801355B4->m_pData->m_iUnlockCount)
+    if (GetCount(a_iType) != APickupData::ms_pSingleton->m_pData->m_iUnlockCount)
         return;
-    TINT iLeft = lbl_801355B4->GetPrice(a_iType, 3) - GetCount(a_iType);
+    TINT iLeft = APickupData::ms_pSingleton->GetPrice(a_iType, 3) - GetCount(a_iType);
     if (iLeft > 0) {
         TINT iEntry = ACostumeManager::ms_pSingleton->FindByPickupType(a_iType);
         if (iEntry != -1 && !ACostumeManager::ms_pSingleton->CanBuy(iEntry))
-            lbl_80135248->ShowCost(iLeft, a_iType, iEntry);
+            AMessageBox::ms_pSingleton->ShowCost(iLeft, a_iType, iEntry);
     }
 }
 

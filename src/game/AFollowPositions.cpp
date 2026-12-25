@@ -10,7 +10,7 @@
 #include "game/AFollowPositions.h"
 #include "game/APlayer.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi;
 
 
 // How wide the part of the circle is that the followers are on.

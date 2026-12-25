@@ -6,7 +6,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // FMOD's memory now and at most.
 void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax) __asm__("GetSoundMemoryStats__FRiT0");
@@ -14,7 +14,7 @@ void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax) __asm__("GetSoundMemo
 // The linker left the constructor out; its two constants are left (the values
 // they went to are a guess).
 TSTRIPPED ASoundList::ASoundList()
-    : m_oEntries(&lbl_80136388, 0, NUM_ROWS), m_fTextTimer(0.25f), m_fMemoryTimer(5.8f)
+    : m_oEntries(&g_oGlobalAllocator, 0, NUM_ROWS), m_fTextTimer(0.25f), m_fMemoryTimer(5.8f)
 {
 }
 

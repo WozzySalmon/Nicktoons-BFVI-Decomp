@@ -76,9 +76,9 @@ add_relocations:
 # which is also where the camera's class object starts.
 - source: .vmtext:0x7F0243E0
   type: ha
-  target: lbl_800B8930
+  target: s_aMaterialNodes
   addend: 0x12000
 - source: .vmtext:0x7F0243E4
   type: l
-  target: lbl_800B8930
+  target: s_aMaterialNodes
   addend: 0x12000

@@ -73,13 +73,13 @@ void ACheatsMenuState::OnInsertion()
     m_oMenu.AddText(pText0, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
-        if (lbl_801350EC->IsFound(i) == 1) {
-            TINT iTextId = lbl_801350EC->GetText(i);
+        if (ACheatManager::ms_pSingleton->IsFound(i) == 1) {
+            TINT iTextId = ACheatManager::ms_pSingleton->GetText(i);
             const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(iTextId);
             m_apItems[i] = m_oMenu.AddChoice(pText, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk244, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
             m_apItems[i]->AddValue(pText3, TTRUE);
             m_apItems[i]->AddValue(pText4, TTRUE);
-            TINT iValue = GetChoice(lbl_801350EC->GetValue(i));
+            TINT iValue = GetChoice(ACheatManager::ms_pSingleton->GetValue(i));
             m_apItems[i]->m_oValues.Choose(iValue);
         } else {
             AGUIButton *pItem = m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -105,7 +105,7 @@ void ACheatsMenuState::OnRemoval()
             AGUIMenuChoice *pItem = m_apItems[i];
             if (pItem) {
                 TINT iOn = GetOn(pItem->m_oValues.GetChosen());
-                lbl_801350EC->SetValue(i, iOn);
+                ACheatManager::ms_pSingleton->SetValue(i, iOn);
             }
         }
         GoBack();

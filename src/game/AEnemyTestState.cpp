@@ -20,9 +20,8 @@
 #include "game/AGameStateController.h"
 #include "game/AEntityFramework.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 class T2GUIFont;
-extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
+extern T2GUIFont *g_pRekordFont;
 
 
 class AEnemyTestState : public AGameState {
@@ -71,7 +70,7 @@ TBOOL AEnemyTestState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = STATE_Run;
         break;
     case STATE_Run:
-        lbl_8013552C->Tick(a_fDeltaTime, 0);
+        AEntityFactory::ms_pSingleton->Tick(a_fDeltaTime, 0);
         AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
         break;
     }
@@ -81,10 +80,10 @@ TBOOL AEnemyTestState::OnUpdate(TFLOAT a_fDeltaTime)
 void AEnemyTestState::OnInsertion()
 {
     AGameState::OnInsertion();
-    lbl_80135134->GetCurrentCamera()->LookAt(TVector4(-10.0f, -20.0f, 0.0f, 1.0f), TVector4(20.0f, 0.0f, 0.0f, 1.0f));
-    lbl_80135134->GetCurrentCamera()->Lock(TFALSE);
+    TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->LookAt(TVector4(-10.0f, -20.0f, 0.0f, 1.0f), TVector4(20.0f, 0.0f, 0.0f, 1.0f));
+    TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->Lock(TFALSE);
 
-    m_oText.SetFont(lbl_80135214, 200.0f);
+    m_oText.SetFont(g_pRekordFont, 200.0f);
     m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x18), TTRUE);
     m_oText.Show();
     m_oPanel.SetColour(0x333333FF);
@@ -100,12 +99,12 @@ void AEnemyTestState::OnInsertion()
 
 void AEnemyTestState::OnRemoval()
 {
-    lbl_801352EC->Destroy();
-    lbl_8013552C->DestroyAllEntities();
+    ATerrainInterface::ms_pSingleton->Destroy();
+    AEntityFactory::ms_pSingleton->DestroyAllEntities();
     AEnemyManager::ms_pSingleton->DestroyPools();
     AProjectileManager::ms_pSingleton->DeletePools();
-    lbl_80135084->ReleaseAll();
-    delete lbl_80135084;
+    g_pLevelCharacters->ReleaseAll();
+    delete g_pLevelCharacters;
     AEntityFramework::Shutdown();
     m_oPanel.RemoveSelf();
     m_oText.RemoveSelf();
@@ -115,7 +114,7 @@ void AEnemyTestState::OnRemoval()
 
 void AEnemyTestState::OnActivate()
 {
-    lbl_80135098->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
     m_oInput.Update(0.0f);
     AGameState::OnActivate();
 }

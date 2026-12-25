@@ -15,7 +15,7 @@ public:
 
     static AFXCompositionManager *GetSingleton() { return ms_pSingleton; }
 
-    static AFXCompositionManager *ms_pSingleton __asm__("lbl_80135320");
+    static AFXCompositionManager *ms_pSingleton;
 };
 
 // Owns the level's effect composition TRB (0x10 bytes): the symbol "FXData"

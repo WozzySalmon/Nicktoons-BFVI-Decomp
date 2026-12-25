@@ -301,11 +301,11 @@ void AGUIFrame::Render()
             if (pChild == m_pContent && m_bClipContent) {
                 TFLOAT fClipX = (fWidth - 2.0f * fCornerWidth) * 0.5f;
                 TFLOAT fClipY = (fHeight - fCornerHeight) * 0.5f;
-                lbl_80135760->GetRenderer()->SetScissor(-fClipX, fClipY, fClipX, -fClipY);
+                g_pGUI->GetRenderer()->SetScissor(-fClipX, fClipY, fClipX, -fClipY);
             }
             pChild->Render();
             if (pChild == m_pContent && m_bClipContent)
-                lbl_80135760->GetRenderer()->ClearScissor();
+                g_pGUI->GetRenderer()->ClearScissor();
             pChild->PostRender();
         }
     }

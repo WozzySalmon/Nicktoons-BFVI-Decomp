@@ -193,7 +193,7 @@ void APickup::Render()
 {
     m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
     if (m_iModel != -1)
-        AInstanceRenderer::GetSingleton()->Add(m_iModel, lbl_801355B0->GetRotation(m_uiRotationIndex), &GetPosition(), m_fAlpha, 0xFFFFFFFF);
+        AInstanceRenderer::GetSingleton()->Add(m_iModel, APickupManager::ms_pSingleton->GetRotation(m_uiRotationIndex), &GetPosition(), m_fAlpha, 0xFFFFFFFF);
 }
 
 void APickup::UpdateRespawn(TFLOAT a_fDeltaTime)
@@ -217,7 +217,7 @@ void APickup::UpdateMagnet(TFLOAT a_fDeltaTime)
                 m_fSearchTimer = 0.1f;
                 m_pPlayer = FindPlayer(ms_fRangeSq);
                 if (m_pPlayer)
-                    m_uiPlayer = lbl_8013558C->GetPlayerIndex(m_pPlayer);
+                    m_uiPlayer = APlayerManager::ms_pSingleton->GetPlayerIndex(m_pPlayer);
             }
         }
         return;
@@ -232,19 +232,19 @@ void APickup::UpdateMagnet(TFLOAT a_fDeltaTime)
         ReachPlayer();
     else {
         APickup::SetPosition(GetPosition() + vMove);
-        m_fSpeed += lbl_801355B4->m_pData->m_fAcceleration * a_fDeltaTime * AStaticCVars::cvPickupsAccelerationMultiplier.GetFloat();
+        m_fSpeed += APickupData::ms_pSingleton->m_pData->m_fAcceleration * a_fDeltaTime * AStaticCVars::cvPickupsAccelerationMultiplier.GetFloat();
     }
 }
 
 APlayerEntity *APickup::FindPlayer(TFLOAT a_fRangeSq)
 {
-    return lbl_8013558C->GetCharacterInRange(GetPosition(), a_fRangeSq, TTRUE);
+    return APlayerManager::ms_pSingleton->GetCharacterInRange(GetPosition(), a_fRangeSq, TTRUE);
 }
 
 void APickup::ReachPlayer()
 {
     APlayerEntity *pPlayer = TNULL;
-    APlayer *pEntry = lbl_8013558C->GetPlayerAt(m_uiPlayer);
+    APlayer *pEntry = APlayerManager::ms_pSingleton->GetPlayerAt(m_uiPlayer);
     if (pEntry)
         pPlayer = pEntry->m_pPlayer;
     if (pPlayer) {
@@ -267,7 +267,7 @@ void APickup::OnCollected()
     PlaySound(m_iSound, -1);
     if (!(m_uiPickupFlags & PICKUPFLAG_NoEffect)) {
         TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->GetEffectManager();
-        TINT iEffect = lbl_801355B4->m_iParticleEffect;
+        TINT iEffect = APickupData::ms_pSingleton->m_iParticleEffect;
         if (iEffect >= 0) {
             TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(iEffect));
             if (pEffect) {
@@ -301,7 +301,7 @@ void APickup::Drop(ABaseEntity *a_pDropper, const TVector4 &a_rcVelocity)
     m_pIgnoredEntity = a_pDropper;
     m_uiPickupState = PICKUPSTATE_Dropping;
     m_vVelocity += a_rcVelocity;
-    m_fDelay = lbl_801355B4->m_pData->m_fDropDelay;
+    m_fDelay = APickupData::ms_pSingleton->m_pData->m_fDropDelay;
 }
 
 void APickup::UpdateDrop(TFLOAT a_fDeltaTime)
@@ -338,7 +338,7 @@ void APickup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
         return;
     if (a_rcPacket.m_iMessage == 8 || a_rcPacket.m_iMessage == 9) {
         APlayerEntity *apPlayers[4];
-        lbl_8013558C->GetPlayerEntities(apPlayers);
+        APlayerManager::ms_pSingleton->GetPlayerEntities(apPlayers);
         Collect(apPlayers[0]);
         DeleteLevelEvent();
     }
@@ -384,7 +384,7 @@ void APickup::CreateCollision()
 
 void APickup::OnDataLoad()
 {
-    TFLOAT fRange = lbl_801355B4->m_pData->m_fRange;
+    TFLOAT fRange = APickupData::ms_pSingleton->m_pData->m_fRange;
     ms_fRangeSq = fRange * fRange;
 }
 
@@ -397,7 +397,7 @@ void APickup::SetVisible(TBOOL a_bVisible)
 void APickup::Splash()
 {
     TParticleEffectManager *pManager = TParticleSystem::GetSingleton()->GetEffectManager();
-    TINT iEffect = lbl_801355B4->m_iParticleEffect;
+    TINT iEffect = APickupData::ms_pSingleton->m_iParticleEffect;
     if (iEffect >= 0) {
         TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(iEffect));
         if (pEffect) {

@@ -12,10 +12,10 @@
 #include "game/APlayer.h"
 #include "game/AGUIManager.h"
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fHalfPi;
 
 // The angle of the text for a dead player.
-static TFLOAT s_fTextAngle __asm__("lbl_80136228") = g_fHalfPi * -0.3f;
+static TFLOAT s_fTextAngle = g_fHalfPi * -0.3f;
 
 APlayerHudPanel::APlayerHudPanel()
     : m_iCharacter(-1), m_pPlayer(TNULL), m_iHealth(-1), m_iNumber(-1), m_bHurt(TFALSE), m_bHealthLow(TFALSE)
@@ -35,7 +35,7 @@ APlayerHudPanel::~APlayerHudPanel()
 
 void APlayerHudPanel::Init()
 {
-    APlayerHud *pDisplay = lbl_8013524C;
+    APlayerHud *pDisplay = APlayerHud::ms_pSingleton;
     const APlayerHudData *pData = pDisplay->m_pData;
     const AAnimatedValueSettings &rScaling = pDisplay->GetFaceScaling();
     m_oFace.m_oTransform.Scale(pData->m_oFaceScaling.m_fScale, pData->m_oFaceScaling.m_fScale);
@@ -60,7 +60,7 @@ void APlayerHudPanel::Init()
 
 void APlayerHudPanel::UpdateLayout()
 {
-    APlayerHud *pDisplay = lbl_8013524C;
+    APlayerHud *pDisplay = APlayerHud::ms_pSingleton;
     TINT iPanel = pDisplay->GetPanel(m_pPlayer);
     TINT iAnchor = pDisplay->GetPanelAnchor(iPanel);
     m_oBack.SetAnchors(iAnchor, iAnchor);
@@ -86,7 +86,7 @@ void APlayerHudPanel::UpdateLayout()
 
 void APlayerHudPanel::ShowState(TINT a_iState)
 {
-    APlayerHud *pDisplay = lbl_8013524C;
+    APlayerHud *pDisplay = APlayerHud::ms_pSingleton;
     if (m_pPlayer->m_fInvulnerableTime <= 0.0f && !IsHealthLow())
         m_oBack.SetColour(pDisplay->GetColour(a_iState));
     if (a_iState != STATE_Dead) {
@@ -147,7 +147,7 @@ void APlayerHudPanel::Tick(TFLOAT a_fDeltaTime)
 
 TINT APlayerHudPanel::GetState()
 {
-    const APlayerHudData *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = APlayerHud::ms_pSingleton->m_pData;
     TINT iHealth = m_pPlayer->m_iHealth;
     if (iHealth >= pData->m_aiHealths[0])
         return STATE_Happy;
@@ -175,7 +175,7 @@ void APlayerHudPanel::UpdateHealth()
         ResetFades();
     }
 
-    APlayerHud *pDisplay = lbl_8013524C;
+    APlayerHud *pDisplay = APlayerHud::ms_pSingleton;
     TBOOL bHurt = m_pPlayer->m_fInvulnerableTime > 0.0f;
     if (m_bHurt != bHurt) {
         m_bHurt = bHurt;
@@ -252,7 +252,7 @@ void APlayerHudPanel::SetBackPicture(const TCHAR *a_szPicture)
 
 void APlayerHudPanel::SetHighlighted(TBOOL a_bHighlighted)
 {
-    APlayerHud *pDisplay = lbl_8013524C;
+    APlayerHud *pDisplay = APlayerHud::ms_pSingleton;
     if (a_bHighlighted == TTRUE)
         SetBackPicture(pDisplay->GetHighlightedPicture());
     else
@@ -262,7 +262,7 @@ void APlayerHudPanel::SetHighlighted(TBOOL a_bHighlighted)
 
 TBOOL APlayerHudPanel::IsHealthLow()
 {
-    const APlayerHudData *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = APlayerHud::ms_pSingleton->m_pData;
     TINT iHealth = m_pPlayer->m_iHealth;
     return iHealth > 0 && iHealth < pData->m_aiHealths[2];
 }

@@ -4,7 +4,7 @@
 #include "game/TStaticSingleton.h"
 
 // The disc error screen (0x18 bytes; TUnk80195F48 in Nicktoons Unite!), kept
-// in lbl_801350A0. While something loads it looks at the disc drive: on an
+// in ADiscErrorScreen::ms_pSingleton. While something loads it looks at the disc drive: on an
 // error it stops the sound, the movie and the vibration, and shows a message
 // until the disc is back. Code in game/ADiscErrorScreen.cpp.
 class ADiscErrorScreen : public TStaticSingleton<ADiscErrorScreen> {
@@ -24,7 +24,7 @@ public:
     void Pause();
     void Resume();
 
-    static ADiscErrorScreen *ms_pSingleton __asm__("lbl_801350A0");
+    static ADiscErrorScreen *ms_pSingleton;
 
     TINT m_iLanguage;       // 0x4: the row of the messages
     TINT m_iUnk08;          // 0x8

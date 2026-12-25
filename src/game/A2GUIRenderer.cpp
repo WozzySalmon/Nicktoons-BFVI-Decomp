@@ -83,7 +83,7 @@ void A2GUIRenderer::ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TRenderInterface::DisplayParams *pParams = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = pParams->m_iWidth / fWidth;
     TFLOAT fScaleY = pParams->m_iHeight / fHeight;
     a_rfX /= fScaleX;
@@ -93,9 +93,9 @@ void A2GUIRenderer::ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY)
 void A2GUIRenderer::BeginScene()
 {
     TRenderInterface::ms_pSingleton->BeginEndSceneHAL();
-    fn_8003EDC4(1.0f, 1.0f, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight, 0.0f, 1.0f);
+    fn_8003EDC4(1.0f, 1.0f, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight, 0.0f, 1.0f);
     GXMatrix44 oProjection;
-    fn_8001F160(&oProjection, 0.0f, lbl_800AD4F0.m_oMode.m_uiHeight, 0.0f, lbl_800AD4F0.m_oMode.m_uiWidth, 0.0f, -16777215.0f);
+    fn_8001F160(&oProjection, 0.0f, g_oVideoState.m_oMode.m_uiHeight, 0.0f, g_oVideoState.m_oMode.m_uiWidth, 0.0f, -16777215.0f);
     fn_8003E9DC(&oProjection, 1);
     GXMatrix oIdentity;
     fn_8001EFE0(&oIdentity);
@@ -122,7 +122,7 @@ void A2GUIRenderer::BeginScene()
 
     TRenderInterface::DisplayParams *pParams = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = pParams->m_iWidth / fWidth;
     TFLOAT fScaleY = pParams->m_iHeight / fHeight;
     m_pTransforms[m_iTransformCount].m_aVectors[0].Set(fScaleX, 0.0f);
@@ -364,5 +364,5 @@ void A2GUIRenderer::SetScissor(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, T
 
 void A2GUIRenderer::ClearScissor()
 {
-    fn_8003EE0C(0, 0, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight);
+    fn_8003EE0C(0, 0, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
 }

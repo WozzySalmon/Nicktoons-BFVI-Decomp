@@ -12,8 +12,6 @@
 #include "game/APlayer.h"
 #include "game/APlayerManager.h"
 
-extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 TClass *AInGameLeaveState::GetClass() const { return &ms_oClass; }
 TObject *AInGameLeaveState::CreateTObject() { return (TObject *)new AInGameLeaveState(); }
@@ -45,8 +43,8 @@ void AInGameLeaveState::OnRemoval()
 {
     switch (m_iChosen) {
     case 0: {
-        AInputManager2 *pGlobal = lbl_80135098;
-        APlayerManager *pManager = lbl_8013558C;
+        AInputManager2 *pGlobal = AInputManager2::ms_pSingleton;
+        APlayerManager *pManager = APlayerManager::ms_pSingleton;
         AInputDeviceHandle oKey = pGlobal->m_oActiveDevice;
         APlayer *pPlayer = pManager->FindPlayer(&oKey);
         pManager->RemovePlayer(pPlayer->m_pPlayer);

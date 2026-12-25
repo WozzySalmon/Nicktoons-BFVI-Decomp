@@ -8,9 +8,9 @@
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (game/TRenderGCInterface.cpp).
-extern TINT lbl_80135750 __asm__("lbl_80135750");
+extern TINT g_iClearWithCopy;
 // The depth of the clear quad.
-extern TFLOAT lbl_80135754 __asm__("lbl_80135754");
+extern TFLOAT g_fClearDepth;
 
 // More of Nintendo's GX and matrix libraries; no names are known.
 void fn_8003EDC4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fMinZ, TFLOAT a_fMaxZ)
@@ -44,7 +44,7 @@ void TViewport::BeginSKU()
     if (m_bDefaultBeginRender != TTRUE)
         return;
 
-    const TVideoState::Mode &rcMode = lbl_800AD4F0.m_oMode;
+    const TVideoState::Mode &rcMode = g_oVideoState.m_oMode;
     TFLOAT fScale = (TFLOAT)rcMode.m_uiHeight / (TFLOAT)rcMode.m_uiXfbHeight;
     TINT iX = (TINT)GetX();
     TINT iY = (TINT)GetY();
@@ -91,12 +91,12 @@ void TViewport::BeginSKU()
     if (iClear == 0)
         return;
 
-    if (lbl_80135750) {
+    if (g_iClearWithCopy) {
         TUINT8 r, g, b, a;
         GetBackgroundColor(r, g, b, a);
         GXColor oColour = { r, g, b };
         fn_8003C104(oColour, 0xFFFFFF);
-        lbl_80135750 = 0;
+        g_iClearWithCopy = 0;
         return;
     }
 
@@ -138,13 +138,13 @@ void TViewport::BeginSKU()
     fn_8003B8D4(0x80, 1, 4);
 
     TUINT32 uiColour = (r << 24) | (g << 16) | (b << 8);
-    GXPosition3f32(0.0f, 0.0f, lbl_80135754);
+    GXPosition3f32(0.0f, 0.0f, g_fClearDepth);
     GXColor1u32(uiColour);
-    GXPosition3f32(fWidth, 0.0f, lbl_80135754);
+    GXPosition3f32(fWidth, 0.0f, g_fClearDepth);
     GXColor1u32(uiColour);
-    GXPosition3f32(fWidth, fHeight, lbl_80135754);
+    GXPosition3f32(fWidth, fHeight, g_fClearDepth);
     GXColor1u32(uiColour);
-    GXPosition3f32(0.0f, fHeight, lbl_80135754);
+    GXPosition3f32(0.0f, fHeight, g_fClearDepth);
     GXColor1u32(uiColour);
 
     fn_8003EA80(afSavedProjection);

@@ -44,8 +44,8 @@ template TINT TSharedBuffer<TUINT32, 32>::ms_iSubIndexMask;
 template TINT TSharedBuffer<TUINT8, 32>::ms_iMainIndexShift;
 template TINT TSharedBuffer<TUINT8, 32>::ms_iSubIndexMask;
 
-extern TRandom lbl_800CD230;
-extern const TFLOAT lbl_80136CAC; // pi
+extern TRandom g_oParticlesRandom;
+extern const TFLOAT g_fPi; // pi
 
 TGenericParticles::TGenericParticles()
     : m_fnFinished(TNULL), m_pFinishedUserData(TNULL), m_uiFlags(0), m_pSettings(TNULL)
@@ -396,7 +396,7 @@ void TGenericParticles::InitRotations()
     else
         iNumRotations = m_pSettings->m_pQuadSettings->m_iNumRotations;
     for (TINT i = 0; i < iNumRotations; i++)
-        m_afRotations[i] = lbl_800CD230.GetFloatSigned() * lbl_80136CAC;
+        m_afRotations[i] = g_oParticlesRandom.GetFloatSigned() * g_fPi;
 }
 
 // The smallest power of 2 that isn't less than a_iValue, from a float's

@@ -23,7 +23,7 @@ APlayerHudCounter::~APlayerHudCounter()
 
 void APlayerHudCounter::Init()
 {
-    const APlayerHudData *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = APlayerHud::ms_pSingleton->m_pData;
     Unk7F0797AC();
     const AAnimatedValueSettings &rScaling = GetScaling();
     TFLOAT fX = 0.0f;
@@ -95,7 +95,7 @@ void APlayerHudCounter::SetNumber(TINT a_iNumber)
 
 AAnimatedValueSettings APlayerHudCounter::GetScaling()
 {
-    const APlayerHudData *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = APlayerHud::ms_pSingleton->m_pData;
     AAnimatedValueSettings oSettings;
     oSettings.m_iHasStopValue = 1;
     oSettings.m_iMode = 0;
@@ -112,7 +112,7 @@ void APlayerHudCounter::Unk7F0797AC() {}
 
 void APlayerHudCounter::Mirror()
 {
-    const APlayerHudData *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = APlayerHud::ms_pSingleton->m_pData;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
     for (TINT i = 0; i < NUM_PICTURES; i++) {

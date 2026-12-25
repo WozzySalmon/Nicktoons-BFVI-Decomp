@@ -16,7 +16,7 @@
 #include "game/AInputManager2.h"
 #include "game/ACameraManager.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi;
 
 // The texts, with two bytes for each character.
 #define TEXT_ROTATING TS16_LITERAL("\000M\000o\000v\000e\000m\000e\000n\000t\000:\000 \000R\000o\000t\000a\000t\000i\000n\000g\000")
@@ -43,7 +43,7 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
     case STATE_LoadModels:
-        if (!lbl_80135084->IsLoading(a_fDeltaTime)) {
+        if (!g_pLevelCharacters->IsLoading(a_fDeltaTime)) {
             TSingleton<AFXCompositionManager>::ms_pSingleton->Load("data/FxPreviewLevel/fxdata.trb");
             m_iState = STATE_LoadParticles;
         }
@@ -127,13 +127,13 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
     "\000") : TEXT_PRESS);
         }
 
-        TVector4 vPosition = lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation();
+        TVector4 vPosition = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
         AInputManager2 *pInput = AInputManager2::ms_pSingleton;
         if (pInput->GetButtonDown(3, pInput->m_aControllers[0]))
             vPosition.y += a_fDeltaTime * 10.0f;
         else if (pInput->GetButtonDown(2, pInput->m_aControllers[0]))
             vPosition.y -= a_fDeltaTime * 10.0f;
-        lbl_80135134->GetCurrentCamera()->LookAt(vPosition, TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+        TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->LookAt(vPosition, TVector4(0.0f, 0.0f, 0.0f, 1.0f));
         break;
     }
     }
@@ -147,10 +147,10 @@ void AFXPreviewState::OnInsertion()
     AWorldLight *pLight = new AWorldLight();
     pLight->Load(strLighting);
     AGameState::OnInsertion();
-    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Free);
-    lbl_80135134->GetCurrentCamera()->LookAt(TVector4(0.0f, -5.0f, 10.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+    TSingleton<ACameraManager>::ms_pSingleton->SetCurrentCamera(ACameraManager::CAMERA_Free);
+    TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->LookAt(TVector4(0.0f, -5.0f, 10.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     new ACharacterLoader(TFALSE);
-    ACharacterLoader *pModels = lbl_80135084;
+    ACharacterLoader *pModels = g_pLevelCharacters;
     pModels->LoadFileList("data/cavatars");
     pModels->LoadFileList("data/FxPreviewLevel");
     pModels->Load();
@@ -165,8 +165,8 @@ void AFXPreviewState::OnRemoval()
         AModelFactory::ms_pSingleton->DestroyInstance(m_apModels[i]);
         m_apModels[i] = TNULL;
     }
-    lbl_80135084->ReleaseAll();
-    delete lbl_80135084;
+    g_pLevelCharacters->ReleaseAll();
+    delete g_pLevelCharacters;
     delete AWorldLight::ms_pSingleton;
     delete ATRBResourceFactory::ms_pSingleton;
     AGameState::OnRemoval();

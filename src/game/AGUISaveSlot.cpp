@@ -11,7 +11,6 @@
 #include "game/ASaveFile.h"
 #include "game/AGUIManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 AGUISaveSlot::AGUISaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
     : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame)
@@ -84,7 +83,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
         iLevel = rGame.m_iLevel;
         if (iLevel == -1)
             iLevel = 0;
-        AGameEventManager *pGame = lbl_801352C8;
+        AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
         TStringManager::String16Copy(m_aTexts[TEXT_Level].m_awText, pGame->GetLevelName(iLevel), 0x100);
         m_aTexts[TEXT_Level].m_oText.ShowText(m_aTexts[TEXT_Level].m_awText, TTRUE);
         m_aTexts[TEXT_Level].m_oText.GetDimensions(fLevelWidth, fLevelHeight);

@@ -23,7 +23,7 @@
 #include "toshi/TTRB.h"
 #include "toshi/TUtil.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The highest cost IsNodeReachable goes on from.
 static TFLOAT s_fMaxReachCost = 10000.0f;
@@ -810,12 +810,12 @@ inline APathfindingComponent *AAINetworkProbeEntity::GetPathfinding()
 }
 
 // cos(50 degrees), read from .sdata2 and negated at run time.
-extern const TFLOAT g_fProbeGroundCos __asm__("lbl_80136C44");
+extern const TFLOAT g_fGroundCos;
 
 // The link builder's ground search: only floors flatter than 50 degrees.
 class AAINetworkGroundFilter : public ACollisionFunctor {
 public:
-    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fProbeGroundCos; }
+    virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fGroundCos; }
 };
 
 void AAINetwork::BuildLinks()
@@ -824,7 +824,7 @@ void AAINetwork::BuildLinks()
         return;
 
     AAINetworkProbeEntity *pEntity = new AAINetworkProbeEntity;
-    lbl_8013552C->AddEntity((ABaseEntity *)pEntity);
+    AEntityFactory::ms_pSingleton->AddEntity((ABaseEntity *)pEntity);
 
     {
         T2SList<AAINode>::Iterator it = m_pNodes->Begin();
@@ -877,7 +877,7 @@ void AAINetwork::BuildLinks()
             DeleteUnneededLinks(it);
     }
 
-    lbl_8013552C->RemoveEntity((ABaseEntity *)pEntity);
+    AEntityFactory::ms_pSingleton->RemoveEntity((ABaseEntity *)pEntity);
 
     if (pEntity)
         delete pEntity;
@@ -887,7 +887,7 @@ void AAINetwork::BuildLinks()
 
 void AAINetwork::DeleteUnneededLinks(AAINode *a_pNode)
 {
-    T2DynamicVector<AAINode *> oUnused(&lbl_80136388, 0x20, 0);
+    T2DynamicVector<AAINode *> oUnused(&g_oGlobalAllocator, 0x20, 0);
 
     T2DynamicVector<AAILink *> &rLinks = a_pNode->m_oLinks;
     TINT i = 0;
@@ -949,7 +949,7 @@ void AAINetwork::AssignSegments()
 
     T2DList<SegmentEntry>::Iterator itClosed;
     T2DList<SegmentEntry>::Iterator itClosedEnd;
-    T2DynamicVector<AAINode *> oUnused(&lbl_80136388, 0x40, 0x40);
+    T2DynamicVector<AAINode *> oUnused(&g_oGlobalAllocator, 0x40, 0x40);
     TINT iNumNodes = m_pNodes->Size();
     TINT iCount = 0;
     TUINT8 uiNextSegment = 1;
@@ -1098,7 +1098,7 @@ void AAINetwork::DeleteLooseNodes()
 }
 
 // The longest walk to link, squared (read from .sdata2).
-extern const TFLOAT g_fMaxWalkSq __asm__("lbl_80136C34");
+extern const TFLOAT g_fMaxWalkSq;
 
 void AAINetwork::LinkNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby, AInvisibleEntity *a_pProbeEntity)
 {
@@ -1159,7 +1159,7 @@ static TFLOAT s_fMaxArea = 4.0f;
 
 // The distance within which a node stops PlaceNodes placing another (read
 // from .sdata2).
-extern const TFLOAT g_fPlaceNodeRange __asm__("lbl_80136C40");
+extern const TFLOAT g_fPlaceNodeRange;
 
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
 
@@ -1175,7 +1175,7 @@ void AAINetwork::PlaceNodes(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransf
     vNormal.AsVector3() = oPlane.m_Normal;
     TVector4 vWorldNormal;
     TMatrix44::RotateVector(vWorldNormal, a_rcTransform, vNormal);
-    if (vWorldNormal.y > -g_fProbeGroundCos)
+    if (vWorldNormal.y > -g_fGroundCos)
         return;
 
     if (TVector3::DistanceSq(*a_ppVertices[0], *a_ppVertices[1]) <= s_fMinEdgeSq)

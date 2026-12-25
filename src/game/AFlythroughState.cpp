@@ -14,10 +14,9 @@
 #include "game/ACameraManager.h"
 #include "game/AScriptedCamera.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
 
 
-extern TINT lbl_80135764 __asm__("lbl_80135764");
+extern TINT g_iRenderMask;
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 
@@ -34,7 +33,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
     case 0:
-        if (!static_cast<AScriptedCamera *>(lbl_80135134->m_apCameras[ACameraManager::CAMERA_Scripted])->IsAnimating()) {
+        if (!static_cast<AScriptedCamera *>(TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Scripted])->IsAnimating()) {
             m_iState = 1;
             AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
         }
@@ -49,44 +48,44 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
 
-    if ((lbl_80135098->GetButtonDown(0x20) == 1 && !AGameStateController::ms_pSingleton->IsFading()) ||
+    if ((AInputManager2::ms_pSingleton->GetButtonDown(0x20) == 1 && !AGameStateController::ms_pSingleton->IsFading()) ||
         (m_iState != 1 && m_iSkip == 1)) {
-        static_cast<AScriptedCamera *>(lbl_80135134->m_apCameras[ACameraManager::CAMERA_Scripted])->StopAnimation();
+        static_cast<AScriptedCamera *>(TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Scripted])->StopAnimation();
         AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
         m_iState = 1;
         m_iSkip = 0;
     }
 
-    lbl_8013552C->Tick(a_fDeltaTime, 0);
-    lbl_8013558C->Update(a_fDeltaTime);
+    AEntityFactory::ms_pSingleton->Tick(a_fDeltaTime, 0);
+    APlayerManager::ms_pSingleton->Update(a_fDeltaTime);
     AProjectileManager::GetSingleton()->Tick(a_fDeltaTime);
     AEnemyManager::ms_pSingleton->Tick(a_fDeltaTime);
-    lbl_8013530C->Update(a_fDeltaTime);
-    lbl_801355B0->Update(a_fDeltaTime);
-    lbl_801355BC->UpdateNextLight(a_fDeltaTime);
+    g_pLevelEffects->Update(a_fDeltaTime);
+    APickupManager::ms_pSingleton->Update(a_fDeltaTime);
+    g_pLightManager->UpdateNextLight(a_fDeltaTime);
     AJobQueue::GetInstance()->Update(a_fDeltaTime);
-    lbl_80135248->Update(a_fDeltaTime);
+    AMessageBox::ms_pSingleton->Update(a_fDeltaTime);
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
 void AFlythroughState::OnInsertion()
 {
-    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Scripted);
-    static_cast<AScriptedCamera *>(lbl_80135134->GetCurrentCamera())->PlayAnimation(m_oAnimation.m_pBuffer);
+    TSingleton<ACameraManager>::ms_pSingleton->SetCurrentCamera(ACameraManager::CAMERA_Scripted);
+    static_cast<AScriptedCamera *>(TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera())->PlayAnimation(m_oAnimation.m_pBuffer);
     AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
     AEnemyManager::ms_pSingleton->PauseForCutscene(1);
-    lbl_80135098->SetContext(3);
-    SetRenderMask(lbl_80135764 & ~1);
+    AInputManager2::ms_pSingleton->SetContext(3);
+    SetRenderMask(g_iRenderMask & ~1);
     AGameStateController::ms_pSingleton->SetWidescreen(1, 0.0f);
     AGameState::OnInsertion();
 }
 
 void AFlythroughState::OnRemoval()
 {
-    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Game);
+    TSingleton<ACameraManager>::ms_pSingleton->SetCurrentCamera(ACameraManager::CAMERA_Game);
     AEnemyManager::ms_pSingleton->PauseForCutscene(0);
-    lbl_80135098->SetContext(2);
-    SetRenderMask(lbl_80135764 | 1);
+    AInputManager2::ms_pSingleton->SetContext(2);
+    SetRenderMask(g_iRenderMask | 1);
     AGameStateController::ms_pSingleton->SetWidescreen(0, 0.0f);
     AGameStateController::ms_pSingleton->FadeFromBlack(0.5f);
     AGameState::OnRemoval();

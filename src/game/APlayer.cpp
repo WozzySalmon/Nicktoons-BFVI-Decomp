@@ -214,7 +214,7 @@ void APlayer::StartDamageBoost(TFLOAT a_fTime, TFLOAT a_fFactor)
 TFLOAT APlayer::GetDamageFactor()
 {
     if (s_aCheats[CHEAT_DamageBoost].GetInt() == TTRUE)
-        return lbl_801355B4->m_pData->m_fDamageFactor;
+        return APickupData::ms_pSingleton->m_pData->m_fDamageFactor;
     if (m_fDamageTime <= 0.0f)
         return 1.0f;
     return m_fDamageFactor;

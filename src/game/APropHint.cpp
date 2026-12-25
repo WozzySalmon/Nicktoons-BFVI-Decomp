@@ -21,7 +21,6 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TDEFINE_CLASS(APropHint, AProp, 0x10000, 16);
 
@@ -82,7 +81,7 @@ void APropHint::ProcessParams(AEntityParams *a_pProperties)
 void APropHint::PostCreate()
 {
     AProp::PostCreate();
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     TBOOL bHidden = m_bStartHidden;
     if (TStringManager::String8Compare(m_szLevelEnd, "") != 0) {
         if (pGame->IsLevelDone(m_szLevelEnd) == TTRUE)
@@ -131,7 +130,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
 void APropHint::StartHint()
 {
     if (m_iText >= 0)
-        lbl_80135248->ShowText(m_iText, GetData()->m_fTextTime);
+        AMessageBox::ms_pSingleton->ShowText(m_iText, GetData()->m_fTextTime);
     if (GetSoundData()->GetCategory(m_iVoice) == 4) {
         ASimpleVOManager::ms_pSingleton->Stop();
         ASimpleVOManager::ms_pSingleton->Play(m_iVoice);
@@ -187,7 +186,7 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
             Hide();
     }
     if (m_bHasNews == TTRUE && (GetFlags() & 0xE00) == 0x800 && ++m_iIconFrames > 120) {
-        lbl_80135254->RemoveIcon(m_pIcon);
+        AEntityIconManager::ms_pSingleton->RemoveIcon(m_pIcon);
         m_pIcon = TNULL;
     }
     if (IsFlagged(4))
@@ -214,9 +213,9 @@ void APropHint::ShowIcon(TBOOL a_bShow)
     if (a_bShow) {
         m_iIconFrames = 0;
         if (!m_pIcon && m_iIconType != -1)
-            m_pIcon = lbl_80135254->AddIcon(this, m_iIconType, 0);
+            m_pIcon = AEntityIconManager::ms_pSingleton->AddIcon(this, m_iIconType, 0);
     } else {
-        lbl_80135254->RemoveIcon(m_pIcon);
+        AEntityIconManager::ms_pSingleton->RemoveIcon(m_pIcon);
         m_pIcon = TNULL;
     }
 }
@@ -232,11 +231,11 @@ void APropHint::ShowInteractIcon(TBOOL a_bShow)
 {
     if (a_bShow) {
         if (!m_pInteractIcon) {
-            m_pInteractIcon = lbl_80135250->AddPicture(0);
+            m_pInteractIcon = AUsePromptManager::ms_pSingleton->AddPicture(0);
             m_pInteractIcon->m_pOwner = this;
         }
     } else if (m_pInteractIcon) {
-        lbl_80135250->RemovePicture(m_pInteractIcon);
+        AUsePromptManager::ms_pSingleton->RemovePicture(m_pInteractIcon);
         m_pInteractIcon = TNULL;
     }
 }

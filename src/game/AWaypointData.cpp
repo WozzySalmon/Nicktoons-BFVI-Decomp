@@ -11,7 +11,7 @@
 
 AWaypointData::AWaypointData(const TCHAR *a_szFileName)
 {
-    lbl_80135554 = this;
+    g_pWaypointData = this;
     m_pJob = TNULL;
     m_pFile = TNULL;
     m_pTRB = TNULL;
@@ -24,7 +24,7 @@ AWaypointData::~AWaypointData()
 {
     delete m_pTRB;
     m_pTRB = TNULL;
-    lbl_80135554 = TNULL;
+    g_pWaypointData = TNULL;
 }
 
 TBOOL AWaypointData::Update()

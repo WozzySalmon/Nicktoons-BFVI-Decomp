@@ -24,7 +24,6 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-extern APlayerManager *lbl_8013558C __asm__("lbl_8013558C");
 
 
 TClass *APropPlayerTeleport::GetClass() const { return &ms_oClass; }
@@ -45,7 +44,7 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
 
-    AWaypointDataPath &rPath = lbl_80135554->m_pFile->m_pPaths[a_pProperties->m_pPairs[0].m_iUnk0];
+    AWaypointDataPath &rPath = g_pWaypointData->m_pFile->m_pPaths[a_pProperties->m_pPairs[0].m_iUnk0];
     TINT iPoint = rPath.FindStart();
     AWaypointDataPoint &rPoint = rPath.GetPoint(iPoint);
     iPoint = rPoint.m_pNext[0].m_iPoint;
@@ -57,8 +56,8 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
 void APropPlayerTeleport::Trigger()
 {
     APropTrigger::Trigger();
-    APlayer *pSlot1 = lbl_8013558C->GetPlayerAt(0);
-    APlayer *pSlot2 = lbl_8013558C->GetPlayerAt(1);
+    APlayer *pSlot1 = APlayerManager::ms_pSingleton->GetPlayerAt(0);
+    APlayer *pSlot2 = APlayerManager::ms_pSingleton->GetPlayerAt(1);
     if (pSlot1) {
         APlayerEntity *pPlayer = pSlot1->m_pPlayer;
         if (pPlayer) {

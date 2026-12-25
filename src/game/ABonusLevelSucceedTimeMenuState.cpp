@@ -18,8 +18,6 @@
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelSucceedTimeMenuState, ABaseMenuState, 0x10000, 1);
 
@@ -37,15 +35,15 @@ ABonusLevelSucceedTimeMenuState::~ABonusLevelSucceedTimeMenuState() {}
 
 void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT a_fTime)
 {
-    m_oController = lbl_8013558C->GetPlayerAt(a_iPlayer)->m_oController;
+    m_oController = APlayerManager::ms_pSingleton->GetPlayerAt(a_iPlayer)->m_oController;
     m_iNoBack = 1;
-    lbl_80135098->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
     m_oInput.AddMapping(1, 0, -1.0f);
     m_oInput.Update(0.0f);
     ABonusGame *pBonus = ABonusGame::ms_pSingleton;
     TINT iWinner = pBonus->GetRoundWinner(a_iRound);
-    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
-    if (lbl_8013558C->m_oPlayers.Size() > 1 && a_iPlayer == 0)
+    TString16 strLevel(T2Locale::ms_pSingleton->GetString(AGameEventManager::ms_pSingleton->m_iLevel + 187));
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1 && a_iPlayer == 0)
         m_strTitle.Format(T2Locale::ms_pSingleton->GetString(143), strLevel.GetString(), a_iRound + 1);
     else
         m_strTitle.Format(T2Locale::ms_pSingleton->GetString(137), strLevel.GetString(), iWinner + 1, a_iRound + 1);
@@ -61,7 +59,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fUnk93C);
     m_oBox.SetAnchors(7, 7);
-    if (lbl_8013558C->m_oPlayers.Size() == 1)
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 1)
         m_oBox.m_oTransform.SetTranslation(pData->m_fOnePlayerRounds, pData->m_fUnk96C);
     for (TINT i = 0; i < NUM_ELEMENTS; i++) {
         TFLOAT fX;
@@ -75,7 +73,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     }
 
     m_oRound.m_oText.ShowText(m_oRound.m_strText.GetString(), TTRUE);
-    if (lbl_8013558C->m_oPlayers.Size() > 1) {
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
         for (TINT i = 0; i < NUM_PLAYERS; i++) {
             m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(139), i + 1);
             m_aPlayers[i].m_oText.ShowText(m_aPlayers[i].m_strText.GetString(), TTRUE);
@@ -96,7 +94,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
         m_aPlayers[0].m_oText.ShowText(m_aPlayers[0].m_strText.GetString(), TTRUE);
         m_aPlayers[0].m_oTime.SetTime(a_fTime);
     }
-    if (a_iRound == 2 && lbl_8013558C->m_oPlayers.Size() == 1)
+    if (a_iRound == 2 && APlayerManager::ms_pSingleton->m_oPlayers.Size() == 1)
         m_bLast = TTRUE;
 }
 
@@ -132,7 +130,7 @@ void ABonusLevelSucceedTimeMenuState::OnRemoval()
 void ABonusLevelSucceedTimeMenuState::OnActivate()
 {
     m_oMenu.m_pContent->AddChildTail(&m_oBox);
-    if (lbl_8013558C->m_oPlayers.Size() > 1) {
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
         for (TINT i = 0; i < NUM_ELEMENTS; i++)
             m_oBox.AddChildTail(m_apElements[i]);
     } else {
@@ -175,7 +173,7 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                     SetChosenEntry(0);
                 }
             }
-            if (lbl_8013558C->m_oPlayers.Size() > 1) {
+            if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
                 for (TINT i = 0; i < NUM_PLAYERS; i++)
                     m_aPlayers[i].m_oRounds.Play();
             }

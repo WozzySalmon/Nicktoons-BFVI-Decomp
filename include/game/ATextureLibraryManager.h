@@ -39,7 +39,7 @@ public:
 };
 
 // The texture libraries (0x20 bytes; TUnk7F05A498 in Nicktoons Unite!), kept
-// in lbl_80135140. The class's name is from its message. Code in
+// in ATextureLibraryManager::ms_pSingleton. The class's name is from its message. Code in
 // game/ATextureLibraryManager.cpp.
 class ATextureLibraryManager : public TStaticSingleton<ATextureLibraryManager> {
 public:
@@ -61,8 +61,8 @@ public:
     // Puts the prefix in front of a symbol's name.
     static const TCHAR *GetSymbolName(const TCHAR *a_szName);
 
-    static ATextureLibraryManager *ms_pSingleton __asm__("lbl_80135140");
-    static const TCHAR *ms_szPrefix __asm__("lbl_80135144");
+    static ATextureLibraryManager *ms_pSingleton;
+    static const TCHAR *ms_szPrefix;
 
     T2DList<AT2TextureNode> m_lTextures;   // 0x4
     T2DList<AT2TextureNode> m_lFree;       // 0xC

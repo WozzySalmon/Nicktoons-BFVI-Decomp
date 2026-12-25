@@ -5,7 +5,7 @@
 #include "game/TMaterialLibrary.h"
 
 extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue); // sinf
-extern const TFLOAT lbl_80136CB4;               // 2 pi
+extern const TFLOAT g_fTwoPi;               // 2 pi
 
 AUVAnimation::AUVAnimation()
 {
@@ -85,9 +85,9 @@ TFLOAT AUVAnimation::Sawtooth(TFLOAT &a_rfTime, TFLOAT a_fDeltaTime)
 
 TFLOAT AUVAnimation::Sine(TFLOAT &a_rfTime, TFLOAT a_fPeriod, TFLOAT a_fAmplitude, TFLOAT a_fDeltaTime)
 {
-    a_rfTime += a_fDeltaTime * lbl_80136CB4 / a_fPeriod;
-    while (lbl_80136CB4 <= a_rfTime)
-        a_rfTime -= lbl_80136CB4;
+    a_rfTime += a_fDeltaTime * g_fTwoPi / a_fPeriod;
+    while (g_fTwoPi <= a_rfTime)
+        a_rfTime -= g_fTwoPi;
     return a_fAmplitude * fn_7F1E8E0C(a_rfTime);
 }
 

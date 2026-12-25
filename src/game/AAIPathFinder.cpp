@@ -32,7 +32,7 @@ TBOOL AAIPathFinder::Unk7F147758(const TVector4 &a_rvStart, const TVector4 &a_rv
 
 // How long ago the motor may have left the ground to jump or walk from it
 // (read from .sdata2).
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+extern const TFLOAT g_fOnGroundTime;
 
 TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius)
 {
@@ -271,7 +271,7 @@ static inline TBOOL CanJumpTo(ABaseEntity *a_pEntity, const TVector4 &a_rvStart,
 }
 
 // The node cache's search range (read from .sdata2).
-extern const TFLOAT g_fNodeRange __asm__("lbl_80136C38");
+extern const TFLOAT g_fNodeRange;
 
 AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, AAINodeCache &a_rCache, TINT &a_rMoveKind,
                                                 TBOOL a_bFromNode, TUINT32 a_uiProbeFlags)

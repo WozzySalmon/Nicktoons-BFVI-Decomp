@@ -20,7 +20,6 @@ public:
     virtual void OnRemoval();
 };
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *ABonus2MenuState::GetClass() const { return &ms_oClass; }
 TObject *ABonus2MenuState::CreateTObject() { return (TObject *)new ABonus2MenuState(); }
@@ -50,8 +49,8 @@ void ABonus2MenuState::OnRemoval()
         g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_iUsed = 1;
     switch (m_iChosen) {
     case 0:
-        lbl_801352C8->SetRequiredDone(TString8("BON9"));
-        lbl_801352C8->DoEvent(TString8("BON9-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON9"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("BON9-001"), 0);
         break;
     default:
         GoBack();

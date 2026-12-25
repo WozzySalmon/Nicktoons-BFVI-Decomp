@@ -19,8 +19,8 @@
 
 extern "C" TINT fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...); // sprintf
 extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fMaxFloat;
+extern const TFLOAT g_fEpsilon;
 
 // The names of the collision groups that set what touches them, and of the
 // ones that say what the ground is made of.
@@ -44,10 +44,10 @@ const TCHAR *s_szMaterialGrass = "coll_grass";
 const TCHAR *s_szMaterialWood = "coll_wood";
 
 // Nothing in the game reads or writes these four.
-TINT lbl_801352A4 = -1;
-TINT lbl_801352A8 = -1;
-TINT lbl_801352AC = 0;
-TINT lbl_801352B0 = 0;
+TINT g_iUnusedCollision0 = -1;
+TINT g_iUnusedCollision1 = -1;
+TINT g_iUnusedCollision2 = 0;
+TINT g_iUnusedCollision3 = 0;
 
 // The colliders that all the queries share, and what they found (0x370
 // bytes).
@@ -67,7 +67,7 @@ public:
     Opcode::LSSCache m_oCapsuleCache;         // 0x310
 };
 
-AOpcodeCache *lbl_801352B4 = TNULL;
+AOpcodeCache *g_pOpcodeCache = TNULL;
 
 // The larger of the two numbers.
 static inline TFLOAT Larger(const TFLOAT &a_rf1, const TFLOAT &a_rf2)
@@ -154,26 +154,26 @@ ACollisionModel::~ACollisionModel()
 
 void ACollisionModel::CreateStaticCache()
 {
-    lbl_801352B4 = new AOpcodeCache();
-    lbl_801352B4->m_oBoxCache.TouchedPrimitives.SetSize(0x400);
-    lbl_801352B4->m_oBoxCache.TouchedPrimitives.SetGrowthFactor(0.0f);
-    lbl_801352B4->m_oSphereCache.TouchedPrimitives.SetSize(0x400);
-    lbl_801352B4->m_oSphereCache.TouchedPrimitives.SetGrowthFactor(0.0f);
-    lbl_801352B4->m_oCapsuleCache.TouchedPrimitives.SetSize(0x400);
-    lbl_801352B4->m_oCapsuleCache.TouchedPrimitives.SetGrowthFactor(0.0f);
+    g_pOpcodeCache = new AOpcodeCache();
+    g_pOpcodeCache->m_oBoxCache.TouchedPrimitives.SetSize(0x400);
+    g_pOpcodeCache->m_oBoxCache.TouchedPrimitives.SetGrowthFactor(0.0f);
+    g_pOpcodeCache->m_oSphereCache.TouchedPrimitives.SetSize(0x400);
+    g_pOpcodeCache->m_oSphereCache.TouchedPrimitives.SetGrowthFactor(0.0f);
+    g_pOpcodeCache->m_oCapsuleCache.TouchedPrimitives.SetSize(0x400);
+    g_pOpcodeCache->m_oCapsuleCache.TouchedPrimitives.SetGrowthFactor(0.0f);
     // Makes room for this many faces.
     for (TINT i = 0; i < 0x400; i++) {
         Opcode::CollisionFace oFace;
-        lbl_801352B4->m_oFaces.AddFace(oFace);
+        g_pOpcodeCache->m_oFaces.AddFace(oFace);
     }
-    lbl_801352B4->m_oBoxCollider.mFlags &= ~3;
+    g_pOpcodeCache->m_oBoxCollider.mFlags &= ~3;
 }
 
 void ACollisionModel::DestroyStaticCache()
 {
-    if (lbl_801352B4)
-        delete lbl_801352B4;
-    lbl_801352B4 = TNULL;
+    if (g_pOpcodeCache)
+        delete g_pOpcodeCache;
+    g_pOpcodeCache = TNULL;
 }
 
 TBOOL ACollisionModel::Create(TINT a_iMesh, TModel *a_pModel)
@@ -332,22 +332,22 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
     Ice::Ray oRay;
     oRay.mOrig = a_rcOrigin;
     oRay.mDir = a_rcDirection;
-    lbl_801352B4->m_oRayCollider.mClosestHit = TFALSE;
-    lbl_801352B4->m_oRayCollider.mCulling = TFALSE;
-    lbl_801352B4->m_oRayCollider.mMaxDist = a_rfDistance;
-    lbl_801352B4->m_oRayCollider.mStabbedFaces = &lbl_801352B4->m_oFaces;
+    g_pOpcodeCache->m_oRayCollider.mClosestHit = TFALSE;
+    g_pOpcodeCache->m_oRayCollider.mCulling = TFALSE;
+    g_pOpcodeCache->m_oRayCollider.mMaxDist = a_rfDistance;
+    g_pOpcodeCache->m_oRayCollider.mStabbedFaces = &g_pOpcodeCache->m_oFaces;
     bFound = TTRUE;
-    lbl_801352B4->m_oRayCollider.Collide(oRay, *m_pTree, &rMatrix, &lbl_801352B4->m_uiRayCache);
-    if (!lbl_801352B4->m_oRayCollider.GetContactStatus())
+    g_pOpcodeCache->m_oRayCollider.Collide(oRay, *m_pTree, &rMatrix, &g_pOpcodeCache->m_uiRayCache);
+    if (!g_pOpcodeCache->m_oRayCollider.GetContactStatus())
         bFound = TFALSE;
     if (bFound) {
         TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
-        TINT iNumHits = lbl_801352B4->m_oFaces.GetNbFaces();
+        TINT iNumHits = g_pOpcodeCache->m_oFaces.GetNbFaces();
         TFLOAT fBest = a_rfDistance;
         TINT iBest = -1;
         TINT i;
         for (i = 0; i < iNumHits; i++) {
-            const Opcode::CollisionFace *pFace = &lbl_801352B4->m_oFaces.GetFaces()[i];
+            const Opcode::CollisionFace *pFace = &g_pOpcodeCache->m_oFaces.GetFaces()[i];
             if (pFace->mDistance < fBest) {
                 TINT iGroup = pCollision->GetGroup(pFace->mFaceID);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
@@ -370,7 +370,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
         }
         if (a_pHits) {
             for (i = 0; i < iNumHits; i++) {
-                const Opcode::CollisionFace *pFace = &lbl_801352B4->m_oFaces.GetFaces()[i];
+                const Opcode::CollisionFace *pFace = &g_pOpcodeCache->m_oFaces.GetFaces()[i];
                 TFLOAT fDistance = pFace->mDistance;
                 TINT iGroup = pCollision->GetGroup(pFace->mFaceID);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
@@ -412,21 +412,21 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
     Ice::Ray oRay;
     oRay.mOrig = a_rcOrigin;
     oRay.mDir = a_rcDirection;
-    lbl_801352B4->m_oRayCollider.mClosestHit = TTRUE;
-    lbl_801352B4->m_oRayCollider.mCulling = TFALSE;
-    lbl_801352B4->m_oRayCollider.mMaxDist = a_rfDistance;
-    lbl_801352B4->m_oRayCollider.mStabbedFaces = &lbl_801352B4->m_oFaces;
+    g_pOpcodeCache->m_oRayCollider.mClosestHit = TTRUE;
+    g_pOpcodeCache->m_oRayCollider.mCulling = TFALSE;
+    g_pOpcodeCache->m_oRayCollider.mMaxDist = a_rfDistance;
+    g_pOpcodeCache->m_oRayCollider.mStabbedFaces = &g_pOpcodeCache->m_oFaces;
     bFound = TTRUE;
-    lbl_801352B4->m_oRayCollider.Collide(oRay, *m_pTree, &rMatrix, &lbl_801352B4->m_uiRayCache);
-    if (!lbl_801352B4->m_oRayCollider.GetContactStatus())
+    g_pOpcodeCache->m_oRayCollider.Collide(oRay, *m_pTree, &rMatrix, &g_pOpcodeCache->m_uiRayCache);
+    if (!g_pOpcodeCache->m_oRayCollider.GetContactStatus())
         bFound = TFALSE;
     if (bFound) {
         TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
-        TINT iNumHits = lbl_801352B4->m_oFaces.GetNbFaces();
+        TINT iNumHits = g_pOpcodeCache->m_oFaces.GetNbFaces();
         TFLOAT fBest = a_rfDistance;
         TINT iBest = -1;
         for (TINT i = 0; i < iNumHits; i++) {
-            const Opcode::CollisionFace *pFace = &lbl_801352B4->m_oFaces.GetFaces()[i];
+            const Opcode::CollisionFace *pFace = &g_pOpcodeCache->m_oFaces.GetFaces()[i];
             if (pFace->mDistance < fBest) {
                 TINT iGroup = pCollision->GetGroup(pFace->mFaceID);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
@@ -464,14 +464,14 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, const TVe
     Ice::Sphere oSphere;
     oSphere.mCenter = vCenter;
     oSphere.mRadius = a_rcSphere.w;
-    lbl_801352B4->m_oSphereCollider.mFlags &= ~0x13;
-    lbl_801352B4->m_oSphereCollider.Collide(lbl_801352B4->m_oSphereCache, oSphere, *m_pTree, TNULL, TNULL);
-    if (!lbl_801352B4->m_oSphereCollider.GetContactStatus())
+    g_pOpcodeCache->m_oSphereCollider.mFlags &= ~0x13;
+    g_pOpcodeCache->m_oSphereCollider.Collide(g_pOpcodeCache->m_oSphereCache, oSphere, *m_pTree, TNULL, TNULL);
+    if (!g_pOpcodeCache->m_oSphereCollider.GetContactStatus())
         return TFALSE;
 
     TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    TINT iCount = lbl_801352B4->m_oSphereCollider.GetNbTouchedPrimitives();
-    const TUINT *pFaces = lbl_801352B4->m_oSphereCollider.GetTouchedPrimitives();
+    TINT iCount = g_pOpcodeCache->m_oSphereCollider.GetNbTouchedPrimitives();
+    const TUINT *pFaces = g_pOpcodeCache->m_oSphereCollider.GetTouchedPrimitives();
     if (iCount > 100)
         iCount = 100;
 
@@ -565,10 +565,10 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector
     Opcode::CollisionAABB oBox;
     oBox.mCenter = vCenter;
     oBox.mExtents = vHalfSize;
-    lbl_801352B4->m_oBoxCollider.Collide(lbl_801352B4->m_oBoxCache, oBox, *m_pTree);
-    if (lbl_801352B4->m_oBoxCollider.GetContactStatus()) {
-        TINT iNumFaces = lbl_801352B4->m_oBoxCollider.GetNbTouchedPrimitives();
-        const TUINT *pFaces = lbl_801352B4->m_oBoxCollider.GetTouchedPrimitives();
+    g_pOpcodeCache->m_oBoxCollider.Collide(g_pOpcodeCache->m_oBoxCache, oBox, *m_pTree);
+    if (g_pOpcodeCache->m_oBoxCollider.GetContactStatus()) {
+        TINT iNumFaces = g_pOpcodeCache->m_oBoxCollider.GetNbTouchedPrimitives();
+        const TUINT *pFaces = g_pOpcodeCache->m_oBoxCollider.GetTouchedPrimitives();
         TINT iNumHits = a_pHits->m_iCount;
         ACollisionHits::Item *pItem = &a_pHits->m_aItems[iNumHits];
         for (TINT i = 0; i < iNumFaces; i++) {
@@ -615,11 +615,11 @@ TBOOL ACollisionModel::CollideAABB(ACollisionModelInstance *a_pList, const TVect
     Opcode::CollisionAABB oBox;
     oBox.mCenter = vCenter;
     oBox.mExtents = vHalfSize;
-    lbl_801352B4->m_oBoxCollider.Collide(lbl_801352B4->m_oBoxCache, oBox, *m_pTree);
-    if (lbl_801352B4->m_oBoxCollider.GetContactStatus()) {
+    g_pOpcodeCache->m_oBoxCollider.Collide(g_pOpcodeCache->m_oBoxCache, oBox, *m_pTree);
+    if (g_pOpcodeCache->m_oBoxCollider.GetContactStatus()) {
         TINT iNumHits = 0;
-        TINT iNumFaces = lbl_801352B4->m_oBoxCollider.GetNbTouchedPrimitives();
-        const TUINT *pFaces = lbl_801352B4->m_oBoxCollider.GetTouchedPrimitives();
+        TINT iNumFaces = g_pOpcodeCache->m_oBoxCollider.GetNbTouchedPrimitives();
+        const TUINT *pFaces = g_pOpcodeCache->m_oBoxCollider.GetTouchedPrimitives();
         TVector4 vWorld;
         ATriangleHit oRecord;
         for (TINT i = 0; i < iNumFaces; i++) {
@@ -786,12 +786,12 @@ TBOOL ACollisionModel::CollideSweptAABB(ACollisionModelInstance *a_pList, const 
     TCollision::AABBSweptArea(vCenter, vHalfSize, vDirection, a_rfTime, vSweptCenter, vSweptHalfSize);
     oBox.mCenter = vSweptCenter;
     oBox.mExtents = vSweptHalfSize;
-    lbl_801352B4->m_oBoxCollider.Collide(lbl_801352B4->m_oBoxCache, oBox, *m_pTree);
-    if (lbl_801352B4->m_oBoxCollider.GetContactStatus()) {
+    g_pOpcodeCache->m_oBoxCollider.Collide(g_pOpcodeCache->m_oBoxCache, oBox, *m_pTree);
+    if (g_pOpcodeCache->m_oBoxCollider.GetContactStatus()) {
         ATriangleHits oHits;
         ATriangleHits &rHits = oHits;
-        TINT iNumFaces = lbl_801352B4->m_oBoxCollider.GetNbTouchedPrimitives();
-        const TUINT *pFaces = lbl_801352B4->m_oBoxCollider.GetTouchedPrimitives();
+        TINT iNumFaces = g_pOpcodeCache->m_oBoxCollider.GetNbTouchedPrimitives();
+        const TUINT *pFaces = g_pOpcodeCache->m_oBoxCollider.GetTouchedPrimitives();
         TVector4 vWorld;
         {
             ATriangleHit aRecords[100];
@@ -938,23 +938,23 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, cons
     TMatrix44::RotateVector(vDirection, oInverse, a_rcDirection);
 
     TModelCollisionData *pCollision = &m_pModel->m_pCollisionMeshes[m_iMesh];
-    lbl_801352B4->m_oCapsuleCollider.mFlags &= ~3;
+    g_pOpcodeCache->m_oCapsuleCollider.mFlags &= ~3;
     Ice::LSS oCapsule;
     const TVector4 &rcStart = vStart;
     const TVector4 &rcDirection = vDirection;
     oCapsule.mP0 = rcStart;
     oCapsule.mP1 = rcStart + rcDirection * a_rfTime;
     oCapsule.mRadius = a_fRadius;
-    lbl_801352B4->m_oCapsuleCollider.Collide(lbl_801352B4->m_oCapsuleCache, oCapsule, *m_pTree, TNULL, TNULL);
+    g_pOpcodeCache->m_oCapsuleCollider.Collide(g_pOpcodeCache->m_oCapsuleCache, oCapsule, *m_pTree, TNULL, TNULL);
 
     ASweptTriangleHits oHits;
-    if (lbl_801352B4->m_oCapsuleCollider.GetContactStatus()) {
+    if (g_pOpcodeCache->m_oCapsuleCollider.GetContactStatus()) {
         TVector4 vNormal(0.0f, 0.0f, 0.0f, 1.0f);
         TVector4 vWorld;
         TVector4 vPlaneNormal;
         TFLOAT fStep = -1.0f;
-        TINT iCount = lbl_801352B4->m_oCapsuleCollider.GetNbTouchedPrimitives();
-        const TUINT *pFaces = lbl_801352B4->m_oCapsuleCollider.GetTouchedPrimitives();
+        TINT iCount = g_pOpcodeCache->m_oCapsuleCollider.GetNbTouchedPrimitives();
+        const TUINT *pFaces = g_pOpcodeCache->m_oCapsuleCollider.GetTouchedPrimitives();
         if (iCount > 100)
             iCount = 100;
 

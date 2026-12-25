@@ -84,14 +84,14 @@ void AModelViewerState::OnInsertion()
 {
     new ATRBResourceFactory();
     AGameState::OnInsertion();
-    lbl_80135134->GetCurrentCamera()->LookAt(TVector4(5.0f, -5.0f, 0.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
+    TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->LookAt(TVector4(5.0f, -5.0f, 0.0f, 1.0f), TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     m_pKeyframesJob = (AKeyframeLibLoaderJob *)AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_KeyframeLib);
     m_pTexturesJob = (AMatLibLoaderJob *)AAssetStreaming::ms_pSingleton->GetJob(AMainThreadJob::TYPE_MatLib);
     m_pKeyframesJob->InitJob("data/WorldModel.tkl");
     m_pTexturesJob->InitJob("data/WorldModel.ttl", new TTRB());
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pKeyframesJob);
     AAssetStreaming::ms_pSingleton->AddMainThreadJob(m_pTexturesJob);
-    lbl_80135134->SetCurrentCamera(ACameraManager::CAMERA_Free);
+    TSingleton<ACameraManager>::ms_pSingleton->SetCurrentCamera(ACameraManager::CAMERA_Free);
 }
 
 void AModelViewerState::OnRemoval()

@@ -10,8 +10,7 @@
 #include "game/AGUIText.h"
 #include "game/AGameEventManager.h"
 
-extern T2GlobalAllocator lbl_80136388;
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 AFindPicture::AFindPicture(TINT a_iFind, TINT a_iAnchor)
 {
@@ -19,7 +18,7 @@ AFindPicture::AFindPicture(TINT a_iFind, TINT a_iAnchor)
     m_pPicture->CreateBuffers(4);
     m_pPicture->SetFlag158(AGUIText::FLAG170_Fades, TTRUE);
     const TCHAR *szPicture;
-    if (lbl_801352C8->IsFound(a_iFind))
+    if (AGameEventManager::ms_pSingleton->IsFound(a_iFind))
         szPicture = GetFindPicture(a_iFind);
     else
         szPicture = GetFindPictureNotFound(a_iFind);
@@ -197,14 +196,14 @@ const TCHAR *GetFindPictureNotFound(TINT a_iFind)
 
 AFindTable::AFindTable(const TCHAR *a_szLevel, TINT a_iLayout, TINT a_iFirst, TINT a_iCount, TFLOAT a_fRowGap, TFLOAT a_fColumnGap)
     : AGUITable(a_iLayout == LAYOUT_Column ? a_iCount : 1, a_iLayout == LAYOUT_Row ? a_iCount : 2, a_fRowGap, a_fColumnGap),
-      m_strLevel(a_szLevel), m_iLayout(a_iLayout), m_aFinds(&lbl_80136388, a_iCount, 1), m_iFirst(a_iFirst), m_iCount(a_iCount)
+      m_strLevel(a_szLevel), m_iLayout(a_iLayout), m_aFinds(&g_oGlobalAllocator, a_iCount, 1), m_iFirst(a_iFirst), m_iCount(a_iCount)
 {
 }
 
 void AFindTable::Create()
 {
     AGameEventManager::Finds oFinds;
-    lbl_801352C8->GetFinds(m_strLevel, oFinds);
+    AGameEventManager::ms_pSingleton->GetFinds(m_strLevel, oFinds);
     for (TINT i = m_iFirst; i < oFinds.Size() && i < m_iFirst + m_iCount; i++)
         AddFind(oFinds.At(i));
 }

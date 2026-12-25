@@ -7,7 +7,7 @@
 #include "game/AWaypointData.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TClass *APropTrigger::GetClass() const { return &ms_oClass; }
 TObject *APropTrigger::CreateTObject() { return (TObject *)new APropTrigger(); }
@@ -19,7 +19,7 @@ TClass APropTrigger::ms_oClass("APropTrigger", &AInvisibleEntity::ms_oClass, APr
                        sizeof(APropTrigger), 16);
 
 APropTrigger::APropTrigger()
-    : m_bDelayed(TFALSE), m_bTriggered(TFALSE), m_bTriggerOnce(TFALSE), m_fDelay(0.0f), m_fTimer(0.0f), m_oClasses(&lbl_80136388, 4, 4)
+    : m_bDelayed(TFALSE), m_bTriggered(TFALSE), m_bTriggerOnce(TFALSE), m_fDelay(0.0f), m_fTimer(0.0f), m_oClasses(&g_oGlobalAllocator, 4, 4)
 {
     m_iMessage = 1;
     m_pTriggeredBy = TNULL;
@@ -81,7 +81,7 @@ void APropTrigger::ToggleWaypoints()
     for (TINT i = 0; i < m_iNumWaypoints; i++) {
         Waypoint &rWaypoint = m_aWaypoints[i];
         if (!rWaypoint.m_bToggled) {
-            lbl_80135554->ToggleFlag(rWaypoint.m_iPoint, rWaypoint.m_iPath);
+            g_pWaypointData->ToggleFlag(rWaypoint.m_iPoint, rWaypoint.m_iPath);
             rWaypoint.m_bToggled = TTRUE;
         }
     }
@@ -93,7 +93,7 @@ void APropTrigger::Untrigger()
     for (TINT i = 0; i < m_iNumWaypoints; i++) {
         Waypoint &rWaypoint = m_aWaypoints[i];
         if (rWaypoint.m_bToggled) {
-            lbl_80135554->ToggleFlag(rWaypoint.m_iPoint, rWaypoint.m_iPath);
+            g_pWaypointData->ToggleFlag(rWaypoint.m_iPoint, rWaypoint.m_iPath);
             rWaypoint.m_bToggled = TFALSE;
         }
     }

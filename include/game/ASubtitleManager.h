@@ -81,7 +81,7 @@ public:
     // Whether there are any now.
     TBOOL HasSubtitles() const TSTRIPPED;
 
-    static ASubtitleManager *ms_pSingleton __asm__("lbl_801354F8");
+    static ASubtitleManager *ms_pSingleton;
 
     T2SList<ASubtitle> m_oUpdated; // 0x4: those with a_bUpdate
     T2SList<ASubtitle> m_oShown;   // 0x8: the others

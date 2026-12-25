@@ -69,7 +69,7 @@ public:
     TUINT8 m_aUnkPad[0x8];
 };
 
-extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
+extern AMoviePlayer *g_pMoviePlayer __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
 inline TSingleton<AMenuBackground>::TSingleton() { ms_pSingleton = static_cast<AMenuBackground *>(this); }
 inline TSingleton<AMenuBackground>::~TSingleton() { ms_pSingleton = TNULL; }
@@ -483,14 +483,14 @@ void AMenuBackground::HideType2()
 
 void AMenuBackground::ShowMovie()
 {
-    if (!lbl_801350A8->IsMoviePlaying())
-        lbl_801350A8->PlayMovie("Test", 11, 0.0f, 0);
+    if (!g_pMoviePlayer->IsMoviePlaying())
+        g_pMoviePlayer->PlayMovie("Test", 11, 0.0f, 0);
     m_bShown = TTRUE;
 }
 
 void AMenuBackground::HideMovie()
 {
-    lbl_801350A8->StopMovie();
+    g_pMoviePlayer->StopMovie();
     m_bShown = TFALSE;
 }
 
@@ -529,7 +529,7 @@ void AMenuBackground::Create()
     AFrontEndMenuData *pData = m_pData;
     TFLOAT fWidth;
     TFLOAT fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
     m_oUnk14.Create(fWidth, fHeight);

@@ -9,13 +9,13 @@
 #include "game/TTextureFactoryHAL.h"
 
 
-extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
+extern TTextureFactoryHAL *g_pTextureFactory;
 
 void AModelLoader::LoadSkinMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileLOD *a_pInfo)
 {
     TINT iNumMeshes = a_pInfo->m_iNumMeshes + a_pInfo->m_iNumMeshes2;
     ASkinShader *pShader = ASkinShader::ms_pSingleton;
-    TTextureFactoryHAL *pTextures = lbl_80135748;
+    TTextureFactoryHAL *pTextures = g_pTextureFactory;
     for (TINT iMesh = 0; iMesh < iNumMeshes; iMesh++) {
         TCHAR szName[0x80];
         TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);

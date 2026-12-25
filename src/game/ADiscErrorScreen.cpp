@@ -31,7 +31,7 @@ extern "C" signed char fn_7F1B0070(TINT a_iChannel, signed char a_bPause);
 
 // The messages of each language: cover open, no disc, wrong disc, retry and
 // fatal error (in main.dol).
-extern "C" const TCHAR *lbl_8007C140[][5];
+extern "C" const TCHAR *g_aszDiscMessages[][5];
 
 ADiscErrorScreen *ADiscErrorScreen::ms_pSingleton = TNULL;
 
@@ -82,7 +82,7 @@ void ADiscErrorScreen::Show()
     ResetLanguage();
     Pause();
 
-    const TVideoState::Mode &rcMode = lbl_800AD4F0.m_oMode;
+    const TVideoState::Mode &rcMode = g_oVideoState.m_oMode;
     do {
         TINT iStatus = fn_80022160();
         const TCHAR *szStatus = GetMessage(iStatus);
@@ -108,15 +108,15 @@ const TCHAR *ADiscErrorScreen::GetMessage(TINT a_iStatus)
 {
     switch (a_iStatus) {
     case 5:
-        return lbl_8007C140[m_iLanguage][0];
+        return g_aszDiscMessages[m_iLanguage][0];
     case 4:
-        return lbl_8007C140[m_iLanguage][1];
+        return g_aszDiscMessages[m_iLanguage][1];
     case 6:
-        return lbl_8007C140[m_iLanguage][2];
+        return g_aszDiscMessages[m_iLanguage][2];
     case 11:
-        return lbl_8007C140[m_iLanguage][3];
+        return g_aszDiscMessages[m_iLanguage][3];
     case -1:
-        return lbl_8007C140[m_iLanguage][4];
+        return g_aszDiscMessages[m_iLanguage][4];
     default:
         return TNULL;
     }

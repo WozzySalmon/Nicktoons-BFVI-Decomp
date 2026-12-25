@@ -20,8 +20,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 
-extern T2GlobalAllocator lbl_80136388;
-extern AInputManager2 *lbl_80135098;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
 
@@ -45,7 +44,7 @@ extern const AAIMoveTypeName s_aAINetworkMoveTypes[] = {
 AAINetworkCreationState::AAINetworkCreationState()
     : m_iMode(MODE_SELECT), m_pCamera(TNULL), m_vCameraForward(TVector4::VEC_POSZ), m_pHoverNode(TNULL),
       m_pHoverLink(TNULL), m_pSelectedNode(TNULL), m_pSelectedLink(TNULL), m_iOldNetworkShow(0),
-      m_bSnapToGrid(TFALSE), m_bFreeCamera(TFALSE), m_bEntitiesHidden(TFALSE), m_oHiddenEntities(&lbl_80136388, 0x40, 0x40),
+      m_bSnapToGrid(TFALSE), m_bFreeCamera(TFALSE), m_bEntitiesHidden(TFALSE), m_oHiddenEntities(&g_oGlobalAllocator, 0x40, 0x40),
       m_bUnkDC(TFALSE), m_bQuit(TFALSE)
 {
     ms_iNumInstances++;
@@ -58,7 +57,7 @@ AAINetworkCreationState::AAINetworkCreationState()
     m_pKeys->AddButton(TInputDeviceKeyboard::KEY_DECIMAL);
     m_pKeys->AddButton(TInputDeviceKeyboard::KEY_ADD);
     m_pKeys->AddButton(TInputDeviceKeyboard::KEY_SUBTRACT);
-    lbl_80135098->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
     TUtil::MemClear(m_apButtons, sizeof(m_apButtons));
     m_pSelf = this;
 }
@@ -157,11 +156,11 @@ void AAINetworkCreationState::DestroyButtons()
 void AAINetworkCreationState::OnInsertion()
 {
     CreateButtons();
-    m_iOldCameraIndex = lbl_80135134->m_iCurrentCamera;
-    TMatrix44 mCamera = lbl_80135134->GetCurrentCamera()->GetMatrix();
-    lbl_80135134->SetCurrentCamera(2);
-    lbl_80135134->GetCurrentCamera()->Lock(m_bFreeCamera ^ 1);
-    lbl_80135134->GetCurrentCamera()->SetMatrix(mCamera);
+    m_iOldCameraIndex = TSingleton<ACameraManager>::ms_pSingleton->m_iCurrentCamera;
+    TMatrix44 mCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix();
+    TSingleton<ACameraManager>::ms_pSingleton->SetCurrentCamera(2);
+    TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->Lock(m_bFreeCamera ^ 1);
+    TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->SetMatrix(mCamera);
     m_apButtons[BUTTON_DELETE_LINK]->SetEnabled(TFALSE);
     m_apButtons[BUTTON_DELETE_NODE]->SetEnabled(TFALSE);
     m_apButtons[BUTTON_FLOOD_CHECK]->SetEnabled(TFALSE);
@@ -174,14 +173,14 @@ void AAINetworkCreationState::OnInsertion()
 void AAINetworkCreationState::OnRemoval()
 {
     DestroyButtons();
-    lbl_80135134->SetCurrentCamera(m_iOldCameraIndex);
+    TSingleton<ACameraManager>::ms_pSingleton->SetCurrentCamera(m_iOldCameraIndex);
     AGameState::OnRemoval();
 }
 
 void AAINetworkCreationState::OnActivate()
 {
     AGameState::OnActivate();
-    m_pCamera = lbl_80135134->GetCurrentCamera();
+    m_pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     m_vCameraForward = m_pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     m_vCameraForward.NormaliseXZ();
     m_iOldNetworkShow = AStaticCVars::cvNetworkRender.GetBool();
@@ -203,7 +202,7 @@ void AAINetworkCreationState::UpdateInput()
 {
     if (m_pKeys->IsButtonPressed(TInputDeviceKeyboard::KEY_C)) {
         m_bFreeCamera ^= 1;
-        lbl_80135134->GetCurrentCamera()->Lock(m_bFreeCamera ^ 1);
+        TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->Lock(m_bFreeCamera ^ 1);
         if (!m_bFreeCamera) {
             m_vCameraForward = m_pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
             m_vCameraForward.NormaliseXZ();
@@ -478,7 +477,7 @@ void AAINetworkCreationState::OnToggleEntityVisButton(Button *a_pButton, Callbac
         a_pButton->SetText(TS16_LITERAL("\000H\000i\000d\000e\000 \000E\000n\000t\000i\000t\000i\000e\000s\000"));
     } else {
         a_pButton->SetText(TS16_LITERAL("\000S\000h\000o\000w\000 \000E\000n\000t\000i\000t\000i\000e\000s\000"));
-        T2DList<ABaseEntity> &rEntities = lbl_8013552C->m_oEntities;
+        T2DList<ABaseEntity> &rEntities = AEntityFactory::ms_pSingleton->m_oEntities;
         T2DList<ABaseEntity>::Iterator it = rEntities.Begin();
         T2DList<ABaseEntity>::Iterator end = rEntities.End();
         for (; it != end; ++it) {
@@ -523,7 +522,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
     TVector4 vDirection = TVector4::VEC_ZERO;
     TINT iPointerX = 0;
     TINT iPointerY = 0;
-    lbl_80135098->GetCursorXY(&iPointerX, &iPointerY);
+    AInputManager2::ms_pSingleton->GetCursorXY(&iPointerX, &iPointerY);
     TVector2 vPointer(iPointerX, iPointerY);
 
     if (a_pRayStart)
@@ -666,7 +665,7 @@ void AAINetworkCreationState::OnPointerButtonUp(TINT a_iButton)
 
 // The grid size, 4.0f, a constant in .sdata2 that the code reads (the
 // division isn't folded); this compile can't place it there.
-extern const TFLOAT g_fNetworkGridSize __asm__("lbl_80136C30");
+extern const TFLOAT g_fNetworkGridSize;
 
 void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
 {

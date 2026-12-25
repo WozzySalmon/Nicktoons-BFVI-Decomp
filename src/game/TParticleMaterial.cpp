@@ -15,7 +15,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TModelSceneObject.h"
 
-extern TTextureFactoryHAL *lbl_80135748;
+extern TTextureFactoryHAL *g_pTextureFactory;
 
 void TParticleMaterial::Create()
 {
@@ -23,7 +23,7 @@ void TParticleMaterial::Create()
     if (pTexture)
         m_pTexture = pTexture->m_oData.m_pTexture;
     if (m_pTexture == TNULL)
-        m_pTexture = lbl_80135748->m_pChecker;
+        m_pTexture = g_pTextureFactory->m_pChecker;
     ASysMaterial *pMaterial = ASysShader::GetSingleton()->CreateMaterial(m_szName);
     m_pMaterial = pMaterial;
     pMaterial->m_pTextures[0] = m_pTexture;

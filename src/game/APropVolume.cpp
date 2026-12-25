@@ -11,7 +11,7 @@
 #include "game/AEntityFlags.h"
 #include "game/AAttackMessage.h"
 
-extern TFLOAT lbl_80136C44;
+extern TFLOAT g_fGroundCos;
 
 class APropVolume : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -105,7 +105,7 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             }
         }
         TVector4 vDirection;
-        if (-pTouch->m_vNormal.y < lbl_80136C44) {
+        if (-pTouch->m_vNormal.y < g_fGroundCos) {
             vDirection = pTouch->m_vNormal;
         } else {
             vDirection = pTouch->m_vPosition - GetPosition();

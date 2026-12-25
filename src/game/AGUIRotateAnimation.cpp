@@ -6,7 +6,7 @@
 #include "game/T2GUIElement.h"
 #include "game/AGUIManager.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi;
 
 AGUIRotateAnimation::AGUIRotateAnimation()
     : AGUIAnimation(TNULL), m_bForwards(TTRUE), m_bRemoveScale(TFALSE), m_fUnk80(1.0f), m_fUnk84(0.0f)

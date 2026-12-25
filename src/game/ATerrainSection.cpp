@@ -26,8 +26,8 @@
 #include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 
-extern TINT lbl_80135304 __asm__("lbl_80135304");
-extern const TFLOAT lbl_80136CD0; // the largest number
+extern TINT g_iTerrainPositionSource;
+extern const TFLOAT g_fMaxFloat; // the largest number
 
 static inline TBOOL IsCreated(void *a_pObject) { return a_pObject ? TTRUE : TFALSE; }
 
@@ -36,7 +36,7 @@ TDEFINE_CLASS(ATerrainSection, TObject, 0x0, 16);
 ATerrainInterface *ATerrainInterface::ms_pSingleton = TNULL;
 
 // Not used.
-TINT lbl_801352F0 = 0;
+TINT g_iUnusedTerrain0 = 0;
 
 static inline TBOOL HasModel(const TManagedModel &a_rcModel) { return a_rcModel.GetModel() ? TTRUE : TFALSE; }
 static inline TBOOL IsModelCreated(const TModel *a_pModel)
@@ -330,8 +330,8 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
 
         TINT iNumMeshes = pSceneObject->m_pModelInstance->m_pModel->m_iNumCollisionMeshes;
         TVector4 vVertex(0.0f, 0.0f, 0.0f, 1.0f);
-        TVector4 vMin(lbl_80136CD0, lbl_80136CD0, lbl_80136CD0, 1.0f);
-        TVector4 vMax(-lbl_80136CD0, -lbl_80136CD0, -lbl_80136CD0, 1.0f);
+        TVector4 vMin(g_fMaxFloat, g_fMaxFloat, g_fMaxFloat, 1.0f);
+        TVector4 vMax(-g_fMaxFloat, -g_fMaxFloat, -g_fMaxFloat, 1.0f);
         TFLOAT fMaxDistance = 0.0f;
         for (TINT i = 0; i < iNumMeshes; i++) {
             TModelCollisionData &rMesh = pSceneObject->m_pModelInstance->m_pModel->m_pCollisionMeshes[i];
@@ -635,10 +635,10 @@ void ATerrainInterface::MoveAllFinishedJobs(JobList &a_rFreeJobs, JobList &a_rUs
 
 static TBOOL GetPlayerPosition(TVector4 &a_rvPosition, TFLOAT &a_rfDistance)
 {
-    switch (lbl_80135304) {
+    switch (g_iTerrainPositionSource) {
     case ATerrainInterface::POSITION_Camera: {
         a_rfDistance = 100.0f;
-        ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+        ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
         if (pCamera) {
             a_rvPosition = pCamera->m_oMatrix.m_mMatrix.GetTranslation();
             return TTRUE;

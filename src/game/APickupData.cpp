@@ -10,7 +10,6 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its string is
 // left.
@@ -63,7 +62,7 @@ void APickupData::CreatePickups()
 {
     m_iParticleEffect = TParticleSystem::GetSingleton()->GetEffectManager()->FindEffect("Chr_GenericPickUp");
     m_iNumPickups = 0;
-    TINT iLevel = lbl_801352C8->m_iLevel;
+    TINT iLevel = AGameEventManager::ms_pSingleton->m_iLevel;
     if (iLevel == -1)
         iLevel = NUM_LEVELS - 1;
     for (TINT i = 0; i < NUM_PICKUP_TYPES; i++)
@@ -94,7 +93,7 @@ APickup *APickupData::GetPickup(TINT a_iType)
 {
     if (a_iType == NUM_LEVELS)
         return TNULL;
-    TINT iLevel = lbl_801352C8->m_iLevel;
+    TINT iLevel = AGameEventManager::ms_pSingleton->m_iLevel;
     TINT iCount = s_aaiNumPickups[iLevel][a_iType];
     TINT iFirst = 0;
     for (TINT i = 0; a_iType > i; i++)
@@ -125,57 +124,57 @@ APickup *APickupData::CreatePickup(TINT a_iType, TBOOL a_bUnk)
     case 11:
     case 12:
     case 13: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupGeneric");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupGeneric");
         pPickup->SetPickupType(a_iType, TTRUE);
         return pPickup;
     }
     case 2: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupParrotFeather");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupParrotFeather");
         pPickup->LoadModel();
         return pPickup;
     }
     case 3: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupParrotFeatherGolden");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupParrotFeatherGolden");
         pPickup->LoadModel();
         return pPickup;
     }
     case 14: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupHealth");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupHealth");
         pPickup->InitCollision();
         return pPickup;
     }
     case 15: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupAmmo");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupAmmo");
         pPickup->InitCollision();
         return pPickup;
     }
     case 16: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupSpeedBoost");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupSpeedBoost");
         pPickup->LoadModel();
         return pPickup;
     }
     case 17: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupDamageBoost");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupDamageBoost");
         pPickup->InitCollision();
         return pPickup;
     }
     case 18: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupInvulnerability");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupInvulnerability");
         pPickup->InitCollision();
         return pPickup;
     }
     case 19: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupSamPowerSuit");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupSamPowerSuit");
         pPickup->LoadModel();
         return pPickup;
     }
     case 20: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupBonusLevel");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupBonusLevel");
         pPickup->InitCollision();
         return pPickup;
     }
     case 21: {
-        APickup *pPickup = (APickup *)lbl_8013552C->CreateEntity("APickupBonusLevelTime");
+        APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupBonusLevelTime");
         pPickup->InitCollision();
         return pPickup;
     }

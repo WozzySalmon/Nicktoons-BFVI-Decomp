@@ -23,7 +23,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
 
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fHalfPi;
 extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue); // tan
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }

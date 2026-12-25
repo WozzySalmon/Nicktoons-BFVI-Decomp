@@ -39,10 +39,10 @@ extern "C" void fn_7F024474();
 extern "C" void fn_7F024478();
 void fn_7F0907A8() __asm__("DrawAll__7AShadow");
 
-extern TINT lbl_80135128;            // the models drawn in this frame
-extern AModelInstance *lbl_80135130; // the one to draw later
-extern const TFLOAT lbl_80136A54;    // 1.0f
-extern const TFLOAT lbl_80136A58;    // 0.2f
+extern TINT g_iNumModelsDrawn;            // the models drawn in this frame
+extern AModelInstance *g_pDrawLaterModel; // the one to draw later
+extern const TFLOAT g_fViewportMaxZ;    // 1.0f
+extern const TFLOAT g_fViewportMinZ;    // 0.2f
 
 static const ARenderer::Colour s_oAmbientColour = {0.4f, 0.4f, 0.4f, 1.0f};
 
@@ -152,19 +152,19 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
                 RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderHUD, TTRUE);
                 RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), MainScene, TFALSE);
                 RenderFade(a_fDeltaTime);
-                if (lbl_80135130)
+                if (g_pDrawLaterModel)
                     RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderFocusModel, TFALSE);
             } else {
                 RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), MainScene, TTRUE);
                 RenderFade(a_fDeltaTime);
-                if (lbl_80135130)
+                if (g_pDrawLaterModel)
                     RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderFocusModel, TFALSE);
                 RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderHUD, TFALSE);
             }
         } else {
             RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), MainScene, TTRUE);
             RenderFade(a_fDeltaTime);
-            if (lbl_80135130)
+            if (g_pDrawLaterModel)
                 RenderMainScene(a_fDeltaTime, m_pViewportManager->GetCurrentViewport(), m_pViewportManager->GetCurrentCameraObject(), RenderFocusModel, TFALSE);
         }
         RenderGUI(TFALSE);
@@ -186,7 +186,7 @@ void ARenderer::RenderGUI(TBOOL a_bAllowBackgroundClear)
     if (m_bRenderGUI) {
         m_pViewport->AllowBackgroundClear(a_bAllowBackgroundClear);
         m_pViewport->Begin();
-        lbl_80135760->Render();
+        g_pGUI->Render();
         m_pViewport->End();
     }
 }
@@ -194,7 +194,7 @@ void ARenderer::RenderGUI(TBOOL a_bAllowBackgroundClear)
 void ARenderer::RenderFade(TFLOAT a_fDeltaTime)
 {
     TFLOAT fAlpha = (TFLOAT)(m_pRectangle->m_uiColour & 0xFF) * (1.0f / 255.0f);
-    if (lbl_80135130) {
+    if (g_pDrawLaterModel) {
         fAlpha += a_fDeltaTime * 2.0f;
         if (fAlpha >= 1.0f)
             fAlpha = 1.0f;
@@ -208,16 +208,16 @@ void ARenderer::RenderFade(TFLOAT a_fDeltaTime)
     if (fAlpha > 0.0f) {
         m_pViewport->AllowBackgroundClear(TFALSE);
         m_pViewport->Begin();
-        lbl_80135760->GetRenderer()->BeginScene();
+        g_pGUI->GetRenderer()->BeginScene();
         m_pRectangle->Render();
-        lbl_80135760->GetRenderer()->EndScene();
+        g_pGUI->GetRenderer()->EndScene();
         m_pViewport->End();
     }
 }
 
 void ARenderer::GetAppCamera()
 {
-    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+    ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     TMatrix44 oMatrix = pCamera->m_oMatrix.m_mMatrix;
     oMatrix.Multiply(pCamera->m_oMatrix.m_mShakeMatrix);
     SetCameraObject(oMatrix, pCamera);
@@ -250,7 +250,7 @@ TBOOL ARenderer::Create()
 
     TFLOAT fWidth;
     TFLOAT fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
     m_pRectangle = new T2GUIRectangle();
@@ -325,7 +325,7 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
     TRenderContext *pContext = pInterface->GetCurrentContext();
     TPlane aPlanes[6];
     pContext->GetWorldPlanes(aPlanes, 6);
-    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+    ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
     pCamera->SetViewPlanes(aPlanes, 6);
 
@@ -359,20 +359,20 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
 void ARenderer::MainScene(TFLOAT a_fDeltaTime)
 {
     if (g_oTheApp.m_bRenderWorld) {
-        lbl_80135128 = 0;
+        g_iNumModelsDrawn = 0;
         if (IsCreated(AEntityFactory::ms_pSingleton))
             AEntityFactory::ms_pSingleton->PreRenderUpdate();
         if (IsCreated(AMaterialManager::ms_pSingleton)) {
             AMaterialManager::ms_pSingleton->SetTime(a_fDeltaTime, TKernelInterface::GetSingleton()->m_uiNumFrames);
         }
         if (IsCreated(AModelFactory::ms_pSingleton)) {
-            lbl_80135130 = TNULL;
+            g_pDrawLaterModel = TNULL;
             AModelFactory::ms_pSingleton->Render();
         }
         AGameStateController::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
         fn_7F0907A8();
-        if (IsCreated(lbl_801352EC))
-            lbl_801352EC->Render();
+        if (IsCreated(ATerrainInterface::ms_pSingleton))
+            ATerrainInterface::ms_pSingleton->Render();
         if (AInstanceRenderer::ms_pSingleton)
             AInstanceRenderer::ms_pSingleton->Render();
         if (IsCreated(ASky::ms_pSingleton))
@@ -388,7 +388,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
 void ARenderer::RenderFocusModel(TFLOAT a_fDeltaTime)
 {
     if (g_oTheApp.m_bRenderWorld)
-        lbl_80135130->CullAndRender(lbl_80135130->m_pSceneObject);
+        g_pDrawLaterModel->CullAndRender(g_pDrawLaterModel->m_pSceneObject);
 }
 
 void ARenderer::RenderHUD(TFLOAT a_fDeltaTime)
@@ -420,7 +420,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime, TViewport *a_pViewport, TCa
     TRenderContext *pContext = pInterface->GetCurrentContext();
     TPlane aPlanes[6];
     pContext->GetWorldPlanes(aPlanes, 6);
-    ACamera *pCamera = lbl_80135134->GetCurrentCamera();
+    ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
     pCamera->SetViewPlanes(aPlanes, 6);
 
@@ -518,10 +518,10 @@ TINT ARenderer::ConvertWorldToScreenClipped(const TVector4 &a_rcPosition, TVecto
     TFLOAT fWidth = rParams.fWidth;
     TFLOAT fHeight = rParams.fHeight;
 
-    TVector4 vCamera = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
-    TVector4 vForward = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+    TVector4 vCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TVector4 vForward = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.w = 1.0f;
-    TVector4 vDown = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+    TVector4 vDown = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
     vDown.Negate3();
     vDown.w = 1.0f;
     TVector4 vDelta;
@@ -536,7 +536,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(const TVector4 &a_rcPosition, TVecto
     TBOOL bInY;
     TBOOL bLeft = TFALSE;
     TBOOL bTop = TFALSE;
-    TFLOAT fHalfFOV = lbl_80135134->GetCurrentCamera()->m_oMatrix.m_fFOV * 0.5f;
+    TFLOAT fHalfFOV = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fHalfFOVY = fHalfFOV * fHeight / fWidth;
     TFLOAT fHalfWidth = fWidth * 0.5f;
     TFLOAT fHalfHeight = fHeight * 0.5f;
@@ -658,8 +658,8 @@ void ARenderer::CreateMainViewport()
     m_pViewport->SetY(0.0f);
     m_pViewport->SetWidth((TFLOAT)pMode->m_iWidth);
     m_pViewport->SetHeight((TFLOAT)pMode->m_iHeight);
-    m_pViewport->SetMinZ(lbl_80136A58);
-    m_pViewport->SetMaxZ(lbl_80136A54);
+    m_pViewport->SetMinZ(g_fViewportMinZ);
+    m_pViewport->SetMaxZ(g_fViewportMaxZ);
     m_pViewport->AllowBackgroundClear(TTRUE);
     m_pViewport->AllowDepthClear(TTRUE);
     m_pViewport->m_aUnk18 = TTRUE;

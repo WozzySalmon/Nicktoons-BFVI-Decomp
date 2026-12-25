@@ -16,8 +16,6 @@
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern APickupManager *lbl_801355B0 __asm__("lbl_801355B0");
 
 TClass *APropGenerator::GetClass() const { return &ms_oClass; }
 TObject *APropGenerator::CreateTObject() { return (TObject *)new APropGenerator(); }
@@ -77,7 +75,7 @@ void APropGenerator::PostCreate()
 {
     AProp::PostCreate();
     AProjectileManager::GetSingleton()->InitPool(PROJECTILETYPE_GenOoze, 5);
-    AGameEventManager *pGame = lbl_801352C8;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     if ((TStringManager::String8Compare(m_szLevelEndDependency, "", -1) != 0 &&
          (pGame->HasLevelFlags(m_szLevelEndDependency, 4) == TTRUE || !pGame->HasLevelFlags(m_szLevelCompleteDependency, 4))) == TTRUE) {
         // Not in this level's state: it is switched off.
@@ -160,7 +158,7 @@ void APropGenerator::Tick(TFLOAT a_fDeltaTime)
             }
             TriggerAllTargets(this);
             if (m_iDemolitionIndex >= 0)
-                lbl_801355B0->AddDemolition(m_iDemolitionIndex);
+                APickupManager::ms_pSingleton->AddDemolition(m_iDemolitionIndex);
             if (m_bRespawn) {
                 SetState(STATE_Dead);
                 m_fRespawnTimer = m_fRespawnDelay;

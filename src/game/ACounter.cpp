@@ -9,7 +9,7 @@
 #include "game/AEntityParams.h"
 #include "game/ATriggerUtil.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 class ACounter : public ABaseEntity, public ATriggerUtil {
     TDECLARE_CLASS();
@@ -38,7 +38,7 @@ void ACounter::InitialiseClass() {}
 void ACounter::DeinitialiseClass() {}
 
 ACounter::ACounter()
-    : m_iUnkA0(-1), m_iCount(0), m_iNumTriggers(0), m_bActive(TFALSE), m_oSeen(&lbl_80136388, 5, 5)
+    : m_iUnkA0(-1), m_iCount(0), m_iNumTriggers(0), m_bActive(TFALSE), m_oSeen(&g_oGlobalAllocator, 5, 5)
 {
 }
 

@@ -26,7 +26,7 @@ public:
     void UpdatePools();
     void UpdateTextWidths();
 
-    static AMemoryScreen *ms_pSingleton __asm__("lbl_801350E8");
+    static AMemoryScreen *ms_pSingleton;
 
     TFLOAT m_fTime;                   // 0x58: until the numbers are updated
     TUINT8 m_aUnk5C[8];

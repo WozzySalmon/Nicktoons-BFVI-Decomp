@@ -23,7 +23,6 @@ public:
     TBOOL CloseWithParent();
 };
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AAct1MenuState::GetClass() const { return &ms_oClass; }
 TObject *AAct1MenuState::CreateTObject() { return (TObject *)new AAct1MenuState(); }
@@ -60,33 +59,33 @@ void AAct1MenuState::OnRemoval()
     switch (m_iChosen) {
     case 0:
         bLeft = CloseWithParent();
-        lbl_801352C8->SetLevelDone(TString8("A1L2"));
-        lbl_801352C8->DoEvent(TString8("HUB1-001"), 0);
+        AGameEventManager::ms_pSingleton->SetLevelDone(TString8("A1L2"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("HUB1-001"), 0);
         break;
     case 1:
         bLeft = CloseWithParent();
-        lbl_801352C8->SetRequiredDone(TString8("A1L1"));
-        lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L1"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
         break;
     case 2:
         bLeft = CloseWithParent();
-        lbl_801352C8->SetRequiredDone(TString8("A1L2"));
-        lbl_801352C8->DoEvent(TString8("A1L2-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L2"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L2-001"), 0);
         break;
     case 3:
         bLeft = CloseWithParent();
-        lbl_801352C8->SetRequiredDone(TString8("A1L3"));
-        lbl_801352C8->DoEvent(TString8("A1L3-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L3"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L3-001"), 0);
         break;
     case 4:
         bLeft = CloseWithParent();
-        lbl_801352C8->SetRequiredDone(TString8("A1L4"));
-        lbl_801352C8->DoEvent(TString8("A1L4-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L4"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L4-001"), 0);
         break;
     case 5:
         bLeft = CloseWithParent();
-        lbl_801352C8->SetRequiredDone(TString8("A1L5"));
-        lbl_801352C8->DoEvent(TString8("A1L5-001"), 0);
+        AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L5"));
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L5-001"), 0);
         break;
     default:
         GoBack();

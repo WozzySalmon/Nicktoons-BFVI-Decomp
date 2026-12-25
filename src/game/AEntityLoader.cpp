@@ -47,19 +47,19 @@ TBOOL AEntityLoader::Update(TFLOAT a_fDeltaTime)
             if (AAssetStreaming::ms_pSingleton->HasActiveJobs())
                 break;
             AEntityParams *pProperties = &m_pData->m_pEntities[m_iNumCreated++];
-            ABaseEntity *pEntity = lbl_8013552C->CreateEntity(pProperties->m_szClass);
+            ABaseEntity *pEntity = AEntityFactory::ms_pSingleton->CreateEntity(pProperties->m_szClass);
             pEntity->SetID(pProperties->m_iID);
             pEntity->ProcessParams(pProperties);
             pEntity->SetBBox(*pProperties->m_pvHalfSize);
             pEntity->SetMatrix(*pProperties->m_pMatrix);
             pEntity->SetPosition(pProperties->m_pMatrix->GetTranslation());
-            lbl_80135530->Add(pEntity, 0);
+            AEntityHash::ms_pSingleton->Add(pEntity, 0);
             pEntity->PreRenderUpdate();
             oTimer.Update();
             fTime += oTimer.GetDelta();
             if (m_iNumCreated >= m_pData->m_iNumEntities) {
-                m_itEntity = lbl_8013552C->m_oEntities.Begin();
-                lbl_8013552C->m_oOctree.Init(lbl_8013552C->m_oEntities);
+                m_itEntity = AEntityFactory::ms_pSingleton->m_oEntities.Begin();
+                AEntityFactory::ms_pSingleton->m_oOctree.Init(AEntityFactory::ms_pSingleton->m_oEntities);
                 m_eState = STATE_Finishing;
                 break;
             }
@@ -76,14 +76,14 @@ TBOOL AEntityLoader::Update(TFLOAT a_fDeltaTime)
             ABaseEntity *pEntity = m_itEntity;
             m_itEntity->PostCreate();
             if (m_itEntity->GetFlags() & 0x2)
-                lbl_80135530->Add(pEntity, 0);
-            lbl_8013552C->m_oOctree.Insert(pEntity);
+                AEntityHash::ms_pSingleton->Add(pEntity, 0);
+            AEntityFactory::ms_pSingleton->m_oOctree.Insert(pEntity);
             oTimer.Update();
             ++m_itEntity;
             fDelta = oTimer.GetDelta();
             fTime += fDelta;
-            if (m_itEntity == lbl_8013552C->m_oEntities.End()) {
-                lbl_8013552C->CreatePools();
+            if (m_itEntity == AEntityFactory::ms_pSingleton->m_oEntities.End()) {
+                AEntityFactory::ms_pSingleton->CreatePools();
                 return TFALSE;
             }
         } while (fTime + fDelta < 0.015f);

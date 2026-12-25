@@ -30,7 +30,7 @@ public:
 };
 
 // The turret that SpongeBob turns into.
-extern ABaseEntity *lbl_801355A0 __asm__("lbl_801355A0");
+extern ABaseEntity *g_pTurretBob;
 
 TClass *APropWater::GetClass() const { return &ms_oClass; }
 TObject *APropWater::CreateTObject() { return (TObject *)new APropWater(); }
@@ -48,7 +48,7 @@ APropWater::APropWater()
 
 APropWater::~APropWater()
 {
-    lbl_801355A0 = TNULL;
+    g_pTurretBob = TNULL;
 }
 
 void APropWater::ProcessParams(AEntityParams *a_pProps)
@@ -61,8 +61,8 @@ void APropWater::ProcessParams(AEntityParams *a_pProps)
 
 void APropWater::PostCreate()
 {
-    if (lbl_801355A0 == TNULL)
-        lbl_801355A0 = AEntityFactory::ms_pSingleton->CreateEntity("ATurretBob");
+    if (g_pTurretBob == TNULL)
+        g_pTurretBob = AEntityFactory::ms_pSingleton->CreateEntity("ATurretBob");
 }
 
 void APropWater::Tick(TFLOAT a_fDeltaTime)
@@ -77,7 +77,7 @@ void APropWater::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a
         if (pEntity->IsA(&ABob::ms_oClass) && m_bOn == TTRUE) {
             ATurretBobStart oData;
             oData.m_fPitch = m_fElevation;
-            oData.m_pTurret = lbl_801355A0;
+            oData.m_pTurret = g_pTurretBob;
             pEntity->HandleEntityIO((ABaseEntity *)(TObject *)this, AEntityIOPacket(28, &oData));
         }
     } else if (a_rPacket.m_iMessage == 1) {

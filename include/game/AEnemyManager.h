@@ -174,7 +174,7 @@ public:
     AEnemyListNode *FindEnemyNode(AEnemy *a_pEnemy);
     void PauseForCutscene(TBOOL a_bPause);
 
-    static AEnemyManager *ms_pSingleton __asm__("lbl_80135560");
+    static AEnemyManager *ms_pSingleton;
 
     EnemyList m_aFreeLists[NUM_ENEMY_TYPES];   // 0x4
     EnemyList m_aActiveLists[NUM_ENEMY_TYPES]; // 0xC4

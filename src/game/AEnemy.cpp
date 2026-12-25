@@ -24,9 +24,9 @@
 #include "toshi/TParticleSystem.h"
 #include "toshi/TModelSceneObject.h"
 
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+extern const TFLOAT g_fMaxFloat;
+extern const TFLOAT g_fEpsilon;
+extern const TFLOAT g_fOnGroundTime;
 
 // A player's entry of the score display.
 class APlayer {
@@ -486,7 +486,7 @@ void AEnemy::SpawnPickups()
 {
     for (TINT i = 0; i < m_iNumPickups; i++) {
         TVector4 vVelocity = RandomVelocity(2, 4.0f, 10.0f, 4);
-        APickup *pPickup = lbl_801355B4->GetPickup(m_iPickupType);
+        APickup *pPickup = APickupData::ms_pSingleton->GetPickup(m_iPickupType);
         if (pPickup) {
             pPickup->SetPosition(GetPosition());
             pPickup->SetMatrix(m_oMatrix);

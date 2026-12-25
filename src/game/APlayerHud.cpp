@@ -14,7 +14,6 @@
 #include "game/AMessageBox.h"
 #include "game/APlayerManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 APlayerHud::APlayerHud()
     : m_pTRB(TNULL), m_pData(TNULL), m_iNumPlayers(-1), m_fJoinTime(0.0f)
@@ -93,7 +92,7 @@ void APlayerHud::Show()
 
     m_oPrompts.ShowPrompts(11);
     m_oPrompts.SetAnchors(6, 6);
-    m_oPrompts.SetVisible(lbl_801352C8->IsInBaseCamp());
+    m_oPrompts.SetVisible(AGameEventManager::ms_pSingleton->IsInBaseCamp());
     m_oPrompts.SetGroups(1);
     pRoot->AddChildTail(&m_oPrompts);
 
@@ -136,12 +135,12 @@ void APlayerHud::Update(TFLOAT a_fDeltaTime)
     }
 
     TBOOL bPrompts = TFALSE;
-    if (lbl_801352C8->IsInBaseCamp() && !lbl_80135248->IsShown())
+    if (AGameEventManager::ms_pSingleton->IsInBaseCamp() && !AMessageBox::ms_pSingleton->IsShown())
         bPrompts = TTRUE;
     m_oPrompts.SetVisible(bPrompts);
 
     m_oJoin.Hide();
-    if (!lbl_801352C8->IsInBonusLevel()) {
+    if (!AGameEventManager::ms_pSingleton->IsInBonusLevel()) {
         for (TINT i = 0; i < NUM_PANELS; i++) {
             if (!m_aPanels[i].m_pPlayer && m_iNumPlayers < AInputManager2::ms_pSingleton->GetConnectedDeviceCount()) {
                 m_oJoin.SetAnchors(GetPanelAnchor(i), GetPanelAnchor(i));
@@ -193,7 +192,7 @@ TINT APlayerHud::GetPanelAnchor(TINT a_iPanel)
 
 AAnimatedValueSettings APlayerHud::GetFaceScaling()
 {
-    const APlayerHudData *pData = lbl_8013524C->m_pData;
+    const APlayerHudData *pData = APlayerHud::ms_pSingleton->m_pData;
     AAnimatedValueSettings oSettings;
     oSettings.m_iHasStopValue = 1;
     oSettings.m_iMode = 0;
@@ -210,12 +209,12 @@ void APlayerHud::Unk7F0782AC() {}
 
 const TCHAR *APlayerHud::GetBackPicture()
 {
-    return lbl_8013524C->m_pData->m_szBack;
+    return APlayerHud::ms_pSingleton->m_pData->m_szBack;
 }
 
 const TCHAR *APlayerHud::GetHighlightedPicture()
 {
-    return lbl_8013524C->m_pData->m_szHighlighted;
+    return APlayerHud::ms_pSingleton->m_pData->m_szHighlighted;
 }
 
 void APlayerHud::SetHighlighted(TBOOL a_bHighlighted)

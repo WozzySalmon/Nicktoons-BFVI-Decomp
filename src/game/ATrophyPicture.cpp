@@ -68,7 +68,7 @@ void ATrophyPicture::SetState(TINT a_iState)
 void ATrophyPicture::ShowPicture(TBOOL a_bShow)
 {
     if (a_bShow == TTRUE) {
-        T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(lbl_8013524C->GetFacePicture(m_iTrophy, 0));
+        T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(APlayerHud::ms_pSingleton->GetFacePicture(m_iTrophy, 0));
         m_oPicture.SetMaterial(pSection, TFALSE);
         m_oPicture.SetDimensions(pSection->GetWidth(), pSection->GetHeight());
     } else {

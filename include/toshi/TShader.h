@@ -34,7 +34,7 @@ public:
     virtual const TCHAR *GetShaderPrefix() = 0;
     virtual void Render(void *a_pRenderPacket) = 0;
 
-    static TShaderList sm_oShaderList __asm__("lbl_80136394");
+    static TShaderList sm_oShaderList;
 
     TUINT32 m_State;
     TShader *m_pNextShader;

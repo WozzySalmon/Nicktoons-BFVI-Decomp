@@ -52,7 +52,7 @@ void fn_8003BCD4(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHe
 void fn_8003BD50(TUINT16 a_uiWidth, TUINT16 a_uiHeight);
 }
 
-extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
+extern TTextureFactoryHAL *g_pTextureFactory;
 
 void *BinkAlloc(TUINT a_uiSize);
 void BinkFree(void *a_pMem);
@@ -141,8 +141,8 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
 {
     if (IsMoviePlaying() == TTRUE && m_bToTexture == TFALSE) {
         TINT iHeight = ASubtitleManager::ms_pSingleton->HasSubtitles() ? MOVIE_HEIGHT_SUBTITLES : MOVIE_HEIGHT;
-        BinkCopyToBufferRect(m_hBink, lbl_800AD4F0.m_pFrameBuffer, MOVIE_WIDTH * 2, MOVIE_HEIGHT, 0, 0, 0, 0, MOVIE_WIDTH, iHeight, 0x8000000D);
-        fn_80013F64(lbl_800AD4F0.m_pFrameBuffer, ((lbl_800AD4F0.m_oMode.m_uiWidth + 15) & 0xFFF0) * iHeight * 2);
+        BinkCopyToBufferRect(m_hBink, g_oVideoState.m_pFrameBuffer, MOVIE_WIDTH * 2, MOVIE_HEIGHT, 0, 0, 0, 0, MOVIE_WIDTH, iHeight, 0x8000000D);
+        fn_80013F64(g_oVideoState.m_pFrameBuffer, ((g_oVideoState.m_oMode.m_uiWidth + 15) & 0xFFF0) * iHeight * 2);
     } else {
         TUINT32 uiColour = 0xFFFFFFFF;
         void *pPixels = m_pTexture->Lock();
@@ -259,7 +259,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
     }
 
     if (a_eFlags & PLAYFLAGS_TEXTURE) {
-        m_pTexture = lbl_80135748->CreateTexture(6, 2, NextPowerOfTwo(m_hBink->Width), NextPowerOfTwo(m_hBink->Height), 8, 0, TNULL, TNULL, TNULL);
+        m_pTexture = g_pTextureFactory->CreateTexture(6, 2, NextPowerOfTwo(m_hBink->Width), NextPowerOfTwo(m_hBink->Height), 8, 0, TNULL, TNULL, TNULL);
         m_bToTexture = TTRUE;
     }
 
@@ -272,11 +272,11 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
 
     if (!m_bToTexture) {
         if (ASubtitleManager::ms_pSingleton->HasSubtitles() == TTRUE) {
-            fn_8003BCD4(0, MOVIE_HEIGHT_SUBTITLES, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
-            fn_8003BD50(lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
-            lbl_800AD4F0.m_iFrameBufferOffset = ((lbl_800AD4F0.m_oMode.m_uiWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;
+            fn_8003BCD4(0, MOVIE_HEIGHT_SUBTITLES, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
+            fn_8003BD50(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
+            g_oVideoState.m_iFrameBufferOffset = ((g_oVideoState.m_oMode.m_uiWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;
         } else {
-            lbl_800AD4F0.m_bUnk54 = TFALSE;
+            g_oVideoState.m_bUnk54 = TFALSE;
         }
         AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pElement);
     }
@@ -328,10 +328,10 @@ void ABINKMoviePlayer::SoundOn()
 
 void ABINKMoviePlayer::ResetDisplayCopy()
 {
-    fn_8003BCD4(0, 0, lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight);
-    fn_8003BD50(lbl_800AD4F0.m_oMode.m_uiWidth, lbl_800AD4F0.m_oMode.m_uiHeight);
-    lbl_800AD4F0.m_iFrameBufferOffset = 0;
-    lbl_800AD4F0.m_bUnk54 = TTRUE;
+    fn_8003BCD4(0, 0, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
+    fn_8003BD50(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
+    g_oVideoState.m_iFrameBufferOffset = 0;
+    g_oVideoState.m_bUnk54 = TTRUE;
 }
 
 void ABINKMoviePlayer::CloseMovie()

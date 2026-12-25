@@ -27,8 +27,6 @@ public:
     TINT m_iPlayers;        // 0x15D4
 };
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AChoosePlayersState::GetClass() const { return &ms_oClass; }
 TObject *AChoosePlayersState::CreateTObject() { return (TObject *)new AChoosePlayersState(); }
@@ -55,7 +53,7 @@ void AChoosePlayersState::OnInsertion()
     m_pOne = m_oMenu.AddButton(pOne, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_pTwo = m_oMenu.AddButton(pTwo, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
-    m_iPlayers = lbl_80135098->GetConnectedDeviceCount();
+    m_iPlayers = AInputManager2::ms_pSingleton->GetConnectedDeviceCount();
     if (m_iPlayers == 2) {
         m_oMenu.Layout(1);
     } else {
@@ -69,10 +67,10 @@ void AChoosePlayersState::OnRemoval()
 {
     switch (m_iChosen) {
     case 0:
-        lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
         return;
     case 1:
-        lbl_801352C8->DoEvent(TString8("A1L1-001"), 0);
+        AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
         break;
     default:
         GoBack();
@@ -83,7 +81,7 @@ void AChoosePlayersState::OnRemoval()
 
 TBOOL AChoosePlayersState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    TINT iPlayers = lbl_80135098->GetConnectedDeviceCount();
+    TINT iPlayers = AInputManager2::ms_pSingleton->GetConnectedDeviceCount();
     if (m_iPlayers != iPlayers) {
         m_iPlayers = iPlayers;
         if (iPlayers == 2)

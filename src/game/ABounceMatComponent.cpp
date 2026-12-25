@@ -6,7 +6,7 @@
 #include "game/ABounceMatComponent.h"
 #include "toshi/TMemory.h"
 
-ABounceMatComponent::ABounceMatComponent(ABaseEntity *a_pOwner) : AEntityComponent(a_pOwner), m_iAnimBounce(-1), m_oEntities(&lbl_80136388, 0, 2) {}
+ABounceMatComponent::ABounceMatComponent(ABaseEntity *a_pOwner) : AEntityComponent(a_pOwner), m_iAnimBounce(-1), m_oEntities(&g_oGlobalAllocator, 0, 2) {}
 
 ABounceMatComponent::~ABounceMatComponent()
 {

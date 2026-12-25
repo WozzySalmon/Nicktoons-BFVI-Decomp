@@ -8,10 +8,10 @@
 
 // The corrections of models. Only the second one is used: it turns the
 // entity's matrix into the model's (x and z negated).
-TMatrix44 lbl_800CFAB0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-TMatrix44 lbl_800CFAF0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-TMatrix44 lbl_800CFB30(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-TMatrix44 lbl_800CFB70(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mEntityModelTurnX(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mEntityModelTurnY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mEntityModelTurnXBack(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mEntityModelTurnXY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
 AEntityModelComponent::AEntityModelComponent(ABaseEntity *a_pEntity, const TCHAR *a_szModelName)
     : AEntityComponent(a_pEntity)
@@ -33,6 +33,6 @@ void AEntityModelComponent::Tick(TFLOAT a_fDeltaTime)
 void AEntityModelComponent::SetTransform(const TMatrix44 &a_rcMatrix)
 {
     AModelInstance *pInstance = m_pModelInstance;
-    TMatrix44 mTransform = a_rcMatrix * lbl_800CFAF0;
+    TMatrix44 mTransform = a_rcMatrix * g_mEntityModelTurnY;
     pInstance->SetMatrix(mTransform);
 }

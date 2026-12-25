@@ -5,4 +5,4 @@
 #include "toshi/Defines.h"
 #include "toshi/TRandom.h"
 
-TRandom lbl_800CCFE0;
+TRandom g_oInitV3Random;

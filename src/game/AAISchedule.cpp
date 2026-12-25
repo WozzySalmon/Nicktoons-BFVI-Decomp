@@ -15,18 +15,18 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TScheduleTable.h"
 
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
-extern T2GlobalAllocator lbl_80136388;
+extern const TFLOAT g_fOnGroundTime;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // AAIBaseSchedules' table (game/AAIBaseSchedules.cpp).
-extern TScheduleTable<10> s_aSchedules __asm__("lbl_800CF9EC");
+extern TScheduleTable<10> g_oBaseSchedules;
 
 static AConsoleVar s_cvScheduleShow("schedule_show", false);
 static AConsoleVar s_cvScheduleShowTask("schedule_show_task", false);
 
 AAISchedule::AAISchedule(ABaseEntity *a_pEntity)
     : AEntityComponent(a_pEntity), m_pScheduleManager(TNULL), m_bScheduleActive(TFALSE), m_pBehaviour(TNULL), m_pNavigator(TNULL),
-      m_fTaskTimeOverride(-1.0f), m_fGotoAttackTimer(0.0f), m_oCustomInterrupts(&lbl_80136388), m_pGroundGoalJob(TNULL)
+      m_fTaskTimeOverride(-1.0f), m_fGotoAttackTimer(0.0f), m_oCustomInterrupts(&g_oGlobalAllocator), m_pGroundGoalJob(TNULL)
 {
     m_pScheduleManager = new AAIScheduleManager();
     AAISchedule::ResetComponent();
@@ -347,8 +347,8 @@ void AAISchedule::FinishCurrentTask()
 
 TScheduleEntry *AAISchedule::TranslateSchedule(TINT a_eSchedule)
 {
-    TINT iIndex = a_eSchedule - s_aSchedules.m_iBase;
-    return &s_aSchedules.m_aEntries[iIndex];
+    TINT iIndex = a_eSchedule - g_oBaseSchedules.m_iBase;
+    return &g_oBaseSchedules.m_aEntries[iIndex];
 }
 
 TINT AAISchedule::UpdateNavigatorGoal(TFLOAT a_fDeltaTime, TBOOL a_bFinishTask, TBOOL a_bAuxPath)

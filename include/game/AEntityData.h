@@ -43,7 +43,7 @@ public:
 
     static TTRB *LoadFile(const TCHAR *a_szName);
 
-    static AEntityData *ms_pSingleton __asm__("lbl_80135528");
+    static AEntityData *ms_pSingleton;
 
     Table *m_pTable; // 0x0
     TTRB *m_pTRB;    // 0x4

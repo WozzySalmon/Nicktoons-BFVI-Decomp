@@ -56,7 +56,7 @@ void ATrophyViewerState::OnInsertion()
     m_oInput.AddMapping(0, TFALSE, -1.0f);
     m_oInput.AddMapping(8, TFALSE, -1.0f);
     m_oInput.AddMapping(9, TFALSE, -1.0f);
-    TINT iGroups = lbl_80135764 & ~1;
+    TINT iGroups = g_iRenderMask & ~1;
     iGroups &= ~8;
     SetRenderMask(iGroups);
     TFLOAT fScreenWidth, fScreenHeight;
@@ -332,7 +332,7 @@ void ATrophyViewerState::OnRemoval()
     }
 
     g_oTheApp.SetPaused(TFALSE);
-    SetRenderMask(lbl_80135764 | 9);
+    SetRenderMask(g_iRenderMask | 9);
     AInputManager2::ms_pSingleton->m_oActiveDevice = AInputDeviceHandle();
     AGameState::OnRemoval();
 }

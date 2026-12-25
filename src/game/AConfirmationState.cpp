@@ -7,8 +7,6 @@
 #include "game/AGUIManager.h"
 #include "game/AMessageBox.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 TClass *AConfirmationState::GetClass() const { return &ms_oClass; }
 TObject *AConfirmationState::CreateTObject() { return (TObject *)new AConfirmationState(); }
@@ -31,7 +29,7 @@ AConfirmationState::~AConfirmationState() {}
 
 void AConfirmationState::OnInsertion()
 {
-    lbl_80135248->HideText();
+    AMessageBox::ms_pSingleton->HideText();
     m_oMenu.LockUntilOpen(1);
     m_oMenu.AddText(m_pQuestion, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
     m_oMenu.AddButton(m_pYes, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -43,32 +41,32 @@ void AConfirmationState::OnInsertion()
 
 void AConfirmationState::OnRemoval()
 {
-    lbl_80135248->UnhideText();
+    AMessageBox::ms_pSingleton->UnhideText();
     if (m_iChosen == 0) {
         *m_pAnswer = 1;
-        lbl_80135248->HideText();
+        AMessageBox::ms_pSingleton->HideText();
     } else {
         *m_pAnswer = 2;
     }
     ABaseMenuState::OnRemoval();
-    lbl_80135098->m_oActiveDevice = AInputDeviceHandle();
+    AInputManager2::ms_pSingleton->m_oActiveDevice = AInputDeviceHandle();
 }
 
 void AConfirmationState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    lbl_801351E8->ShowForState(0x3F);
-    lbl_801351E8->Show();
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x3F);
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
     if (!m_bInGame)
         PlaceButtonPrompts(0, 7, 0.0f, 0.0f);
-    lbl_80135098->m_oActiveDevice = m_oController;
+    AInputManager2::ms_pSingleton->m_oActiveDevice = m_oController;
 }
 
 void AConfirmationState::OnDeactivate()
 {
-    lbl_801351E8->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     ABaseMenuState::OnDeactivate();
-    lbl_80135098->m_oActiveDevice = AInputDeviceHandle();
+    AInputManager2::ms_pSingleton->m_oActiveDevice = AInputDeviceHandle();
 }
 
 void AConfirmationState::SetController(const AInputDeviceHandle &a_rcController)

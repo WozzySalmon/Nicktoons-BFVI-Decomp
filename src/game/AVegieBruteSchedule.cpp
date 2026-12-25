@@ -2,7 +2,7 @@
 #include <new>
 #include "game/AVegieBruteBehaviour.h"
 
-TScheduleTable<1> lbl_800CDD00;
+TScheduleTable<1> g_oVegieBruteSchedules;
 
 AVegieBruteSchedule::AVegieBruteSchedule(ABaseEntity *a_pEntity)
     : AFuriousFloraSchedule(a_pEntity)
@@ -15,8 +15,8 @@ const TScheduleTask AVegieBruteSchedule::ms_aBlockCounter[] = { { 5, 0.0f }, { 1
 
 void AVegieBruteSchedule::InitialiseStatic()
 {
-    lbl_800CDD00.m_iBase = VEGIEBRUTESCHEDULE_BlockCounter;
-    lbl_800CDD00.m_aEntries[VEGIEBRUTESCHEDULE_BlockCounter - lbl_800CDD00.m_iBase].Set(VEGIEBRUTESCHEDULE_BlockCounter, ms_aBlockCounter, 4, 5,
+    g_oVegieBruteSchedules.m_iBase = VEGIEBRUTESCHEDULE_BlockCounter;
+    g_oVegieBruteSchedules.m_aEntries[VEGIEBRUTESCHEDULE_BlockCounter - g_oVegieBruteSchedules.m_iBase].Set(VEGIEBRUTESCHEDULE_BlockCounter, ms_aBlockCounter, 4, 5,
         "VEGIEBRUTESCHEDULE_BlockCounter");
 }
 
@@ -63,10 +63,10 @@ TFLOAT AVegieBruteSchedule::GetAttackRecoverTime()
 TScheduleEntry *AVegieBruteSchedule::TranslateSchedule(TINT a_eSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_eSchedule >= lbl_800CDD00.m_iBase)
-        bInRange = a_eSchedule < lbl_800CDD00.m_iBase + 1;
+    if (a_eSchedule >= g_oVegieBruteSchedules.m_iBase)
+        bInRange = a_eSchedule < g_oVegieBruteSchedules.m_iBase + 1;
     if (bInRange)
-        return &lbl_800CDD00.m_aEntries[a_eSchedule - lbl_800CDD00.m_iBase];
+        return &g_oVegieBruteSchedules.m_aEntries[a_eSchedule - g_oVegieBruteSchedules.m_iBase];
     return AFuriousFloraSchedule::TranslateSchedule(a_eSchedule);
 }
 

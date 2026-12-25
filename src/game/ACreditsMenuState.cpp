@@ -13,12 +13,10 @@
 #include "game/T2GUI.h"
 #include "toshi/TString8.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
-extern T2GUIFont *lbl_8013521C __asm__("lbl_8013521C");
-extern TINT lbl_801351B4 __asm__("lbl_801351B4"); // the menus' music
-extern const TINT lbl_80136A78 __asm__("lbl_80136A78"); // the usual one
+extern T2GUIFont *g_pRekordFont;
+extern T2GUIFont *g_pCartoonFont;
+extern TINT g_iMenuMusic; // the menus' music
+extern const TINT g_iDefaultMenuMusic; // the usual one
 
 void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
 void PlayMenuMusic() __asm__("PlayMenuMusic__Fv");
@@ -63,35 +61,35 @@ ACreditsMenuState::ACreditsMenuState()
     const TFLOAT fScale = 1.0f;
     m_iText = 0x221;
     m_bEndOfGame = TFALSE;
-    m_aStyles[0].m_pFont = lbl_8013521C;
+    m_aStyles[0].m_pFont = g_pCartoonFont;
     m_aStyles[0].m_fGap = fNoGap;
     m_aStyles[0].m_uiColour = 0xFF9644FF;
     m_aStyles[0].m_fScale = 1.2f;
-    m_aStyles[1].m_pFont = lbl_8013521C;
+    m_aStyles[1].m_pFont = g_pCartoonFont;
     m_aStyles[1].m_fGap = fNoGap;
     m_aStyles[1].m_uiColour = 0xFF9644FF;
     m_aStyles[1].m_fScale = fScale;
-    m_aStyles[2].m_pFont = lbl_80135214;
+    m_aStyles[2].m_pFont = g_pRekordFont;
     m_aStyles[2].m_fGap = 15.0f;
     m_aStyles[2].m_uiColour = 0x818926FF;
     m_aStyles[2].m_fScale = fScale;
-    m_aStyles[3].m_pFont = lbl_80135214;
+    m_aStyles[3].m_pFont = g_pRekordFont;
     m_aStyles[3].m_fGap = fNoGap;
     m_aStyles[3].m_uiColour = 0x818926FF;
     m_aStyles[3].m_fScale = fScale;
-    m_aStyles[4].m_pFont = lbl_8013521C;
+    m_aStyles[4].m_pFont = g_pCartoonFont;
     m_aStyles[4].m_fGap = 20.0f;
     m_aStyles[4].m_uiColour = 0xFF9644FF;
     m_aStyles[4].m_fScale = fScale;
-    m_aStyles[5].m_pFont = lbl_80135214;
+    m_aStyles[5].m_pFont = g_pRekordFont;
     m_aStyles[5].m_fGap = fNoGap;
     m_aStyles[5].m_uiColour = 0x818926FF;
     m_aStyles[5].m_fScale = fScale;
-    m_aStyles[6].m_pFont = lbl_80135214;
+    m_aStyles[6].m_pFont = g_pRekordFont;
     m_aStyles[6].m_fGap = 15.0f;
     m_aStyles[6].m_uiColour = 0xB6AA11FF;
     m_aStyles[6].m_fScale = fScale;
-    lbl_80135098->SetContext(6);
+    AInputManager2::ms_pSingleton->SetContext(6);
     m_oInput.AddMapping(0, 0, -1.0f);
     m_oInput.Update(0.0f);
 }
@@ -103,13 +101,13 @@ void ACreditsMenuState::OnActivate()
     ABaseMenuState::OnActivate();
     m_oPrompts.Dismiss();
     m_oMenu.RemoveSelf();
-    lbl_80135098->SetContext(6);
+    AInputManager2::ms_pSingleton->SetContext(6);
 }
 
 void ACreditsMenuState::OnInsertion()
 {
     TFLOAT fScreenWidth, fScreenHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
     T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
@@ -124,19 +122,19 @@ void ACreditsMenuState::OnInsertion()
     m_aLines[m_iLine].SetScale(m_aStyles[iStyle].m_fScale);
     m_aLines[m_iLine].GetDimensions(m_fWidth, m_fHeight);
 
-    lbl_801351B4 = 25;
+    g_iMenuMusic = 25;
     PlayMenuMusic();
     ABaseMenuState::OnInsertion();
-    lbl_80135098->SetContext(6);
+    AInputManager2::ms_pSingleton->SetContext(6);
     m_oMenu.RemoveSelf();
 }
 
 void ACreditsMenuState::OnRemoval()
 {
-    lbl_801351B4 = lbl_80136A78;
+    g_iMenuMusic = g_iDefaultMenuMusic;
     HideBackgroundPicture();
     if (m_bEndOfGame == TTRUE) {
-        AGameEventManager *pLevels = lbl_801352C8;
+        AGameEventManager *pLevels = AGameEventManager::ms_pSingleton;
         pLevels->SetLevelDone(TString8("A3L3"));
         pLevels->SaveLevel(12, TNULL, 0, 1);
         pLevels->SaveLevel(12, g_oTheApp.m_pCurrentGame, 0, 1);

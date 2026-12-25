@@ -22,7 +22,7 @@
 #include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi;
 
 // Skips the enemies and the things that aren't visible when a turret looks for
 // a player.

@@ -9,11 +9,11 @@
 #include <stdarg.h>
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 // An empty string's buffer, and the callback that gives the allocator.
-TWCHAR lbl_801356E0[2] = { 0 };
-T2Allocator *(*lbl_801356E4)() = TString16::GetDefaultAllocatorCB;
+TWCHAR g_wszNullString[2] = { 0 };
+T2Allocator *(*g_cbString16Allocator)() = TString16::GetDefaultAllocatorCB;
 
 // SN's C library (main.dol): wcslen, wcsncpy.
 extern "C" TINT fn_80009834(const TWCHAR *a_wszString);
@@ -29,17 +29,17 @@ extern "C" TWCHAR *fn_800098D4(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_
 
 T2Allocator *TString16::GetDefaultAllocatorCB()
 {
-    return &lbl_80136388;
+    return &g_oGlobalAllocator;
 }
 
 T2Allocator *TString16::GetAllocator()
 {
-    return lbl_801356E4();
+    return g_cbString16Allocator();
 }
 
 TString16::TString16(T2Allocator *a_pAllocator)
 {
-    m_pBuffer = lbl_801356E0;
+    m_pBuffer = g_wszNullString;
     m_iStrLen = 0;
     m_iExcessLen = 0;
     m_pAllocator = a_pAllocator;
@@ -48,7 +48,7 @@ TString16::TString16(T2Allocator *a_pAllocator)
 
 TString16::TString16(TINT a_iLength, T2Allocator *a_pAllocator)
 {
-    m_pBuffer = lbl_801356E0;
+    m_pBuffer = g_wszNullString;
     m_iStrLen = 0;
     m_iExcessLen = 0;
     m_pAllocator = a_pAllocator;
@@ -100,7 +100,7 @@ TBOOL TString16::AllocBuffer(TINT a_iLength, TBOOL a_bFreeMemory)
             if (a_bFreeMemory == TTRUE) {
                 TSTRING16_FREE(m_pBuffer);
             }
-            m_pBuffer = lbl_801356E0;
+            m_pBuffer = g_wszNullString;
             m_iExcessLen = 0;
             bAllocated = TTRUE;
         } else {
@@ -144,7 +144,7 @@ void TString16::FreeBuffer()
 
 void TString16::Reset()
 {
-    m_pBuffer = lbl_801356E0;
+    m_pBuffer = g_wszNullString;
     m_iStrLen = 0;
     m_iExcessLen = 0;
 }

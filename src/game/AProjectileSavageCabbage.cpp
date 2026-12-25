@@ -17,17 +17,17 @@
 #include "toshi/TMath.h"
 #include "game/AModelFactory.h"
 
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
-extern const TFLOAT g_fHalfPi __asm__("lbl_80136CB0");
+extern const TFLOAT g_fEpsilon;
+extern const TFLOAT g_fHalfPi;
 extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue); // tan
 
-TMatrix44 lbl_800CF6C0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+TMatrix44 g_mCabbageProjectileTurnX(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
-TMatrix44 lbl_800CF700(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f,
+TMatrix44 g_mCabbageProjectileTurnY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
-TMatrix44 lbl_800CF740(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+TMatrix44 g_mCabbageProjectileTurnXBack(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
-TMatrix44 lbl_800CF780(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+TMatrix44 g_mCabbageProjectileTurnXY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
@@ -85,14 +85,14 @@ void AProjectileSavageCabbage::UpdateModel()
 {
     TMatrix44 oTransform;
     GetMatrix(oTransform);
-    m_pModel->SetMatrix(oTransform * lbl_800CF780);
+    m_pModel->SetMatrix(oTransform * g_mCabbageProjectileTurnXY);
 }
 
 void AProjectileSavageCabbage::OnHitWorld(AProjectileHit *a_pHit)
 {
     Deactivate(TTRUE);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     ASavageCabbage *pOwner = (ASavageCabbage *)m_pOwner;
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -110,7 +110,7 @@ void AProjectileSavageCabbage::OnHitPlayer(AProjectileHit *a_pHit)
 {
     Deactivate(TTRUE);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     ASavageCabbage *pOwner = (ASavageCabbage *)m_pOwner;
     AEntityIOPacket oPacket(32, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {

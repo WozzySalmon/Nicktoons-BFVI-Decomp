@@ -13,26 +13,26 @@
 #include "game/TTextureFactoryHAL.h"
 #include "string.h"
 
-extern TBOOL (*lbl_8013570C)(void *a_pFile, TModel *a_pModel) __asm__("lbl_8013570C");
-extern TTextureFactoryHAL *lbl_80135748 __asm__("lbl_80135748");
+extern TBOOL (*g_cbModelLoaderTMD)(void *a_pFile, TModel *a_pModel);
+extern TTextureFactoryHAL *g_pTextureFactory;
 
 // The "Materials" symbol of the file being loaded.
-extern AModelFileMaterials lbl_801153C0 __asm__("lbl_801153C0");
+extern AModelFileMaterials g_oFileMaterials;
 
 TClass *AModelLoader::GetClass() const { return &ms_oClass; }
 
 // After GetClass: the first global names the static initialiser.
 template <> AModelLoader *TSingleton<AModelLoader>::ms_pSingleton = TNULL;
 
-TINT lbl_80135100 = 0;
-TINT lbl_80135104 = 0;
-TINT lbl_80135108 = 0;
-TINT lbl_8013510C = 0;
-TINT lbl_80135110 = 0;
+TINT g_iUnusedModelLoader0 = 0;
+TINT g_iUnusedModelLoader1 = 0;
+TINT g_iUnusedModelLoader2 = 0;
+TINT g_iUnusedModelLoader3 = 0;
+TINT g_iUnusedModelLoader4 = 0;
 
-static TMaterial *s_pDefaultMaterial0 __asm__("lbl_80135114") = TNULL;
-static TMaterial *s_pDefaultMaterial1 __asm__("lbl_80135118") = TNULL;
-static TMaterial *s_pDefaultMaterial2 __asm__("lbl_8013511C") = TNULL;
+static TMaterial *s_pDefaultMaterial0 = TNULL;
+static TMaterial *s_pDefaultMaterial1 = TNULL;
+static TMaterial *s_pDefaultMaterial2 = TNULL;
 
 TObject *AModelLoader::CreateTObject() { return (TObject *)new AModelLoader(); }
 TObject *AModelLoader::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AModelLoader(); }
@@ -42,10 +42,10 @@ TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader
                        AModelLoader::InitialiseClass, AModelLoader::DeinitialiseClass, 0x10000,
                        sizeof(AModelLoader), 4);
 
-AModelFileMaterial s_aFileMaterials[150] __asm__("lbl_800ADBC0");
-AModelLoader::MaterialNode s_aMaterialNodes[512] __asm__("lbl_800B8930");
-T2DList<AModelLoader::MaterialNode> s_oFreeMaterials __asm__("lbl_801361AC");
-T2DList<AModelLoader::MaterialNode> s_oMaterials __asm__("lbl_801361B4");
+AModelFileMaterial s_aFileMaterials[150];
+AModelLoader::MaterialNode s_aMaterialNodes[512];
+T2DList<AModelLoader::MaterialNode> s_oFreeMaterials;
+T2DList<AModelLoader::MaterialNode> s_oMaterials;
 
 TBOOL AModelLoader::AModelLoaderLoadTMDCallback(void *a_pFile, TModel *a_pModel)
 {
@@ -59,11 +59,11 @@ TBOOL AModelLoader::AModelLoaderLoadTRBCallback(TTRB *a_pTRB, TModel *a_pModel)
 
 AModelLoader::AModelLoader()
 {
-    lbl_8013570C = AModelLoaderLoadTMDCallback;
+    g_cbModelLoaderTMD = AModelLoaderLoadTMDCallback;
     TModel::ms_cbModelLoaderTRB = AModelLoaderLoadTRBCallback;
     for (TINT i = 0; i < 512; i++)
         s_oFreeMaterials.PushBack(&s_aMaterialNodes[i]);
-    lbl_801153C0.m_iNumEntries = 0;
+    g_oFileMaterials.m_iNumEntries = 0;
 }
 
 AModelLoader::~AModelLoader()
@@ -131,13 +131,13 @@ static TBOOL HasAlpha(TTextureResourceHAL *a_pTexture)
 
 static TTextureResourceHAL *GetInvalidTexture()
 {
-    return lbl_80135748->m_pChecker;
+    return g_pTextureFactory->m_pChecker;
 }
 
 static AModelFileMaterial *FindFileMaterial(const TString8 &a_rcName)
 {
     AModelFileMaterial *pFound = TNULL;
-    for (TINT i = 0; i < lbl_801153C0.m_iNumEntries; i++) {
+    for (TINT i = 0; i < g_oFileMaterials.m_iNumEntries; i++) {
         AModelFileMaterial *pMaterial = &s_aFileMaterials[i];
         if (TStringManager::String8CompareNoCase(pMaterial->m_szName, a_rcName) == 0) {
             pFound = pMaterial;
@@ -395,7 +395,7 @@ static void SetMaterialTexture(TMaterial *a_pMaterial, const TCHAR *a_szTexture,
     AT2TextureNode *pNode = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szTexture);
     if (pNode == TNULL || (pTexture = pNode->m_pTexture) == TNULL) {
         ATextureLibraryManager::ms_pSingleton->Unk7F0317F8();
-        pTexture = lbl_80135748->m_pChecker;
+        pTexture = g_pTextureFactory->m_pChecker;
     }
     if (a_pMaterial->IsA(&ASkinMaterial::ms_oClass) || a_pMaterial->IsA(&AWorldMaterial::ms_oClass))
         a_pMaterial->SetTexture(a_iTexture, pTexture);

@@ -57,7 +57,7 @@ void ACostumeCostMessage::SetValues(TINT a_iCount, TINT a_iPickup, TINT a_iTroph
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(GetPickupPicture(a_iPickup, 0));
     m_aIcons[0].SetMaterial(pSection, TTRUE);
-    pSection = T2GUITextureSectionManager::GetTextureSection(lbl_8013524C->GetFacePicture(a_iTrophy, 0));
+    pSection = T2GUITextureSectionManager::GetTextureSection(APlayerHud::ms_pSingleton->GetFacePicture(a_iTrophy, 0));
     m_aIcons[1].SetMaterial(pSection, TTRUE);
     TFLOAT fWidth, fHeight;
     m_aIcons[1].GetDimensions(fWidth, fHeight);

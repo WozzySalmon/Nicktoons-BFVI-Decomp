@@ -12,7 +12,7 @@ class ABaseEntity;
 class ALoadingText;
 class TVector4;
 
-// The game's progress (0x498 bytes), kept in lbl_801352C8: the levels, which
+// The game's progress (0x498 bytes), kept in AGameEventManager::ms_pSingleton: the levels, which
 // of them are done, and the events of the current one. The data comes from
 // data/GEMData. Code in game/AGameEventManager.cpp.
 class AGameEventManager : public TStaticSingleton<AGameEventManager> {
@@ -270,7 +270,7 @@ public:
     // Always inlined.
     void DeleteLoadingText() TSTRIPPED;
 
-    static AGameEventManager *ms_pSingleton __asm__("lbl_801352C8");
+    static AGameEventManager *ms_pSingleton;
 
     TTRB m_oGameTRB;             // 0x4
     GameData *m_pGameData;       // 0x144

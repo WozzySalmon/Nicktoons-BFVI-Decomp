@@ -2,7 +2,7 @@
 #include <new>
 #include "game/ASandGruntMissileBehaviour.h"
 
-TScheduleTable<1> lbl_800CD6EC;
+TScheduleTable<1> g_oSandGruntMissileSchedules;
 
 ASandGruntMissileSchedule::ASandGruntMissileSchedule(ABaseEntity *a_pEntity)
     : ASandGruntSchedule(a_pEntity)
@@ -15,8 +15,8 @@ const TScheduleTask ASandGruntMissileSchedule::ms_aReload[] = { { TASK_Reload, -
 
 void ASandGruntMissileSchedule::InitialiseStatic()
 {
-    lbl_800CD6EC.m_iBase = SANDGRUNTMISSILESCHEDULE_Reload;
-    lbl_800CD6EC.m_aEntries[SANDGRUNTMISSILESCHEDULE_Reload - lbl_800CD6EC.m_iBase].Set(SANDGRUNTMISSILESCHEDULE_Reload, ms_aReload, 1, 2,
+    g_oSandGruntMissileSchedules.m_iBase = SANDGRUNTMISSILESCHEDULE_Reload;
+    g_oSandGruntMissileSchedules.m_aEntries[SANDGRUNTMISSILESCHEDULE_Reload - g_oSandGruntMissileSchedules.m_iBase].Set(SANDGRUNTMISSILESCHEDULE_Reload, ms_aReload, 1, 2,
                                                                                      "SANDGRUNTMISSILESCHEDULE_Reload");
 }
 
@@ -78,10 +78,10 @@ TFLOAT ASandGruntMissileSchedule::GetGotoAttackTimeUpdate() { return GetData()->
 TScheduleEntry *ASandGruntMissileSchedule::TranslateSchedule(TINT a_eSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_eSchedule >= lbl_800CD6EC.m_iBase)
-        bInRange = a_eSchedule < lbl_800CD6EC.m_iBase + 1;
+    if (a_eSchedule >= g_oSandGruntMissileSchedules.m_iBase)
+        bInRange = a_eSchedule < g_oSandGruntMissileSchedules.m_iBase + 1;
     if (bInRange)
-        return &lbl_800CD6EC.m_aEntries[a_eSchedule - lbl_800CD6EC.m_iBase];
+        return &g_oSandGruntMissileSchedules.m_aEntries[a_eSchedule - g_oSandGruntMissileSchedules.m_iBase];
     return ASandGruntSchedule::TranslateSchedule(a_eSchedule);
 }
 

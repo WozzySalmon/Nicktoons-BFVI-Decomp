@@ -2,7 +2,7 @@
 #include <new>
 #include "game/ASandMonsterBehaviour.h"
 
-TScheduleTable<2> lbl_800CD624;
+TScheduleTable<2> g_oSandMonsterSchedules;
 
 ASandMonsterSchedule::ASandMonsterSchedule(ABaseEntity *a_pEntity)
     : ASandGruntSchedule(a_pEntity)
@@ -16,10 +16,10 @@ const TScheduleTask ASandMonsterSchedule::ms_aBlockMelee[] = { { TASK_BlockMelee
 
 void ASandMonsterSchedule::InitialiseStatic()
 {
-    lbl_800CD624.m_iBase = SANDMONSTERSCHEDULE_Stunned;
-    lbl_800CD624.m_aEntries[SANDMONSTERSCHEDULE_Stunned - lbl_800CD624.m_iBase].Set(SANDMONSTERSCHEDULE_Stunned, ms_aStunned, 1, 6,
+    g_oSandMonsterSchedules.m_iBase = SANDMONSTERSCHEDULE_Stunned;
+    g_oSandMonsterSchedules.m_aEntries[SANDMONSTERSCHEDULE_Stunned - g_oSandMonsterSchedules.m_iBase].Set(SANDMONSTERSCHEDULE_Stunned, ms_aStunned, 1, 6,
         "SANDMONSTERSCHEDULE_Stunned");
-    lbl_800CD624.m_aEntries[SANDMONSTERSCHEDULE_BlockMelee - lbl_800CD624.m_iBase].Set(SANDMONSTERSCHEDULE_BlockMelee, ms_aBlockMelee, 1, 5,
+    g_oSandMonsterSchedules.m_aEntries[SANDMONSTERSCHEDULE_BlockMelee - g_oSandMonsterSchedules.m_iBase].Set(SANDMONSTERSCHEDULE_BlockMelee, ms_aBlockMelee, 1, 5,
         "SANDMONSTERSCHEDULE_BlockMelee");
 }
 
@@ -77,10 +77,10 @@ TBOOL ASandMonsterSchedule::CanScheduleInterrupt(TINT a_eSchedule)
 TScheduleEntry *ASandMonsterSchedule::TranslateSchedule(TINT a_eSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_eSchedule >= lbl_800CD624.m_iBase)
-        bInRange = a_eSchedule < lbl_800CD624.m_iBase + 2;
+    if (a_eSchedule >= g_oSandMonsterSchedules.m_iBase)
+        bInRange = a_eSchedule < g_oSandMonsterSchedules.m_iBase + 2;
     if (bInRange)
-        return &lbl_800CD624.m_aEntries[a_eSchedule - lbl_800CD624.m_iBase];
+        return &g_oSandMonsterSchedules.m_aEntries[a_eSchedule - g_oSandMonsterSchedules.m_iBase];
     return ASandGruntSchedule::TranslateSchedule(a_eSchedule);
 }
 

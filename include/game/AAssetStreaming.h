@@ -6,7 +6,7 @@
 #include "toshi/TFileStream.h"
 
 // Loads the game's files in the background, one job after the other
-// (OpenBarnyard's AAssetStreaming, 0x440 bytes), kept in lbl_80135080. The
+// (OpenBarnyard's AAssetStreaming, 0x440 bytes), kept in AAssetStreaming::ms_pSingleton. The
 // music waits while it loads. Code in game/AAssetStreaming.cpp.
 class AAssetStreaming : public TStaticSingleton<AAssetStreaming> {
 public:
@@ -23,7 +23,7 @@ public:
     void CancelAllJobs();
     void AddMainThreadJob(AMainThreadJob *a_pJob);
 
-    static AAssetStreaming *ms_pSingleton __asm__("lbl_80135080");
+    static AAssetStreaming *ms_pSingleton;
 
 private:
     void HoldMusic();

@@ -8,7 +8,7 @@
 #include "game/AGndMotorComponent.h"
 #include "toshi/TMemory.h"
 
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+extern const TFLOAT g_fOnGroundTime;
 
 TDEFINE_CLASS(ADamnBird, AEnemy, 0x10000, 16);
 

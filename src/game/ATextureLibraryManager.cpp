@@ -6,7 +6,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...);
 
@@ -37,7 +37,7 @@ template <> AT2TextureNode *&T2DynamicStack<AT2TextureNode *>::At(TINT a_iIndex)
 template <> AT2TextureNode *T2DList<AT2TextureNode>::PopFront();
 template <> void T2DList<AT2TextureNode>::DeleteAll();
 
-inline ATextureLibrary::ATextureLibrary() : m_oTextures(&lbl_80136388, 0x40)
+inline ATextureLibrary::ATextureLibrary() : m_oTextures(&g_oGlobalAllocator, 0x40)
 {
 }
 

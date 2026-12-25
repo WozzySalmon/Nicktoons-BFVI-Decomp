@@ -20,7 +20,6 @@
 #include "game/AGUIManager.h"
 #include "game/APlayerManager.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TDEFINE_CLASS(AInGamePauseState, ABaseMenuState, 0x10000, 4);
 
@@ -38,7 +37,7 @@ AInGamePauseState::~AInGamePauseState()
 
 void AInGamePauseState::OnInsertion()
 {
-    lbl_801352C8->m_iUnk494 = 1;
+    AGameEventManager::ms_pSingleton->m_iUnk494 = 1;
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x40);
     const TWCHAR *wszContinue = T2Locale::ms_pSingleton->GetString(0x29);
     const TWCHAR *wszBaseCamp = T2Locale::ms_pSingleton->GetString(0x28);
@@ -70,7 +69,7 @@ void AInGamePauseState::OnInsertion()
         static const TINT s_aiHints[10] = { 0x15B, 0x15C, 0x15D, 0x15E, 0x15F, 0x160, 0x161, 0x162, 0x163, 0x164 };
         static const TINT s_aiBonusHints[9] = { 0x165, 0x166, 0x167, 0x168, 0x169, 0x16A, 0x16B, 0x16C };
 
-        AGameEventManager *pGame = lbl_801352C8;
+        AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
         AGameEventManager::Finds oFinds;
         pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
         TINT iNumFinds = oFinds.Size();
@@ -155,7 +154,7 @@ void AInGamePauseState::OnRemoval()
         break;
     default:
         AInputManager2::ms_pSingleton->m_oActiveDevice = AInputDeviceHandle();
-        lbl_801352C8->m_iUnk494 = 0;
+        AGameEventManager::ms_pSingleton->m_iUnk494 = 0;
         break;
     }
     ABaseMenuState::OnRemoval();
@@ -184,7 +183,7 @@ void AInGamePauseState::ShowFinds(TBOOL a_bShow)
     } else {
         m_oLeft.T2GUIElement::SetDimensions(0.0f, 0.0f);
         m_oRight.T2GUIElement::SetDimensions(0.0f, 0.0f);
-        AGameEventManager *pGame = lbl_801352C8;
+        AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
         AGameEventManager::Finds oFinds;
         pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
         TINT iNumFinds = oFinds.Size();
@@ -209,7 +208,7 @@ TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
     }
     m_oInput.Update(a_fDeltaTime);
     if (m_oInput.IsJustDown(6) == 1) {
-        lbl_801352C8->m_iUnk494 = 0;
+        AGameEventManager::ms_pSingleton->m_iUnk494 = 0;
         return TTRUE;
     }
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
@@ -217,13 +216,13 @@ TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AInGamePauseState::InitQuitOption()
 {
-    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == TTRUE || lbl_801352C8->IsInBonusLevel() == TTRUE)
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == TTRUE || AGameEventManager::ms_pSingleton->IsInBonusLevel() == TTRUE)
         m_bQuit = TTRUE;
 }
 
 void AInGamePauseState::InitBaseCampOption()
 {
-    AGameEventManager *pUnk = lbl_801352C8;
+    AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
     m_bBaseCamp = (!pUnk->IsInBaseCamp() && pUnk->IsLevelOpen(TString8(pUnk->GetLevelFile(10)))) || pUnk->IsInBonusLevel();
 }
 

@@ -22,7 +22,7 @@ struct TUnk7F18524CEvent {
 extern void fn_8003B4AC() __asm__("fn_8003B4AC");
 extern void fn_8004256C() __asm__("fn_8004256C");
 extern void fn_80042684() __asm__("fn_80042684");
-extern TINT lbl_80135750 __asm__("lbl_80135750");
+extern TINT g_iClearWithCopy;
 
 TClass *TRenderGCInterface::GetClass() const { return &ms_oClass; }
 TObject *TRenderGCInterface::CreateTObject() { return (TObject *)new TRenderGCInterface(); }
@@ -65,8 +65,8 @@ TINT TRenderGCInterface::Destroy()
 
 TINT TRenderGCInterface::CreateDisplay(const DisplayParams *a_pParams)
 {
-    m_oDisplayParams.m_iHeight = lbl_800AD4F0.m_oMode.m_uiXfbHeight;
-    m_oDisplayParams.m_iWidth = lbl_800AD4F0.m_oMode.m_uiWidth;
+    m_oDisplayParams.m_iHeight = g_oVideoState.m_oMode.m_uiXfbHeight;
+    m_oDisplayParams.m_iWidth = g_oVideoState.m_oMode.m_uiWidth;
     m_bDisplayCreated = TTRUE;
     return 1;
 }
@@ -93,7 +93,7 @@ TINT TRenderGCInterface::BeginScene()
 {
     if (TRenderInterface::BeginScene() == TTRUE) {
         m_bInScene = TTRUE;
-        lbl_80135750 = 1;
+        g_iClearWithCopy = 1;
         TUnk7F18524CEvent oEvent;
         m_BeginSceneEmitter.Throw(&oEvent);
         fn_8004256C();

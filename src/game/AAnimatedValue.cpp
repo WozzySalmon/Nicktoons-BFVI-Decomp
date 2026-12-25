@@ -4,7 +4,7 @@
 #include "toshi/TMemory.h"
 #include "game/AAnimatedValue.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi;
 extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
 extern "C" TFLOAT fn_7F1E8C84(TFLOAT a_fValue); // cosf
 

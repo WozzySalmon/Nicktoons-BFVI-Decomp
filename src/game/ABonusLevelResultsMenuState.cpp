@@ -19,9 +19,6 @@
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
 
 TDEFINE_CLASS_NORUNTIME(ABonusLevelResultsMenuState, ABaseMenuState, 0x10000, 1);
 
@@ -38,14 +35,14 @@ ABonusLevelResultsMenuState::~ABonusLevelResultsMenuState() {}
 
 void ABonusLevelResultsMenuState::Init()
 {
-    lbl_8013558C->m_oPlayers.Size();
+    APlayerManager::ms_pSingleton->m_oPlayers.Size();
     m_iNoBack = 1;
-    lbl_80135098->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
     m_oInput.AddMapping(1, 0, -1.0f);
     m_oInput.Update(0.0f);
     ABonusGame *pBonus = ABonusGame::ms_pSingleton;
     TINT iWinner = pBonus->GetWinner();
-    TString16 strLevel(T2Locale::ms_pSingleton->GetString(lbl_801352C8->m_iLevel + 187));
+    TString16 strLevel(T2Locale::ms_pSingleton->GetString(AGameEventManager::ms_pSingleton->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(138), strLevel.GetString(), iWinner + 1);
 
     m_apElements[0] = &m_aPlayers[0].m_oText;
@@ -104,8 +101,8 @@ void ABonusLevelResultsMenuState::OnRemoval()
     if (m_bLeave == TTRUE) {
         ABonusGame::ms_pSingleton->Restart();
     } else {
-        lbl_801352C8->SkipToEndLevel();
-        lbl_801351E8->Unk7F050D14(0, 1);
+        AGameEventManager::ms_pSingleton->SkipToEndLevel();
+        TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(0, 1);
     }
 }
 

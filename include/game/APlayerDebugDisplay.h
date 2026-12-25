@@ -18,7 +18,7 @@ public:
     virtual ~APlayerDebugDisplay();
     virtual void Tick(TFLOAT a_fDeltaTime);
 
-    static APlayerDebugDisplay *ms_pSingleton __asm__("lbl_80135594");
+    static APlayerDebugDisplay *ms_pSingleton;
 
     // 0x54 is the empty base.
     T2GUITextBox m_aTexts[NUM_LINES]; // 0x58

@@ -9,7 +9,7 @@
 #include "game/T2GUITextBox.h"
 
 // What the display warns about.
-const TWCHAR *lbl_8007C480[] = {
+const TWCHAR *g_awszBudgetWarnings[] = {
     TS16_LITERAL("\000F\000r\000a\000m\000e\000R\000a\000t\000e\000 \000D\000r\000o\000p\000!\000"),
     TS16_LITERAL("\000E\000n\000e\000m\000y\000 \000R\000e\000n\000d\000e\000r\000 \000E\000x\000c\000e\000e\000d\000e\000d\000!\000"),
     TS16_LITERAL("\000P\000r\000o\000p\000 \000R\000e\000n\000d\000e\000r\000 \000E\000x\000c\000e\000e\000d\000e\000d\000!\000"),

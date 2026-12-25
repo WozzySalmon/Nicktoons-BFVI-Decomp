@@ -11,9 +11,6 @@
 #include "game/AGUIManager.h"
 #include "game/AGameEventManager.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AMenuBackground *lbl_801351E8 __asm__("lbl_801351E8");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AConfirmLoadLevelState::GetClass() const { return &ms_oClass; }
 TObject *AConfirmLoadLevelState::CreateTObject() { return (TObject *)new AConfirmLoadLevelState(); }
@@ -53,11 +50,11 @@ void AConfirmLoadLevelState::OnRemoval()
         ABaseMenuState::OnRemoval();
 
         AInputDeviceHandle oZero;
-        lbl_80135098->m_oActiveDevice = oZero;
+        AInputManager2::ms_pSingleton->m_oActiveDevice = oZero;
 
-        AGameEventManager *pUnk = lbl_801352C8;
+        AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
         if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel())
-            lbl_801351E8->Unk7F050D14(1, 0);
+            TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(1, 0);
         pUnk->SaveSubQuests(0);
         pUnk->LeaveLevel();
 
@@ -68,7 +65,7 @@ void AConfirmLoadLevelState::OnRemoval()
             pStates->PopCurrentState();
             pState = pStates->GetCurrentState();
         }
-        lbl_801352C8->GoToLevel(m_strLevel, 1);
+        AGameEventManager::ms_pSingleton->GoToLevel(m_strLevel, 1);
         return;
     }
     case 1:
@@ -84,13 +81,13 @@ void AConfirmLoadLevelState::OnRemoval()
 void AConfirmLoadLevelState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    lbl_801351E8->ShowForState(0x3F);
-    lbl_801351E8->Show();
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x3F);
+    TSingleton<AMenuBackground>::ms_pSingleton->Show();
 }
 
 void AConfirmLoadLevelState::OnDeactivate()
 {
-    lbl_801351E8->Hide();
+    TSingleton<AMenuBackground>::ms_pSingleton->Hide();
     ABaseMenuState::OnDeactivate();
 }
 

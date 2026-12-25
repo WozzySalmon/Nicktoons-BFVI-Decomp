@@ -16,11 +16,9 @@
 #include "toshi/TMemory.h"
 #include "toshi/TThread.h"
 
-extern T2GlobalAllocator lbl_80136388;
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
-extern APlayerSettings *lbl_80135580 __asm__("lbl_80135580");
+extern T2GlobalAllocator g_oGlobalAllocator;
 // The controller of the first player when there are no pads.
-extern void *lbl_80135238;
+extern void *g_pLastButtonController;
 
 void Unk7F10F594() __asm__("InitialiseStatic__15APlayerSchedule");
 
@@ -36,7 +34,7 @@ static TVector4 s_avOffsets[APlayerManager::MAX_CHARACTERS] = {
 static AConsoleVar s_cvShowFollowArc("player_show_followarc", false);
 
 APlayerManager::APlayerManager()
-    : m_oPlayers(&lbl_80136388, 4, 0), m_oCharacters(&lbl_80136388, 4, 0), m_bAllDead(TFALSE), m_fRestartTime(0.0f), m_fNearNodesTime(0.0f), m_iNearNodesPlayer(0),
+    : m_oPlayers(&g_oGlobalAllocator, 4, 0), m_oCharacters(&g_oGlobalAllocator, 4, 0), m_bAllDead(TFALSE), m_fRestartTime(0.0f), m_fNearNodesTime(0.0f), m_iNearNodesPlayer(0),
       m_iLastEnvironment(0), m_iMainPlayer(0)
 {
     for (TINT i = 0; i < MAX_PLAYERS; i++)
@@ -107,7 +105,7 @@ void APlayerManager::AssignCharacters()
 
     if (iNumPads == 0) {
         AInputDeviceHandle oController = *pInput->GetControllerHandle(0);
-        oController.m_pDevice = lbl_80135238;
+        oController.m_pDevice = g_pLastButtonController;
         AddPlayer(0, oController);
     } else {
         TINT iNumPlayers = m_oPlayers.Size();
@@ -322,7 +320,7 @@ void APlayerManager::SetTrapped(TINT a_iUnk)
 void APlayerManager::Update(TFLOAT a_fDeltaTime)
 {
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-    if (!lbl_801352C8->IsInBonusLevel()) {
+    if (!AGameEventManager::ms_pSingleton->IsInBonusLevel()) {
         for (TINT i = 0; i < pInput->GetConnectedDeviceCount(); i++) {
             AInputDeviceHandle *pController = pInput->GetControllerHandle(i);
             if (!HasController(*pController) && pInput->GetButtonDown(0x10, *pController)) {
@@ -351,7 +349,7 @@ void APlayerManager::Update(TFLOAT a_fDeltaTime)
         if (m_fRestartTime <= 0.0f) {
             for (TINT i = 0; i < m_oPlayers.Size(); i++)
                 m_oPlayers.At(i)->m_pPlayer->Restart();
-            lbl_801352C8->Unk7F08A230();
+            AGameEventManager::ms_pSingleton->Unk7F08A230();
         }
     } else {
         m_bAllDead = TTRUE;
@@ -381,7 +379,7 @@ void APlayerManager::UpdateNearNodes(TFLOAT a_fDeltaTime)
         APlayer *pPlayer = GetPlayerAt(m_iNearNodesPlayer);
         if (pPlayer != TNULL) {
             pPlayer->m_pPlayer->MarkNearNodes();
-            m_fNearNodesTime = lbl_80135580->m_fNearNodesTime;
+            m_fNearNodesTime = APlayerEntity::ms_pData->m_fNearNodesTime;
         }
         m_iNearNodesPlayer++;
         if (m_iNearNodesPlayer > 1)

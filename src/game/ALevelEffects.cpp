@@ -3,13 +3,13 @@
 #include "game/ALevelEffects.h"
 #include "game/ACharacterEffects.h"
 
-ALevelEffects *lbl_8013530C = TNULL;
+ALevelEffects *g_pLevelEffects = TNULL;
 
 static inline TBOOL IsCreated(void *a_pObject) { return a_pObject ? TTRUE : TFALSE; }
 
 ALevelEffects::ALevelEffects()
 {
-    lbl_8013530C = this;
+    g_pLevelEffects = this;
     new ACharacterEffects;
 }
 
@@ -17,7 +17,7 @@ ALevelEffects::~ALevelEffects()
 {
     if (IsCreated(ACharacterEffects::GetSingleton()) == TTRUE)
         delete ACharacterEffects::GetSingleton();
-    lbl_8013530C = TNULL;
+    g_pLevelEffects = TNULL;
 }
 
 void ALevelEffects::Update(TFLOAT a_fDelta)

@@ -91,7 +91,7 @@ public:
     // texture's number in it.
     ATexture *FindTexture(const TCHAR *a_szName, AMaterialLibrary **a_ppFile, TINT *a_piIndex);
 
-    static AMaterialLibraryManagerList *ms_pSingleton __asm__("lbl_801352B8");
+    static AMaterialLibraryManagerList *ms_pSingleton;
     // 1: a file's textures that an earlier one has are skipped.
     static TINT ms_iUnk801352BC __asm__("lbl_801352BC");
 

@@ -14,7 +14,7 @@
 #include "toshi/TModelSceneObject.h"
 
 // The name of the model that is loaded now, in front of its symbols.
-extern const TCHAR *lbl_8013571C;
+extern const TCHAR *g_szLoadingAsset;
 
 typedef T2DList<AModelInstance> Instances;
 
@@ -73,7 +73,7 @@ void AModel::Load()
 void AModel::LoadFromTRB(const TCHAR *a_szName, TTRB *a_pTRB)
 {
     m_pModel = new TManagedModel();
-    lbl_8013571C = a_szName;
+    g_szLoadingAsset = a_szName;
     TModel *pModel = TRenderInterface::ms_pSingleton->CreateModel(a_szName, 0);
     pModel->LoadTRB(a_pTRB, TFALSE);
     m_pModel->SetModel(pModel);
@@ -81,7 +81,7 @@ void AModel::LoadFromTRB(const TCHAR *a_szName, TTRB *a_pTRB)
         m_pCollision = new ACollisionModelSet();
         m_pCollision->Create(m_pModel->GetModel());
     }
-    lbl_8013571C = TNULL;
+    g_szLoadingAsset = TNULL;
     Instances::Iterator it, itEnd;
     it = m_lInstances.Begin();
     itEnd = m_lInstances.End();

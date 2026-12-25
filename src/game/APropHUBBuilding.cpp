@@ -21,7 +21,6 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
 
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 class APropHUBBuilding : public AProp {
     TDECLARE_CLASS();
@@ -116,7 +115,7 @@ void APropHUBBuilding::ProcessParams(AEntityParams *a_pProperties)
         m_iUpgradedDescription = TMath::Max(1, m_iUpgradedDescription);
     }
 
-    AGameEventManager *pLevels = lbl_801352C8;
+    AGameEventManager *pLevels = AGameEventManager::ms_pSingleton;
     if (TStringManager::String8Compare(m_szLevelDependency, "", -1) != 0) {
         if (!pLevels->IsLevelDone(TString8(m_szLevelDependency)))
             m_iBuildingState = STATE_Hidden;
@@ -198,17 +197,17 @@ void APropHUBBuilding::Tick(TFLOAT a_fDeltaTime)
 {
     AProp::Tick(a_fDeltaTime);
     if (m_iBuildingState != STATE_Hidden) {
-        if (lbl_8013558C->GetCharacterInRange(GetPosition(), m_fInteractionRadius, TTRUE) != TNULL) {
+        if (APlayerManager::ms_pSingleton->GetCharacterInRange(GetPosition(), m_fInteractionRadius, TTRUE) != TNULL) {
             if (!m_bPlayerNear) {
                 TINT iDescription;
-                AMessageBox *pPopup = lbl_80135248;
+                AMessageBox *pPopup = AMessageBox::ms_pSingleton;
                 if (m_iBuildingState == STATE_Normal && m_iInteractionType != INTERACTIONTYPE_Trophies)
                     iDescription = m_iDescription;
                 else
                     iDescription = m_iUpgradedDescription;
                 pPopup->ShowText(iDescription, GetData()->m_fDescriptionTime);
             } else {
-                lbl_80135248->m_fTime = GetData()->m_fDescriptionTime;
+                AMessageBox::ms_pSingleton->m_fTime = GetData()->m_fDescriptionTime;
             }
             m_bPlayerNear = TTRUE;
         } else {

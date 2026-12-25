@@ -7,10 +7,10 @@
 #include "game/GUIHelpers.h"
 #include "game/AGUIManager.h"
 
-extern T2GUIFont *lbl_8013521C;
+extern T2GUIFont *g_pCartoonFont;
 
 ABonusLevelTimer::ABonusLevelTimer()
-    : m_bFlash(TFALSE), m_fFlashTime(0.0f), m_fAngle(0.0f), m_bCreated(TFALSE), m_pFont(lbl_8013521C)
+    : m_bFlash(TFALSE), m_fFlashTime(0.0f), m_fAngle(0.0f), m_bCreated(TFALSE), m_pFont(g_pCartoonFont)
 {
 }
 

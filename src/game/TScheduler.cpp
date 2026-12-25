@@ -6,7 +6,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
-extern TBOOL lbl_80135684;
+extern TBOOL g_bSchedulerUpdated;
 
 // TTRUE when the task's parent is a task (not the tree's root).
 static inline TBOOL HasParentTask(TScheduler *a_pScheduler, TTask *a_pParent)
@@ -43,8 +43,8 @@ void TScheduler::DestroyAllTasks()
 
 void TScheduler::Update()
 {
-    if (!lbl_80135684)
-        lbl_80135684 = TTRUE;
+    if (!g_bSchedulerUpdated)
+        g_bSchedulerUpdated = TTRUE;
 
     TFLOAT fDeltaTime = TKernelInterface::GetSingleton()->GetSystemTimer()->m_fDelta;
     m_TotalTime += fDeltaTime;

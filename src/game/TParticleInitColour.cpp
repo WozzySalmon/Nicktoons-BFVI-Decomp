@@ -20,7 +20,7 @@ void TParticleInitColour::MinMaxData::ConvertColourToSKUColour()
     m_uiMax = TGenericParticlesSettings::ConvertColourToSKUColour(m_uiMax);
 }
 
-TRandom lbl_800CCD90;
+TRandom g_oInitColourRandom;
 
 void TParticleInitColour::InitFixed(TParticleUIntBuffer *a_pBuffer, TINT a_iStart, TINT a_iEnd, FixedData *a_pData)
 {
@@ -32,7 +32,7 @@ void TParticleInitColour::InitFixed(TParticleUIntBuffer *a_pBuffer, TINT a_iStar
 void TParticleInitColour::InitMinMax(TParticleUIntBuffer *a_pBuffer, TINT a_iStart, TINT a_iEnd, MinMaxData *a_pData)
 {
     for (TINT i = a_iStart; i < a_iEnd; i++) {
-        TFLOAT fRandom = lbl_800CCD90.GetFloat();
+        TFLOAT fRandom = g_oInitColourRandom.GetFloat();
         union {
             TUINT32 m_uiColour;
             TUINT8 m_aBytes[4];

@@ -29,13 +29,13 @@ struct SPoolInit {
     SPoolInit() : m_iValue(0) {}
 };
 
-SPoolInit g_oPoolInit __asm__("lbl_800ADA3C");
+SPoolInit g_oPoolInit;
 
 TMemory::MemBlock *Unk7F175EFC() __asm__("fn_7F175EFC");
 
-TMemory::MemBlock *g_apPoolBlocks[2] __asm__("lbl_801361A0") = { Unk7F175EFC(), Unk7F175EFC() };
+TMemory::MemBlock *g_apPoolBlocks[2] = { Unk7F175EFC(), Unk7F175EFC() };
 
-T2MemoryAllocator g_aPoolAllocators[2] __asm__("lbl_800ADA48");
+T2MemoryAllocator g_aPoolAllocators[2];
 
 void ASoundBankStream::UpdateLoad() {}
 

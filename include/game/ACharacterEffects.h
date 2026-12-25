@@ -15,7 +15,7 @@ public:
 
     static ACharacterEffects *GetSingleton() { return ms_pSingleton; }
 
-    static ACharacterEffects *ms_pSingleton __asm__("lbl_8013531C");
+    static ACharacterEffects *ms_pSingleton;
 };
 
 // A playing effect and the entity it follows (0x10 bytes).

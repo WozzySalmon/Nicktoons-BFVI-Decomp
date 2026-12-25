@@ -15,7 +15,7 @@ public:
     TSingleton();
     ~TSingleton();
 
-    static ALineShader *ms_pSingleton __asm__("lbl_80135168");
+    static ALineShader *ms_pSingleton;
 };
 
 // Draws coloured lines (code in game/ALineShader.cpp).

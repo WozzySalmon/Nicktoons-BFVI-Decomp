@@ -11,12 +11,11 @@
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
-extern T2GlobalAllocator lbl_80136388;
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(ABaseEntity, TObject, 0x0, 16);
 
-ABaseEntity::NameMap ABaseEntity::sm_oNameMap(&lbl_80136388);
+ABaseEntity::NameMap ABaseEntity::sm_oNameMap(&g_oGlobalAllocator);
 
 ABaseEntity::ABaseEntity()
 {
@@ -32,13 +31,13 @@ ABaseEntity::ABaseEntity()
     m_pTypeData = TNULL;
     m_pGridItems = TNULL;
     m_pOctreeCube = TNULL;
-    m_pFlags = lbl_8013552C->NewFlags(this);
+    m_pFlags = AEntityFactory::ms_pSingleton->NewFlags(this);
     m_pFlags->m_uFlags = 0x8202;
 }
 
 ABaseEntity::~ABaseEntity()
 {
-    lbl_80135530->Remove(this);
+    AEntityHash::ms_pSingleton->Remove(this);
     if (m_iEntityID >= 0)
         sm_EntityHash[m_iEntityID] = TNULL;
     DeleteLevelEvent();
@@ -78,9 +77,9 @@ void ABaseEntity::Destroy()
 void ABaseEntity::SetHash(TBOOL a_bUnk)
 {
     if (!a_bUnk)
-        lbl_80135530->Remove(this);
+        AEntityHash::ms_pSingleton->Remove(this);
     else if (!IsFlagged(0x2))
-        lbl_80135530->Add(this, 0);
+        AEntityHash::ms_pSingleton->Add(this, 0);
 
     if (a_bUnk)
         m_pFlags->m_uFlags |= 0x2;
@@ -107,7 +106,7 @@ void ABaseEntity::SetBBox(TVector4 a_oHalfSize)
 TBOOL ABaseEntity::DoLevelEvent()
 {
     if (m_pUnlockEvent) {
-        AGameEventManager *pUnk = lbl_801352C8;
+        AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
         return pUnk->DoEvent(*m_pUnlockEvent, pUnk->IsInBaseCamp() || pUnk->IsInBonusLevel()) != 0;
     }
     return TTRUE;
@@ -133,7 +132,7 @@ void ABaseEntity::ProcessParams(AEntityParams *a_pProperties)
         a_pProperties->GetValue(&szEvent, "EventName");
         if (TStringManager::String8Length(szEvent)) {
             m_pUnlockEvent = new TString8(szEvent);
-            lbl_801352C8->SetEventEntity(szEvent, this);
+            AGameEventManager::ms_pSingleton->SetEventEntity(szEvent, this);
         }
     }
 }

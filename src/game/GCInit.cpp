@@ -21,8 +21,8 @@ void fn_80013C2C(TUINT a_uiArenaLo);                                       // OS
 }
 
 // The memory functions something in libsn or the SDK uses.
-extern void *(*lbl_80135EF0)(TUINT a_uiSize) __asm__("lbl_80135EF0");
-extern void (*lbl_80135EF4)(void *a_pMem) __asm__("lbl_80135EF4");
+extern void *(*g_cbSystemAlloc)(TUINT a_uiSize);
+extern void (*g_cbSystemFree)(void *a_pMem);
 
 // The SDK's OSInitFastCast (an inline function of its headers): the
 // quantisation registers for loading and storing 8 and 16-bit integers as
@@ -79,7 +79,7 @@ void InitialiseGC()
     fn_80026BF8();
     fn_8003295C();
     InitialiseHeap();
-    lbl_80135EF0 = AllocateMemory;
-    lbl_80135EF4 = TFree;
+    g_cbSystemAlloc = AllocateMemory;
+    g_cbSystemFree = TFree;
     fn_80014BF8("\nGCInit Done...\n====================\n");
 }

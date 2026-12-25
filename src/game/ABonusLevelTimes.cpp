@@ -45,7 +45,7 @@ void ABonusLevelTimes::ShowTimes()
 {
     for (TINT i = 0; i < NUM_TIMES; i++)
         m_aTimes[i].RemoveSelf();
-    if (lbl_8013558C->m_oPlayers.Size() > 1 && ABonusGame::ms_pSingleton->m_iPlayer == 1) {
+    if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1 && ABonusGame::ms_pSingleton->m_iPlayer == 1) {
         m_aTimes[TIME_ToBeat].SetTime(ABonusGame::ms_pSingleton->GetTime(0, ABonusGame::ms_pSingleton->m_iRound));
         AddChildTail(&m_aTimes[TIME_ToBeat]);
     }

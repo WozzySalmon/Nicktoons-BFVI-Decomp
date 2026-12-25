@@ -162,7 +162,7 @@ TBOOL AWildBoar::UpdateMoveState(TFLOAT a_fDeltaTime)
 ABaseEntity *AWildBoar::GetClosestPlayer()
 {
     APlayerEntity *apPlayers[4];
-    lbl_8013558C->GetCharacters(apPlayers);
+    APlayerManager::ms_pSingleton->GetCharacters(apPlayers);
     TFLOAT fClosest = GetVisualRange() * GetVisualRange();
     APlayerEntity *pClosest = TNULL;
     for (TINT i = 0; i < 4; i++) {
@@ -187,7 +187,7 @@ void AWildBoar::DropPickup(TINT a_iType)
 {
     if (m_iNumDropped < GetData()->m_iNumPickups || a_iType == 1) {
         TVector4 vVelocity = RandomVelocity(2, GetData()->m_fDropSpeed, GetData()->m_fDropSpeedUp, 4);
-        APickup *pPickup = lbl_801355B4->GetPickup(a_iType);
+        APickup *pPickup = APickupData::ms_pSingleton->GetPickup(a_iType);
         if (pPickup) {
             pPickup->SetPosition(GetPosition());
             pPickup->SetMatrix(m_oMatrix);

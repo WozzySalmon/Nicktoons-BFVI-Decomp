@@ -86,7 +86,7 @@ public:
     void Restart();
     void ResetPlayers();
 
-    static ABonusGame *ms_pSingleton __asm__("lbl_801354FC");
+    static ABonusGame *ms_pSingleton;
 
     ATRBLoaderJob *m_pLoadJob;      // 0x4
     TTRB *m_pTRB;                   // 0x8

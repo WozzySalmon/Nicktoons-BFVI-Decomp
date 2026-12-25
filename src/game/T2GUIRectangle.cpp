@@ -61,7 +61,7 @@ static inline void MultiplyVector(TVector2 &a_rDst, TFLOAT a_fScale)
 
 void T2GUIRectangle::Render()
 {
-    T2GUIRenderer *pRenderer = lbl_80135760->GetRenderer();
+    T2GUIRenderer *pRenderer = g_pGUI->GetRenderer();
     pRenderer->SetMaterial(m_pMaterial);
     pRenderer->SetColour(m_uiColour);
     TVector2 *pSize = (TVector2 *)&m_fWidth;

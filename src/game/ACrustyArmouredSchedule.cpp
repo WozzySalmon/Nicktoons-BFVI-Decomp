@@ -7,7 +7,7 @@
 #include "game/APathfindingComponent.h"
 #include "game/AGndMotorComponent.h"
 
-TScheduleTable<1> lbl_800CD8D8;
+TScheduleTable<1> g_oCrustyArmouredSchedules;
 
 ACrustyArmouredSchedule::ACrustyArmouredSchedule(ABaseEntity *a_pEntity)
     : AEnemySchedule(a_pEntity)
@@ -20,8 +20,8 @@ const TScheduleTask ACrustyArmouredSchedule::ms_aFindShell[] = { { TASK_PickUpSh
 
 void ACrustyArmouredSchedule::InitialiseStatic()
 {
-    lbl_800CD8D8.m_iBase = CRUSTYARMOUREDSCHEDULE_FindShell;
-    lbl_800CD8D8.m_aEntries[CRUSTYARMOUREDSCHEDULE_FindShell - lbl_800CD8D8.m_iBase].Set(CRUSTYARMOUREDSCHEDULE_FindShell, ms_aFindShell, 1, 2,
+    g_oCrustyArmouredSchedules.m_iBase = CRUSTYARMOUREDSCHEDULE_FindShell;
+    g_oCrustyArmouredSchedules.m_aEntries[CRUSTYARMOUREDSCHEDULE_FindShell - g_oCrustyArmouredSchedules.m_iBase].Set(CRUSTYARMOUREDSCHEDULE_FindShell, ms_aFindShell, 1, 2,
         "CRUSTYARMOUREDSCHEDULE_FindShell");
 }
 
@@ -142,10 +142,10 @@ TFLOAT ACrustyArmouredSchedule::GetGotoAttackTimeUpdate() { return GetData()->m_
 TScheduleEntry *ACrustyArmouredSchedule::TranslateSchedule(TINT a_eSchedule)
 {
     TBOOL bInRange = TFALSE;
-    if (a_eSchedule >= lbl_800CD8D8.m_iBase)
-        bInRange = a_eSchedule < lbl_800CD8D8.m_iBase + 1;
+    if (a_eSchedule >= g_oCrustyArmouredSchedules.m_iBase)
+        bInRange = a_eSchedule < g_oCrustyArmouredSchedules.m_iBase + 1;
     if (bInRange)
-        return &lbl_800CD8D8.m_aEntries[a_eSchedule - lbl_800CD8D8.m_iBase];
+        return &g_oCrustyArmouredSchedules.m_aEntries[a_eSchedule - g_oCrustyArmouredSchedules.m_iBase];
     return AEnemySchedule::TranslateSchedule(a_eSchedule);
 }
 

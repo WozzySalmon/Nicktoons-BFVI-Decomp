@@ -10,7 +10,7 @@
 #include "toshi/TParticleSystem.h"
 #include "toshi/TRandom.h"
 
-TRandom lbl_800CCCB0;
+TRandom g_oRandomForceRandom;
 
 void TParticleAffectorRandomForce::Update(TGenericParticles *a_pParticles, TINT a_iStart, TINT a_iEnd, TFLOAT a_fDeltaTime, TParticleAffector::FloatData *a_pData)
 {
@@ -23,9 +23,9 @@ void TParticleAffectorRandomForce::Update(TGenericParticles *a_pParticles, TINT 
     for (TINT i = a_iStart; i < a_iEnd; i++) {
         TVector4 &rVelocity = a_pParticles->m_avVelocity[i];
         TVector4 vForce;
-        vForce.x = lbl_800CCCB0.GetFloatMinMax(fMinX, fMaxX);
-        vForce.y = lbl_800CCCB0.GetFloatMinMax(fMinY, fMaxY);
-        vForce.z = lbl_800CCCB0.GetFloatMinMax(fMinZ, fMaxZ);
+        vForce.x = g_oRandomForceRandom.GetFloatMinMax(fMinX, fMaxX);
+        vForce.y = g_oRandomForceRandom.GetFloatMinMax(fMinY, fMaxY);
+        vForce.z = g_oRandomForceRandom.GetFloatMinMax(fMinZ, fMaxZ);
         vForce.Multiply(a_fDeltaTime / a_pParticles->m_afMass[i]);
         rVelocity.Add(vForce);
     }

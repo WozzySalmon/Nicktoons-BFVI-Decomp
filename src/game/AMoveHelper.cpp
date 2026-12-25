@@ -12,11 +12,11 @@
 #include "game/AMoveHelper.h"
 #include "toshi/TMath.h"
 
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
-extern const TFLOAT g_fGroundCos __asm__("lbl_80136C44");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fOnGroundTime;
+extern const TFLOAT g_fGroundCos;
+extern const TFLOAT g_fEpsilon;
 // How straight at a step an entity has to go to climb it.
-extern TFLOAT lbl_8013554C __asm__("lbl_8013554C");
+extern TFLOAT g_fStepClimbDot;
 
 // Collects the objects that don't stop the entity.
 class AMoveHelperMoveHelperFunctor : public ACollisionFunctor {
@@ -84,7 +84,7 @@ TVector4 AMoveHelper::PerformClampedMove(ACharEntity *a_pEntity, const TVector4 
         return a_rcMove;
     }
 
-    if (fStep > 0.0f && -vNormal.y < g_fGroundCos && vNormal.DotProduct3(vDirection) < lbl_8013554C) {
+    if (fStep > 0.0f && -vNormal.y < g_fGroundCos && vNormal.DotProduct3(vDirection) < g_fStepClimbDot) {
         // It hit a step: goes on from above it.
         fStep += 0.095f;
         vStart.y -= fStep;

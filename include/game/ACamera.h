@@ -7,7 +7,7 @@
 #include "toshi/TVector4.h"
 
 // The default field of view.
-extern TFLOAT lbl_801361C0 __asm__("lbl_801361C0");
+extern TFLOAT g_fDefaultFOV;
 
 class ACamera;
 
@@ -73,7 +73,7 @@ public:
             m_mShakeMatrix = TMatrix44::IDENTITY;
             m_fNear = 1.0f;
             m_fFar = 200.0f;
-            m_fFOV = lbl_801361C0;
+            m_fFOV = g_fDefaultFOV;
             m_fProjectionCentreX = 0.5f;
             m_fProjectionCentreY = 0.5f;
         }

@@ -28,13 +28,13 @@
 TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
 TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
 
-extern const TFLOAT g_fGroundCos __asm__("lbl_80136C44");
-extern const TFLOAT g_fTwoPi __asm__("lbl_80136CB4");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fGroundCos;
+extern const TFLOAT g_fTwoPi;
+extern const TFLOAT g_fEpsilon;
 
 APlatformManager::APlatformManager()
 {
-    lbl_8013559C = this;
+    g_pPlatformManager = this;
 }
 
 APlatformManager::~APlatformManager()
@@ -44,7 +44,7 @@ APlatformManager::~APlatformManager()
     for (; it != itEnd; it++)
         it->m_oPlatforms.DeleteAll();
     m_oGroups.DeleteAll();
-    lbl_8013559C = TNULL;
+    g_pPlatformManager = TNULL;
 }
 
 void APlatformManager::AddPlatform(APropPlatform *a_pPlatform, AWaypointDataPath *a_pPath)
@@ -157,7 +157,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     }
     m_iAnimIdle = CreateManualAnimation("anim_idle");
     if (a_pProperties->m_iPairCount > 0) {
-        m_pPath = &lbl_80135554->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
+        m_pPath = &g_pWaypointData->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
         m_iStartPoint = m_iPoint = a_pProperties->m_pPairs[0].m_iUnk4;
         PlanForward(m_iPoint, m_iPoint, m_oCurve, m_aiNext);
         SetPlatformFlag(PLATFORMFLAG_Branch, m_pPath->GetPoint(m_iPoint).IsMarked());
@@ -165,7 +165,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
         UpdateSpeedScale(m_iPoint, m_aiNext[0]);
         m_fSpeed /= m_fLongest;
         WaitAtPoint(m_iPoint);
-        lbl_8013559C->AddPlatform(this, m_pPath);
+        g_pPlatformManager->AddPlatform(this, m_pPath);
     }
 }
 
@@ -238,7 +238,7 @@ void APropPlatform::DamageAround()
 {
     APropExplosionFilter oFilter(this);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), m_fDamageRadius, &uiCount, &oFilter, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++)
         Damage(pResults[i].m_pEntity);
 }

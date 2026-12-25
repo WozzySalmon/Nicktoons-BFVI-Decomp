@@ -10,8 +10,7 @@
 #include "game/AGUIManager.h"
 
 // A stack of pages (0x36C bytes).
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern T2GUIFont *lbl_80135214 __asm__("lbl_80135214");
+extern T2GUIFont *g_pRekordFont;
 
 // An unfinished screen for the things collected.
 class ACollectiblesMenuState : public ABaseMenuState {
@@ -60,7 +59,7 @@ TBOOL ACollectiblesMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void ACollectiblesMenuState::OnInsertion()
 {
     ABaseMenuState::OnInsertion();
-    T2GUIFont *pFont = lbl_80135214;
+    T2GUIFont *pFont = g_pRekordFont;
     const TWCHAR *wszScreen1 = TS16_LITERAL("\000S\000c\000r\000e\000e\000n\0001\000");
     const TWCHAR *wszScreen2 = TS16_LITERAL("\000S\000c\000r\000e\000e\000n\0002\000");
     const TWCHAR *wszScreen3 = TS16_LITERAL("\000S\000c\000r\000e\000e\000n\0003\000");
@@ -91,5 +90,5 @@ void ACollectiblesMenuState::OnRemoval()
 void ACollectiblesMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    lbl_80135098->SetContext(8);
+    AInputManager2::ms_pSingleton->SetContext(8);
 }

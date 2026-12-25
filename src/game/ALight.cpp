@@ -25,7 +25,7 @@ ALight::ALight()
 
 ALight::~ALight()
 {
-    ALightManager *pManager = lbl_801355BC;
+    ALightManager *pManager = g_pLightManager;
     while (!m_oList.IsEmpty()) {
         ALightNode *pNode = m_oList.PopBack();
         pManager->FreeNode(pNode);
@@ -34,7 +34,7 @@ ALight::~ALight()
 
 void ALight::PostCreate()
 {
-    lbl_801355BC->AddLight(this);
+    g_pLightManager->AddLight(this);
     TFLOAT fRadius = powf(m_fRadius * m_fRadius * (1.0f / 3.0f), 0.5f);
     TVector4 vec(fRadius, fRadius, fRadius, 1.0f);
     SetBBox(vec);
@@ -63,7 +63,7 @@ void ALight::ProcessParams(AEntityParams *a_pBlock)
 // searches again if the light is in a visible part of the level.
 void ALight::FindEntities()
 {
-    ALightManager *pManager = lbl_801355BC;
+    ALightManager *pManager = g_pLightManager;
     ALightNode *pNode;
     while (!m_oList.IsEmpty()) {
         pNode = m_oList.PopBack();
@@ -76,7 +76,7 @@ void ALight::FindEntities()
     if (uiArea == 0x800 || uiArea == 0x400) {
         TUINT32 uiCount;
         AHasModelFilter oFilter;
-        AEntityHashResult *pResults = lbl_80135530->Query(m_oMatrix.GetTranslation(), m_fEntityRadius, &uiCount, &oFilter, 1, 500, 0, 1);
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(m_oMatrix.GetTranslation(), m_fEntityRadius, &uiCount, &oFilter, 1, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
             ABaseEntity *pEntity = pResults[i].m_pEntity;
             pNode = pManager->AllocNode();

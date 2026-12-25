@@ -143,12 +143,12 @@ void APropLever::SetTargetable(TBOOL a_bTargetable)
 {
     if (a_bTargetable) {
         if (m_pTarget == TNULL) {
-            m_pTarget = lbl_80135250->AddPicture(0);
+            m_pTarget = AUsePromptManager::ms_pSingleton->AddPicture(0);
             m_pTarget->m_pOwner = this;
         }
     } else {
         if (m_pTarget != TNULL) {
-            lbl_80135250->RemovePicture(m_pTarget);
+            AUsePromptManager::ms_pSingleton->RemovePicture(m_pTarget);
             m_pTarget = TNULL;
         }
     }

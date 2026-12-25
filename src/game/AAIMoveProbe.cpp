@@ -17,10 +17,10 @@
 
 // The steepest ground a character can stand on (cos 50 degrees), and other
 // constants of .sdata2.
-extern const TFLOAT g_fGroundCos __asm__("lbl_80136C44");
-extern const TFLOAT g_fProbeSkin __asm__("lbl_80136C48");
-extern const TFLOAT g_fMaxFloat __asm__("lbl_80136CD0");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fGroundCos;
+extern const TFLOAT g_fProbeSkin;
+extern const TFLOAT g_fMaxFloat;
+extern const TFLOAT g_fEpsilon;
 
 // The pool of hit lists of the probes (only made and deleted here).
 static ACollisionHitPool *s_pProbeHitsPool = TNULL;

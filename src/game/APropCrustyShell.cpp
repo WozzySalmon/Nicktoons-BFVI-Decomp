@@ -17,7 +17,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TModelSceneObject.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(APropCrustyShell, AProp, 0x10000, 16);
 
@@ -215,7 +215,7 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
         oMatrix.SetTranslation(vPosition);
         m_oEffect.TriggerEffect(oMatrix);
         TUINT32 uiCount;
-        AEntityHashResult *pResults = lbl_80135530->Query(GetPosition(), m_fExplosionRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), m_fExplosionRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
         for (TUINT32 i = 0; i < uiCount; i++) {
             ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
             if (pEntity->IsA(&APlayerEntity::ms_oClass)) {

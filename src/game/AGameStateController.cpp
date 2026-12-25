@@ -40,7 +40,7 @@ void AGameStateController::Create()
 {
     TFLOAT fWidth;
     TFLOAT fHeight;
-    lbl_80135760->GetRootElement()->GetDimensions(fWidth, fHeight);
+    g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
 
     m_pFade = new (g_apPoolBlocks[0]) T2GUIRectangle();
     fWidth += 1.0f;
@@ -82,7 +82,7 @@ void AGameStateController::Update(TFLOAT a_fDeltaTime)
 {
     a_fDeltaTime = TMath::Min(a_fDeltaTime, 0.1f);
     if (GetCurrentState()->OnUpdate(a_fDeltaTime) == TTRUE) {
-        if (!(IsCreated(lbl_801352EC) && lbl_801352EC->HasVIS() && (lbl_801352EC->HasAnyLODsLoading() || lbl_801352EC->HasAnyLODsQueued())))
+        if (!(IsCreated(ATerrainInterface::ms_pSingleton) && ATerrainInterface::ms_pSingleton->HasVIS() && (ATerrainInterface::ms_pSingleton->HasAnyLODsLoading() || ATerrainInterface::ms_pSingleton->HasAnyLODsQueued())))
             GetCurrentState()->RemoveSelf();
     }
     UpdateFade(a_fDeltaTime);

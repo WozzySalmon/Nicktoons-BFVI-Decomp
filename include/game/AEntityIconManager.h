@@ -13,7 +13,7 @@ public:
         MAX_ICONS = 16
     };
 
-    static AEntityIconManager *ms_pSingleton __asm__("lbl_80135254");
+    static AEntityIconManager *ms_pSingleton;
 
     AEntityIconManager();
     ~AEntityIconManager();
@@ -26,6 +26,5 @@ public:
     AEntityIcon *m_apIcons[MAX_ICONS]; // 0x4
 };
 
-extern AEntityIconManager *lbl_80135254 __asm__("lbl_80135254");
 
 #endif

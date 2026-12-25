@@ -18,8 +18,8 @@
 #include "toshi/TSphere.h"
 #include "toshi/TModelSceneObject.h"
 
-extern AModelInstance *lbl_80135130 __asm__("lbl_80135130"); // the one to draw later
-extern TINT lbl_80135128 __asm__("lbl_80135128");            // how many were drawn
+extern AModelInstance *g_pDrawLaterModel; // the one to draw later
+extern TINT g_iNumModelsDrawn;            // how many were drawn
 
 // Draws the meshes with the instance's light.
 void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData);
@@ -93,7 +93,7 @@ void AModelInstance::Render()
     if (m_pSceneObject && IsFlagged(FLAG_Visible)) {
         UpdateFacing();
         if (IsFlagged(FLAG_DrawnLater))
-            lbl_80135130 = this;
+            g_pDrawLaterModel = this;
         else
             CullAndRender(m_pSceneObject);
     }
@@ -174,12 +174,12 @@ void AModelInstance::FaceCamera()
 {
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     if (m_vFacing.MagnitudeSq() < 0.01f) {
-        TVector4 vRight = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT);
+        TVector4 vRight = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_RIGHT);
         vRight.w = 1.0f;
-        TVector4 vUp = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+        TVector4 vUp = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
         vUp.Negate3(vUp);
         vUp.w = 1.0f;
-        TVector4 vForward = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+        TVector4 vForward = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
         vRight.Negate3(vRight);
         vForward.Negate3(vForward);
         vForward.w = 1.0f;
@@ -187,7 +187,7 @@ void AModelInstance::FaceCamera()
         oMatrix.SetBasisVector(BASISVECTOR_UP, vUp);
         oMatrix.SetBasisVector(BASISVECTOR_FORWARD, vForward);
     } else {
-        TVector4 vCamera = lbl_80135134->GetCurrentCamera()->GetMatrix().GetTranslation();
+        TVector4 vCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
         TVector4 vDirection = vCamera;
         TVector4 vPosition;
         GetPosition(vPosition);
@@ -196,7 +196,7 @@ void AModelInstance::FaceCamera()
         vDirection.z -= vPosition.z;
         vDirection.Normalise();
         if (TMath::Abs(TVector4::DotProduct3(m_vFacing, vDirection)) > 0.99f) {
-            TVector4 vUp = lbl_80135134->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+            TVector4 vUp = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
             vUp.Negate3();
             vUp.w = 1.0f;
             oMatrix.LookAtDirection(vDirection, vUp);
@@ -320,7 +320,7 @@ TBOOL AModelInstance::CullAndRender(TModelSceneObject *a_pUnk)
         if (!TRenderContext::CullSphereToFrustumSimple(oBounding, pContext->GetWorldPlanes(), 6))
             return TFALSE;
     }
-    lbl_80135128++;
+    g_iNumModelsDrawn++;
     a_pUnk->m_pModelInstance->SetLOD(0);
     pContext->m_fAlphaBlend = 1.0f;
     a_pUnk->m_TransformObject.Push();

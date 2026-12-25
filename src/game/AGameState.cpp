@@ -21,32 +21,32 @@ TClass AGameState::ms_oClass("AGameState", &TObject::ms_oClass, AGameState::Crea
                        AGameState::InitialiseClass, AGameState::DeinitialiseClass, 0x10000,
                        sizeof(AGameState), 4);
 
-ATextureLibrary *lbl_801351BC = TNULL;       // the picture's texture
-T2GUIElement *lbl_801351C0 = TNULL; // the element over the screen
-T2GUIMaterial *lbl_801351C4 = TNULL; // its material
+ATextureLibrary *g_pLoadIconLibrary = TNULL;       // the picture's texture
+T2GUIElement *g_pLoadIcon = TNULL; // the element over the screen
+T2GUIMaterial *g_pLoadIconMaterial = TNULL; // its material
 
 // Stripped from the retail binary, which only keeps its two constants: made
 // the loading icon.
 static TSTRIPPED void SetupLoadIcon()
 {
-    lbl_801351C4 = lbl_80135760->GetRenderer()->CreateMaterial("loadicon.tga");
-    lbl_801351C0->SetDimensions(50.0f, 50.0f);
+    g_pLoadIconMaterial = g_pGUI->GetRenderer()->CreateMaterial("loadicon.tga");
+    g_pLoadIcon->SetDimensions(50.0f, 50.0f);
 }
 
 void AGameState::DestroyLoadIcon()
 {
-    if (lbl_801351C0) {
-        lbl_801351C0->RemoveSelf();
-        delete lbl_801351C0;
-        lbl_801351C0 = TNULL;
+    if (g_pLoadIcon) {
+        g_pLoadIcon->RemoveSelf();
+        delete g_pLoadIcon;
+        g_pLoadIcon = TNULL;
     }
-    if (lbl_801351C4) {
-        lbl_80135760->GetRenderer()->DestroyMaterial(lbl_801351C4);
-        lbl_801351C4 = TNULL;
+    if (g_pLoadIconMaterial) {
+        g_pGUI->GetRenderer()->DestroyMaterial(g_pLoadIconMaterial);
+        g_pLoadIconMaterial = TNULL;
     }
-    if (lbl_801351BC) {
-        ATextureLibraryManager::ms_pSingleton->DestroyLibrary(lbl_801351BC);
-        lbl_801351BC = TNULL;
+    if (g_pLoadIconLibrary) {
+        ATextureLibraryManager::ms_pSingleton->DestroyLibrary(g_pLoadIconLibrary);
+        g_pLoadIconLibrary = TNULL;
     }
 }
 
@@ -65,8 +65,8 @@ AGameState::~AGameState()
 
 TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (lbl_801351C0 && !AAssetStreaming::ms_pSingleton->HasActiveJobs())
-        lbl_801351C0->SetVisible(TFALSE);
+    if (g_pLoadIcon && !AAssetStreaming::ms_pSingleton->HasActiveJobs())
+        g_pLoadIcon->SetVisible(TFALSE);
 
     for (T2DList<AGameState>::Iterator it = m_ChildStates.Begin(); it != m_ChildStates.End();) {
         AGameState *pState = it;

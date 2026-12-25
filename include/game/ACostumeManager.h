@@ -48,7 +48,7 @@ public:
     // Keeps what is worn in the save file.
     void Save();
 
-    static ACostumeManager *ms_pSingleton __asm__("lbl_80135504");
+    static ACostumeManager *ms_pSingleton;
 
     TBOOL m_bFree;                   // 0x4: they cost nothing
     Entry m_aEntries[NUM_COSTUMES];  // 0x8

@@ -22,6 +22,6 @@ struct TVideoState {
     TUINT8 m_bUnk54;      // 0x54
 };
 
-extern TVideoState lbl_800AD4F0;
+extern TVideoState g_oVideoState;
 
 #endif

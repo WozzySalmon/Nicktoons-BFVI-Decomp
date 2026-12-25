@@ -79,4 +79,4 @@ void TParticleKeyframe::DefaultUpdate(TParticleKeyframe *a_pKey, TFLOAT a_fDelta
 {
 }
 
-TRandom lbl_800CD108;
+TRandom g_oKeyframeRandom;

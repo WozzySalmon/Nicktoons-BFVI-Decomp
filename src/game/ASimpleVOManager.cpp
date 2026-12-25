@@ -68,7 +68,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
             fn_7F1AFADC(m_iChannel, 0x80);
             m_iState = STATE_PLAYING;
             StopSubtitle();
-            if (!lbl_80135248->IsShown() && TStringManager::String8CompareNoCase(m_szText, "", -1) != 0)
+            if (!AMessageBox::ms_pSingleton->IsShown() && TStringManager::String8CompareNoCase(m_szText, "", -1) != 0)
                 m_pSubtitle = ASubtitleManager::ms_pSingleton->Start(m_szText, MakeMask(0), -1.0f, 0);
         }
         break;
@@ -79,7 +79,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
         }
         if (m_pSubtitle)
             m_pSubtitle->Update(a_fDeltaTime);
-        lbl_801352EC->IsLoaded();
+        ATerrainInterface::ms_pSingleton->IsLoaded();
         break;
     case STATE_PAUSED:
         if (iState == 0)

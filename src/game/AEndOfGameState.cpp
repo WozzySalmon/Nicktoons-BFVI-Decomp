@@ -11,8 +11,6 @@
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern AGameEventManager *lbl_801352C8 __asm__("lbl_801352C8");
 
 TClass *AEndOfGameState::GetClass() const { return &ms_oClass; }
 TObject *AEndOfGameState::CreateTObject() { return (TObject *)new AEndOfGameState(); }
@@ -26,7 +24,7 @@ TClass AEndOfGameState::ms_oClass("AEndOfGameState", &ABaseMenuState::ms_oClass,
 AEndOfGameState::AEndOfGameState()
 {
     m_iNoBack = 1;
-    lbl_80135098->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(0);
     m_oButtons.AddMapping(1, 0, -1.0f);
     m_oButtons.Update(0.0f);
 }
@@ -45,7 +43,7 @@ void AEndOfGameState::OnInsertion()
 void AEndOfGameState::OnRemoval()
 {
     ABaseMenuState::OnRemoval();
-    lbl_801352C8->ShowEndLevelSave();
+    AGameEventManager::ms_pSingleton->ShowEndLevelSave();
     g_oTheApp.SetPaused(0);
 }
 

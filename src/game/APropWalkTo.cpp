@@ -16,12 +16,10 @@
 #include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
 
-extern AInputManager2 *lbl_80135098 __asm__("lbl_80135098");
-extern APlayerSettings *lbl_80135580 __asm__("lbl_80135580");
 // The camera manager. As an array (like g_apPoolBlocks): the compiler then
 // keeps the read in Finish after the store before it, as in the original.
-extern ACameraManager *g_apCameraManager[1] __asm__("lbl_80135134");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern ACameraManager *g_apCameraManager[1] __asm__("_t10TSingleton1Z14ACameraManager.ms_pSingleton");
+extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS(APropWalkTo, APropTrigger, 0x10000, 16);
 
@@ -49,7 +47,7 @@ void APropWalkTo::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&m_aiCharacters[3], "Character4");
     a_pProperties->GetBoolValue(&m_bBlackOnTrigger, "BlackOnTrigger");
     for (TINT i = 0; i < m_iNumCharacters; i++) {
-        m_apPaths[i] = &lbl_80135554->GetPath(a_pProperties->m_pPairs[i].m_iUnk0);
+        m_apPaths[i] = &g_pWaypointData->GetPath(a_pProperties->m_pPairs[i].m_iUnk0);
         m_aiPoints[i] = m_aiStarts[i] = a_pProperties->m_pPairs[i].m_iUnk4;
     }
 }
@@ -100,10 +98,10 @@ void APropWalkTo::Trigger()
     APropTrigger::Trigger();
     if (m_bBlackOnTrigger) {
         AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
-        ((AGameCamera *)lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game])->m_bReset = TTRUE;
+        ((AGameCamera *)TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Game])->m_bReset = TTRUE;
     }
     FindPlayers();
-    lbl_80135098->SetContext(3);
+    AInputManager2::ms_pSingleton->SetContext(3);
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         if (!m_apPlayers[i]) {
             m_abDone[i] = TTRUE;
@@ -158,7 +156,7 @@ AWaypointDataPoint *APropWalkTo::GetNextPoint(TINT a_iCharacter, TINT a_iPoint, 
 void APropWalkTo::FindPlayers()
 {
     for (TINT i = 0; i < m_iNumCharacters; i++)
-        m_apPlayers[i] = lbl_8013558C->FindCharacter(m_aiCharacters[i]);
+        m_apPlayers[i] = APlayerManager::ms_pSingleton->FindCharacter(m_aiCharacters[i]);
 }
 
 void APropWalkTo::Finish()
@@ -166,7 +164,7 @@ void APropWalkTo::Finish()
     m_bActive = TFALSE;
     m_pFlags->m_uFlags &= ~0x100;
     if (g_apCameraManager[0]->m_iCurrentCamera != ACameraManager::CAMERA_Scripted)
-        lbl_80135098->SetContext(2);
+        AInputManager2::ms_pSingleton->SetContext(2);
 }
 
 void APropWalkTo::StartPoint(TINT a_iCharacter)
@@ -178,9 +176,9 @@ void APropWalkTo::StartPoint(TINT a_iCharacter)
         TVector4 vTo = pNext->m_pNode->m_vPosition;
         TFLOAT fDistance = TVector4::Distance(vFrom, vTo);
         if (m_bWalk)
-            m_afTimes[a_iCharacter] = fDistance / lbl_80135580->m_fRunSpeed;
+            m_afTimes[a_iCharacter] = fDistance / APlayerEntity::ms_pData->m_fRunSpeed;
         else
-            m_afTimes[a_iCharacter] = fDistance / lbl_80135580->m_fWalkSpeed;
+            m_afTimes[a_iCharacter] = fDistance / APlayerEntity::ms_pData->m_fWalkSpeed;
         m_afTimesLeft[a_iCharacter] = m_afTimes[a_iCharacter];
     }
 }

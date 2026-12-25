@@ -64,9 +64,8 @@ public:
     TUINT8 m_aUnk[0x8];
 };
 
-extern ATextureLibrary *lbl_80135190;
-extern AMenuBackground *lbl_801351E8;
-extern AMoviePlayer *lbl_801350A8 __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
+extern ATextureLibrary *g_pParticleTextures;
+extern AMoviePlayer *g_pMoviePlayer __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
 void fn_7F0110B0() __asm__("fn_7F0110B0");
 void fn_7F011128() __asm__("RegisterStaticCVars__12AStaticCVars");
@@ -95,14 +94,14 @@ AAppInitState::~AAppInitState() {}
 void OnParticleTexturesLoaded(AMaterialLibrary *a_pArg);
 void OnParticleTexturesLoaded(AMaterialLibrary *a_pArg)
 {
-    lbl_80135190 = ATextureLibraryManager::ms_pSingleton->AddLibrary(a_pArg);
+    g_pParticleTextures = ATextureLibraryManager::ms_pSingleton->AddLibrary(a_pArg);
 }
 
 void OnParticleTexturesDestroyed(AMaterialLibrary *a_pArg);
 void OnParticleTexturesDestroyed(AMaterialLibrary *a_pArg)
 {
-    ATextureLibraryManager::ms_pSingleton->DestroyLibrary(lbl_80135190);
-    lbl_80135190 = TNULL;
+    ATextureLibraryManager::ms_pSingleton->DestroyLibrary(g_pParticleTextures);
+    g_pParticleTextures = TNULL;
 }
 
 void AAppInitState::OnInsertion()
@@ -118,7 +117,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         fn_7F0110B0();
         g_oTheApp.CreateSaveData();
         AGUIManager::ms_pSingleton->LoadTRB();
-        static_cast<AGameCamera *>(lbl_80135134->m_apCameras[ACameraManager::CAMERA_Game])->LoadSettings();
+        static_cast<AGameCamera *>(TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Game])->LoadSettings();
 
         new AVibrationManager();
         new AMenuBackground();
@@ -152,7 +151,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         SetSpeechVolume(rObj.m_fSpeechVolume);
         SetSpeakerMode(rObj.GetSpeakerMode());
         fn_7F00FF48();
-        lbl_801350A8->OnCreate();
+        g_pMoviePlayer->OnCreate();
         new ASubtitleManager();
         ASubtitleManager::ms_pSingleton->Load(T2Locale::ms_pSingleton->m_iLangId);
         T2GUITextureSectionManager::Open("data/gui/texsec.trb");
@@ -174,7 +173,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new AModelFactory();
         ACutSceneBrowserState::LoadData();
         TResetMonitor::GetSingleton()->ExitOnReset(1);
-        lbl_801351E8->Create();
+        TSingleton<AMenuBackground>::ms_pSingleton->Create();
         TResetMonitor::GetSingleton()->ExitOnReset(1);
         new ABonusGame();
         return TTRUE;

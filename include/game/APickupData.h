@@ -8,11 +8,11 @@ class APickup;
 class TTRB;
 
 // What all pickups share (OpenToshi's), 0x18 bytes: their settings, and the
-// ones that a level needs, made when it loads. The object at lbl_801355B4.
+// ones that a level needs, made when it loads. The object at APickupData::ms_pSingleton.
 // Code in game/APickupData.cpp.
 class APickupData : public TStaticSingleton<APickupData> {
 public:
-    static APickupData *ms_pSingleton __asm__("lbl_801355B4");
+    static APickupData *ms_pSingleton;
 
     enum {
         NUM_LEVELS = 23,
@@ -67,6 +67,5 @@ public:
     TINT m_iParticleEffect;         // 0x14: the particle effect a picked-up thing gives off
 };
 
-extern APickupData *lbl_801355B4 __asm__("lbl_801355B4");
 
 #endif

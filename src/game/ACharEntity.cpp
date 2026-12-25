@@ -19,8 +19,8 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
-extern const TFLOAT g_fEpsilon __asm__("lbl_80136CD4");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS_NORUNTIME(ACharEntity, AVisibleEntity, 0x10000, 1);
 
@@ -162,7 +162,7 @@ TINT ACharEntity::CheckMeleeCollision(TFLOAT a_fAngle, TINT a_iMessage, TINT a_i
     TVector4 vCentre = GetPosition() + m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * a_fForward;
     TINT iNumHits = 0;
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Query(vCentre, a_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vCentre, a_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     TVector4 vFacing = m_oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     vFacing.RotateY(a_fAngle);
     // y points down.

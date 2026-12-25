@@ -36,13 +36,13 @@ struct AInputDeviceHandle {
 };
 
 // No controller.
-extern AInputDeviceHandle g_oNoController __asm__("lbl_8013618C");
+extern AInputDeviceHandle g_oNoController;
 
 // The controllers that somebody has taken.
 typedef T2Vector<AInputDeviceHandle, 2> TUnk801350A0;
 template <> TBOOL TUnk801350A0::IsEmpty() const;
 
-// The input manager (0x154 bytes), kept in lbl_80135098: it has the pads and
+// The input manager (0x154 bytes), kept in AInputManager2::ms_pSingleton: it has the pads and
 // the control modes. Code in game/AInputManager2.cpp and game/AInputManager2GC.cpp.
 class AInputManager2 : public TStaticSingleton<AInputManager2> {
 public:
@@ -93,7 +93,7 @@ public:
     TBOOL CheckIfValidDevice(const AInputDeviceHandle *a_pController);
     TBOOL GetButtonDown(TINT a_iAction, AInputMap::ActionMap *a_pActions, void *a_pController);
 
-    static AInputManager2 *ms_pSingleton __asm__("lbl_80135098");
+    static AInputManager2 *ms_pSingleton;
 
     AInputDeviceHandle m_aControllers[NUM_CONTROLLERS]; // 0x4
     TUnk801350A0 m_oInGameControllers;                     // 0x14

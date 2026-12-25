@@ -89,7 +89,7 @@ TBOOL ASubtitle::Update(TFLOAT a_fDeltaTime)
 
 void ASubtitle::Show()
 {
-    T2GUIElement *pRoot = lbl_80135760->GetRootElement();
+    T2GUIElement *pRoot = g_pGUI->GetRootElement();
     T2GUIFont *pFont = T2GUIFontManager::FindFont("Rekord_16");
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);

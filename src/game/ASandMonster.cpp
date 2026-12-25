@@ -21,8 +21,8 @@
 
 TFLOAT fn_7F1E897C(TFLOAT a_fValue) __asm__("fn_7F1E897C"); // the square root
 
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
+extern const TFLOAT g_fOnGroundTime;
+extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(ASandMonster, ASandGrunt, 0x10000, 16);
 
@@ -468,7 +468,7 @@ void ASandMonster::InitJump()
 void ASandMonster::HitGround(const TVector4 &a_rcPosition)
 {
     TUINT32 uiCount;
-    AEntityHashResult *pResults = lbl_80135530->Query(a_rcPosition, GetData()->m_fJumpRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(a_rcPosition, GetData()->m_fJumpRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     AEntityIOPacket oPacket(6, TNULL);
     AAttackMessage oHit(20, a_rcPosition, GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, TVector4::VEC_ZERO, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {

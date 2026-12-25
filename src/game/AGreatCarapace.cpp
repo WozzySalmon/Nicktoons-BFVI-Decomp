@@ -31,13 +31,13 @@
 #include "game/AEntityHash.h"
 #include "game/APlayerManager.h"
 
-extern const TFLOAT g_fPi __asm__("lbl_80136CAC");
-extern const TFLOAT g_fOnGroundTime __asm__("lbl_80136B44");
+extern const TFLOAT g_fPi;
+extern const TFLOAT g_fOnGroundTime;
 
-TMatrix44 lbl_800CD9B0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-TMatrix44 lbl_800CD9F0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-TMatrix44 lbl_800CDA30(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-TMatrix44 lbl_800CDA70(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mCarapaceTurnX(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mCarapaceTurnY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mCarapaceTurnXBack(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+TMatrix44 g_mCarapaceTurnXY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 
 static const TCHAR *s_szGreatCarapaceModel = "greatcarapace.trb";
 
@@ -164,7 +164,7 @@ void AGreatCarapace::Create()
 {
     AVisibleEntity::Create();
     AEntityModelComponent *pPositions = new AEntityModelComponent(this, "gc_positions.trb");
-    TMatrix44 oMatrix = TMatrix44::IDENTITY * lbl_800CD9F0;
+    TMatrix44 oMatrix = TMatrix44::IDENTITY * g_mCarapaceTurnY;
     pPositions->SetTransform(oMatrix);
     TINT iNode = pPositions->m_pModelInstance->GetNode("locator_close");
     pPositions->m_pModelInstance->GetBoneMatrix(iNode, &oMatrix);

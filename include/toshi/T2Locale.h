@@ -33,7 +33,7 @@ public:
     static void TRBDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,
                                void *a_pUserData);
 
-    static T2Locale *ms_pSingleton __asm__("lbl_80135774");
+    static T2Locale *ms_pSingleton;
 
     TTRB m_Locale;                  // 0x0
     void *m_pBuffer;                // 0x140

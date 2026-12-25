@@ -36,7 +36,7 @@ public:
     void CreateTable();
     static TBOOL CompareNames(void *a_pName1, void *a_pName2, TINT a_iSize);
 
-    static ADebrisSoundData *ms_pSingleton __asm__("lbl_801350C8");
+    static ADebrisSoundData *ms_pSingleton;
 
     ATRBLoaderJob *m_pLoadJob; // 0x4
     TTRB *m_pTRB;             // 0x8

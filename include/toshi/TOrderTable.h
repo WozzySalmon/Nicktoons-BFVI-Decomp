@@ -55,15 +55,15 @@ public:
     void Render();
     void Flush();
 
-    static TUINT s_uiMaxRenderPackets __asm__("lbl_80135730");
-    static TUINT s_uiNumRenderPackets __asm__("lbl_80135734");
-    static TRenderPacket *s_pRenderPackets __asm__("lbl_80135738");
-    static TUINT s_uiMaxMaterials __asm__("lbl_8013573C");
-    static TRegMaterial *s_pRegMaterials __asm__("lbl_80135740");
-    static TUINT s_uiMaxNumRenderPackets __asm__("lbl_80135744");
-    static TUINT s_uiOrigMaxRenderPackets __asm__("lbl_80136948");
-    static TNodeList<TRegMaterial> s_llRegMatRegisteredList __asm__("lbl_800D3800");
-    static TNodeList<TRegMaterial> s_llRegMatFreeList __asm__("lbl_800D3810");
+    static TUINT s_uiMaxRenderPackets;
+    static TUINT s_uiNumRenderPackets;
+    static TRenderPacket *s_pRenderPackets;
+    static TUINT s_uiMaxMaterials;
+    static TRegMaterial *s_pRegMaterials;
+    static TUINT s_uiMaxNumRenderPackets;
+    static TUINT s_uiOrigMaxRenderPackets;
+    static TNodeList<TRegMaterial> s_llRegMatRegisteredList;
+    static TNodeList<TRegMaterial> s_llRegMatFreeList;
 
     TShader *m_pShader;          // 0xC
     TRegMaterial *m_pLastRegMat; // 0x10

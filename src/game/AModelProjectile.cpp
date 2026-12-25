@@ -10,13 +10,13 @@
 #include "game/AModelFactory.h"
 
 
-TMatrix44 lbl_800CF530(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+TMatrix44 g_mModelProjectileTurnX(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
-TMatrix44 lbl_800CF570(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f,
+TMatrix44 g_mModelProjectileTurnY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
-TMatrix44 lbl_800CF5B0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+TMatrix44 g_mModelProjectileTurnXBack(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
-TMatrix44 lbl_800CF5F0(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+TMatrix44 g_mModelProjectileTurnXY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
 
 AModelProjectile::AModelProjectile(TINT a_iType, const TCHAR *a_szModel)
@@ -74,7 +74,7 @@ void AModelProjectile::UpdateModel()
     TMatrix44 oTransform;
     GetMatrix(oTransform);
     if (m_pModel)
-        m_pModel->SetMatrix(oTransform * lbl_800CF5F0);
+        m_pModel->SetMatrix(oTransform * g_mModelProjectileTurnXY);
 }
 
 void AModelProjectile::OnHitWorld(AProjectileHit *a_pHit)

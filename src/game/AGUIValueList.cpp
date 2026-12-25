@@ -13,10 +13,10 @@
 #include "game/AGUIDoubleText.h"
 #include "game/AGUIManager.h"
 
-extern T2GlobalAllocator lbl_80136388;
+extern T2GlobalAllocator g_oGlobalAllocator;
 
 AGUIValueList::AGUIValueList(TINT a_iNumVisible, const AGUIValueListStyle *a_pStyle)
-    : m_aVisible(&lbl_80136388, a_iNumVisible, a_iNumVisible), m_aEntries(&lbl_80136388, 40, 40), m_pStyle(a_pStyle),
+    : m_aVisible(&g_oGlobalAllocator, a_iNumVisible, a_iNumVisible), m_aEntries(&g_oGlobalAllocator, 40, 40), m_pStyle(a_pStyle),
       m_iChosen(-1), m_pLastController(TNULL), m_bActive(TTRUE)
 {
     Init();
