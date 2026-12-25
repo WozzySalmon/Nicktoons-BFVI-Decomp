@@ -5,7 +5,8 @@
 #include "game/ABINKMoviePlayer.h"
 #include "game/AVibrationManager.h"
 #include "game/TLoadingCallback.h"
-#include "game/TVideoState.h"
+#include "toshi/TGFX_GC.h"
+#include "game/initvm.h"
 #include "game/TResetMonitor.h"
 #include "toshi/TMemory.h"
 
@@ -13,25 +14,12 @@
 extern "C" TINT DVDGetDriveStatus();
 extern "C" TINT DVDCheckDisk();
 
-// The C functions that show the picture: set up, start a frame, print a text,
-// end the frame and finish.
-extern "C" void PrepareErrorScreen() __asm__("fn_800426E0");
-extern "C" void InitialiseErrorText() __asm__("fn_8004216C");
-extern "C" void BeginFrame() __asm__("fn_8004256C");
-extern "C" void DrawErrorText(TINT a_iX, TINT a_iY, const TCHAR *a_szText) __asm__("fn_800421D4");
-extern "C" void EndFrame() __asm__("fn_80042684");
-extern "C" void RestoreAfterErrorScreen() __asm__("fn_80042848");
-
 // FMOD: FSOUND_Update, FSOUND_IsPlaying, FSOUND_GetPaused and
 // FSOUND_SetPaused.
 extern "C" void FSOUND_Update();
 extern "C" TBOOL FSOUND_IsPlaying(TINT a_iChannel);
 extern "C" signed char FSOUND_GetPaused(TINT a_iChannel);
 extern "C" signed char FSOUND_SetPaused(TINT a_iChannel, signed char a_bPause);
-
-// The messages of each language: cover open, no disc, wrong disc, retry and
-// fatal error (in main.dol).
-extern "C" const TCHAR *g_aszDiscMessages[][5];
 
 ADiscErrorScreen *ADiscErrorScreen::ms_pSingleton = TNULL;
 
@@ -82,7 +70,7 @@ void ADiscErrorScreen::Show()
     ResetLanguage();
     Pause();
 
-    const TVideoState::Mode &rcMode = g_oVideoState.m_oMode;
+    const GXRenderModeObj &rcMode = g_oVideoState.m_oMode;
     do {
         TINT iStatus = DVDGetDriveStatus();
         const TCHAR *szStatus = GetMessage(iStatus);
@@ -91,9 +79,9 @@ void ADiscErrorScreen::Show()
         if (iStatus != -1)
             TResetMonitor::GetSingleton()->ExitOnReset(1);
         FSOUND_Update();
-        BeginFrame();
-        DrawErrorText(45, (rcMode.m_uiHeight >> 1) - 36, szMessage);
-        EndFrame();
+        TGFXBeforeRender();
+        DrawDiscErrorText(45, (rcMode.efbHeight >> 1) - 36, szMessage);
+        TGFXDoneRender();
     } while (DVDCheckDisk() == 0);
 
     Resume();
@@ -124,8 +112,8 @@ const TCHAR *ADiscErrorScreen::GetMessage(TINT a_iStatus)
 
 void ADiscErrorScreen::Pause()
 {
-    PrepareErrorScreen();
-    InitialiseErrorText();
+    TGFXBeginText();
+    InitDiscErrorText();
 
     for (TINT i = 0; i < 64; i++) {
         s_abChannelPaused[i] = 1;
@@ -157,7 +145,7 @@ void ADiscErrorScreen::Pause()
 
 void ADiscErrorScreen::Resume()
 {
-    RestoreAfterErrorScreen();
+    TGFXEndText();
 
     for (TINT i = 0; i < 64; i++) {
         if (!s_abChannelPaused[i])

@@ -10,7 +10,7 @@
 #include "game/ASubtitleManager.h"
 #include "game/TTextureFactoryHAL.h"
 #include "game/TLoadingCallback.h"
-#include "game/TVideoState.h"
+#include "toshi/TGFX_GC.h"
 #include "game/AGUIManager.h"
 #include "game/TResetMonitor.h"
 #include "toshi/TFile.h"
@@ -142,7 +142,7 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
     if (IsMoviePlaying() == TTRUE && m_bToTexture == TFALSE) {
         TINT iHeight = ASubtitleManager::ms_pSingleton->HasSubtitles() ? MOVIE_HEIGHT_SUBTITLES : MOVIE_HEIGHT;
         BinkCopyToBufferRect(m_hBink, g_oVideoState.m_pFrameBuffer, MOVIE_WIDTH * 2, MOVIE_HEIGHT, 0, 0, 0, 0, MOVIE_WIDTH, iHeight, 0x8000000D);
-        DCStoreRange(g_oVideoState.m_pFrameBuffer, ((g_oVideoState.m_oMode.m_uiWidth + 15) & 0xFFF0) * iHeight * 2);
+        DCStoreRange(g_oVideoState.m_pFrameBuffer, ((g_oVideoState.m_oMode.fbWidth + 15) & 0xFFF0) * iHeight * 2);
     } else {
         TUINT32 uiColour = 0xFFFFFFFF;
         void *pPixels = m_pTexture->Lock();
@@ -272,9 +272,9 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
 
     if (!m_bToTexture) {
         if (ASubtitleManager::ms_pSingleton->HasSubtitles() == TTRUE) {
-            GXSetDispCopySrc(0, MOVIE_HEIGHT_SUBTITLES, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
-            GXSetDispCopyDst(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
-            g_oVideoState.m_iFrameBufferOffset = ((g_oVideoState.m_oMode.m_uiWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;
+            GXSetDispCopySrc(0, MOVIE_HEIGHT_SUBTITLES, g_oVideoState.m_oMode.fbWidth, g_oVideoState.m_oMode.efbHeight - MOVIE_HEIGHT_SUBTITLES);
+            GXSetDispCopyDst(g_oVideoState.m_oMode.fbWidth, g_oVideoState.m_oMode.efbHeight - MOVIE_HEIGHT_SUBTITLES);
+            g_oVideoState.m_iFrameBufferOffset = ((g_oVideoState.m_oMode.fbWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;
         } else {
             g_oVideoState.m_bCopiesDisplay = TFALSE;
         }
@@ -328,8 +328,8 @@ void ABINKMoviePlayer::SoundOn()
 
 void ABINKMoviePlayer::ResetDisplayCopy()
 {
-    GXSetDispCopySrc(0, 0, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
-    GXSetDispCopyDst(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
+    GXSetDispCopySrc(0, 0, g_oVideoState.m_oMode.fbWidth, g_oVideoState.m_oMode.efbHeight);
+    GXSetDispCopyDst(g_oVideoState.m_oMode.fbWidth, g_oVideoState.m_oMode.efbHeight);
     g_oVideoState.m_iFrameBufferOffset = 0;
     g_oVideoState.m_bCopiesDisplay = TTRUE;
 }

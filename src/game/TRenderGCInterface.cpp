@@ -1,6 +1,6 @@
 // Unit 0x7F184F78-0x7F185760: TRenderGCInterface, the GameCube renderer.
 #include <new>
-#include "game/TVideoState.h"
+#include "toshi/TGFX_GC.h"
 #include "toshi/TObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TDList.h"
@@ -20,8 +20,6 @@ struct TRenderSceneEvent {
 };
 
 extern void GXDrawDone() __asm__("GXDrawDone");
-extern void BeginFrame() __asm__("fn_8004256C");
-extern void EndFrame() __asm__("fn_80042684");
 extern TINT g_iClearWithCopy;
 
 TClass *TRenderGCInterface::GetClass() const { return &ms_oClass; }
@@ -65,8 +63,8 @@ TINT TRenderGCInterface::Destroy()
 
 TINT TRenderGCInterface::CreateDisplay(const DisplayParams *a_pParams)
 {
-    m_oDisplayParams.m_iHeight = g_oVideoState.m_oMode.m_uiXfbHeight;
-    m_oDisplayParams.m_iWidth = g_oVideoState.m_oMode.m_uiWidth;
+    m_oDisplayParams.m_iHeight = g_oVideoState.m_oMode.xfbHeight;
+    m_oDisplayParams.m_iWidth = g_oVideoState.m_oMode.fbWidth;
     m_bDisplayCreated = TTRUE;
     return 1;
 }
@@ -96,7 +94,7 @@ TINT TRenderGCInterface::BeginScene()
         g_iClearWithCopy = 1;
         TRenderSceneEvent oEvent;
         m_BeginSceneEmitter.Throw(&oEvent);
-        BeginFrame();
+        TGFXBeforeRender();
     }
     return 1;
 }
@@ -105,7 +103,7 @@ TINT TRenderGCInterface::EndScene()
 {
     TRenderSceneEvent oEvent;
     m_EndSceneEmitter.Throw(&oEvent);
-    EndFrame();
+    TGFXDoneRender();
     m_bInScene = TFALSE;
     TRenderInterface::EndScene();
     return 1;

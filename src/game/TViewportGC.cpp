@@ -4,7 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TViewport.h"
 #include "game/GXDraw.h"
-#include "game/TVideoState.h"
+#include "toshi/TGFX_GC.h"
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (game/TRenderGCInterface.cpp).
@@ -44,8 +44,8 @@ void TViewport::BeginSKU()
     if (m_bDefaultBeginRender != TTRUE)
         return;
 
-    const TVideoState::Mode &rcMode = g_oVideoState.m_oMode;
-    TFLOAT fScale = (TFLOAT)rcMode.m_uiHeight / (TFLOAT)rcMode.m_uiXfbHeight;
+    const GXRenderModeObj &rcMode = g_oVideoState.m_oMode;
+    TFLOAT fScale = (TFLOAT)rcMode.efbHeight / (TFLOAT)rcMode.xfbHeight;
     TINT iX = (TINT)GetX();
     TINT iY = (TINT)GetY();
     TINT iWidth = (TINT)GetWidth();

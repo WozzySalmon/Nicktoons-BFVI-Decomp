@@ -2,13 +2,12 @@
 #define DOLPHIN_DVD_H
 
 // The part of Nintendo's DVD library (dolphin/dvd.h) the game code uses. The
-// library itself stays the original's code in main.dol; its functions aren't
-// named in symbols.txt yet, so they are declared with their addresses.
+// library itself stays the original's code in main.dol.
 
-typedef unsigned long u32;
-typedef long s32;
+#include "dolphin/types.h"
 
-struct DVDFileInfo;
+typedef struct DVDFileInfo DVDFileInfo;
+typedef struct DVDCommandBlock DVDCommandBlock;
 typedef void (*DVDCallback)(s32 result, DVDFileInfo *fileInfo);
 
 // The SDK's command block (0x30 bytes).

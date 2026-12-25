@@ -19,6 +19,12 @@ write_asm: true
 # inside a unit's data leaves nothing to define it once the unit is linked
 # from source (ngcld then exits 99 with no message).
 block_relocations:
+# __start clears .bss and .sbss: these are the sections' starts, not the first
+# variables in them (game/initvm).
+- source: .init:0x80003134
+- source: .init:0x80003138
+- source: .init:0x80003150
+- source: .init:0x80003154
 # In a table of 16-bit values (8004 800B 8012 8018...): equals 0x8004800B,
 # inside ASpriteShaderHAL's vtable.
 - source: .data:0x800A4A60
@@ -33,6 +39,21 @@ block_relocations:
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
 # through a symbol; dtk only finds relocations into sections.
 add_relocations:
+- source: .text:0x80041EB8
+  type: ha
+  target: __OSBusClock
+- source: .text:0x80041EC0
+  type: l
+  target: __OSBusClock
+# InitVM's start of the free part of the virtual memory, after the code's 4 MB.
+- source: .text:0x80041BBC
+  type: ha
+  target: __12AApplication
+  addend: 0x400000
+- source: .text:0x80041BC4
+  type: l
+  target: __12AApplication
+  addend: 0x400000
 - source: .vmtext:0x7F106988
   type: ha
   target: lbl_80061AC4

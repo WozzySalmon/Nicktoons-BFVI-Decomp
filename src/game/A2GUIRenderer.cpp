@@ -12,7 +12,7 @@
 #include "game/PoolBlocks.h"
 #include "game/A2GUIRenderer.h"
 #include "game/TTextureResourceHAL.h"
-#include "game/TVideoState.h"
+#include "toshi/TGFX_GC.h"
 #include "game/T2GUI.h"
 
 A2GUIRenderer::A2GUIRenderer()
@@ -93,9 +93,9 @@ void A2GUIRenderer::ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY)
 void A2GUIRenderer::BeginScene()
 {
     TRenderInterface::ms_pSingleton->BeginEndSceneHAL();
-    GXSetViewport(1.0f, 1.0f, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight, 0.0f, 1.0f);
+    GXSetViewport(1.0f, 1.0f, g_oVideoState.m_oMode.fbWidth, g_oVideoState.m_oMode.efbHeight, 0.0f, 1.0f);
     GXMatrix44 oProjection;
-    C_MTXOrtho(&oProjection, 0.0f, g_oVideoState.m_oMode.m_uiHeight, 0.0f, g_oVideoState.m_oMode.m_uiWidth, 0.0f, -16777215.0f);
+    C_MTXOrtho(&oProjection, 0.0f, g_oVideoState.m_oMode.efbHeight, 0.0f, g_oVideoState.m_oMode.fbWidth, 0.0f, -16777215.0f);
     GXSetProjection(&oProjection, 1);
     GXMatrix oIdentity;
     PSMTXIdentity(&oIdentity);
@@ -364,5 +364,5 @@ void A2GUIRenderer::SetScissor(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, T
 
 void A2GUIRenderer::ClearScissor()
 {
-    GXSetScissor(0, 0, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
+    GXSetScissor(0, 0, g_oVideoState.m_oMode.fbWidth, g_oVideoState.m_oMode.efbHeight);
 }
