@@ -1,8 +1,8 @@
 # Nicktoons: Battle for Volcano Island (GameCube) decompilation
 
-A work-in-progress matching decompilation of *Nicktoons: Battle for Volcano Island*
-for the Nintendo GameCube (USA, `GU6E78`). The goal is source code that compiles,
-with the game's original compiler, to files byte-identical to the ones on the disc.
+A finished matching decompilation of *Nicktoons: Battle for Volcano Island*
+for the Nintendo GameCube (USA, `GU6E78`). The source code compiles, with the
+game's original compiler, to files byte-identical to the ones on the disc.
 
 No game files are included. You need your own copy of the game.
 
@@ -16,19 +16,22 @@ No game files are included. You need your own copy of the game.
 
 ## Status
 
-- The build splits `vmtext.bin` into 689 game and engine units plus `lib/opcode`
+- The build splits `vmtext.bin` into 691 game and engine units plus `lib/opcode`
   and `lib/vmtext_libs`, and `main.dol` into 12 objects, relinks them with the
   original SN linker, and both files come out byte-identical.
-- **Every function of the game and its engine matches:** all 10,943 in objdiff's
-  strict mode (1,577,636 bytes), and all 689 units are linked from source.
-- 9,877 of the 9,975 functions that the developers wrote have a name. The other 98 (nearly all
+- **Every function of the game and its engine matches:** all 10,969 in objdiff's
+  strict mode (1,581,940 bytes), and all 694 files are linked from source. 26 of the
+  functions are C and in `main.dol`: they start the console and bring `vmtext.bin` in.
+- 9,903 of the 10,001 functions that the developers wrote have a name. The other 98 (nearly all
   are empty or return a constant), a class and 2 source files keep an address or a number. So do
   5 class variables; about 200 variables are called `Unused` because nothing reads them. The
   library functions that the game calls have Nintendo's, FMOD's and Bink's names
   (`docs/toshi_engine.md` says where all these come from). Many names
   only describe what the code does: the developers' own aren't on the disc.
-- With the SDK and the middleware, which stay as original bytes, that is 70.07%
+- With the SDK and the middleware, which stay as original bytes, that is 70.26%
   of all code.
+- About 99% of the game's own data comes from source too. The other 2.8 KB are texts and
+  constants that no code refers to: the original linker left their functions out.
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is linked from the original bytes. Functions count as
   matching only in objdiff's strict mode (`functionRelocDiffs=all`).

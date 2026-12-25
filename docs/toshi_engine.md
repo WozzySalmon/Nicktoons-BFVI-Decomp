@@ -205,6 +205,19 @@ Of some only a destructor is left; their names say what can be seen (`ATwoBuffer
 `AGUIFourRectangles`, `AClearedObject`, `AProjectileVolcanicGrunt`). `AMedalDisplay`,
 `AShadowModel` and `AShadowModelManager` are after the strings next to them.
 
+## The C files in `main.dol`
+
+`initvm.c` and `TGFX_GC.c` have their original names from their `OSPanic` calls
+(`Z:/Nicktoons06/Source/Startup/initvm.c`, `Z:/Toshi/Source/TRender/TGFX_GC.c`);
+`DiscErrorText.c` is our name. `TGFX_GC.c` is Nintendo's demo library `DEMOInit.c` with
+`TGFX` for `DEMO`, and `TGFXInit` is in a message; its other functions are named after the
+`DEMO` ones. The disc error messages of the other languages still ask for the
+*Nicktoons Unite!* disc.
+
+The linker script placed their code by hand: the code of `DiscErrorText.c` comes after
+`initvm.c`'s, its data before. `splits.txt` gives it another section name (`rename:.text2`), our
+dtk patch doesn't order the files by such splits, and `ldscript.ld` puts `.text2` last.
+
 ## Library functions: where their names come from
 
 `main.dol` holds Nintendo's library, `vmtext.bin` FMOD, Bink and the C maths library.
@@ -249,8 +262,19 @@ with the animation's name or a pose of `Poses.trb`, which names it. State 63 of 
 turns, had each other's names, and that "wading" is walking in quicksand. `STATE_Unused...`: no
 animation, and nothing sets it. Flags are named after what the code that tests them does.
 
+Lists of numbers and where their names come from:
+
+- The game's own: `PICKUPTYPE_` (`GetPickupType` reads them from the level files) and the first
+  five `CollisionMask_` (a table in `game/ACollisionMasks.cpp`).
+- Nintendo's: `CARD_RESULT_`, `DVD_STATE_`, `GX_`, `VI_`.
+- Ours, from the code that sets, sends and tests them: `AEntityFlags::FLAG_`,
+  `AEntityIOPacket::MESSAGE_` (OpenToshi has a similar list for de Blob), `BASETASK_`,
+  `ENEMYTASK_`, `MENU_` and `ENEMYTYPE_` (after the classes) and `AAttackMessage::ATTACK_` (after
+  the attackers: each number has one).
+
 Two static variables of one function lie in memory in the order they are declared. `fncmp.py` says
-`VERIFIED` when they are the wrong way round; only the build's checksum shows it.
+`VERIFIED` when they are the wrong way round; only the build's checksum and
+`tools/layoutcheck.py` show it.
 
 ## Function names: whose they are
 

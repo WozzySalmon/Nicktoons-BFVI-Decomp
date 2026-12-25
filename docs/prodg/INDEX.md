@@ -12,7 +12,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 |---|---:|---:|---:|---|
 | [`class_vtables_templates.md`](class_vtables_templates.md) | 34 | 432 | 27.0 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 755 | 45.9 KB | Constructors, destructors, and by-value ABI |
-| [`rodata_linker.md`](rodata_linker.md) | 95 | 822 | 51.2 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`rodata_linker.md`](rodata_linker.md) | 95 | 846 | 52.6 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 52 | 541 | 36.8 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1899 | 118.7 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 407 | 26.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
@@ -286,6 +286,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:796` — An `extern const` array needs its size in the declaration
 - `rodata_linker.md:800` — float constants "too early" in the pool are arguments of an inline that folded away (`GetFloatMinMax(0.0f, 1.0f)`); a VERIFIED function can have them in the wrong order: `tools/poolmap.py`
 - `rodata_linker.md:812` — several `bad_alloc` strings in a row in `.rodata` that no unit owns: the unit is that many source files; an unused vtable among them
+- `rodata_linker.md:824` (new) — Which file defines a variable: position in `.sdata`/`.sdata2`, a constant built into its own file's code, a lone `"bad_alloc"`, commons; a wrong starting value (`tools/layoutcheck.py`)
+- `rodata_linker.md:839` (new) — C files: tables' strings written last to first, `memset`/`memcpy` with `crclr cr1eq`, `-fno-common`
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 

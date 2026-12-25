@@ -19,6 +19,11 @@
   `lib/vmtext_libs` (`0x7F192FF4`–`0x7F1EB220`), and OPCODE/Ice is split out as
   `lib/opcode` (`0x7F0B0C54`–`0x7F0BE9A4`).
 
+**C files:** the game has three, in `main.dol` (`game/initvm.c`, `game/DiscErrorText.c`,
+`toshi/TGFX_GC.c`). `configure.py`'s `cflags_game_c` gives them `-O2 -ffast-math -fno-common`:
+their globals are in the files' own `.bss` and `.sbss`, not in the common area at the end.
+They were C, not C++: see `docs/prodg/rodata_linker.md`, "C files".
+
 ## Which ProDG version
 
 `main.dol` prints `<< libsn version %d >>` with **58** (the value at

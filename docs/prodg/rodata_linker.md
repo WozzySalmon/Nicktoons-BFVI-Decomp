@@ -820,3 +820,27 @@ points to comes from a function the linker removed: for a class with only pure
 virtual functions a `TSTRIPPED` function that copies an object of a derived class
 writes it (a constructor alone doesn't, as the compiler drops the first of the
 two stores).
+
+## Which file defines a variable
+
+- **Position:** `.sdata`, `.sdata2` and `.data` follow the link order, so the ranges of the
+  files around a variable leave a few candidates, often one.
+- **A constant's own file has its value in its code:** `extern const TFLOAT g = 0.3f;` is built
+  into the functions of the file that defines it; all others load it. So a file that loads the
+  constant isn't its home, and one between the two neighbours whose `.rodata` or
+  `li` has the value probably is (`TMath.cpp` has pi, two pi and epsilon as literals).
+- **A run of constants that no file around it uses** can be a file without code: look for a lone
+  `"bad_alloc"` at that place in `.rodata` (`game/AAIConstants.cpp`).
+- **After all files' `.bss` or `.sbss`:** a static class member without a value (a common symbol).
+- **A wrong starting value doesn't show** as long as the variable's bytes are linked from the
+  original: a common symbol takes them (`APropDecoration::ms_iEffect` was 0 in our source, -1 in the
+  game). `tools/layoutcheck.py` finds these.
+
+## C files (cc1, not cc1plus)
+
+- **The strings of a table are written last to first**, in C++ first to last. That tells C from C++.
+- **`memset` with a constant size, and `memcpy`,** are called with `crclr cr1eq` before the
+  `bl`: GCC's own block functions have no prototype.
+- **Globals without a value are common symbols in C,** after all files' `.bss`. If the original has
+  them in the file's own `.bss`, its C files had `-fno-common`.
+

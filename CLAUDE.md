@@ -10,7 +10,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 - [`docs/prodg_notes.md`](docs/prodg_notes.md) — index/router to split ProDG (GCC 2.95) topic files under [`docs/prodg/`](docs/prodg/INDEX.md) (`grep -i <keyword> docs/prodg/INDEX.md` first, then read only the matching slice).
 - [`docs/toshi_engine.md`](docs/toshi_engine.md) — Toshi engine conventions (`TClass` macros, generated stubs, `TSingleton`, `TRef`, `.rodata` `"bad_alloc"`, core types).
 - [`docs/unit_notes.md`](docs/unit_notes.md) — router to per-unit notes under [`docs/units/`](docs/units/README.md) (`docs/units/<UNIT>.md`, mirroring `src/` for active `NonMatching` units).
+- [`docs/matching_workflow.md`](docs/matching_workflow.md) — how a function is matched, step by step, and the tools for it.
 - [`docs/swarm.md`](docs/swarm.md) — the model swarm (`tools/swarm/`): running it, its gate, the review checklist.
+- [`tools/archive/`](tools/archive/README.md) — old scratch scripts and drafts, not kept up.
 - [`docs/dtk/`](docs/dtk/) — upstream `dtk-template` format references (`splits.md`, `symbols.md`, and Metrowerks SDK-only notes).
 
 ## Commands
@@ -30,131 +32,38 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   `SN_NGC_PATH=build/compilers/ProDG/3.9.3 build/tools/wibo build/compilers/ProDG/3.9.3/ngccc.exe -O2 -c x.cpp -o x.o`,
   then `build/binutils/powerpc-eabi-objdump -d x.o`.
 
-## Choosing what to work on
+## State
 
-- `tools/backlog.py --refresh` (after `ninja`) lists what's left in groups,
-  ranked by bytes gained per effort: A ready to link, B matches in fncmp but
-  not counted by objdiff (name labels, give data ranges), C near misses, D
-  rewrites, E not written, P parked. Take work from the top of it.
-- `tools/labelsweep.py [--apply]` (after `ninja`) does group B's easy part:
-  it finds address labels (`lbl_...`) that matching functions use where the
-  compiled object has a vtable or static name, and renames the one-to-one,
-  same-size ones.
-- `tools/dataranges.py [UNIT...] [--apply]` (after `ninja`) finds each unit's
-  data ranges (`.rodata`, `.bss`, ...) and writes them to `splits.txt`; without
-  them finished functions don't count and units can't link. Run it again after
-  a batch of new matches: each match is evidence for more ranges.
-- Log every real try at a function in the attempts log, including failures:
-  `tools/attempts.py add FUNCTION claude matched|closer|nochange|rejected|parked "NOTE" [--unit UNIT]`
-  (`parked` = given up for now; the note says why and what was tried).
-  Commit `config/GU6E78/attempts.tsv` with the work. The backlog and the
-  swarm's job picker use it so no model gets a function a stronger model
-  (or lead) already failed on.
+Everything matches: all 10,969 functions of the game and its engine, in 694 files that are
+all linked from source, the 26 C functions in `main.dol` included. What is left:
 
-## Decompiling a function
+- **Names:** 98 functions (nearly all empty or returning a constant), one class
+  (`TUnk7F0110B0`), 2 files and 5 class variables keep an address or a number.
+- **Data:** about 2.8 KB that no code refers to (texts and constants of removed functions)
+  still come from the original's bytes.
+- **Plain numbers:** menu choices, steps of a function, blend modes and languages.
 
-1. **Research:** Start with `python3 tools/unit_dossier.py UNIT` for a one-shot
-   summary (`splits.txt`, per-function `report.json` match %, strings, `TClass`,
-   external callees/globals annotated with existing `include/` headers,
-   reference repo matches, and `docs/units/<UNIT>.md` notes) instead of dozens
-   of serial greps. (`tools/strrefs.py` and `rg` still work for targeted lookups.)
-   Cross-check classes against *Nicktoons Unite!* (`/root/projects/Nicktoons_Unite_Decomp`),
-   OpenBarnyard (Toshi 2.0), OpenJPOG (Toshi 1.0), and OpenToshi (see
-   [`docs/toshi_engine.md`](docs/toshi_engine.md)).
-2. **Draft:** `tools/m2c.sh fn_7FXXXXXX`.
-3. **Implement:** Write source in `src/game/UNIT.cpp` (or `src/toshi/UNIT.cpp`)
-   and headers in `include/`. Keep `#include <new>` first in ProDG units so
-   `.rodata` starts with `"bad_alloc"`. Unknown classes and globals keep
-   address names (`TUnk7F055728`, `lbl_800AD4A0`) so they still link. If the
-   unit has a generated class stub in `config/GU6E78/class_stubs.txt`, replace
-   it and run `tools/unstub.py UNIT` (see [`docs/toshi_engine.md`](docs/toshi_engine.md)).
-4. **Verify:** `tools/fncmp.py src/game/UNIT.cpp MANGLED_NAME fn_7FXXXXXX`
-   (add `-v all` to try every ProDG version, `-q` for one line, `--all -q` to
-   check every function of the unit in one compile, or `--variants 0..15` /
-   `--sweep CAND1.cpp CAND2.cpp ...` to test many variants in parallel in
-   `/dev/shm`). It checks instructions, call/data targets (`@@`), and `.rodata`
-   bytes (`$$`).
-   - **Focused diff views:** `--calls`, `--seg` / `--seg K..K2`, `--noreg` /
-     `--shape`. For repo-wide call/op scans, run `tools/callscan.py [--ops] [--top N]`.
-   - **Single-shot RTL inspection:** `tools/rtlinspect.py SRC FUNC`
-     (`--pass gcse|lreg|greg|... --regs`, `--slots`, `--reg N` / `--grep RE -C 2`,
-     `--diff cse gcse`, `--compare CAND.cpp --pass lreg`).
-   - **Parallel rewrites & helper tools:** `--variants 0..N`, `--sweep`,
-     `tools/stmtswap.py`, `tools/loopdump.sh`, `tools/schedrank.py`,
-     `tools/gcseorder.py`, `tools/scheddump.sh`, `tools/fpbranches.py`,
-     `tools/trysub.py`, `tools/sweep.py`, `tools/varmerge.py`, `tools/flagdiag.py`,
-     `tools/vtcheck.py`.
-   - **Search tools (try these before the permuter):** `tools/evolve.py UNIT FUNC
-     [SECONDS]` combines rewrites that were the real answer somewhere
-     (`tools/mutate.py` lists them) and is right far more often than the permuter;
-     `tools/manyforms.py` ranks thousands of hand-made spellings of one small
-     function in a second. Read what a hit changed and write it naturally.
-     `tools/alignscore.py UNIT FUNC FILE...` ranks whole-file versions by the
-     instructions left over when both sides are lined up: one moved instruction
-     then counts once, where fncmp counts every line after it.
-     `tools/probe.py UNIT FUNC` says in seconds what a near miss lacks and where:
-     a local declared at the top, a variable that is used again later, an object
-     with an empty destructor. Mostly a diagnosis: find the real source from it.
-     `tools/headermut.py` changes one thing at a time in the shared headers and
-     shows which unfinished functions get closer; `--check` tests a hit on the
-     whole game in seconds. A function that resists every rewrite may only need
-     a class to be right.
-   - **Permuter:** `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]`
-     and `tools/permute_batch.py [--top N] [-s SECONDS] [-j THREADS] [--skip-existing]`.
-     Only `fncmp`'s `VERIFIED` counts; treat permuter hits as hints and write
-     natural C++.
-   - **Know when to park and move on:** If a stubborn function hasn't moved
-     after a few distinct compiler hypotheses and a `permute.py` run (or hits
-     an unresolved `FRAMEGAP`), record the exact mechanism/blocker in
-     `config/GU6E78/attempts.tsv` and move on.
-   - Only `VERIFIED` (exit 0) counts as a match (`UNVERIFIED`, exit 3, means
-     some targets checked as `%%` aren't named in `symbols.txt` yet).
-     `objdiff` in strict mode (`functionRelocDiffs=all`, `build/GU6E78/report.json`)
-     is the final word.
-   - **Calling unverified functions/globals:** Declare with the original label
-     instead of inventing a C++ name in `symbols.txt`:
-     `void Init() __asm__("fn_7F0115C4");` or
-     `static TUnkX *ms_pSingleton __asm__("lbl_80135080");`.
-     **Never** put `__asm__` on a destructor.
-   - **Data ownership & split labels:** A unit's strings/constants only pass
-     strict mode once it owns its `.rodata` range in `splits.txt`. Merge
-     multiple `lbl_` labels belonging to one object into the real symbol with
-     its compiled size.
-5. **Rename:** Once verified, rename symbols in `config/GU6E78/symbols.txt`
-   with `tools/rename.py OLD NEW` (refuses duplicates and entries in
-   `config/GU6E78/rejected_renames.tsv`; add wrong names there).
-   `tools/unlabel.py [--apply]` does it for every matched function whose
-   declaration has a name and still a `__asm__("fn_...")` label: the compiler
-   gives the exact mangled name, and the labels go. `tools/rename_class.py OLD=NEW`
-   and `tools/rename_method.py CLASS::OLD=NEW` rename a proven class or method
-   everywhere (source, headers, symbols, logs). `tools/rename_unit.py OLD=NEW`
-   renames a source file (and its unit), and `tools/rename_member.py CLASS::OLD=NEW` a
-   member of a class (the compiler finds its uses). `tools/rename_global.py` does global
-   variables (`lbl_...`), `tools/rename_lib.py` library functions (`tools/sdk_match.py`
-   finds Nintendo's names). After a build, `tools/syncnames.py [--apply]`
-   finds symbols that the compiled objects call something else.
-   - Never mark a renamed symbol `scope:local` (dtk appends `_ADDRESS` and
-     objdiff stops pairing it), **except** per-unit compiler-generated
-     functions (`__static_initialization_and_destruction_0`, `_GLOBAL_.I/.D.*`),
-     which **must** stay `scope:local`.
-   - A unit with no global symbol gets a random `_GLOBAL_.I` name — leave that
-     symbol as `fn_`.
-6. **Link (`Matching`):** Only units marked `Matching` in `configure.py` are
-   linked from compiled source (others link original bytes). Once all code and
-   data match, assign `.rodata`/`.data`/`.bss`/`.sdata` ranges in `splits.txt`,
-   split any crossing labels, and switch to `Matching` (use
-   `tools/link_unit.py LINK.json` to apply safely). Verify `ninja` prints both
-   `OK`s and `tools/check_link.py` reports no missing symbols (`ngcld` can
-   silently resolve missing symbols to `0` or exit `99` with no message).
-   - `tools/trylink.py UNIT...` switches each fully matched unit to `Matching`
-     and keeps it only if the build is OK, `check_link` passes, and
-     `tools/report_diff.py` shows no regressions.
-   - `tools/linktry.py UNIT...` tests many links at once in RAM copies (the
-     working tree stays untouched) and says why a unit fails; try there first.
-   - Link diagnostics: `tools/linkdiag.py`, `tools/secdiff.py`, `tools/fnorder.py`,
-     `tools/reorder_defs.py`, `tools/secgaps.py`, `tools/outline.py`,
-     `tools/trimincs.py`, `tools/poolmap.py`, `tools/headertry.py`,
-     `tools/autoorder.py`, `tools/rodata_blocks.py`, `tools/splitunit.py`.
+## Changing the code
+
+1. Save `build/GU6E78/report.json` somewhere, edit, run `ninja -k 0`. Its exit code must be 0:
+   after a failed link the checksums can say `OK` for the old files.
+2. Run the checks: `tools/check_link.py`, `tools/report_diff.py OLD.json build/GU6E78/report.json`,
+   `tools/layoutcheck.py` (place, size and starting value of every variable; nothing else
+   sees a wrong one while a file is linked from the original's bytes), `tools/syncnames.py`,
+   and `tools/tests/test_*.py`.
+3. When a function stops matching: `tools/fncmp.py src/game/UNIT.cpp --all -q`, then
+   [`docs/matching_workflow.md`](docs/matching_workflow.md) (search tools, diff views,
+   the permuter, data ranges, linking).
+
+- Names can change the code: the compiler orders some instructions by a symbol's text.
+- **Renaming:** `tools/rename_member.py`, `rename_method.py`, `rename_class.py`, `rename_unit.py`,
+  `rename_global.py`, `rename_lib.py` (libraries), then `tools/syncnames.py --apply`. Most only
+  show what they would do without `--apply`.
+- **Numbers with names:** entity flags and levels of detail (`AEntityFlags`), messages
+  (`AEntityIOPacket::MESSAGE_`), attacks (`AAttackMessage::ATTACK_`), AI tasks (`BASETASK_`,
+  `ENEMYTASK_`), pickups, enemies, menus and collision masks (`game/APickupTypes.h`,
+  `AEnemyTypes.h`, `AMenuIDs.h`, `ACollisionMasks.h`). Use them in new code.
+- **Constants** that several files read are in `toshi/TMathConstants.h` and `game/AMoveConstants.h`.
 
 ## Layout of the binary
 
@@ -162,8 +71,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
   engine code, mapped at startup by Nintendo's VM library (`fn_80041BE0`).
 - `.ctors` (`0x7F1EB220`, 335 entries) and `.dtors` (`0x7F1EB780`, 303 entries):
   data sections at the end of `vmtext.bin`.
-- `.init` / `.text` (`0x80003100` / `0x800034A0`): `main.dol` code (startup,
-  libsn, Nintendo SDK, some engine code).
+- `.init` / `.text` (`0x80003100` / `0x800034A0`): `main.dol` code: startup,
+  libsn, Nintendo's SDK, and at the end (`0x80041B7C`) the game's three C files,
+  `game/initvm.c`, `game/DiscErrorText.c` and `toshi/TGFX_GC.c`.
 - `.rodata` `0x80042C60`, `.data` `0x8007C140`, `.bss` `0x800AD4A0`,
   `.sdata` `0x80135080`, `.sbss` `0x80136180`, `.sdata2` `0x801369A0`.
 - `r13` = `_SDA_BASE_` = `0x8013D080` (`.sdata`, `.sbss`, and `.sdata2` are
