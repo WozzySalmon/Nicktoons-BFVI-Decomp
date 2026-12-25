@@ -14,7 +14,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 755 | 45.9 KB | Constructors, destructors, and by-value ABI |
 | [`rodata_linker.md`](rodata_linker.md) | 95 | 822 | 51.2 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 52 | 541 | 36.8 KB | Stack frames, frame gaps, temporaries, and struct copies |
-| [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1883 | 117.6 KB | Loops, branches, switches, and instruction scheduling |
+| [`loops_branches_sched.md`](loops_branches_sched.md) | 107 | 1891 | 118.2 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 407 | 26.1 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
 | [`inlines_calls_args.md`](inlines_calls_args.md) | 123 | 1307 | 81.5 KB | Inline helpers/getters/setters, call arguments, references, and return values |
 | [`regs_loads_stores.md`](regs_loads_stores.md) | 123 | 1497 | 94.5 KB | Register allocation, CSE barriers, load/store order, indexing, and aliasing |

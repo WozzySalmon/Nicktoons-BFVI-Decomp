@@ -10,6 +10,7 @@
 #include "toshi/TMesh.h"
 #include "game/ASysShaderHAL.h"
 #include "game/GXColor.h"
+#include "game/GXDraw.h"
 #include "game/TTextureResourceHAL.h"
 #include "toshi/TIndexPoolResource.h"
 #include "toshi/TRenderPacket.h"
@@ -45,48 +46,11 @@ public:
     TUINT8 m_aUnk34[0x14]; // 0x34
 };
 
-struct GXMatrix {
-    TFLOAT m_af[3][4];
-};
-
-union GXFIFOData {
-    TFLOAT m_fValue;
-    TUINT32 m_uiValue;
-    TUINT16 m_usValue;
-};
-
-struct GXFIFO {
-    TUINT8 m_aUnk[0x8000];
-    GXFIFOData m_oData;
-};
-
 void fn_8003E334(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ,
                  GXColor a_oColour) __asm__("fn_8003E334");
-void fn_8003E6C0(TINT a_iValue) __asm__("fn_8003E6C0");
-void fn_8003E74C(TINT a_iValue) __asm__("fn_8003E74C");
-void fn_8003E718(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003E718");
-void fn_8003E66C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E66C");
 extern TINT lbl_8013515C __asm__("lbl_8013515C");
 extern TINT lbl_80135158 __asm__("lbl_80135158");
 
-void fn_8003E880(TINT a_i0, TINT a_i1) __asm__("fn_8003E880");
-void fn_8003BAF4(TINT a_i0) __asm__("fn_8003BAF4");
-void fn_8003E0A0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003E0A0");
-void fn_8003A55C() __asm__("fn_8003A55C");
-void fn_80039CD4(TINT a_i0, TINT a_i1) __asm__("fn_80039CD4");
-void fn_8003A594(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003A594");
-void fn_8003C930(TINT a_i0) __asm__("fn_8003C930");
-void fn_8003C96C(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TINT a_i6)
-    __asm__("fn_8003C96C");
-void fn_8003DCDC(TINT a_i0, TINT a_i1) __asm__("fn_8003DCDC");
-void fn_8003E30C(TINT a_i0) __asm__("fn_8003E30C");
-void fn_8003B04C(TINT a_i0) __asm__("fn_8003B04C");
-void fn_8003ADCC(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_8003ADCC");
-void fn_8003E170(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003E170");
-void fn_8003AD78(TINT a_i0, void *a_p1, TINT a_i2) __asm__("fn_8003AD78");
-void fn_8003B8D4(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("fn_8003B8D4");
-void fn_8003EB54(GXMatrix *a_p0, TINT a_i1) __asm__("fn_8003EB54");
-void ConvertMatrixToGX(GXMatrix *a_pOut, const TMatrix44 *a_pMatrix);
 
 TClass *ASysShaderHAL::GetClass() const { return &ms_oClass; }
 TObject *ASysShaderHAL::CreateTObject() { return (TObject *)new ASysShaderHAL(); }
@@ -186,13 +150,12 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     fn_8003B8D4(0x98, 0, pIndexPool->m_uiNumIndices);
 
     TUINT8 *pIndices = (TUINT8 *)pIndexPool->GetIndices();
-    GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
     TUINT32 i = 0;
     while (i < pIndexPool->m_uiNumIndices) {
-        pFIFO->m_oData.m_usValue = pIndices[0];
+        GXWGFifo[0].m_usValue = pIndices[0];
         i++;
-        pFIFO->m_oData.m_usValue = pIndices[1];
-        pFIFO->m_oData.m_usValue = pIndices[2];
+        GXWGFifo[0].m_usValue = pIndices[1];
+        GXWGFifo[0].m_usValue = pIndices[2];
         pIndices += 3;
     }
 }

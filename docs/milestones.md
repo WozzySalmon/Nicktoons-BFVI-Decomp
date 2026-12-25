@@ -4,6 +4,7 @@ Hand-written entries for the dashboard's log (`tools/dashboard.py` adds the
 automatic ones: each 10% of in-scope code matched, each 100 files linked).
 One line per entry: `- YYYY-MM-DD: text`.
 
+- 2026-12-25: `TViewport::BeginSKU` matches with a find from Nicktoons Unite!: 10,942 of 10,943 functions match and 688 of 689 files are linked from source. One is left.
 - 2026-12-24: GPT-6.3 Astra finds the missing piece of `ABubbleStreams::FindHit`: 10,941 of 10,943 functions match and 687 of 689 files are linked from source. Two are left.
 - 2026-12-24: 10,940 of 10,943 functions match and 686 of 689 files are linked from source. The last three are understood (docs/units/game) but have no natural source yet.
 - 2026-12-24: The functions, classes, source files and about 500 class variables get names; 157 functions, 18 classes and 9 files keep an address.

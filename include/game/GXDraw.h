@@ -7,18 +7,23 @@
 // What the drawing code needs of Nintendo's GX library: writing vertices to
 // the graphics FIFO, and the functions of main.dol it calls (they keep their
 // address names).
+//
+// The FIFO is a hardware register at 0xCC008000: every write to it counts, so it
+// is volatile. The game reaches it through a symbol, not a constant address: only
+// then does GCC know that a write to it can't change the stack, which decides the
+// order of the instructions in TViewport::BeginSKU (found in Nicktoons Unite!).
+// Nintendo's headers call it GXWGFifo and leave the address to the linker; `.set`
+// gives it to the assembler, so that our objects hold the plain address like the
+// original's. Its length is left open because ProDG reaches objects of up to 8
+// bytes through r13.
 union GXFIFOData {
     TFLOAT m_fValue;
     TUINT32 m_uiValue;
+    TUINT16 m_usValue;
 };
 
-// The hardware registers from 0xCC000000. The write-gather pipe is one, so
-// every write to it counts.
-struct GXRegisters {
-    TUINT8 m_aUnk0000[0x8000];
-    volatile GXFIFOData m_oFIFO; // 0x8000
-};
-
+asm(".set GXWGFifo, 0xCC008000");
+extern volatile GXFIFOData GXWGFifo[];
 
 struct GXMatrix {
     TFLOAT m_af[3][4];
@@ -26,23 +31,20 @@ struct GXMatrix {
 
 static inline void GXPosition3f32(const TFLOAT a_fX, const TFLOAT a_fY, const TFLOAT a_fZ)
 {
-    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
-    pRegisters->m_oFIFO.m_fValue = a_fX;
-    pRegisters->m_oFIFO.m_fValue = a_fY;
-    pRegisters->m_oFIFO.m_fValue = a_fZ;
+    GXWGFifo[0].m_fValue = a_fX;
+    GXWGFifo[0].m_fValue = a_fY;
+    GXWGFifo[0].m_fValue = a_fZ;
 }
 
 static inline void GXColor1u32(const TUINT32 a_uiColour)
 {
-    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
-    pRegisters->m_oFIFO.m_uiValue = a_uiColour;
+    GXWGFifo[0].m_uiValue = a_uiColour;
 }
 
 static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
 {
-    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
-    pRegisters->m_oFIFO.m_fValue = a_fS;
-    pRegisters->m_oFIFO.m_fValue = a_fT;
+    GXWGFifo[0].m_fValue = a_fS;
+    GXWGFifo[0].m_fValue = a_fT;
 }
 
 void ConvertMatrixToGX(GXMatrix *a_pOut, const TMatrix44 *a_pMatrix) ;

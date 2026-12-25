@@ -144,25 +144,24 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
     }
 
     fn_8003B8D4(0x98, 0, 3);
-    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
-    pRegisters->m_oFIFO.m_fValue = a_fX1;
-    pRegisters->m_oFIFO.m_fValue = a_fY1;
-    pRegisters->m_oFIFO.m_fValue = a_fZ;
-    pRegisters->m_oFIFO.m_uiValue = uiColour;
-    pRegisters->m_oFIFO.m_fValue = a_fU1;
-    pRegisters->m_oFIFO.m_fValue = a_fV1;
-    pRegisters->m_oFIFO.m_fValue = a_fX2;
-    pRegisters->m_oFIFO.m_fValue = a_fY2;
-    pRegisters->m_oFIFO.m_fValue = a_fZ;
-    pRegisters->m_oFIFO.m_uiValue = uiColour;
-    pRegisters->m_oFIFO.m_fValue = a_fU2;
-    pRegisters->m_oFIFO.m_fValue = a_fV2;
-    pRegisters->m_oFIFO.m_fValue = a_fX3;
-    pRegisters->m_oFIFO.m_fValue = a_fY3;
-    pRegisters->m_oFIFO.m_fValue = a_fZ;
-    pRegisters->m_oFIFO.m_uiValue = uiColour;
-    pRegisters->m_oFIFO.m_fValue = a_fU3;
-    pRegisters->m_oFIFO.m_fValue = a_fV3;
+    GXWGFifo[0].m_fValue = a_fX1;
+    GXWGFifo[0].m_fValue = a_fY1;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fU1;
+    GXWGFifo[0].m_fValue = a_fV1;
+    GXWGFifo[0].m_fValue = a_fX2;
+    GXWGFifo[0].m_fValue = a_fY2;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fU2;
+    GXWGFifo[0].m_fValue = a_fV2;
+    GXWGFifo[0].m_fValue = a_fX3;
+    GXWGFifo[0].m_fValue = a_fY3;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fU3;
+    GXWGFifo[0].m_fValue = a_fV3;
     fn_8003E718(1, 3, 0);
 }
 
@@ -379,15 +378,14 @@ void ASpriteShader::RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFL
     fn_8003E718(0, 3, 0);
     fn_8003B8D4(0xB0, 0, 2);
 
-    GXRegisters *pRegisters = (GXRegisters *)0xCC000000;
-    pRegisters->m_oFIFO.m_fValue = a_fX1;
-    pRegisters->m_oFIFO.m_fValue = a_fY1;
-    pRegisters->m_oFIFO.m_fValue = a_fZ;
-    pRegisters->m_oFIFO.m_uiValue = uiColour;
-    pRegisters->m_oFIFO.m_fValue = a_fX2;
-    pRegisters->m_oFIFO.m_fValue = a_fY2;
-    pRegisters->m_oFIFO.m_fValue = a_fZ;
-    pRegisters->m_oFIFO.m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fX1;
+    GXWGFifo[0].m_fValue = a_fY1;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
+    GXWGFifo[0].m_fValue = a_fX2;
+    GXWGFifo[0].m_fValue = a_fY2;
+    GXWGFifo[0].m_fValue = a_fZ;
+    GXWGFifo[0].m_uiValue = uiColour;
     fn_8003E718(1, 3, 1);
 }
 

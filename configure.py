@@ -908,7 +908,7 @@ config.libs = [
             Object(Matching, "game/TTextureResourceHAL.cpp"),
             Object(Matching, "game/TVertexFactoryResource.cpp"),
             Object(Matching, "game/TVertexPoolResource.cpp"),
-            Object(NonMatching, "game/TViewportGC.cpp"),
+            Object(Matching, "game/TViewportGC.cpp"),
             Object(Matching, "game/TInputDevice.cpp"),
             Object(Matching, "game/TInputDeviceController.cpp"),
             Object(Matching, "game/TInputDeviceKeyboard.cpp"),

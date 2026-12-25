@@ -1881,3 +1881,11 @@ branch that goes away after `combine`: `T b = a; if (a & 2) b = 0; if (b)` with 
 is 0 or 1, or an inline with two returns. cse doesn't know which bits a value can have, only
 `combine` does, so the label is still there when it looks at the copy. Found by Gemini 4
 Neon (RenderModelInstance). Without the second value the code is joined again.
+- **Stores to a hardware register (GX FIFO) and loads from the stack in the wrong
+  order: declare the register as a symbol, not a constant address.** With `*(volatile T
+  *)0xCC008000` GCC must assume that a store to it can change the stack, so loads
+  from the stack get more dependents and go first. With `extern volatile T GXWGFifo[];`
+  (the address from `.set`) it knows better. The instructions stay the same (`lis 0xcc01`,
+  store `-0x8000`), only their order changes. `TViewport::BeginSKU`, "a scheduling tie"
+  through about 8,000 forms, matched at once; all other users of the FIFO still do
+  (`include/game/GXDraw.h`; found in Nicktoons Unite!).
