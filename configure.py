@@ -596,7 +596,7 @@ config.libs = [
             Object(Matching, "game/AModelInstance.cpp"),
             Object(Matching, "game/ASoundBreakpointComponent.cpp"),
             Object(Matching, "game/TModelAnimInterface.cpp"),
-            Object(NonMatching, "game/RenderModelInstance.cpp"),
+            Object(Matching, "game/RenderModelInstance.cpp"),
             Object(Matching, "game/ACamera.cpp"),
             Object(Matching, "game/AGameCamera.cpp"),
             Object(Matching, "game/AScriptedCamera.cpp"),

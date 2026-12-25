@@ -1881,6 +1881,14 @@ branch that goes away after `combine`: `T b = a; if (a & 2) b = 0; if (b)` with 
 is 0 or 1, or an inline with two returns. cse doesn't know which bits a value can have, only
 `combine` does, so the label is still there when it looks at the copy. Found by Gemini 4
 Neon (RenderModelInstance). Without the second value the code is joined again.
+
+The real source there is `bSkin = !bWorld && pMesh->IsExactly(&X) == TTRUE;` followed by
+`if (bWorld) ... else if (bSkin) ...`. The `&&` gives the value its second setting (0), and GCC
+jumps from the first test straight to the right arm, so nothing of it is left. Without
+the `== TTRUE`, or with an `if` or `?:` instead of the `&&`, it doesn't match. Thousands of
+tries had kept the second test inside the first one's `else`; the PS2 version of the game
+showed that it comes after it (tools: Nicktoons Unite's `tools/ps2`).
+
 - **Stores to a hardware register (GX FIFO) and loads from the stack in the wrong
   order: declare the register as a symbol, not a constant address.** With `*(volatile T
   *)0xCC008000` GCC must assume that a store to it can change the stack, so loads

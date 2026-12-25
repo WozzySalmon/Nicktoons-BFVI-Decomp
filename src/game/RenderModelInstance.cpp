@@ -16,9 +16,6 @@ void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData);
 
 static inline void ClearFlag(AModelInstance *a_pModel, TUINT a_uiFlag) { a_pModel->m_uiFlags &= ~a_uiFlag; }
 
-// NonMatching: 3 instructions around the test of bIsSkin. The original tests a
-// copy of it against 0 (mr r0,r28; cmpwi r0,0), after a check of the flag that is
-// never true. What it checked can't be told (docs/units/game/RenderModelInstance.md).
 void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData)
 {
     AModelInstance *pModel = (AModelInstance *)a_pUserData;
@@ -32,14 +29,12 @@ void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData)
         TBOOL bSkin = TFALSE;
         if (pModel->IsFlagged(AModelInstance::FLAG_FindShader)) {
             bWorld = rLOD.ppMeshes[0]->IsExactly(&AWorldMeshHAL::ms_oClass);
-            if (bWorld) {
+            // The PS2 version has a third flag here (0x80), for a mesh that is neither.
+            bSkin = !bWorld && rLOD.ppMeshes[0]->IsExactly(&ASkinMeshHAL::ms_oClass) == TTRUE;
+            if (bWorld)
                 pModel->m_uiFlags |= AModelInstance::FLAG_WorldShader;
-            } else {
-                const TBOOL bIsSkin = rLOD.ppMeshes[0]->IsExactly(&ASkinMeshHAL::ms_oClass);
-                bSkin = bIsSkin;
-                if (bIsSkin == TTRUE)
-                    pModel->m_uiFlags |= AModelInstance::FLAG_SkinShader;
-            }
+            else if (bSkin)
+                pModel->m_uiFlags |= AModelInstance::FLAG_SkinShader;
             ClearFlag(pModel, AModelInstance::FLAG_FindShader);
         } else if (pModel->IsFlagged(AModelInstance::FLAG_WorldShader)) {
             bWorld = TTRUE;
