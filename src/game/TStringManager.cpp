@@ -7,16 +7,16 @@
 // The C library functions used here (in main.dol's .text).
 extern "C" {
 int atoi(const char *a_szString) __asm__("fn_80008310");
-TWCHAR *fn_800097DC(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc) __asm__("fn_800097DC");
-TWCHAR *fn_800098D4(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength) __asm__("fn_800098D4");
-TINT fn_80008228(TCHAR *a_szString, const TCHAR *a_szFormat, va_list a_vArgs) __asm__("fn_80008228");
-TINT fn_80008284(TWCHAR *a_wszString, const TWCHAR *a_wszFormat, va_list a_vArgs) __asm__("fn_80008284");
+TWCHAR *wcscpy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc) __asm__("fn_800097DC");
+TWCHAR *wcsncpy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength) __asm__("fn_800098D4");
+TINT vsprintf(TCHAR *a_szString, const TCHAR *a_szFormat, va_list a_vArgs) __asm__("fn_80008228");
+TINT vswprintf(TWCHAR *a_wszString, const TWCHAR *a_wszFormat, va_list a_vArgs) __asm__("fn_80008284");
 }
 
 extern "C" {
-TINT fn_80009784(const TWCHAR *a_wszA, const TWCHAR *a_wszB);                 // wcscmp
-TINT fn_8000986C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength); // wcsncmp
-TINT fn_80009834(const TWCHAR *a_wszString);                                 // wcslen
+TINT wcscmp(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("fn_80009784");
+TINT wcsncmp(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength) __asm__("fn_8000986C");
+TINT wcslen(const TWCHAR *a_wszString) __asm__("fn_80009834");
 }
 
 // In src/game/StringFunctionsGC.cpp: the case-insensitive wcsncmp and wcscmp, and the
@@ -101,7 +101,7 @@ TINT TStringManager::String8Format(TCHAR *a_szString, const TCHAR *a_szFormat, .
 {
     va_list vArgs;
     va_start(vArgs, a_szFormat);
-    TINT iResult = fn_80008228(a_szString, a_szFormat, vArgs);
+    TINT iResult = vsprintf(a_szString, a_szFormat, vArgs);
     va_end(vArgs);
     return iResult;
 }
@@ -110,7 +110,7 @@ TINT TStringManager::String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR 
 {
     va_list vArgs;
     va_start(vArgs, a_szFormat);
-    TINT iResult = fn_80008228(a_szString, a_szFormat, vArgs);
+    TINT iResult = vsprintf(a_szString, a_szFormat, vArgs);
     a_szString[a_iSize - 1] = '\0';
     va_end(vArgs);
     return iResult;
@@ -118,7 +118,7 @@ TINT TStringManager::String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR 
 
 TINT TStringManager::String8FormatV(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs)
 {
-    TINT iResult = fn_80008228(a_szString, a_szFormat, a_vArgs);
+    TINT iResult = vsprintf(a_szString, a_szFormat, a_vArgs);
     a_szString[a_iSize - 1] = '\0';
     return iResult;
 }
@@ -155,7 +155,7 @@ TINT TStringManager::String8ToInt(const TCHAR *a_szString)
 
 TINT TStringManager::String16Compare(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength)
 {
-    return a_iLength != -1 ? fn_8000986C(a_wszA, a_wszB, a_iLength) : fn_80009784(a_wszA, a_wszB);
+    return a_iLength != -1 ? wcsncmp(a_wszA, a_wszB, a_iLength) : wcscmp(a_wszA, a_wszB);
 }
 
 TINT TStringManager::String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength)
@@ -165,7 +165,7 @@ TINT TStringManager::String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a
 
 TWCHAR *TStringManager::String16Copy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength)
 {
-    return a_iLength != -1 ? fn_800098D4(a_wszDst, a_wszSrc, a_iLength) : fn_800097DC(a_wszDst, a_wszSrc);
+    return a_iLength != -1 ? wcsncpy(a_wszDst, a_wszSrc, a_iLength) : wcscpy(a_wszDst, a_wszSrc);
 }
 
 TWCHAR *TStringManager::String16CopySafe(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iSize)
@@ -173,7 +173,7 @@ TWCHAR *TStringManager::String16CopySafe(TWCHAR *a_wszDst, const TWCHAR *a_wszSr
     TINT iLength = String16Length(a_wszSrc);
     TINT iMax = a_iSize - 1;
     TINT iCount = MinRef(iLength, iMax);
-    fn_800098D4(a_wszDst, a_wszSrc, iCount);
+    wcsncpy(a_wszDst, a_wszSrc, iCount);
     a_wszDst[iCount] = 0;
     return a_wszDst;
 }
@@ -182,7 +182,7 @@ TINT TStringManager::String16Length(const TWCHAR *a_wszString)
 {
     TINT iLength;
     if (a_wszString != TNULL)
-        iLength = fn_80009834(a_wszString);
+        iLength = wcslen(a_wszString);
     else
         iLength = 0;
     return iLength;
@@ -203,12 +203,12 @@ TINT TStringManager::String16FormatV(TWCHAR *a_wszString, TINT a_iSize, const TW
         TWCHAR wszFormat[0x401];
         TWCHAR wszBuffer[0x401];
         wszFormat[0] = ' ';
-        fn_800097DC(wszFormat + 1, a_wszFormat);
-        TINT iResult = fn_80008284(wszBuffer, wszFormat, a_vArgs);
-        fn_800097DC(a_wszString, wszBuffer + 1);
+        wcscpy(wszFormat + 1, a_wszFormat);
+        TINT iResult = vswprintf(wszBuffer, wszFormat, a_vArgs);
+        wcscpy(a_wszString, wszBuffer + 1);
         return iResult;
     }
-    return fn_80008284(a_wszString, a_wszFormat, a_vArgs);
+    return vswprintf(a_wszString, a_wszFormat, a_vArgs);
 }
 
 TWCHAR *TStringManager::StringCharToUnicode(TWCHAR *a_wszDst, const TCHAR *a_szSrc, TINT a_iLength)

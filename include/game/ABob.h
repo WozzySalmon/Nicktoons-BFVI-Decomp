@@ -167,8 +167,8 @@ public:
     virtual void InitBlockState();
     virtual TBOOL UpdateBlockState(TFLOAT a_fDeltaTime);
     virtual TINT GetCharacter() { return 0; }
-    virtual TINT Unk85();
-    virtual TINT Unk86();
+    virtual TINT DoesAIFightBack();
+    virtual TINT DoesAIBlock();
     virtual TBOOL IsRecoilState(TINT a_iState);
     virtual TFLOAT GetTargetRange();
     virtual const TCHAR *GetIconSection();

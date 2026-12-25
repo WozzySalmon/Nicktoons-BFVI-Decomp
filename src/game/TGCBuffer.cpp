@@ -7,7 +7,7 @@
 
 TGenericDList g_oGCBuffers;
 
-extern "C" void fn_80013F34(void *a_pAddr, TUINT a_uiSize); // DCFlushRange
+extern "C" void DCFlushRange(void *a_pAddr, TUINT a_uiSize);
 
 TGCBuffer::TGCBuffer() {}
 
@@ -67,7 +67,7 @@ void *TGCSingleBuffer::Lock()
 void TGCSingleBuffer::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
-    fn_80013F34(m_pData, m_uiSize);
+    DCFlushRange(m_pData, m_uiSize);
 }
 
 void *TGCSingleBuffer::GetData() { return m_pData; }
@@ -109,7 +109,7 @@ void *TGCDoubleBuffer::Lock()
 void TGCDoubleBuffer::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
-    fn_80013F34(m_pData, m_uiSize);
+    DCFlushRange(m_pData, m_uiSize);
 }
 
 void *TGCDoubleBuffer::GetData() { return m_aBuffers[m_uiCurrent].m_pData; }
@@ -145,7 +145,7 @@ void *TGCImmediateBuffer::Lock()
 void TGCImmediateBuffer::Unlock()
 {
     m_uiFlags = (m_uiFlags & ~0x20000) | 0x10000;
-    fn_80013F34(m_pData, m_uiSize);
+    DCFlushRange(m_pData, m_uiSize);
 }
 
 void *TGCImmediateBuffer::GetData() { return m_pData; }

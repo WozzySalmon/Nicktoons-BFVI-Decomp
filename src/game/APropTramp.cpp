@@ -7,41 +7,41 @@
 
 class APropPrimary : public TObject {
 public:
-    virtual void Tick(TFLOAT a_fUnk) __asm__("Tick__5APropf");
-    virtual void Unk7F0CC204() __asm__("OnLODChanging__14AVisibleEntityi");
-    virtual void Unk7F0CAA60() __asm__("Create__5AProp");
-    virtual void Unk7F0CAAF0() __asm__("PostCreate__5AProp");
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("Tick__5APropf");
+    virtual void AVisibleEntity_OnLODChanging() __asm__("OnLODChanging__14AVisibleEntityi");
+    virtual void AProp_Create() __asm__("Create__5AProp");
+    virtual void AProp_PostCreate() __asm__("PostCreate__5AProp");
     virtual void Destroy() __asm__("Destroy__11ABaseEntity");
     virtual void OnDataLoad() __asm__("OnDataLoad__11ABaseEntity");
     virtual void ProcessParams(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
     virtual void GetAnimationSpeed() __asm__("GetAnimationSpeed__11ABaseEntity");
-    virtual void Unk7F0CC2B0() __asm__("SetVisible__14AVisibleEntityi");
-    virtual void Unk7F0CAD70() __asm__("SetPosition__5APropRC8TVector4");
+    virtual void AVisibleEntity_SetVisible() __asm__("SetVisible__14AVisibleEntityi");
+    virtual void AProp_SetPosition() __asm__("SetPosition__5APropRC8TVector4");
     virtual void SetFacing() __asm__("SetFacing__11ABaseEntityRC8TVector4");
-    virtual void Unk7F0CAF30() __asm__("SetMatrix__5APropRC9TMatrix44");
-    virtual void Unk7F0CC3F0() __asm__("GetModelComponent__14AVisibleEntity");
-    virtual void Unk7F0CC3F8() __asm__("GetPoseController__14AVisibleEntity");
+    virtual void AProp_SetMatrix() __asm__("SetMatrix__5APropRC9TMatrix44");
+    virtual void AVisibleEntity_GetModelComponent() __asm__("GetModelComponent__14AVisibleEntity");
+    virtual void AVisibleEntity_GetPoseController() __asm__("GetPoseController__14AVisibleEntity");
     virtual void GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
-    virtual void Unk7F0CC400() __asm__("GetStateComponent__14AVisibleEntity");
+    virtual void AVisibleEntity_GetStateComponent() __asm__("GetStateComponent__14AVisibleEntity");
     virtual void HandleEntityIO(void *a_pArg, void *a_pEvent) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
     virtual void GetReactionForce() __asm__("GetReactionForce__11ABaseEntityPvP11ABaseEntity");
-    virtual void Unk7F0C296C() __asm__("OnTouched__11ABaseEntityPvN21");
-    virtual void Unk7F0CC1B8() __asm__("PreRenderUpdate__14AVisibleEntity");
-    virtual void Unk7F0CB45C() __asm__("GetCollisionObject__5AProp");
+    virtual void ABaseEntity_OnTouched() __asm__("OnTouched__11ABaseEntityPvN21");
+    virtual void AVisibleEntity_PreRenderUpdate() __asm__("PreRenderUpdate__14AVisibleEntity");
+    virtual void AProp_GetCollisionObject() __asm__("GetCollisionObject__5AProp");
     virtual void GetStepUpHeight() __asm__("GetStepUpHeight__11ABaseEntity");
     virtual void HandleFallenThroughWorld() __asm__("HandleFallenThroughWorld__11ABaseEntity");
-    virtual void Unk7F0CACCC() __asm__("SetBBox__5APropG8TVector4");
-    virtual void Unk7F0CAEA8() __asm__("GetBasePosition__5AProp");
+    virtual void AProp_SetBBox() __asm__("SetBBox__5APropG8TVector4");
+    virtual void AProp_GetBasePosition() __asm__("GetBasePosition__5AProp");
     virtual void IsInteractable() __asm__("IsInteractable__11ABaseEntity");
     virtual void GetInteractionPriority() __asm__("GetInteractionPriority__11ABaseEntity");
     virtual void GetInteractionRadius() __asm__("GetInteractionRadius__11ABaseEntity");
     virtual void IsTargetable() __asm__("IsTargetable__11ABaseEntity");
-    virtual void Unk7F0CB46C() __asm__("GetTargettingPriority__5AProp");
+    virtual void AProp_GetTargettingPriority() __asm__("GetTargettingPriority__5AProp");
     virtual void DoLevelEvent() __asm__("DoLevelEvent__11ABaseEntity");
     virtual void OnLeaveState() __asm__("OnLeaveState__11ABaseEntityi");
     virtual void OnEnterState() __asm__("OnEnterState__11ABaseEntityi");
     virtual void GetFXBreakpointComponent() __asm__("GetFXBreakpointComponent__14AVisibleEntity");
-    virtual void Unk7F0CB464() __asm__("GetModelName__5AProp");
+    virtual void AProp_GetModelName() __asm__("GetModelName__5AProp");
     virtual void SetMesh() __asm__("SetMesh__5APropPCc");
 
     TUINT8 m_aUnk0[0x6c]; // 0x4..0x6f
@@ -53,7 +53,7 @@ class APropSecondary {
 public:
     virtual ~APropSecondary();
     virtual void ProcessParams(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
-    virtual void Unk7F0CAAF0() __asm__("PostCreate__5AProp");
+    virtual void AProp_PostCreate() __asm__("PostCreate__5AProp");
     virtual void TriggerAllTargets() __asm__("TriggerAllTargets__12ATriggerUtilP11ABaseEntity");
     virtual void SendMessage10() __asm__("SendMessage10__12ATriggerUtilP11ABaseEntity");
     virtual void GetMessageToSend() __asm__("GetMessageToSend__12ATriggerUtil");
@@ -87,7 +87,7 @@ class ABaseEntity;
 class TWatcherPoly : public TWatcherBaseData {
 public:
     virtual ~TWatcherPoly();
-    virtual void Unk7F167250(TFLOAT a_fUnk);
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void ResetComponent();
     virtual TINT IsEnabled();
     virtual void HandleEntityIO();
@@ -122,10 +122,10 @@ class APropTramp : public AProp {
 public:
     APropTramp();
     virtual ~APropTramp();
-    virtual void Tick(TFLOAT a_fUnk);
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void ProcessParams(void *a_pProps);
     virtual void HandleEntityIO(void *a_pArg, void *a_pEvent);
-    virtual void Unk7F0CAAF0() __asm__("PostCreate__5AProp");
+    virtual void AProp_PostCreate() __asm__("PostCreate__5AProp");
 
     void Activate();
 
@@ -193,10 +193,10 @@ void APropTramp::Activate()
     }
 }
 
-void APropTramp::Tick(TFLOAT a_fUnk)
+void APropTramp::Tick(TFLOAT a_fDeltaTime)
 {
-    AProp::Tick(a_fUnk);
-    m_pBounceMat->Unk7F167250(a_fUnk);
+    AProp::Tick(a_fDeltaTime);
+    m_pBounceMat->Tick(a_fDeltaTime);
     if (m_iState == 1) {
         if (IsManualAnimationFinished(m_iAnimActivate)) {
             AddManualAnimation(m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);

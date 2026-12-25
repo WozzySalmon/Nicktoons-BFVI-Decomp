@@ -67,17 +67,17 @@
 
 
 // The console's library.
-void fn_8003B2E4() __asm__("fn_8003B2E4");
-void fn_800259D8(TINT a_iArg) __asm__("fn_800259D8");
-void fn_8002583C() __asm__("fn_8002583C");
-void fn_800247D8() __asm__("fn_800247D8");
-TINT fn_80022160() __asm__("fn_80022160");
-void fn_7F1B1310() __asm__("fn_7F1B1310");
-void fn_7F1ADBA4() __asm__("fn_7F1ADBA4");
-void fn_8002A3C0() __asm__("fn_8002A3C0");
-void fn_80018700(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("fn_80018700");
-void fn_8003C104(TUINT32 *a_puiColour, TUINT32 a_uiDepth) __asm__("fn_8003C104");
-void fn_8003B4AC() __asm__("fn_8003B4AC");
+void GXAbortFrame() __asm__("GXAbortFrame");
+void VISetBlack(TINT a_iArg) __asm__("VISetBlack");
+void VIFlush() __asm__("VIFlush");
+void VIWaitForRetrace() __asm__("VIWaitForRetrace");
+TINT DVDGetDriveStatus() __asm__("DVDGetDriveStatus");
+void FMOD_StopAux() __asm__("fn_7F1B1310");
+void FSOUND_Close() __asm__("FSOUND_Close");
+void AXQuit() __asm__("AXQuit");
+void OSResetSystem(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("OSResetSystem");
+void GXSetCopyClear(TUINT32 *a_puiColour, TUINT32 a_uiDepth) __asm__("GXSetCopyClear");
+void GXDrawDone() __asm__("GXDrawDone");
 
 void fn_7F18D384() __asm__("fn_7F18D384");
 void fn_7F0110B4() __asm__("fn_7F0110B4");
@@ -132,13 +132,13 @@ void AApplication::Exit(TBOOL a_bToMenu)
                 AAutosaveManager::GetSingleton()->CancelSave();
         }
     }
-    fn_8003B2E4();
-    fn_800259D8(1);
-    fn_8002583C();
-    fn_800247D8();
+    GXAbortFrame();
+    VISetBlack(1);
+    VIFlush();
+    VIWaitForRetrace();
     if (IsCreated(ASoundManager::GetSingleton()))
         ASoundManager::GetSingleton()->DisableFileAccess();
-    TINT iResult = fn_80022160();
+    TINT iResult = DVDGetDriveStatus();
     switch (iResult) {
     case -1:
     case 4:
@@ -147,15 +147,15 @@ void AApplication::Exit(TBOOL a_bToMenu)
     case 11:
         break;
     default:
-        fn_7F1B1310();
-        fn_7F1ADBA4();
+        FMOD_StopAux();
+        FSOUND_Close();
         break;
     }
-    fn_8002A3C0();
+    AXQuit();
     if (a_bToMenu)
-        fn_80018700(1, 0, 1);
+        OSResetSystem(1, 0, 1);
     else
-        fn_80018700(0, 0, 0);
+        OSResetSystem(0, 0, 0);
 }
 
 TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
@@ -318,8 +318,8 @@ void AApplication::SetRenderWorld(TBOOL a_bRender)
     if (!a_bRender) {
         // The screen is black from the next frame on.
         TUINT32 uiColour = 0;
-        fn_8003C104(&uiColour, 0xFFFFFF);
-        fn_8003B4AC();
+        GXSetCopyClear(&uiColour, 0xFFFFFF);
+        GXDrawDone();
     }
     m_bRenderWorld = a_bRender;
 }

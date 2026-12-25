@@ -32,7 +32,7 @@
 
 extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fTwoPi;
-extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue); // tan
+extern "C" TFLOAT tanf(TFLOAT a_fValue); // tan
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
@@ -696,7 +696,7 @@ void ASavageCabbageTentacle::PlaceLargeShadow(const TVector4 &a_rcPosition)
             vNormal = TVector4::VEC_NEGY;
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation(a_rcPosition);
-        vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
+        vNormal.ClampLengthXZ(vNormal.y * tanf(g_fHalfPi - DegToRad(50.0f)));
         vNormal.Normalise();
         oMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
         oMatrix.RotateX2(-g_fHalfPi);
@@ -723,7 +723,7 @@ void ASavageCabbageTentacle::PlaceSmallShadow(TINT a_iTip, const TVector4 &a_rcP
             vNormal = TVector4::VEC_NEGY;
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation(a_rcPosition);
-        vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
+        vNormal.ClampLengthXZ(vNormal.y * tanf(g_fHalfPi - DegToRad(50.0f)));
         vNormal.Normalise();
         oMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
         oMatrix.RotateX2(-g_fHalfPi);

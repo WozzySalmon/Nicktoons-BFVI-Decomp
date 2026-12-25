@@ -11,10 +11,10 @@
 #include "game/AEntityHash.h"
 #include "game/AEntityModelComponent.h"
 
-TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
-void fn_7F0C90EC(void *, TVector4 &, const char *) __asm__("GetVector__13AEntityParamsP8TVector4PCc");
-void fn_7F0C90CC(void *, TBOOL *, const char *) __asm__("GetBool__13AEntityParamsPiPCc");
-void fn_7F0C90AC(void *, TFLOAT *, const char *) __asm__("GetFloat__13AEntityParamsPfPCc");
+TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("__ieee754_powf");
+void AEntityParams_GetVector(void *, TVector4 &, const char *) __asm__("GetVector__13AEntityParamsP8TVector4PCc");
+void AEntityParams_GetBool(void *, TBOOL *, const char *) __asm__("GetBool__13AEntityParamsPiPCc");
+void AEntityParams_GetFloat(void *, TFLOAT *, const char *) __asm__("GetFloat__13AEntityParamsPfPCc");
 
 TDEFINE_CLASS_NORUNTIME(ALight, ABaseEntity, 0x0, 1);
 
@@ -45,18 +45,18 @@ void ALight::ProcessParams(AEntityParams *a_pBlock)
 {
     ABaseEntity::ProcessParams(a_pBlock);
     TVector4 vec;
-    fn_7F0C90EC(a_pBlock, vec, "Colour");
+    AEntityParams_GetVector(a_pBlock, vec, "Colour");
     m_uiColour = ((TUINT32)(TUINT8)(vec.x * 255.0f) << 24) |
                  ((TUINT32)(TUINT8)(vec.y * 255.0f) << 16) |
                  ((TUINT32)(TUINT8)(vec.z * 255.0f) << 8);
     TBOOL bOn;
-    fn_7F0C90CC(a_pBlock, &bOn, "On");
+    AEntityParams_GetBool(a_pBlock, &bOn, "On");
     if (bOn) {
         m_uiFlags |= 1;
     } else {
         m_uiFlags &= ~1;
     }
-    fn_7F0C90AC(a_pBlock, &m_fRadius, "Radius");
+    AEntityParams_GetFloat(a_pBlock, &m_fRadius, "Radius");
 }
 
 // Lights the entities around the light: gives back the old list, then

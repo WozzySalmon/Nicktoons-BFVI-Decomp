@@ -1161,7 +1161,7 @@ static TFLOAT s_fMaxArea = 4.0f;
 // from .sdata2).
 extern const TFLOAT g_fPlaceNodeRange;
 
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 
 // The original linker dropped this function (nothing calls it any more), but
 // its constants and the two limits above are left; Nicktoons Unite! still has
@@ -1190,7 +1190,7 @@ void AAINetwork::PlaceNodes(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransf
     TFLOAT fB = TVector3::Distance(*a_ppVertices[1], *a_ppVertices[2]);
     TFLOAT fC = TVector3::Distance(*a_ppVertices[2], *a_ppVertices[0]);
     TFLOAT fS = (fA + fB + fC) * 0.5f;
-    TFLOAT fArea = fn_7F1E897C(fS * (fS - fA) * (fS - fB) * (fS - fC));
+    TFLOAT fArea = __ieee754_sqrtf(fS * (fS - fA) * (fS - fB) * (fS - fC));
 
     const TFLOAT fThird = 1.0f / 3.0f;
     if (fArea > s_fMaxArea) {

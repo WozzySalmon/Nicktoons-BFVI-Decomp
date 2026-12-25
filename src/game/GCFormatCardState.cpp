@@ -9,9 +9,9 @@
 #include "toshi/TMemory.h"
 
 
-GCFormatCardState::GCFormatCardState(TINT a_iUnk1, TBOOL a_bMessage)
+GCFormatCardState::GCFormatCardState(TINT a_iNoIsMinus3, TBOOL a_bMessage)
 {
-    m_iNoIsMinus3 = a_iUnk1;
+    m_iNoIsMinus3 = a_iNoIsMinus3;
     m_bMessage = a_bMessage;
     m_iStep = 0;
     SetStep(1);

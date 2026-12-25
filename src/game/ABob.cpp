@@ -540,8 +540,8 @@ const APlayerEntity::ClimbStates ABob::ms_oClimbStates = {
 const APlayerEntity::ClimbStates *ABob::GetClimbStates() { return &ms_oClimbStates; }
 
 const TCHAR *ABob::GetIconSection() { return GetData()->m_szIcon; }
-TINT ABob::Unk86() { return GetData()->m_bAIBlocks != TFALSE; }
-TINT ABob::Unk85() { return GetData()->m_bAIFightsBack != TFALSE; }
+TINT ABob::DoesAIBlock() { return GetData()->m_bAIBlocks != TFALSE; }
+TINT ABob::DoesAIFightBack() { return GetData()->m_bAIFightsBack != TFALSE; }
 TFLOAT ABob::GetTargetRange() { return GetData()->m_fTargetRange; }
 TFLOAT ABob::GetTargetMinDot() { return GetData()->m_fTargetMinDot; }
 TFLOAT ABob::GetSpecialRange() { return GetData()->m_fSpecialRange; }

@@ -7,7 +7,7 @@
 #include "toshi/TBufferedReader.h"
 
 // Nintendo's SDK: writes a range out of the data cache.
-extern "C" void fn_80013F34(void *a_pStart, TUINT a_uiSize); // DCStoreRange or DCFlushRange
+extern "C" void DCFlushRange(void *a_pStart, TUINT a_uiSize); // DCStoreRange or DCFlushRange
 
 TBufferedReader::TBufferedReader(TINT a_iSize, TINT a_iAlignment)
     : m_pBuffer(TNULL), m_iBufferSize(a_iSize), m_iAlignment(a_iAlignment), m_iBufferPos(0), m_eMode(MODE_CLOSED),
@@ -49,13 +49,13 @@ TINT TBufferedReader::Read(void *a_pBuffer, TINT a_iSize)
 
     if (m_iBufferPos + a_iSize <= m_iBufferSize) {
         TUtil::MemCopy(pDst, (TUINT8 *)m_pBuffer + m_iBufferPos, a_iSize);
-        fn_80013F34(pDst, a_iSize);
+        DCFlushRange(pDst, a_iSize);
         m_iBufferPos += a_iSize;
     } else {
         TINT iCount = m_iBufferSize - m_iBufferPos;
         if (iCount > 0) {
             TUtil::MemCopy(pDst, (TUINT8 *)m_pBuffer + m_iBufferPos, iCount);
-            fn_80013F34(pDst, iCount);
+            DCFlushRange(pDst, iCount);
             pDst += iCount;
         }
         iCount = a_iSize - iCount;
@@ -64,12 +64,12 @@ TINT TBufferedReader::Read(void *a_pBuffer, TINT a_iSize)
                 m_iFilePos += m_fnRead(m_pBuffer, m_iBufferSize, m_pUserData);
                 if (iCount > m_iBufferSize) {
                     TUtil::MemCopy(pDst, m_pBuffer, m_iBufferSize);
-                    fn_80013F34(pDst, m_iBufferSize);
+                    DCFlushRange(pDst, m_iBufferSize);
                     pDst += m_iBufferSize;
                     iCount -= m_iBufferSize;
                 } else {
                     TUtil::MemCopy(pDst, m_pBuffer, iCount);
-                    fn_80013F34(pDst, iCount);
+                    DCFlushRange(pDst, iCount);
                     m_iBufferPos = iCount;
                     break;
                 }
@@ -77,7 +77,7 @@ TINT TBufferedReader::Read(void *a_pBuffer, TINT a_iSize)
         } else {
             m_iFilePos += m_fnRead(m_pBuffer, m_iBufferSize, m_pUserData);
             TUtil::MemCopy(pDst, m_pBuffer, iCount);
-            fn_80013F34(pDst, iCount);
+            DCFlushRange(pDst, iCount);
             m_iBufferPos = iCount;
         }
     }

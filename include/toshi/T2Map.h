@@ -10,7 +10,7 @@ public:
     // One constructor with a default value: a separate key-only constructor
     // (m_Second(V())) builds the pair through a pointer register in
     // TPString8Pool::Remove and TPString8::Create. Both members are
-    // copy-constructed: the tree's Insert (fn_7F0534E4) calls TString8's copy
+    // copy-constructed: the tree's Insert (Insert) calls TString8's copy
     // constructor for the key, and ASSeqController's map copy-constructs its
     // value's two strings (assigning them would default-construct them first).
     T2Pair(const K &a_rFirst, const V &a_rSecond = V()) : m_First(a_rFirst), m_Second(a_rSecond) {}

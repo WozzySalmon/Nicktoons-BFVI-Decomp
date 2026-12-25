@@ -54,10 +54,10 @@ void ABuildPathJobQueue::InitFreeLists()
 }
 
 ABuildPathJob *ABuildPathJobQueue::AddNewJob(AAINavigator *a_pNavigator, const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius,
-                                             TBOOL a_bUnk, const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer)
+                                             TBOOL a_bUnused34, const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer)
 {
     ABuildPathJob *pJob = static_cast<ABuildPathJob *>(m_FreeJobs.PopBack());
-    pJob->Init(a_pNavigator, a_rvStart, a_rvGoal, a_fRadius, a_bUnk, a_pFacing, a_eGroundGoal, a_eDoubleBuffer);
+    pJob->Init(a_pNavigator, a_rvStart, a_rvGoal, a_fRadius, a_bUnused34, a_pFacing, a_eGroundGoal, a_eDoubleBuffer);
     m_PendingJobs.PushBack(pJob);
     return pJob;
 }

@@ -19,7 +19,7 @@
 
 extern const TFLOAT g_fEpsilon;
 extern const TFLOAT g_fHalfPi;
-extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue); // tan
+extern "C" TFLOAT tanf(TFLOAT a_fValue); // tan
 
 TMatrix44 g_mCabbageProjectileTurnX(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
                        0.0f, 1.0f);
@@ -151,7 +151,7 @@ TBOOL AProjectileSavageCabbage::PlaceShadow(ACollisionObject *a_pGround, TFLOAT 
             vNormal = TVector4::VEC_NEGY;
         TMatrix44 oTransform = TMatrix44::IDENTITY;
         oTransform.SetTranslation(GetPosition());
-        vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - s_fMaxShadowSlope));
+        vNormal.ClampLengthXZ(vNormal.y * tanf(g_fHalfPi - s_fMaxShadowSlope));
         vNormal.Normalise();
         oTransform.LookAtDirection(vNormal, TVector4::VEC_NEGY);
         oTransform.RotateX2(-g_fHalfPi);

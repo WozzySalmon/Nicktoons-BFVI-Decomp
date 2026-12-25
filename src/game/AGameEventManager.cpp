@@ -786,7 +786,7 @@ TBOOL AGameEventManager::IsInBaseCamp()
     return TFALSE;
 }
 
-void AGameEventManager::SetSecretBonus(TINT a_iUnk) { m_iSecretBonus = a_iUnk; }
+void AGameEventManager::SetSecretBonus(TINT a_iSecretBonus) { m_iSecretBonus = a_iSecretBonus; }
 
 TBOOL AGameEventManager::IsInSpecialLevel()
 {

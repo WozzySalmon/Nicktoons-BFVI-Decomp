@@ -33,7 +33,7 @@ public:
     void InitButtons();
     void InitHoldButtons();
     // Whether the pad's codes work.
-    void Enable(TBOOL a_bEnable, TBOOL a_bUnk);
+    void Enable(TBOOL a_bEnable, TBOOL a_bUnused60);
     void Update();
     // Runs the function of the code that a_raiKeys ends with, if any.
     void CheckCodes(const T2Array<TINT, MAX_KEYS> &a_raiKeys, TINT a_iPos, TINT a_iController);

@@ -383,7 +383,7 @@ TBOOL ACrustyArmoured::Unk112(ABaseEntity *a_pEntity)
 {
     if (a_pEntity->GetFlags() & 0x10) {
         TBOOL bResult = TFALSE;
-        if (((APlayerEntity *)a_pEntity)->Unk86() || ((APlayerEntity *)a_pEntity)->Unk85())
+        if (((APlayerEntity *)a_pEntity)->DoesAIBlock() || ((APlayerEntity *)a_pEntity)->DoesAIFightBack())
             bResult = TTRUE;
         return bResult;
     }

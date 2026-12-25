@@ -195,7 +195,7 @@ public:
     TBOOL IsLastEvent();
     TBOOL PlayLastMovie();
     TBOOL IsInBaseCamp();
-    void SetSecretBonus(TINT a_iUnk);
+    void SetSecretBonus(TINT a_iSecretBonus);
     TBOOL IsInSpecialLevel();
     TINT GetSecretBonus();
     TBOOL IsInSecretBonusLevel();

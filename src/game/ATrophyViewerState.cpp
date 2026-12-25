@@ -23,7 +23,7 @@
 #include "game/AGUIManager.h"
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
-TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 
 TDEFINE_CLASS(ATrophyViewerState, AGameState, 0x10000, 4);
 
@@ -251,7 +251,7 @@ TBOOL ATrophyViewerState::OnUpdate(TFLOAT a_fDeltaTime)
     m_fPulse += a_fDeltaTime * 4.0f;
     TMath::NormaliseAngle(m_fPulse);
     const TFLOAT fPulse = 0.05f;
-    TFLOAT fScale = fPulse * (Unk7F1E8E0C(m_fPulse) + 1.0f) + 1.0f;
+    TFLOAT fScale = fPulse * (sinf(m_fPulse) + 1.0f) + 1.0f;
     m_pLeftArrow->m_oTransform.m_aVectors[0].Set(fScale, 0.0f);
     m_pLeftArrow->m_oTransform.m_aVectors[1].Set(0.0f, fScale);
     m_pRightArrow->m_oTransform.m_aVectors[0].Set(fScale, 0.0f);

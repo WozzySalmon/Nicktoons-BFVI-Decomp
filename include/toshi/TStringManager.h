@@ -33,7 +33,7 @@ public:
     static TINT String8Compare(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1);
     // stricmp, or strnicmp when a_iLength isn't -1 (case-insensitive).
     static TINT String8CompareNoCase(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1);
-    static TINT String8ToInt(const TCHAR *a_szString); // fn_7F2961E4
+    static TINT String8ToInt(const TCHAR *a_szString);
     // strcpy, or strncpy when a_iLength isn't -1.
     static TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iLength = -1);
     // strchr: the first a_cChar in a_szString, or TNULL.
@@ -44,7 +44,7 @@ public:
     // vsprintf without a size; the caller's buffer is large enough.
     static TINT String8Format(TCHAR *a_szString, const TCHAR *a_szFormat, ...);
     // vsprintf into a_szString, then a 0 in its last byte (a_iSize - 1).
-    static TINT String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, ...); // fn_7F296078
+    static TINT String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, ...);
     // The same with a va_list.
     static TINT String8FormatV(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs);
     // Writes a_iValue in base a_iRadix (10, 8 or 16) into a_szString.
@@ -54,16 +54,16 @@ public:
     // tolower.
     static TCHAR CharToLower(TINT a_iChar);
     static void String8ToLowerCase(TCHAR *a_szString);
-    static TFLOAT String8ToFloat(const TCHAR *a_szString); // fn_7F296204, atof
+    static TFLOAT String8ToFloat(const TCHAR *a_szString); // atof
     // wcscmp, or wcsncmp when a_iLength isn't -1.
-    static TINT String16Compare(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength = -1); // fn_7F296228
+    static TINT String16Compare(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength = -1);
     // The case-insensitive String16Compare.
-    static TINT String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength = -1); // fn_7F296258
+    static TINT String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength = -1);
     static TINT String16Length(const TWCHAR *a_wszString); // 0 for TNULL
     // The 16-bit String8Copy: wcscpy, or wcsncpy when a_iLength isn't -1.
     static TWCHAR *String16Copy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength = -1);
     // Copies at most a_iSize - 1 characters and ends a_wszDst.
-    static TWCHAR *String16CopySafe(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iSize); // fn_7F2962B8
+    static TWCHAR *String16CopySafe(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iSize);
     static TINT String16Format(TWCHAR *a_wszString, TINT a_iSize, const TWCHAR *a_wszFormat, ...);
     // vswprintf (a_iSize isn't used). A format that starts with '%' is
     // written with a space before it, and the space is taken off again.
@@ -72,9 +72,9 @@ public:
     // for -1), with a 0 after them.
     static TWCHAR *String16Duplicate(const TWCHAR *a_wszString, TINT a_iLength);
     // Widens up to a_iLength characters (all of them for -1) and ends a_wszDst.
-    static TWCHAR *StringCharToUnicode(TWCHAR *a_wszDst, const TCHAR *a_szSrc, TINT a_iLength); // fn_7F2964E8
+    static TWCHAR *StringCharToUnicode(TWCHAR *a_wszDst, const TCHAR *a_szSrc, TINT a_iLength);
     // Copies a_iLength characters, keeping the low byte of each.
-    static TCHAR *StringUnicodeToChar(TCHAR *a_szDst, const TWCHAR *a_wszSrc, TINT a_iLength); // fn_7F29656C
+    static TCHAR *StringUnicodeToChar(TCHAR *a_szDst, const TWCHAR *a_wszSrc, TINT a_iLength);
 };
 
 #endif

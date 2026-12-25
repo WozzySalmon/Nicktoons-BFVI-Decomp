@@ -51,11 +51,11 @@ typedef struct PADStatus {
 } PADStatus;
 
 extern "C" {
-u32 PADRead(PADStatus *status) __asm__("fn_80026D48");
+u32 PADRead(PADStatus *status) __asm__("PADRead");
 // Takes the sticks' and triggers' dead zones out of the four pads' values.
-void PADClamp(PADStatus *status) __asm__("fn_80026048");
-int PADReset(u32 mask) __asm__("fn_800269D4");
-void PADControlMotor(s32 chan, u32 command) __asm__("fn_80027048");
+void PADClamp(PADStatus *status) __asm__("PADClamp");
+int PADReset(u32 mask) __asm__("PADReset");
+void PADControlMotor(s32 chan, u32 command) __asm__("PADControlMotor");
 }
 
 #endif

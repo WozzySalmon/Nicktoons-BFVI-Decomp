@@ -72,7 +72,7 @@ public:
     virtual void Unk7F036B7C(TINT a_iUnk) = 0;
 
     virtual void SetMaterial(ASpriteMaterial *a_pMaterial);
-    virtual void SetColour(TINT a_iUnk) { m_uiColour = a_iUnk; }
+    virtual void SetColour(TINT a_uiColour) { m_uiColour = a_uiColour; }
     virtual void Unk7F036BA0() = 0;
 
     virtual void SetTransform(const TMatrix44 &a_rcTransform);

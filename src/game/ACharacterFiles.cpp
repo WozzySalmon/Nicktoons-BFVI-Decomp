@@ -16,7 +16,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "string.h"
 
-extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...); // sprintf
+extern "C" int sprintf(char *a_szBuffer, const char *a_szFormat, ...) __asm__("fn_80007FF0");
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 ACharacterLoader *g_pLevelCharacters = TNULL;
@@ -94,20 +94,20 @@ void ACharacterLoader::LoadFileList(const TCHAR *a_szFolder)
         strFile.Format("%s%/%s", a_szFolder, szLine);
         if (IsKeyLibrary(szLine)) {
             if (HasKeyLibrary(szLine))
-                fn_80007FF0(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
+                sprintf(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
             m_iNumCharacters++;
             ACharacterFiles *pCharacter = m_aCharacters.PushBack();
             pCharacter->m_oKeyLibrary.m_szName = (TCHAR *)TMalloc(strFile.Length() + 1, g_apPoolBlocks[0], TNULL, -1);
             strcpy(pCharacter->m_oKeyLibrary.m_szName, strFile.GetBuffer());
         } else if (IsTextures(szLine)) {
             if (HasTextures(szLine))
-                fn_80007FF0(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
+                sprintf(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
             ACharacterFiles *pCharacter = &m_aCharacters.Data()[m_iNumCharacters - 1];
             pCharacter->m_oTextures.m_szName = (TCHAR *)TMalloc(strFile.Length() + 1, g_apPoolBlocks[0], TNULL, -1);
             strcpy(pCharacter->m_oTextures.m_szName, strFile.GetBuffer());
         } else if (IsModel(szLine)) {
             if (HasModel(szLine))
-                fn_80007FF0(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
+                sprintf(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
             ACharacterFiles *pCharacter = &m_aCharacters.Data()[m_iNumCharacters - 1];
             if (!IsPlayerFile(pCharacter->m_oKeyLibrary.m_szName) || ACostumeManager::ms_pSingleton->IsModelUsed(szLine)) {
                 ACharacterFile *pModel = pCharacter->m_aModels.PushBack();

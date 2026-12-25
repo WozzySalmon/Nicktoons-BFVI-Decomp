@@ -20,7 +20,7 @@
 #include "toshi/TModelSceneObject.h"
 
 extern const TFLOAT g_fHalfPi;
-void fn_800259D8(TINT a_iArg) __asm__("fn_800259D8");
+void VISetBlack(TINT a_iArg) __asm__("VISetBlack");
 
 AMenuVortex *AMenuVortex::ms_pSingleton = TNULL;
 // How often it was drawn (only the first time counts).
@@ -79,9 +79,9 @@ void AMenuVortex::Render(TFLOAT a_fDistance)
         return;
     if (s_iRendered <= 0) {
         s_iRendered++;
-        fn_800259D8(1);
+        VISetBlack(1);
     } else {
-        fn_800259D8(0);
+        VISetBlack(0);
     }
     ACamera *pCamera = ACameraManager::ms_pSingleton->GetCurrentCamera();
     if (g_fDefaultFOV < pCamera->m_oMatrix.m_fFOV)

@@ -5,10 +5,10 @@
 
 struct AEntityIOPacket {
     AEntityIOPacket() {}
-    AEntityIOPacket(TINT a_iUnk0) { m_iMessage = a_iUnk0; }
+    AEntityIOPacket(TINT a_iMessage) { m_iMessage = a_iMessage; }
     // An initialiser list: with assignments the loops that send packets move
     // the kind out in the wrong order (ASavageCabbageTentacle).
-    AEntityIOPacket(TINT a_iUnk0, void *a_pUnk4) : m_iMessage(a_iUnk0), m_pData(a_pUnk4) {}
+    AEntityIOPacket(TINT a_iMessage, void *a_pData) : m_iMessage(a_iMessage), m_pData(a_pData) {}
 
     // The packets without data, by their kind (game/AEntityPackets.cpp).
     static AEntityIOPacket ms_oPacket1;

@@ -10,9 +10,9 @@
 // and buttons, and the angles of a rotation. The original has only inlined
 // copies of them.
 
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue);              // sqrtf
-extern "C" TFLOAT fn_7F1E7C20(TFLOAT a_fY, TFLOAT a_fX);     // atan2f
-extern "C" TFLOAT fn_7F1E79F4(TFLOAT a_fValue);              // asinf
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);              // sqrtf
+extern "C" TFLOAT __ieee754_atan2f(TFLOAT a_fY, TFLOAT a_fX);     // atan2f
+extern "C" TFLOAT __ieee754_asinf(TFLOAT a_fValue);              // asinf
 extern const TFLOAT g_fEpsilon;
 
 // Does its player move the stick?
@@ -114,17 +114,17 @@ static inline void GetEulerXYZ(const TMatrix44 &a_rcMatrix, TVector3 &a_rvEuler)
         fSin = -1.0f;
     if (fSin > 1.0f)
         fSin = 1.0f;
-    TFLOAT fCos = fn_7F1E897C(1.0f - fSin * fSin);
+    TFLOAT fCos = __ieee754_sqrtf(1.0f - fSin * fSin);
     if (a_rcMatrix.m_f11 < 0.0f && a_rcMatrix.m_f33 < 0.0f)
         fCos = -fCos;
     if (fCos > 0.001f || fCos < -0.001f) {
         TFLOAT fInvCos = 1.0f / fCos;
-        a_rvEuler.x = fn_7F1E7C20(a_rcMatrix.m_f32 * fInvCos, a_rcMatrix.m_f33 * fInvCos);
-        a_rvEuler.y = fn_7F1E7C20(fSin, fCos);
-        a_rvEuler.z = fn_7F1E7C20(a_rcMatrix.m_f21 * fInvCos, a_rcMatrix.m_f11 * fInvCos);
+        a_rvEuler.x = __ieee754_atan2f(a_rcMatrix.m_f32 * fInvCos, a_rcMatrix.m_f33 * fInvCos);
+        a_rvEuler.y = __ieee754_atan2f(fSin, fCos);
+        a_rvEuler.z = __ieee754_atan2f(a_rcMatrix.m_f21 * fInvCos, a_rcMatrix.m_f11 * fInvCos);
     } else {
-        a_rvEuler.x = fn_7F1E7C20(-a_rcMatrix.m_f32, a_rcMatrix.m_f22);
-        a_rvEuler.y = -fn_7F1E79F4(fSin);
+        a_rvEuler.x = __ieee754_atan2f(-a_rcMatrix.m_f32, a_rcMatrix.m_f22);
+        a_rvEuler.y = -__ieee754_asinf(fSin);
         a_rvEuler.z = 0.0f;
     }
 }

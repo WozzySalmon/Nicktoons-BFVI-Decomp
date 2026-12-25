@@ -6,7 +6,7 @@
 
 // The SDK's OSGetLanguage (0: English, 1: German, 2: French, 3: Spanish,
 // 4: Italian, 5: Dutch).
-TINT fn_8001960C() __asm__("fn_8001960C");
+TINT OSGetLanguage() __asm__("OSGetLanguage");
 
 // The language files: English, UK English, Dutch, German, Italian, Spanish,
 // French.
@@ -122,7 +122,7 @@ const TCHAR *ALocaleManager::GetLanguageFilename(TINT a_iLang)
 
 TINT ALocaleManager::GetConsoleLanguage()
 {
-    TINT iLanguage = fn_8001960C();
+    TINT iLanguage = OSGetLanguage();
     for (TINT i = 1; i < 7; i++) {
         if (s_aiLanguages[i] == iLanguage)
             return i;

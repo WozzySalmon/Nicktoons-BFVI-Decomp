@@ -93,32 +93,32 @@ void A2GUIRenderer::ScaleCoords(TFLOAT &a_rfX, TFLOAT &a_rfY)
 void A2GUIRenderer::BeginScene()
 {
     TRenderInterface::ms_pSingleton->BeginEndSceneHAL();
-    fn_8003EDC4(1.0f, 1.0f, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight, 0.0f, 1.0f);
+    GXSetViewport(1.0f, 1.0f, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight, 0.0f, 1.0f);
     GXMatrix44 oProjection;
-    fn_8001F160(&oProjection, 0.0f, g_oVideoState.m_oMode.m_uiHeight, 0.0f, g_oVideoState.m_oMode.m_uiWidth, 0.0f, -16777215.0f);
-    fn_8003E9DC(&oProjection, 1);
+    C_MTXOrtho(&oProjection, 0.0f, g_oVideoState.m_oMode.m_uiHeight, 0.0f, g_oVideoState.m_oMode.m_uiWidth, 0.0f, -16777215.0f);
+    GXSetProjection(&oProjection, 1);
     GXMatrix oIdentity;
-    fn_8001EFE0(&oIdentity);
-    fn_8003EBA4(&oIdentity, 0);
-    fn_8003EB54(&oIdentity, 0);
-    fn_8003BAF4(0);
-    fn_8003E718(0, 3, 0);
-    fn_8003E74C(0);
-    fn_8003E6C0(1);
-    fn_8003E0A0(6, 0, 1, 0, 0);
-    fn_8003A55C();
-    fn_80039CD4(9, 1);
-    fn_80039CD4(11, 1);
-    fn_80039CD4(13, 1);
-    fn_8003A594(0, 9, 1, 4, 0);
-    fn_8003A594(0, 11, 1, 5, 0);
-    fn_8003A594(0, 13, 1, 4, 0);
+    PSMTXIdentity(&oIdentity);
+    GXLoadNrmMtxImm(&oIdentity, 0);
+    GXLoadPosMtxImm(&oIdentity, 0);
+    GXSetCullMode(0);
+    GXSetZMode(0, 3, 0);
+    GXSetZCompLoc(0);
+    GXSetColorUpdate(1);
+    GXSetAlphaCompare(6, 0, 1, 0, 0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(11, 1);
+    GXSetVtxDesc(13, 1);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 11, 1, 5, 0);
+    GXSetVtxAttrFmt(0, 13, 1, 4, 0);
     GXColor oWhite = { 255, 255, 255, 255 };
-    fn_8003C760(4, oWhite);
-    fn_8003C848(5, oWhite);
-    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
-    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
-    fn_8003ADCC(0, 1, 4, 60, 0, 125);
+    GXSetChanAmbColor(4, oWhite);
+    GXSetChanMatColor(5, oWhite);
+    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
 
     TRenderInterface::DisplayParams *pParams = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
@@ -130,16 +130,16 @@ void A2GUIRenderer::BeginScene()
     m_pTransforms[m_iTransformCount].m_aVectors[2].Set(pParams->m_iWidth * 0.5f, pParams->m_iHeight * 0.5f);
     m_uiColour = 0xFFFFFFFF;
     m_pMaterial = TNULL;
-    fn_8003E66C(1, 4, 5, 15);
-    fn_8003B04C(0);
-    fn_8003E170(0, 255, 255, 4);
-    fn_8003DCDC(0, 4);
+    GXSetBlendMode(1, 4, 5, 15);
+    GXSetNumTexGens(0);
+    GXSetTevOrder(0, 255, 255, 4);
+    GXSetTevOp(0, 4);
 }
 
 void A2GUIRenderer::EndScene()
 {
-    fn_8003E74C(1);
-    fn_8003E718(1, 3, 1);
+    GXSetZCompLoc(1);
+    GXSetZMode(1, 3, 1);
 }
 
 void A2GUIRenderer::SetMaterial(T2GUIMaterial *a_pMaterial)
@@ -150,27 +150,27 @@ void A2GUIRenderer::SetMaterial(T2GUIMaterial *a_pMaterial)
             TTextureResourceHAL *pTexture = (TTextureResourceHAL *)pMaterial->m_pTextures[0];
             switch (pMaterial->m_eBlendMode) {
             case 0:
-                fn_8003E66C(0, 1, 0, 15);
+                GXSetBlendMode(0, 1, 0, 15);
                 break;
             case 1:
-                fn_8003E66C(1, 4, 5, 15);
+                GXSetBlendMode(1, 4, 5, 15);
                 break;
             case 2:
-                fn_8003E66C(1, 4, 1, 15);
+                GXSetBlendMode(1, 4, 1, 15);
                 break;
             case 3:
-                fn_8003E66C(1, 5, 1, 15);
+                GXSetBlendMode(1, 5, 1, 15);
                 break;
             }
             pTexture->Bind(0, 0);
-            fn_8003B04C(1);
-            fn_8003E170(0, 0, 0, 4);
-            fn_8003DCDC(0, 0);
+            GXSetNumTexGens(1);
+            GXSetTevOrder(0, 0, 0, 4);
+            GXSetTevOp(0, 0);
         } else {
-            fn_8003E66C(1, 4, 5, 15);
-            fn_8003B04C(0);
-            fn_8003E170(0, 255, 255, 4);
-            fn_8003DCDC(0, 4);
+            GXSetBlendMode(1, 4, 5, 15);
+            GXSetNumTexGens(0);
+            GXSetTevOrder(0, 255, 255, 4);
+            GXSetTevOp(0, 4);
         }
         m_pMaterial = pMaterial;
     }
@@ -208,7 +208,7 @@ void A2GUIRenderer::RenderRectangle(const TVector2 &a_rcA, const TVector2 &a_rcB
 {
     if (m_bIsTransformDirty)
         UpdateTransform();
-    fn_8003B8D4(0x98, 0, 4);
+    GXBegin(0x98, 0, 4);
     GXPosition3f32(a_rcA.x, a_rcA.y, 0.0f);
     GXColor1u32(m_uiColour);
     GXTexCoord2f32(a_rcUV1.x, a_rcUV1.y);
@@ -227,7 +227,7 @@ void A2GUIRenderer::RenderTriStrip(TVector2 *a_pPoints, TVector2 *a_pUVs, TINT a
 {
     if (m_bIsTransformDirty)
         UpdateTransform();
-    fn_8003B8D4(0x98, 0, (TUINT16)a_iCount);
+    GXBegin(0x98, 0, (TUINT16)a_iCount);
     for (TINT i = 0; i < a_iCount; i++) {
         GXPosition3f32(a_pPoints[i].x, a_pPoints[i].y, 0.0f);
         GXColor1u32(m_uiColour);
@@ -241,7 +241,7 @@ void A2GUIRenderer::RenderLine(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT 
         UpdateTransform();
     A2GUIMaterial *pMaterial = m_pMaterial;
     SetMaterial(TNULL);
-    fn_8003B8D4(0xA8, 0, 2);
+    GXBegin(0xA8, 0, 2);
     GXPosition3f32(a_fX1, a_fY1, 0.0f);
     GXColor1u32(m_uiColour);
     GXTexCoord2f32(0.0f, 0.0f);
@@ -257,7 +257,7 @@ void A2GUIRenderer::RenderLine(const TVector2 &a_rcA, const TVector2 &a_rcB)
         UpdateTransform();
     A2GUIMaterial *pMaterial = m_pMaterial;
     SetMaterial(TNULL);
-    fn_8003B8D4(0xA8, 0, 2);
+    GXBegin(0xA8, 0, 2);
     GXPosition3f32(a_rcA.x, a_rcA.y, 0.0f);
     GXColor1u32(m_uiColour);
     GXTexCoord2f32(0.0f, 0.0f);
@@ -273,7 +273,7 @@ void A2GUIRenderer::RenderOutlineRectangle(const TVector2 &a_rcA, const TVector2
         UpdateTransform();
     A2GUIMaterial *pMaterial = m_pMaterial;
     SetMaterial(TNULL);
-    fn_8003B8D4(0xB0, 0, 5);
+    GXBegin(0xB0, 0, 5);
     GXPosition3f32(a_rcA.x, a_rcA.y, 0.0f);
     GXColor1u32(m_uiColour);
     GXTexCoord2f32(0.0f, 0.0f);
@@ -298,7 +298,7 @@ void A2GUIRenderer::RenderFilledRectangle(const TVector2 &a_rcA, const TVector2 
         UpdateTransform();
     A2GUIMaterial *pMaterial = m_pMaterial;
     SetMaterial(TNULL);
-    fn_8003B8D4(0x98, 0, 5);
+    GXBegin(0x98, 0, 5);
     GXPosition3f32(a_rcA.x, a_rcA.y, 0.0f);
     GXColor1u32(m_uiColour);
     GXTexCoord2f32(0.0f, 0.0f);
@@ -344,8 +344,8 @@ void A2GUIRenderer::UpdateTransform()
         for (TINT j = 0; j < 4; j++)
             oGXMatrix.m_af[i][j] = afMatrix[j][i];
     }
-    fn_8003EB54(&oGXMatrix, 0);
-    fn_8003EBF4(0);
+    GXLoadPosMtxImm(&oGXMatrix, 0);
+    GXSetCurrentMtx(0);
     m_bIsTransformDirty = TFALSE;
 }
 
@@ -359,10 +359,10 @@ void A2GUIRenderer::SetScissor(TFLOAT a_fLeft, TFLOAT a_fTop, TFLOAT a_fRight, T
     TINT iRight = TMath::CeilToInt(vMax.x);
     TINT iTop = TMath::CeilToInt(vMax.y);
     TINT iBottom = TMath::FloorToInt(vMin.y);
-    fn_8003EE0C(iLeft, iTop, iRight - iLeft, iBottom - iTop);
+    GXSetScissor(iLeft, iTop, iRight - iLeft, iBottom - iTop);
 }
 
 void A2GUIRenderer::ClearScissor()
 {
-    fn_8003EE0C(0, 0, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
+    GXSetScissor(0, 0, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
 }

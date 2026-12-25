@@ -7,19 +7,19 @@
 
 // The Nintendo SDK functions (main.dol) keep their address names.
 extern "C" {
-void fn_800198D0(TSemaphore *a_pSemaphore, TINT a_iCount); // OSInitSemaphore
-TINT fn_80019928(TSemaphore *a_pSemaphore);                // OSWaitSemaphore
-TINT fn_80019998(TSemaphore *a_pSemaphore);                // OSTryWaitSemaphore
-TINT fn_800199EC(TSemaphore *a_pSemaphore);                // OSSignalSemaphore
-void fn_80017F7C(TMutex *a_pMutex);                        // OSInitMutex
-void fn_80017FB4(TMutex *a_pMutex);                        // OSLockMutex
-TBOOL fn_800181C8(TMutex *a_pMutex);                       // OSTryLockMutex
-void fn_80018090(TMutex *a_pMutex);                        // OSUnlockMutex
+void OSInitSemaphore(TSemaphore *a_pSemaphore, TINT a_iCount);
+TINT OSWaitSemaphore(TSemaphore *a_pSemaphore);
+TINT OSTryWaitSemaphore(TSemaphore *a_pSemaphore);
+TINT OSSignalSemaphore(TSemaphore *a_pSemaphore);
+void OSInitMutex(TMutex *a_pMutex);
+void OSLockMutex(TMutex *a_pMutex);
+TBOOL OSTryLockMutex(TMutex *a_pMutex);
+void OSUnlockMutex(TMutex *a_pMutex);
 }
 
 TBOOL TSemaphore::Create(TINT a_iInitCount, TINT a_iMaxCount)
 {
-    fn_800198D0(this, a_iInitCount);
+    OSInitSemaphore(this, a_iInitCount);
     return TTRUE;
 }
 
@@ -30,24 +30,24 @@ TBOOL TSemaphore::Destroy()
 
 TBOOL TSemaphore::Signal()
 {
-    fn_800199EC(this);
+    OSSignalSemaphore(this);
     return TTRUE;
 }
 
 TBOOL TSemaphore::Wait()
 {
-    fn_80019928(this);
+    OSWaitSemaphore(this);
     return TTRUE;
 }
 
 TBOOL TSemaphore::Poll()
 {
-    return fn_80019998(this) >= 0;
+    return OSTryWaitSemaphore(this) >= 0;
 }
 
 TBOOL TMutex::Create()
 {
-    fn_80017F7C(this);
+    OSInitMutex(this);
     return TTRUE;
 }
 
@@ -61,9 +61,9 @@ TBOOL TMutex::Lock(TUINT a_uiFlags)
     TBOOL bLocked;
 
     if (a_uiFlags & FLAG_NO_WAIT) {
-        bLocked = fn_800181C8(this);
+        bLocked = OSTryLockMutex(this);
     } else {
-        fn_80017FB4(this);
+        OSLockMutex(this);
         bLocked = TTRUE;
     }
     return bLocked != TFALSE;
@@ -71,7 +71,7 @@ TBOOL TMutex::Lock(TUINT a_uiFlags)
 
 TBOOL TMutex::Unlock()
 {
-    fn_80018090(this);
+    OSUnlockMutex(this);
     return TTRUE;
 }
 

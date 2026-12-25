@@ -17,20 +17,20 @@ TINT MakeMask(TINT a_iIndex);
 
 // FMOD's functions (their names are unknown).
 extern "C" {
-TINT fn_7F1B6098(const TCHAR *a_szPath, TUINT a_uiMode, TINT a_iOffset, TINT a_iLength); // opens a stream
-signed char fn_7F1B6208(TINT a_iStream);                    // closes it
-TINT fn_7F1B649C(TINT a_iChannel, TINT a_iStream);          // plays it
-signed char fn_7F1B68D8(TINT a_iStream);                    // stops it
-signed char fn_7F1B7358(TINT a_iStream, TINT a_iIndex);     // picks one of the file's streams
-TINT fn_7F1B7900(TINT a_iStream);                           // its state (0: ready, -2: opening)
-signed char fn_7F1AF628(TINT a_iChannel, TINT a_iFrequency);
-signed char fn_7F1AF79C(TINT a_iChannel, TINT a_iVolume);
-TINT fn_7F1AF914(TINT a_iChannel);                          // the volume
-signed char fn_7F1AFADC(TINT a_iChannel, TINT a_iPan);
-signed char fn_7F1B0070(TINT a_iChannel, signed char a_bPause);
-signed char fn_7F1B0184(TINT a_iChannel);                   // whether it is paused
-signed char fn_7F1B0208(TINT a_iChannel, TINT a_iPriority);
-signed char fn_7F1B0780(TINT a_iChannel);                   // whether it plays
+TINT FSOUND_Stream_Open(const TCHAR *a_szPath, TUINT a_uiMode, TINT a_iOffset, TINT a_iLength); // opens a stream
+signed char FSOUND_Stream_Close(TINT a_iStream);                    // closes it
+TINT FSOUND_Stream_Play(TINT a_iChannel, TINT a_iStream);          // plays it
+signed char FSOUND_Stream_Stop(TINT a_iStream);                    // stops it
+signed char FSOUND_Stream_SetSubStream(TINT a_iStream, TINT a_iIndex);     // picks one of the file's streams
+TINT FSOUND_Stream_GetOpenState(TINT a_iStream);                           // its state (0: ready, -2: opening)
+signed char FSOUND_SetFrequency(TINT a_iChannel, TINT a_iFrequency);
+signed char FSOUND_SetVolume(TINT a_iChannel, TINT a_iVolume);
+TINT FSOUND_GetVolume(TINT a_iChannel);                          // the volume
+signed char FSOUND_SetPan(TINT a_iChannel, TINT a_iPan);
+signed char FSOUND_SetPaused(TINT a_iChannel, signed char a_bPause);
+signed char FSOUND_GetPaused(TINT a_iChannel);                   // whether it is paused
+signed char FSOUND_SetPriority(TINT a_iChannel, TINT a_iPriority);
+signed char FSOUND_IsPlaying(TINT a_iChannel);                   // whether it plays
 }
 
 ASimpleVOManager::ASimpleVOManager()
@@ -53,7 +53,7 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
         return;
     TINT iState = -6;
     if (m_iStream)
-        iState = fn_7F1B7900(m_iStream);
+        iState = FSOUND_Stream_GetOpenState(m_iStream);
     switch (m_iState) {
     case STATE_OPENING:
         if (iState == 0)
@@ -61,11 +61,11 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
         break;
     case STATE_LOADING:
         if (iState == 0) {
-            m_iChannel = fn_7F1B649C(GetSpeechChannel(), m_iStream);
+            m_iChannel = FSOUND_Stream_Play(GetSpeechChannel(), m_iStream);
             ASoundData *pData = GetSoundData();
-            fn_7F1AF628(m_iChannel, pData->GetBank(3).m_pSounds[pData->GetSound(m_iSound).m_pSamples[0]].m_iFrequency);
-            fn_7F1B0208(m_iChannel, 0xFF);
-            fn_7F1AFADC(m_iChannel, 0x80);
+            FSOUND_SetFrequency(m_iChannel, pData->GetBank(3).m_pSounds[pData->GetSound(m_iSound).m_pSamples[0]].m_iFrequency);
+            FSOUND_SetPriority(m_iChannel, 0xFF);
+            FSOUND_SetPan(m_iChannel, 0x80);
             m_iState = STATE_PLAYING;
             StopSubtitle();
             if (!AMessageBox::ms_pSingleton->IsShown() && TStringManager::String8CompareNoCase(m_szText, "", -1) != 0)
@@ -87,14 +87,14 @@ void ASimpleVOManager::Update(TFLOAT a_fDeltaTime)
         break;
     case STATE_STOPPING:
         if (iState == 0) {
-            fn_7F1B68D8(m_iStream);
+            FSOUND_Stream_Stop(m_iStream);
             m_iState = STATE_READY;
             StopSubtitle();
         }
         break;
     case STATE_CLOSING:
         if (iState == 0) {
-            fn_7F1B6208(m_iStream);
+            FSOUND_Stream_Close(m_iStream);
             m_iStream = 0;
             m_iState = STATE_CLOSED;
             StopSubtitle();
@@ -123,7 +123,7 @@ void ASimpleVOManager::Open(const TCHAR *a_szFile)
 {
     ASoundFileInfo oInfo;
     TFileManager::ms_pSingleton->GetFileInfo(a_szFile, oInfo);
-    m_iStream = fn_7F1B6098(oInfo.InternalPath.m_pBuffer, 0x1002000, oInfo.Offset, oInfo.Length);
+    m_iStream = FSOUND_Stream_Open(oInfo.InternalPath.m_pBuffer, 0x1002000, oInfo.Offset, oInfo.Length);
     m_iState = STATE_OPENING;
 }
 
@@ -131,9 +131,9 @@ void ASimpleVOManager::Close(TBOOL a_bWait)
 {
     if (m_iStream) {
         if (a_bWait) {
-            while (fn_7F1B7900(m_iStream) == -2)
+            while (FSOUND_Stream_GetOpenState(m_iStream) == -2)
                 TThread::Sleep(5);
-            fn_7F1B6208(m_iStream);
+            FSOUND_Stream_Close(m_iStream);
             m_iStream = 0;
             m_iState = STATE_CLOSED;
         } else {
@@ -145,7 +145,7 @@ void ASimpleVOManager::Close(TBOOL a_bWait)
 void ASimpleVOManager::PlayStream(TINT a_iStream, const TCHAR *a_szText)
 {
     m_szText = a_szText;
-    if (m_iStream && fn_7F1B7358(m_iStream, a_iStream))
+    if (m_iStream && FSOUND_Stream_SetSubStream(m_iStream, a_iStream))
         m_iState = STATE_LOADING;
 }
 
@@ -157,19 +157,19 @@ void ASimpleVOManager::Stop()
 
 TBOOL ASimpleVOManager::IsPlaying()
 {
-    return fn_7F1B0780(m_iChannel) != 0;
+    return FSOUND_IsPlaying(m_iChannel) != 0;
 }
 
 TBOOL ASimpleVOManager::IsPaused()
 {
-    return fn_7F1B0184(m_iChannel) != 0;
+    return FSOUND_GetPaused(m_iChannel) != 0;
 }
 
 void ASimpleVOManager::SetPaused(TBOOL a_bPause)
 {
     if (m_iChannel == -1)
         return;
-    fn_7F1B0070(m_iChannel, a_bPause);
+    FSOUND_SetPaused(m_iChannel, a_bPause);
     if (a_bPause == TTRUE) {
         if (m_iState == STATE_PLAYING) {
             m_iState = STATE_PAUSED;
@@ -185,7 +185,7 @@ void ASimpleVOManager::SetPaused(TBOOL a_bPause)
 
 void ASimpleVOManager::SetVolume(TFLOAT a_fVolume)
 {
-    fn_7F1AF79C(m_iChannel, (TINT)(a_fVolume * 255.0f));
+    FSOUND_SetVolume(m_iChannel, (TINT)(a_fVolume * 255.0f));
     AStaticCVars::cvVOVolume.m_fValue = a_fVolume;
 }
 
@@ -193,7 +193,7 @@ void ASimpleVOManager::UpdateVolume()
 {
     if (m_iChannel != -1 && IsPlaying()) {
         TFLOAT fVolume = AStaticCVars::cvVOVolume.m_fValue;
-        if ((TINT)(fVolume * 255.0f) != fn_7F1AF914(m_iChannel))
+        if ((TINT)(fVolume * 255.0f) != FSOUND_GetVolume(m_iChannel))
             SetVolume(fVolume);
     }
 }

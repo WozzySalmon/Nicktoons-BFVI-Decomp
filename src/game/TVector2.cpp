@@ -3,7 +3,7 @@
 #include "toshi/TVector2.h"
 #include "toshi/TMath.h"
 
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 
 const TVector2 TVector2::VEC_ZERO(0, 0);
 
@@ -17,7 +17,7 @@ const TVector2 TVector2::VEC_NEGY(0, -1);
 
 TFLOAT TVector2::Magnitude() const
 {
-    return fn_7F1E897C(x * x + y * y);
+    return __ieee754_sqrtf(x * x + y * y);
 }
 
 // Functions the linker left out (their constants are in .rodata); what they did
@@ -36,7 +36,7 @@ static TSTRIPPED void TVector2_SetUnitY(TVector2 &a_rVec)
 
 // TMath's OneOverSqrt (OpenToshi) and the same for a plain number; inlines, or
 // their 1.0f is loaded elsewhere.
-static inline TFLOAT OneOverSqrt(TFLOAT a_fX) { return 1.0f / fn_7F1E897C(a_fX); }
+static inline TFLOAT OneOverSqrt(TFLOAT a_fX) { return 1.0f / __ieee754_sqrtf(a_fX); }
 static inline TFLOAT OneOver(TFLOAT a_fX) { return 1.0f / a_fX; }
 
 TFLOAT TVector2::NormalizeMag()

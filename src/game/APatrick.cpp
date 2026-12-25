@@ -187,8 +187,8 @@ TBOOL APatrick::CanJumpFromState(TINT a_iState) { return a_iState == STATE_Attac
 TBOOL APatrick::CanSwapFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
 TBOOL APatrick::CanAttackFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
 
-TINT APatrick::Unk85() { return GetData()->m_bAIFightsBack != TFALSE; }
-TINT APatrick::Unk86() { return GetData()->m_bAIBlocks != TFALSE; }
+TINT APatrick::DoesAIFightBack() { return GetData()->m_bAIFightsBack != TFALSE; }
+TINT APatrick::DoesAIBlock() { return GetData()->m_bAIBlocks != TFALSE; }
 const TCHAR *APatrick::GetModelName() { return GetData()->m_szModel; }
 TFLOAT APatrick::GetVisualRange() { return GetData()->m_fVisualRange; }
 TFLOAT APatrick::GetTargetRange() { return GetData()->m_fTargetRange; }

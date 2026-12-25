@@ -129,7 +129,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    and `tools/rename_method.py CLASS::OLD=NEW` rename a proven class or method
    everywhere (source, headers, symbols, logs). `tools/rename_unit.py OLD=NEW`
    renames a source file (and its unit), and `tools/rename_member.py CLASS::OLD=NEW` a
-   member of a class (the compiler finds its uses). After a build, `tools/syncnames.py [--apply]`
+   member of a class (the compiler finds its uses). `tools/rename_global.py` does global
+   variables (`lbl_...`), `tools/rename_lib.py` library functions (`tools/sdk_match.py`
+   finds Nintendo's names). After a build, `tools/syncnames.py [--apply]`
    finds symbols that the compiled objects call something else.
    - Never mark a renamed symbol `scope:local` (dtk appends `_ADDRESS` and
      objdiff stops pairing it), **except** per-unit compiler-generated

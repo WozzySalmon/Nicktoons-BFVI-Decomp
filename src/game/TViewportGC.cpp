@@ -13,18 +13,18 @@ extern TINT g_iClearWithCopy;
 extern TFLOAT g_fClearDepth;
 
 // More of Nintendo's GX and matrix libraries; no names are known.
-void fn_8003EDC4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fMinZ, TFLOAT a_fMaxZ)
-    __asm__("fn_8003EDC4");
-void fn_8003EE0C(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight) __asm__("fn_8003EE0C");
-void fn_8003C104(GXColor a_oColour, TUINT32 a_uiZ) __asm__("fn_8003C104");
-void fn_8001F160(TMatrix44 *a_pMatrix, TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fNear,
-                 TFLOAT a_fFar) __asm__("fn_8001F160");
-void fn_8003EB0C(TFLOAT *a_pProjection) __asm__("fn_8003EB0C");
-void fn_8003EA80(const TFLOAT *a_pProjection) __asm__("fn_8003EA80");
-void fn_8003E9DC(const TMatrix44 &a_rcMatrix, TINT a_eType) __asm__("fn_8003E9DC");
-void fn_8001EFE0(GXMatrix *a_pMatrix) __asm__("fn_8001EFE0");
-void fn_8003E6EC(TINT a_i0) __asm__("fn_8003E6EC");
-void fn_8003E880(TINT a_i0, TINT a_i1) __asm__("fn_8003E880");
+void GXSetViewport(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fMinZ, TFLOAT a_fMaxZ)
+    __asm__("GXSetViewport");
+void GXSetScissor(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight) __asm__("GXSetScissor");
+void GXSetCopyClear(GXColor a_oColour, TUINT32 a_uiZ) __asm__("GXSetCopyClear");
+void C_MTXOrtho(TMatrix44 *a_pMatrix, TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fNear,
+                 TFLOAT a_fFar) __asm__("C_MTXOrtho");
+void GXGetProjectionv(TFLOAT *a_pProjection) __asm__("GXGetProjectionv");
+void GXSetProjectionv(const TFLOAT *a_pProjection) __asm__("GXSetProjectionv");
+void GXSetProjection(const TMatrix44 &a_rcMatrix, TINT a_eType) __asm__("GXSetProjection");
+void PSMTXIdentity(GXMatrix *a_pMatrix) __asm__("PSMTXIdentity");
+void GXSetAlphaUpdate(TINT a_i0) __asm__("GXSetAlphaUpdate");
+void GXSetDstAlpha(TINT a_i0, TINT a_i1) __asm__("GXSetDstAlpha");
 
 void TViewport::InitialiseSKU()
 {
@@ -78,15 +78,15 @@ void TViewport::BeginSKU()
     TFLOAT fY = (TFLOAT)iY;
     TFLOAT fWidth = (TFLOAT)iWidth;
     TFLOAT fHeight = (TFLOAT)iHeight;
-    fn_8003EDC4(fX, fY, fWidth, fHeight, GetMinZ(), GetMaxZ());
-    fn_8003EE0C(iX, iY, iWidth, iHeight);
+    GXSetViewport(fX, fY, fWidth, fHeight, GetMinZ(), GetMaxZ());
+    GXSetScissor(iX, iY, iWidth, iHeight);
 
     TINT iClear = (m_bAllowBackgroundClear == TTRUE);
     if (m_bAllowDepthClear == TTRUE)
         iClear |= 2;
 
-    fn_8003E6EC(1);
-    fn_8003E880(1, 0);
+    GXSetAlphaUpdate(1);
+    GXSetDstAlpha(1, 0);
 
     if (iClear == 0)
         return;
@@ -95,7 +95,7 @@ void TViewport::BeginSKU()
         TUINT8 r, g, b, a;
         GetBackgroundColor(r, g, b, a);
         GXColor oColour = { r, g, b };
-        fn_8003C104(oColour, 0xFFFFFF);
+        GXSetCopyClear(oColour, 0xFFFFFF);
         g_iClearWithCopy = 0;
         return;
     }
@@ -104,38 +104,38 @@ void TViewport::BeginSKU()
     GetBackgroundColor(r, g, b, a);
     a = 0;
     GXColor oColour = { r, g, b };
-    fn_8003C104(oColour, 0xFFFFFF);
+    GXSetCopyClear(oColour, 0xFFFFFF);
 
     TMatrix44 oProjection;
     TFLOAT afSavedProjection[8];
     GXMatrix oIdentity;
 
-    fn_8003BAF4(0);
-    fn_8003E6C0((TUINT8)m_bAllowBackgroundClear);
-    fn_8003E718(1, 7, (TUINT8)m_bAllowDepthClear);
-    fn_8003E0A0(7, 0x80, 1, 0, 0);
-    fn_8003C96C(0, 0, 0, 1, 1, 0, 2);
-    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
-    fn_8003EDC4(fX, fY, fWidth, fHeight, 0.0f, 1.0f);
-    fn_8001F160(&oProjection, 0.0f, fHeight, 0.0f, fWidth, 0.0f, -16777215.0f);
-    fn_8003EB0C(afSavedProjection);
-    fn_8003E9DC(oProjection, 1);
-    fn_8001EFE0(&oIdentity);
-    fn_8003EBA4(&oIdentity, 0);
-    fn_8003EB54(&oIdentity, 0);
-    fn_8003A594(1, 9, 1, 4, 0);
-    fn_8003A594(1, 0xB, 1, 5, 0);
-    fn_8003B04C(1);
-    fn_8003ADCC(0, 1, 4, 0x3C, 0, 0x7D);
-    fn_8003C930(1);
-    fn_8003E30C(1);
-    fn_8003DCDC(0, 4);
-    fn_8003E170(0, 0, 0, 4);
-    fn_8003E66C(1, 4, 5, 0xF);
-    fn_8003A55C();
-    fn_80039CD4(9, 1);
-    fn_80039CD4(0xB, 1);
-    fn_8003B8D4(0x80, 1, 4);
+    GXSetCullMode(0);
+    GXSetColorUpdate((TUINT8)m_bAllowBackgroundClear);
+    GXSetZMode(1, 7, (TUINT8)m_bAllowDepthClear);
+    GXSetAlphaCompare(7, 0x80, 1, 0, 0);
+    GXSetChanCtrl(0, 0, 0, 1, 1, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetViewport(fX, fY, fWidth, fHeight, 0.0f, 1.0f);
+    C_MTXOrtho(&oProjection, 0.0f, fHeight, 0.0f, fWidth, 0.0f, -16777215.0f);
+    GXGetProjectionv(afSavedProjection);
+    GXSetProjection(oProjection, 1);
+    PSMTXIdentity(&oIdentity);
+    GXLoadNrmMtxImm(&oIdentity, 0);
+    GXLoadPosMtxImm(&oIdentity, 0);
+    GXSetVtxAttrFmt(1, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(1, 0xB, 1, 5, 0);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+    GXSetNumChans(1);
+    GXSetNumTevStages(1);
+    GXSetTevOp(0, 4);
+    GXSetTevOrder(0, 0, 0, 4);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(0xB, 1);
+    GXBegin(0x80, 1, 4);
 
     TUINT32 uiColour = (r << 24) | (g << 16) | (b << 8);
     GXPosition3f32(0.0f, 0.0f, g_fClearDepth);
@@ -147,10 +147,10 @@ void TViewport::BeginSKU()
     GXPosition3f32(0.0f, fHeight, g_fClearDepth);
     GXColor1u32(uiColour);
 
-    fn_8003EA80(afSavedProjection);
-    fn_8003E718(1, 3, 1);
-    fn_8003E6C0(1);
-    fn_8003EDC4(fX, fY, fWidth, fHeight, GetMinZ(), GetMaxZ());
+    GXSetProjectionv(afSavedProjection);
+    GXSetZMode(1, 3, 1);
+    GXSetColorUpdate(1);
+    GXSetViewport(fX, fY, fWidth, fHeight, GetMinZ(), GetMaxZ());
     m_pRenderCtx->Update();
 }
 

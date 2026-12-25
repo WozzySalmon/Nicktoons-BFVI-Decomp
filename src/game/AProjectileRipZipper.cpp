@@ -22,19 +22,19 @@ AProjectileRipZipper::AProjectileRipZipper()
 
 AProjectileRipZipper::~AProjectileRipZipper() {}
 
-void AProjectileRipZipper::ActivateWithRadius(ABaseEntity *a_pOwner, TFLOAT a_fUnk)
+void AProjectileRipZipper::ActivateWithRadius(ABaseEntity *a_pOwner, TFLOAT a_fRadius)
 {
     m_iAttackType = 0;
     m_iDamage = 4;
     m_iRecoil = 5;
     m_uiProjectileFlags |= 0xe;
     AGenericProjectile::Activate(a_pOwner);
-    ((AProjectileSphereCollision *)m_pCollision)->m_fRadius = a_fUnk;
+    ((AProjectileSphereCollision *)m_pCollision)->m_fRadius = a_fRadius;
 }
 
-void AProjectileRipZipper::Tick(TFLOAT a_fUnk)
+void AProjectileRipZipper::Tick(TFLOAT a_fDeltaTime)
 {
-    AGenericProjectile::Tick(a_fUnk);
+    AGenericProjectile::Tick(a_fDeltaTime);
 }
 
 void AProjectileRipZipper::OnHitWorld(AProjectileHit *a_pHit)

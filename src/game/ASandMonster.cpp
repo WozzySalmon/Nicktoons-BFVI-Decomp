@@ -19,7 +19,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
-TFLOAT fn_7F1E897C(TFLOAT a_fValue) __asm__("fn_7F1E897C"); // the square root
+TFLOAT __ieee754_sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf"); // the square root
 
 extern const TFLOAT g_fOnGroundTime;
 extern const TFLOAT g_fPi;
@@ -42,7 +42,7 @@ void ASandMonster::OnDataLoad()
 {
     SetBBox(*GetData()->m_pvHalfSize);
     // How fast it must jump to get that high, and how fast to get far enough.
-    TFLOAT fSpeed = fn_7F1E897C(2.0f * GetData()->m_fJumpHeight * GetData()->m_fJumpGravity);
+    TFLOAT fSpeed = __ieee754_sqrtf(2.0f * GetData()->m_fJumpHeight * GetData()->m_fJumpGravity);
     GetPathfinding()->m_fJumpSpeed = fSpeed;
     m_fJumpSpeed = GetData()->m_fAttackRange0Max / (fSpeed / GetData()->m_fJumpGravity);
     AEnemy::OnDataLoad();

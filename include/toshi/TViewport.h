@@ -19,7 +19,7 @@ public:
     void ApplyProjection();
 
     // The projection matrix (transposed from the one the two projection
-    // functions build; passed to fn_8003E9DC with 0 or 1).
+    // functions build; passed to GXSetProjection with 0 or 1).
     TMatrix44 m_oProjectionMatrix; // 0x3D0
 };
 
@@ -91,7 +91,7 @@ public:
     TFLOAT SetMinZ(TFLOAT a_fValue);
     TFLOAT SetMaxZ(TFLOAT a_fValue);
 
-    void SetMemBlock(void *a_pUnk);
+    void SetMemBlock(void *a_pMemBlock);
 
     void SetBackgroundColor(TUINT8 a_cR, TUINT8 a_cG, TUINT8 a_cB, TUINT8 a_cA);
     void GetBackgroundColor(TUINT8 &a_cR, TUINT8 &a_cG, TUINT8 &a_cB, TUINT8 &a_cA);

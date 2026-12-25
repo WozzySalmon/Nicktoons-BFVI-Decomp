@@ -32,9 +32,9 @@ struct TSoundExtra {
 
     // The music plays set the words through these (direct stores give the
     // original's copy a different order).
-    void SetChannel(TINT a_iUnk) { m_iChannel = a_iUnk; }
-    void SetStartTime(TINT a_iUnk) { m_iStartTime = a_iUnk; }
-    void SetSample(TINT a_iUnk) { m_iSample = a_iUnk; }
+    void SetChannel(TINT a_iChannel) { m_iChannel = a_iChannel; }
+    void SetStartTime(TINT a_iStartTime) { m_iStartTime = a_iStartTime; }
+    void SetSample(TINT a_iSample) { m_iSample = a_iSample; }
 
     TINT m_i0;
     TINT m_iStartTime;
@@ -436,11 +436,11 @@ public:
 
     // Make a command for a voice and queue it.
     ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, const TINT &a_rcSample,
-                               ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
+                               ASoundVoicePart *a_pPart, TINT a_iFlags, TINT a_iTrack);
     ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, const TINT &a_rcSample,
-                               TFLOAT a_fValue, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
+                               TFLOAT a_fValue, ASoundVoicePart *a_pPart, TINT a_iFlags, TINT a_iTrack);
     ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, const TINT &a_rcSample,
-                               const TVector3 &a_rcValue, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
+                               const TVector3 &a_rcValue, ASoundVoicePart *a_pPart, TINT a_iFlags, TINT a_iTrack);
     void AddEventToCue(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand);
     // Starts a stream once FMOD has opened it; 1 when it is done with (started
     // or failed), 0 while it is still opening.

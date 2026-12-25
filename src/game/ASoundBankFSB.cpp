@@ -11,31 +11,31 @@
 #include "game/TLoadingCallback.h"
 #include "game/TResetMonitor.h"
 
-TINT Unk7F1AD210(TINT a_iFSB) __asm__("fn_7F1AD210");
+TINT FMOD_GetBankState(TINT a_iFSB) __asm__("fn_7F1AD210");
 
-void Unk7F1AC980(TINT a_iFSB) __asm__("fn_7F1AC980");
+void FMOD_FreeBank(TINT a_iFSB) __asm__("fn_7F1AC980");
 
-TINT Unk7F1B7900(TINT a_iFSB) __asm__("fn_7F1B7900");
+TINT FSOUND_Stream_GetOpenState(TINT a_iFSB) __asm__("FSOUND_Stream_GetOpenState");
 
-void Unk7F1B68D8(TINT a_iFSB) __asm__("fn_7F1B68D8");
+void FSOUND_Stream_Stop(TINT a_iFSB) __asm__("FSOUND_Stream_Stop");
 
-void Unk7F1B6208(TINT a_iFSB) __asm__("fn_7F1B6208");
+void FSOUND_Stream_Close(TINT a_iFSB) __asm__("FSOUND_Stream_Close");
 
-TINT Unk7F1AC90C(const TCHAR *a_szPath, TUINT a_uiOffset, TUINT a_uiLength, TUINT a_uiFlags, TINT a_iUnk5, TINT a_iUnk6) __asm__("fn_7F1AC90C");
+TINT FMOD_LoadBank(const TCHAR *a_szPath, TUINT a_uiOffset, TUINT a_uiLength, TUINT a_uiFlags, TINT a_iUnk5, TINT a_iUnk6) __asm__("fn_7F1AC90C");
 
-void Unk7F1AAAE0(TINT *a_pValue1, TINT *a_pValue2) __asm__("fn_7F1AAAE0");
+void FSOUND_GetMemoryStats(TINT *a_pValue1, TINT *a_pValue2) __asm__("FSOUND_GetMemoryStats");
 
-TINT Unk7F1ACE38(TINT a_iFSB) __asm__("fn_7F1ACE38");
+TINT FMOD_GetBankNumSamples(TINT a_iFSB) __asm__("fn_7F1ACE38");
 
-TINT Unk7F1ACEA4(TINT a_iFSB, TINT a_iIndex) __asm__("fn_7F1ACEA4");
+TINT FMOD_GetBankSample(TINT a_iFSB, TINT a_iIndex) __asm__("fn_7F1ACEA4");
 
-void Unk7F1B3140(TINT a_iSample, TINT *a_pFreq, TINT *a_pVol, TINT *a_pPan, TINT *a_pPrio) __asm__("fn_7F1B3140");
+void FSOUND_Sample_GetDefaults(TINT a_iSample, TINT *a_pFreq, TINT *a_pVol, TINT *a_pPan, TINT *a_pPrio) __asm__("FSOUND_Sample_GetDefaults");
 
-TINT Unk7F1B3028(TINT a_iSample, TINT a_iFreq, TINT a_iVol, TINT a_iPan, TINT a_iPrio) __asm__("fn_7F1B3028");
+TINT FSOUND_Sample_SetDefaults(TINT a_iSample, TINT a_iFreq, TINT a_iVol, TINT a_iPan, TINT a_iPrio) __asm__("FSOUND_Sample_SetDefaults");
 
-TINT Unk7F1B6098(const TCHAR *a_szPath, TUINT a_uiMode, TUINT a_uiOffset, TUINT a_uiLength) __asm__("fn_7F1B6098");
+TINT FSOUND_Stream_Open(const TCHAR *a_szPath, TUINT a_uiMode, TUINT a_uiOffset, TUINT a_uiLength) __asm__("FSOUND_Stream_Open");
 
-TINT Unk7F1AE030() __asm__("fn_7F1AE030");
+TINT FSOUND_GetError() __asm__("FSOUND_GetError");
 
 ASoundBankFile::ASoundBankFile(TINT a_iIndex, const TCHAR *a_szPath)
     : ASoundBank(a_iIndex, a_szPath, 0), m_iLoadingFSB(0)
@@ -56,9 +56,9 @@ TINT ASoundBankFile::LoadSounds(const TCHAR *a_szPath)
     ASoundFileInfo oInfo;
     pFileManager->GetFileInfo(strFile, oInfo);
     if (a_szPath == TNULL)
-        m_iLoadingFSB = Unk7F1AC90C(oInfo.InternalPath.m_pBuffer, oInfo.Offset, oInfo.Length, 0x1000000, 0, 0);
+        m_iLoadingFSB = FMOD_LoadBank(oInfo.InternalPath.m_pBuffer, oInfo.Offset, oInfo.Length, 0x1000000, 0, 0);
     else
-        m_iLoadingFSB = Unk7F1AC90C(a_szPath, 0, 0, 0x1000000, 0, 0);
+        m_iLoadingFSB = FMOD_LoadBank(a_szPath, 0, 0, 0x1000000, 0, 0);
     if (m_iLoadingFSB == 0)
         iResult = -1;
     m_iLoading = 1;
@@ -74,14 +74,14 @@ TINT ASoundBankFile::UnloadSounds()
         rEntry.m_uiFlags &= ~0xC;
     }
     TINT iFSB = m_iFSB;
-    if (Unk7F1AD210(iFSB) == -2) {
-        while (Unk7F1AD210(iFSB) == -2) {
+    if (FMOD_GetBankState(iFSB) == -2) {
+        while (FMOD_GetBankState(iFSB) == -2) {
             TLoadingCallback::ms_pInstance->InvokeCallback();
             TResetMonitor::GetSingleton()->ExitOnReset(1);
             TThread::Sleep(5);
         }
     }
-    Unk7F1AC980(iFSB);
+    FMOD_FreeBank(iFSB);
     m_iFSB = 0;
     ASoundBank::UnloadSounds();
     return 0;
@@ -89,7 +89,7 @@ TINT ASoundBankFile::UnloadSounds()
 
 void ASoundBankFile::UpdateLoad()
 {
-    TINT iStatus = Unk7F1AD210(m_iLoadingFSB);
+    TINT iStatus = FMOD_GetBankState(m_iLoadingFSB);
     if (iStatus == -2) {
         TLoadingCallback::ms_pInstance->InvokeCallback();
         TResetMonitor::GetSingleton()->ExitOnReset(1);
@@ -97,22 +97,22 @@ void ASoundBankFile::UpdateLoad()
     }
     if (iStatus != 0) {
         TINT iUnk18, iUnk1C;
-        Unk7F1AAAE0(&iUnk18, &iUnk1C);
+        FSOUND_GetMemoryStats(&iUnk18, &iUnk1C);
         TString8 strPath = GetPath();
     }
     if (m_iLoadingFSB != 0) {
         m_iFSB = m_iLoadingFSB;
-        TINT iCount = Unk7F1ACE38(m_iLoadingFSB);
+        TINT iCount = FMOD_GetBankNumSamples(m_iLoadingFSB);
         for (TINT i = 0; i < iCount; i++) {
-            TINT iSample = Unk7F1ACEA4(m_iLoadingFSB, i);
+            TINT iSample = FMOD_GetBankSample(m_iLoadingFSB, i);
             if (i != -1) {
                 ASoundBankEntry &rEntry = GetEntry(i);
                 rEntry.m_iIndex = i;
                 rEntry.m_iHandle = iSample;
                 rEntry.m_uiFlags |= 0xC;
                 TINT iFreq, iVol, iPan, iPrio;
-                Unk7F1B3140(iSample, &iFreq, &iVol, &iPan, &iPrio);
-                Unk7F1B3028(iSample, iFreq, iVol, iPan, iPrio > 0x80 ? 0x80 : iPrio);
+                FSOUND_Sample_GetDefaults(iSample, &iFreq, &iVol, &iPan, &iPrio);
+                FSOUND_Sample_SetDefaults(iSample, iFreq, iVol, iPan, iPrio > 0x80 ? 0x80 : iPrio);
             }
         }
         ASoundBank::LoadSounds(TNULL);
@@ -140,8 +140,8 @@ TINT ASoundBankStream::LoadSounds(const TCHAR *a_szPath)
     ASoundFileInfo oInfo;
     pFileManager->GetFileInfo(strFile, oInfo);
     TUINT uiMode = (GetEntry(0).m_uiFlags & 2) ? 0x1001130 : 0x1080130;
-    TINT iFSB = Unk7F1B6098(oInfo.InternalPath.m_pBuffer, uiMode, oInfo.Offset, oInfo.Length);
-    Unk7F1AE030();
+    TINT iFSB = FSOUND_Stream_Open(oInfo.InternalPath.m_pBuffer, uiMode, oInfo.Offset, oInfo.Length);
+    FSOUND_GetError();
     if (iFSB != 0) {
         m_iFSB = iFSB;
         for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
@@ -167,15 +167,15 @@ TINT ASoundBankStream::UnloadSounds()
     }
     TINT iFSB = m_iFSB;
     if (iFSB) {
-        if (Unk7F1B7900(iFSB) == -2) {
-            while (Unk7F1B7900(iFSB) == -2) {
+        if (FSOUND_Stream_GetOpenState(iFSB) == -2) {
+            while (FSOUND_Stream_GetOpenState(iFSB) == -2) {
                 TLoadingCallback::ms_pInstance->InvokeCallback();
                 TResetMonitor::GetSingleton()->ExitOnReset(1);
                 TThread::Sleep(5);
             }
         }
-        Unk7F1B68D8(iFSB);
-        Unk7F1B6208(iFSB);
+        FSOUND_Stream_Stop(iFSB);
+        FSOUND_Stream_Close(iFSB);
         m_iFSB = 0;
     }
     ASoundBank::UnloadSounds();

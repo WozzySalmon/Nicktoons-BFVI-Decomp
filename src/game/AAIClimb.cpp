@@ -45,13 +45,13 @@ TBOOL AAIClimb::SetRequestedGoal(const TVector4 &a_rcGoal)
     return TFALSE;
 }
 
-TBOOL AAIClimb::CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnk,
+TBOOL AAIClimb::CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnused34,
                                 TUINT a_uiFlags, APathfindingComponent::Obstruction *a_pObstruction)
 {
     m_pOwner = a_pOwner;
     m_vRequestedGoal = a_rcGoal;
     m_vGoal = a_rcGoal;
-    m_fUnused34 = a_fUnk;
+    m_fUnused34 = a_fUnused34;
     if (!SnapToWall(a_pOwner, m_vGoal, 0.5f)) {
         Reset();
         return TFALSE;

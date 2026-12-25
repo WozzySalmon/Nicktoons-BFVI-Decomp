@@ -13,8 +13,8 @@
 #include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
 
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
-TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fTwoPi;
@@ -72,9 +72,9 @@ void AFairy::OnEnterState(TINT a_iState)
             // a second time, probably a mistake of the original's. The function
             // matches only with it. The name is a guess.
             TFLOAT fForward = 1.0f - fUp - fSide;
-            m_vVelocity.y = -fn_7F1E897C(fUp);
-            m_vVelocity.x = SignOf(vMove.x) * fn_7F1E897C(fSide);
-            m_vVelocity.z = SignOf(vMove.z) * fn_7F1E897C(fSide);
+            m_vVelocity.y = -__ieee754_sqrtf(fUp);
+            m_vVelocity.x = SignOf(vMove.x) * __ieee754_sqrtf(fSide);
+            m_vVelocity.z = SignOf(vMove.z) * __ieee754_sqrtf(fSide);
             m_vTumbleAxis.CrossProduct(m_vVelocity, TVector4::VEC_NEGY);
             m_vTumbleAxis.Normalise();
             m_vVelocity.Multiply(GetFairyData()->m_fTumbleSpeed);
@@ -162,7 +162,7 @@ TVector4 AFairy::GetOrbitPosition(TFLOAT a_fAngle)
 {
     TVector4 vOffset(GetFairyData()->m_fOrbitRadius, 0.0f, 0.0f);
     vOffset.RotateY(a_fAngle);
-    vOffset.y += GetFairyData()->m_fBobHeight * Unk7F1E8E0C(m_fAngle * GetFairyData()->m_fBobFrequency);
+    vOffset.y += GetFairyData()->m_fBobHeight * sinf(m_fAngle * GetFairyData()->m_fBobFrequency);
     TVector4 vPosition = m_pPlayer->GetPosition() + vOffset;
     vPosition.y -= GetFairyData()->m_fHeight;
     return vPosition;

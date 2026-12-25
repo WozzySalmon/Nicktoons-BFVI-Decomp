@@ -54,8 +54,8 @@ public:
         // The key is compared through its address, which the original keeps
         // in a register (`addi r4, r1, ...` then `lwz r10, 0(r4)`); using
         // a_rcValue directly lets the compiler fold the frame offset into
-        // the load instead (ASubquestItemManager::Unk7F1C5104/Unk7F1C5268 and
-        // AAbilityPod::Unk7F11FFF4 only differ by this).
+        // the load instead (ASubquestItemManager::GetIcon/GetIconColour and
+        // AAbilityPod::ShowPodMessage only differ by this).
         const T *pValue = &a_rcValue;
         TINT iStart = 0;
         TINT iEnd = Size() - 1;

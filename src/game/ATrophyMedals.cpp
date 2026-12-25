@@ -15,7 +15,7 @@
 #include "game/AGUIManager.h"
 
 
-TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 
 // The medals for pickups: the kind, the picture, and the texts: the name,
 // what it is for once it is won, and what is left to do.
@@ -150,7 +150,7 @@ void ATrophyMedals::Tick(TFLOAT a_fDeltaTime)
         m_fTime += a_fDeltaTime * 4.0f;
         TMath::NormaliseAngle(m_fTime);
         const TFLOAT fPulse = 0.05f;
-        TFLOAT fScale = fPulse * (Unk7F1E8E0C(m_fTime) + 1.0f) + 1.0f;
+        TFLOAT fScale = fPulse * (sinf(m_fTime) + 1.0f) + 1.0f;
         T2GUIElement *pMedal = m_oTable.GetElement(m_iRow, m_iColumn);
         TFLOAT fX, fY;
         pMedal->m_oTransform.GetTranslation(fX, fY);

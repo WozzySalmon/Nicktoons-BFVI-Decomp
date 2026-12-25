@@ -201,8 +201,37 @@ Less certain than the rest:
   main menu. `ATextureData`, `TGCImmediateBuffer`, `ASandGruntBall2`: the names only
   tell them from the class next to them.
 
-A few classes keep an address: only a destructor is left of them, or nothing says
-what they are for.
+Of some only a destructor is left; their names say what can be seen (`ATwoBuffers`,
+`AGUIFourRectangles`, `AClearedObject`, `AProjectileUnused12`). `AMedalDisplay`,
+`AShadowModel` and `AShadowModelManager` are after the strings next to them.
+
+## Library functions: where their names come from
+
+`main.dol` holds Nintendo's library, `vmtext.bin` FMOD, Bink and the C maths library.
+None has names on the disc. What we use:
+
+- **Nintendo's library** (about 490): `tools/sdk_match.py` compares each function's
+  opcodes with Dolphin's signature database. The rest of what the game calls sits between known ones, in
+  the order of the library's files, and the hardware registers it writes fit (`GXSetNumTexGens`
+  writes XF register 0x103F). `OSInit` and `__OSThreadInit` keep their address in
+  `symbols.txt`: with the names dtk adds symbols that only Nintendo's linker makes.
+- **FMOD** (`FSOUND_...`): `ASoundManager` makes the same calls with the same arguments as
+  OpenBarnyard's, which has the real names. `FMOD_...` names are ours.
+- **Bink**: from the arguments; the maths library: the same code as in Nicktoons Unite!, where
+  the source of newlib's `libm` was compared.
+- **The C library** (`sprintf`, `wcslen`, ...): named in our source after what they do;
+  the symbols keep their address.
+
+`tools/rename_lib.py` applies a list. One trap: GCC knows `sinf` itself, as a function that
+reads no memory. `APlayerEntity::PreRenderUpdate` only matches when the call has another name.
+
+## Variables that nothing uses
+
+`m_iUnused18`, `g_iUnusedTerrain0`: the original sets it (or only has room for it) and no
+code reads it, so its meaning can't be told. `m_aUnk` arrays are gaps in a layout.
+Global variables are named after what they hold; singletons are `ms_pSingleton` of their class
+where the class is ours, `g_p...` otherwise. The fonts are named after their font files.
+Less certain: `g_iSkipSysMeshes`, `g_iSysStateSet`, `m_bStaysWhenDestroyed` (always off).
 
 ## Function names: whose they are
 
@@ -221,6 +250,11 @@ few also needed a caller to make sense of the code, so trust them less:
   the code only tells a save from a load; which one it is comes from the class that
   calls it (`InGameOptionsTrySavingState`, `AEndLevelSaveState`, ...).
 - `GetLostSound` (`APlayerEntity`): a sound's number, played when it is left behind.
+- `SendMessage10` (`AEntityFactory`, `ATriggerUtil`), `IsSelectEnemyType1Or2`,
+  `IsHitByType20Or31`: what the number means isn't known.
+- `RestoreAfterRestart`, `RestoreAfterLoad`, `OnLevelInputStart` (`AGameEventManager`):
+  after who calls them. `IsInSpecialLevel`: the base camp, a bonus level or level 5.
+- `StartHeaderSave`, `StartChangedCardLoad` (`SaveLoadSKU`): from their steps and caller.
 
 Left without a name on purpose: empty functions, functions that only return a
 constant, and getters of data whose meaning isn't known.

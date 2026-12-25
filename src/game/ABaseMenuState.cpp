@@ -28,7 +28,7 @@ TBOOL g_bNoMenuPicture = TTRUE; // whether no picture is behind the menu
 
 AFullScreenPicture g_oMenuPicture; // the picture behind the menu
 
-static inline void SetBackgroundUnk50(TINT a_iUnk) { g_oMenuPicture.SetGroups(a_iUnk); }
+static inline void SetBackgroundGroups(TINT a_iGroups) { g_oMenuPicture.SetGroups(a_iGroups); }
 
 ABaseMenuState::ABaseMenuState()
     : m_iChosen(-1), m_iNoBack(0), m_iShowPrompts(1), m_iMenuID(-1)
@@ -37,7 +37,7 @@ ABaseMenuState::ABaseMenuState()
     m_oMenuInput.AddMapping(0, 0, -1.0f);
     m_oMenuInput.Update(0.0f);
     m_oMenu.SetGroups(4);
-    SetBackgroundUnk50(29);
+    SetBackgroundGroups(29);
 }
 
 ABaseMenuState::~ABaseMenuState() {}

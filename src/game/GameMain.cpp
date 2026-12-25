@@ -10,7 +10,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TUtil.h"
 
-extern "C" void fn_80010A7C(); // libsn's set-up
+extern "C" void InitialiseLibSN() __asm__("fn_80010A7C"); // libsn's set-up
 void InitialiseGC(int a_iArgc, char **a_ppszArgv) __asm__("InitialiseGC__Fv");
 void OnOutOfMemory(TMemory::MemBlock *a_pMemBlock, TUINT a_uiSize, TUINT a_uiAlignment) __asm__("OnOutOfMemory__FPQ27TMemory8MemBlockUiUi");
 void DestroyPool(TINT a_iPool);
@@ -32,7 +32,7 @@ TBOOL DeinitialiseClassCallback(TClass *a_pClass, void *a_pData)
 int GameMain(int argc, char **argv);
 int GameMain(int argc, char **argv)
 {
-    fn_80010A7C();
+    InitialiseLibSN();
     InitialiseGC(argc, argv);
     TUtil::ToshiCreate("", 0, 0);
     g_cbOutOfMemory = OnOutOfMemory;

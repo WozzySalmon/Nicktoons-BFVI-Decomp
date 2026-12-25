@@ -63,8 +63,8 @@ public:
     void ClearQueue() ;
     // Plays a track, with a fade in of a_fUnk1. When it has ended it starts
     // again after a random pause of up to a_fUnk2.
-    void QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fUnk2) ;
-    void QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fUnk2) ;
+    void QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fMaxPause) ;
+    void QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fMaxPause) ;
     void QueueFadeOut(TFLOAT a_fDuration) ;
     void QueuePause(TBOOL a_bPause, TFLOAT a_fDuration) ;
     // Pauses (or resumes) the music with a fade.
@@ -86,7 +86,7 @@ public:
     TBOOL IsTrackPlaying(TINT a_iTrack) ;
     void StopAll() ;
     void PauseNow() __asm__("PauseNow__13AMusicManager");
-    void SetPausedFlag(TINT a_iUnk);
+    void SetPausedFlag(TINT a_iPaused);
     // Whether the current command is of this type.
     TBOOL IsCurrentCommand(TINT a_iType) ;
 

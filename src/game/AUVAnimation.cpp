@@ -4,7 +4,7 @@
 #include "game/ARandom.h"
 #include "game/TMaterialLibrary.h"
 
-extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue); // sinf
+extern "C" TFLOAT sinf(TFLOAT a_fValue);
 extern const TFLOAT g_fTwoPi;               // 2 pi
 
 AUVAnimation::AUVAnimation()
@@ -88,7 +88,7 @@ TFLOAT AUVAnimation::Sine(TFLOAT &a_rfTime, TFLOAT a_fPeriod, TFLOAT a_fAmplitud
     a_rfTime += a_fDeltaTime * g_fTwoPi / a_fPeriod;
     while (g_fTwoPi <= a_rfTime)
         a_rfTime -= g_fTwoPi;
-    return a_fAmplitude * fn_7F1E8E0C(a_rfTime);
+    return a_fAmplitude * sinf(a_rfTime);
 }
 
 TFLOAT AUVAnimation::Triangle(TFLOAT &a_rfTime, TFLOAT a_fPeriod, TFLOAT a_fAmplitude, TFLOAT a_fDeltaTime)

@@ -26,7 +26,7 @@ struct ACollisionHits {
         TUINT8 m_aUnk51[0xF];
     };
 
-    ACollisionHits(TINT a_iUnk) : m_iObject(a_iUnk), m_iCount(0) {}
+    ACollisionHits(TINT a_iObject) : m_iObject(a_iObject), m_iCount(0) {}
     void Clear()
     {
         m_iCount = 0;
@@ -46,7 +46,7 @@ public:
     ACollisionHitPool() ;
     ~ACollisionHitPool();
 
-    ACollisionHits *Allocate(TINT a_iUnk);
+    ACollisionHits *Allocate(TINT a_iObject);
     void Free(ACollisionHits *a_pHits);
     void FreeAll();
     void Destroy();

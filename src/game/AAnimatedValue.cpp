@@ -5,8 +5,8 @@
 #include "game/AAnimatedValue.h"
 
 extern const TFLOAT g_fPi;
-extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
-extern "C" TFLOAT fn_7F1E8C84(TFLOAT a_fValue); // cosf
+extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue); // acosf
+extern "C" TFLOAT cosf(TFLOAT a_fValue);
 
 AAnimatedValueSettings::AAnimatedValueSettings()
     : m_fMax(1.0f), m_fMin(0.0f), m_fStopValue(0.0f), m_iHasStopValue(0), m_fStartValue(1.0f), m_fPeriod(1.0f), m_iMode(1), m_iCount(1)
@@ -80,11 +80,11 @@ TFLOAT AAnimatedValue::GetTime(TFLOAT a_fValue)
     switch (m_oSettings.m_iMode) {
     case 0:
     case 2:
-        fTime = fn_7F1E77A8((a_fValue - 0.5f) * -2.0f) / m_fFrequency;
+        fTime = __ieee754_acosf((a_fValue - 0.5f) * -2.0f) / m_fFrequency;
         break;
     case 1:
     case 3:
-        fTime = fn_7F1E77A8((a_fValue - 0.5f) * 2.0f) / m_fFrequency;
+        fTime = __ieee754_acosf((a_fValue - 0.5f) * 2.0f) / m_fFrequency;
         break;
     }
     return fTime;
@@ -116,11 +116,11 @@ void AAnimatedValue::Update(TFLOAT a_fDeltaTime)
     switch (m_oSettings.m_iMode) {
     case 0:
     case 2:
-        m_fValue = 0.5f - fn_7F1E8C84(m_fFrequency * m_fTime + m_fStartTime) * 0.5f;
+        m_fValue = 0.5f - cosf(m_fFrequency * m_fTime + m_fStartTime) * 0.5f;
         break;
     case 1:
     case 3:
-        m_fValue = fn_7F1E8C84(m_fFrequency * (m_fTime + m_fStartTime)) * 0.5f + 0.5f;
+        m_fValue = cosf(m_fFrequency * (m_fTime + m_fStartTime)) * 0.5f + 0.5f;
         break;
     }
     if ((m_oSettings.m_iMode == 0 || m_oSettings.m_iMode == 1) && m_fTime >= m_fEndTime) {

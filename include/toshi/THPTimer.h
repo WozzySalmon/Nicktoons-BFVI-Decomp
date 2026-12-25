@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // Nintendo's SDK: OSGetTick (mftb).
-extern "C" TUINT32 fn_8001B5F0();
+extern "C" TUINT32 OSGetTick();
 
 // Toshi's high-precision timer (OpenJPOG's THPTimer), 0x10 bytes, on the
 // OS's time base (the bus clock / 4).
@@ -16,7 +16,7 @@ public:
     void Reset();
     void Update();
     TFLOAT GetDelta() const { return m_fDelta; }
-    TUINT32 GetRaw32() { return fn_8001B5F0(); }
+    TUINT32 GetRaw32() { return OSGetTick(); }
 
     TFLOAT m_fCurrent;       // 0x0: seconds since the time base started
     TUINT32 m_uiOldTime;     // 0x4

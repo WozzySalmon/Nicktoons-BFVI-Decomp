@@ -8,8 +8,8 @@
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
 
-extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
+extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue); // acosf
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 
 extern TVector4 g_vUnusedCameraPoint;
 extern TVector4 g_vWorldUp; // down
@@ -109,12 +109,12 @@ void ACamera::RotateAroundRight(TFLOAT a_fAngle, TFLOAT a_fLimit)
     TFLOAT fDot = TVector4::DotProduct3(vDirection, g_vWorldUp);
     TFLOAT fLimit = 1.0f - a_fLimit;
     if (fDot > fLimit) {
-        oRotation.SetRotation(vAxis.AsVector3(), -fn_7F1E77A8(fLimit));
+        oRotation.SetRotation(vAxis.AsVector3(), -__ieee754_acosf(fLimit));
         TQuaternion::RotateVector(vDirection, oRotation, g_vWorldUp);
     } else if (fDot < a_fLimit + -1.0f) {
         TVector4 vUp = g_vWorldUp;
         vUp.Negate3(vUp);
-        oRotation.SetRotation(vAxis.AsVector3(), fn_7F1E77A8(fLimit));
+        oRotation.SetRotation(vAxis.AsVector3(), __ieee754_acosf(fLimit));
         TQuaternion::RotateVector(vDirection, oRotation, vUp);
     }
     LookAtDirection(vDirection);
@@ -192,11 +192,11 @@ void ACamera::UpdateShake()
             vDelta.z = vDelta.z - vCamera.z;
             TFLOAT fMagnitudeSq = vDelta.MagnitudeSq();
             if (fMagnitudeSq < pShake->m_fFarSq) {
-                TFLOAT fDistance = fn_7F1E897C(fMagnitudeSq);
+                TFLOAT fDistance = __ieee754_sqrtf(fMagnitudeSq);
                 if (fDistance < pShake->m_fNear)
                     fTotal += pShake->m_fValue;
                 else
-                    fTotal += pShake->m_fValue * fn_7F1E897C(1.0f - (fDistance - pShake->m_fNear) / (pShake->m_fFar - pShake->m_fNear));
+                    fTotal += pShake->m_fValue * __ieee754_sqrtf(1.0f - (fDistance - pShake->m_fNear) / (pShake->m_fFar - pShake->m_fNear));
             }
         }
         TRandom &rRandom = TSingleton<ARandom>::ms_pSingleton->m_oRandom;

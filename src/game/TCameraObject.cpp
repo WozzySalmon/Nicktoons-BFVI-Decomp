@@ -6,7 +6,7 @@
 #include "toshi/TRenderInterface.h"
 
 // tanf, in the C library.
-extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue);
+extern "C" TFLOAT tanf(TFLOAT a_fValue);
 
 // TMath::Max and Min: the code takes the values through references.
 template <class T>
@@ -128,13 +128,13 @@ void TCameraObject::Render()
         oParams.m_Centre.y = rViewport.fHeight * GetProjectionCentreY();
 
         if (GetScaling() == FOV_SCALING_TYPE_HORIZONTAL) {
-            TFLOAT fTan = fn_7F1E8EE8(GetFOV() * 0.5f);
+            TFLOAT fTan = tanf(GetFOV() * 0.5f);
             oParams.m_Proj.x = (rViewport.fWidth * 0.5f) / fTan;
             oParams.m_Proj.y = oParams.m_Proj.x;
             if (m_eMode == 0)
                 oParams.m_Proj.y *= TRenderInterface::GetSingleton()->GetPixelAspectRatio();
         } else {
-            TFLOAT fTan = fn_7F1E8EE8(GetFOV() * 0.5f);
+            TFLOAT fTan = tanf(GetFOV() * 0.5f);
             oParams.m_Proj.y = (rViewport.fHeight * 0.5f) / fTan;
             oParams.m_Proj.x = oParams.m_Proj.y;
             if (m_eMode == 0)

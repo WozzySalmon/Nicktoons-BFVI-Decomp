@@ -64,8 +64,8 @@ void ASam::Tick(TFLOAT a_fDeltaTime)
         APlayerEntity::Tick(a_fDeltaTime);
 }
 
-TINT ASam::Unk85() { return GetData()->m_bAIFightsBack != TFALSE; }
-TINT ASam::Unk86() { return GetData()->m_bAIBlocks != TFALSE; }
+TINT ASam::DoesAIFightBack() { return GetData()->m_bAIFightsBack != TFALSE; }
+TINT ASam::DoesAIBlock() { return GetData()->m_bAIBlocks != TFALSE; }
 const TCHAR *ASam::GetModelName() { return GetData()->m_szModel; }
 TFLOAT ASam::GetVisualRange() { return GetData()->m_fVisualRange; }
 TFLOAT ASam::GetTargetRange() { return GetData()->m_fTargetRange; }

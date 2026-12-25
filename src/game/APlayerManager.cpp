@@ -20,7 +20,7 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 // The controller of the first player when there are no pads.
 extern void *g_pLastButtonController;
 
-void Unk7F10F594() __asm__("InitialiseStatic__15APlayerSchedule");
+void APlayerSchedule_InitialiseStatic() __asm__("InitialiseStatic__15APlayerSchedule");
 
 APlayerManager *APlayerManager::ms_pSingleton = TNULL;
 
@@ -39,7 +39,7 @@ APlayerManager::APlayerManager()
 {
     for (TINT i = 0; i < MAX_PLAYERS; i++)
         m_oUnusedPlayers.PushBack(new APlayer());
-    Unk7F10F594();
+    APlayerSchedule_InitialiseStatic();
 }
 
 APlayerManager::~APlayerManager()

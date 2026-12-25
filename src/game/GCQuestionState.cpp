@@ -9,21 +9,21 @@
 #include "toshi/TMemory.h"
 
 
-GCQuestionState::GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3, TBOOL a_bMessage)
+GCQuestionState::GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iFirstIsMinus6, TINT a_iCanRetry, TBOOL a_bMessage)
 {
-    m_iFirstIsMinus6 = a_iUnk2;
+    m_iFirstIsMinus6 = a_iFirstIsMinus6;
     m_bCanQuit = a_bCanQuit;
-    m_iCanRetry = a_iUnk3;
+    m_iCanRetry = a_iCanRetry;
     m_bMessage = a_bMessage;
     m_pSKU->ShowText(TNULL, 5.0f);
     if (a_bCanQuit)
-        Ask3(a_iText, 0x60, 0x60, 0x60, 0x60, -1, a_iUnk2 ? 0x61 : 0x66, 0x5F, 0x1D2);
-    else if (a_iUnk3)
+        Ask3(a_iText, 0x60, 0x60, 0x60, 0x60, -1, a_iFirstIsMinus6 ? 0x61 : 0x66, 0x5F, 0x1D2);
+    else if (a_iCanRetry)
         Ask3(a_iText, 0x60, 0x60, 0x60, 0x60, -1, 0x61, 0x66, 0x5F);
     else if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Load)
         Ask2(a_iText, 0x60, 0x60, 0x60, -1, 0x66, 0x5F);
     else
-        Ask2(a_iText, 0x60, 0x60, 0x60, -1, a_iUnk2 ? 0x61 : 0x66, 0x5F);
+        Ask2(a_iText, 0x60, 0x60, 0x60, -1, a_iFirstIsMinus6 ? 0x61 : 0x66, 0x5F);
 }
 
 GCQuestionState::~GCQuestionState()

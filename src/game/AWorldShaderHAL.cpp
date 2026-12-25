@@ -97,19 +97,19 @@ void AWorldShaderHAL::Flush()
 
 void AWorldShaderHAL::StartFlush()
 {
-    fn_8003E74C(0);
-    fn_8003E880(1, 0);
-    fn_8003E6C0(1);
-    fn_8003E6EC(1);
+    GXSetZCompLoc(0);
+    GXSetDstAlpha(1, 0);
+    GXSetColorUpdate(1);
+    GXSetAlphaUpdate(1);
     s_uiDepthFlags = 3;
-    fn_8003E718(1, 3, 1);
-    fn_8003E66C(1, 4, 5, 0xF);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
 }
 
 void AWorldShaderHAL::EndFlush()
 {
-    fn_8003E6C0(1);
-    fn_8003E6EC(1);
+    GXSetColorUpdate(1);
+    GXSetAlphaUpdate(1);
 }
 
 AWorldMaterialHAL::AWorldMaterialHAL()
@@ -228,12 +228,12 @@ void AWorldMaterialHAL::PreRender()
     bool bAlpha = false;
     TINT iMap = 0;
     TINT iStage = 0;
-    fn_8003DEC0(3, s_oColour0);
-    fn_8003DEC0(2, s_oColour1);
-    fn_8003E020(1, 0, 3, 3, 3);
-    fn_8003E020(2, 2, 2, 2, 3);
-    fn_8003DFD8(0, 0, 0);
-    fn_8003DFD8(1, 0, 0);
+    GXSetTevColor(3, s_oColour0);
+    GXSetTevColor(2, s_oColour1);
+    GXSetTevSwapModeTable(1, 0, 3, 3, 3);
+    GXSetTevSwapModeTable(2, 2, 2, 2, 3);
+    GXSetTevSwapMode(0, 0, 0);
+    GXSetTevSwapMode(1, 0, 0);
 
     TINT iNumTextures = m_iNumTextures;
     if (iNumTextures > 1) {
@@ -243,7 +243,7 @@ void AWorldMaterialHAL::PreRender()
                 m_iNumTextures = 1;
         }
     }
-    fn_8003B04C((TUINT8)iNumTextures);
+    GXSetNumTexGens((TUINT8)iNumTextures);
 
     TINT iNumStages = 0;
     for (TINT i = 0; i < iNumTextures; i++) {
@@ -260,69 +260,69 @@ void AWorldMaterialHAL::PreRender()
             }
 
             GXMatrix oMatrix;
-            fn_8001F104(&oMatrix, m_afOffsetU[i], m_afOffsetV[i], 0.0f);
-            fn_8003EC28(&oMatrix, g_aiTexMatrices[i], 1);
-            fn_8003ADCC(g_aiTexCoords[i], 1, 4, g_aiTexMatrices[i], 0, 0x7D);
-            fn_8003DFD8(iStage, 0, 0);
-            fn_8003E170(iStage, g_aiTexCoords[i], i, 4);
+            PSMTXTrans(&oMatrix, m_afOffsetU[i], m_afOffsetV[i], 0.0f);
+            GXLoadTexMtxImm(&oMatrix, g_aiTexMatrices[i], 1);
+            GXSetTexCoordGen2(g_aiTexCoords[i], 1, 4, g_aiTexMatrices[i], 0, 0x7D);
+            GXSetTevSwapMode(iStage, 0, 0);
+            GXSetTevOrder(iStage, g_aiTexCoords[i], i, 4);
 
             switch (m_aiStageModes[i]) {
             case 0:
             case 6:
                 if (bTwoMaps == TTRUE) {
-                    fn_8003DFD8(iStage, 0, 1);
-                    fn_8003DFD8(iStage + 1, 0, 2);
-                    fn_8003DD68(iStage, 15, 8, 6, 15);
-                    fn_8003DDF0(iStage, 0, 0, 0, 0, 0);
-                    fn_8003E170(iStage, i, i, 4);
-                    fn_8003DD68(iStage + 1, 15, 8, 4, 0);
-                    fn_8003DDF0(iStage + 1, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage + 1, 7, 6, 4, 7);
-                    fn_8003DE58(iStage + 1, 0, 0, 0, 1, 0);
-                    fn_8003E170(iStage + 1, i, i + 1, 4);
-                    fn_8003DD68(iStage + 2, 15, 10, 0, 15);
-                    fn_8003DDF0(iStage + 2, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage + 2, 7, 5, 0, 7);
-                    fn_8003DE58(iStage + 2, 0, 0, 0, 1, 0);
-                    fn_8003E170(iStage + 2, 0xFF, 0xFF, 4);
+                    GXSetTevSwapMode(iStage, 0, 1);
+                    GXSetTevSwapMode(iStage + 1, 0, 2);
+                    GXSetTevColorIn(iStage, 15, 8, 6, 15);
+                    GXSetTevColorOp(iStage, 0, 0, 0, 0, 0);
+                    GXSetTevOrder(iStage, i, i, 4);
+                    GXSetTevColorIn(iStage + 1, 15, 8, 4, 0);
+                    GXSetTevColorOp(iStage + 1, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage + 1, 7, 6, 4, 7);
+                    GXSetTevAlphaOp(iStage + 1, 0, 0, 0, 1, 0);
+                    GXSetTevOrder(iStage + 1, i, i + 1, 4);
+                    GXSetTevColorIn(iStage + 2, 15, 10, 0, 15);
+                    GXSetTevColorOp(iStage + 2, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage + 2, 7, 5, 0, 7);
+                    GXSetTevAlphaOp(iStage + 2, 0, 0, 0, 1, 0);
+                    GXSetTevOrder(iStage + 2, 0xFF, 0xFF, 4);
                     iStage += 3;
                     iNumStages += 3;
                 } else {
-                    fn_8003DD68(iStage, 15, 8, 10, 15);
-                    fn_8003DDF0(iStage, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage, 7, 4, 5, 7);
-                    fn_8003DE58(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevColorIn(iStage, 15, 8, 10, 15);
+                    GXSetTevColorOp(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage, 7, 4, 5, 7);
+                    GXSetTevAlphaOp(iStage, 0, 0, 0, 1, 0);
                     iStage++;
                     iNumStages++;
                 }
                 break;
             case 1:
-                fn_8003DD68(iStage, 15, 8, 0, 15);
-                fn_8003DDF0(iStage, 0, 0, 0, 1, 0);
-                fn_8003DDAC(iStage, 7, 7, 7, 0);
-                fn_8003DE58(iStage, 0, 0, 0, 1, 0);
+                GXSetTevColorIn(iStage, 15, 8, 0, 15);
+                GXSetTevColorOp(iStage, 0, 0, 0, 1, 0);
+                GXSetTevAlphaIn(iStage, 7, 7, 7, 0);
+                GXSetTevAlphaOp(iStage, 0, 0, 0, 1, 0);
                 iStage++;
                 iNumStages++;
                 break;
             case 2:
                 if (bTwoMaps == TTRUE) {
-                    fn_8003DFD8(iStage, 0, 1);
-                    fn_8003DFD8(iStage + 1, 0, 2);
-                    fn_8003DD68(iStage, 15, 8, 6, 0);
-                    fn_8003DDF0(iStage, 0, 0, 0, 0, 0);
-                    fn_8003E170(iStage, i, i, 4);
-                    fn_8003DD68(iStage + 1, 15, 8, 4, 0);
-                    fn_8003DDF0(iStage + 1, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage + 1, 7, 6, 4, 0);
-                    fn_8003DE58(iStage + 1, 0, 0, 0, 1, 0);
-                    fn_8003E170(iStage + 1, i, i + 1, 4);
+                    GXSetTevSwapMode(iStage, 0, 1);
+                    GXSetTevSwapMode(iStage + 1, 0, 2);
+                    GXSetTevColorIn(iStage, 15, 8, 6, 0);
+                    GXSetTevColorOp(iStage, 0, 0, 0, 0, 0);
+                    GXSetTevOrder(iStage, i, i, 4);
+                    GXSetTevColorIn(iStage + 1, 15, 8, 4, 0);
+                    GXSetTevColorOp(iStage + 1, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage + 1, 7, 6, 4, 0);
+                    GXSetTevAlphaOp(iStage + 1, 0, 0, 0, 1, 0);
+                    GXSetTevOrder(iStage + 1, i, i + 1, 4);
                     iStage += 2;
                     iNumStages += 2;
                 } else {
-                    fn_8003DD68(iStage, 15, 8, 12, 0);
-                    fn_8003DDF0(iStage, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage, 7, 4, 6, 0);
-                    fn_8003DE58(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevColorIn(iStage, 15, 8, 12, 0);
+                    GXSetTevColorOp(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage, 7, 4, 6, 0);
+                    GXSetTevAlphaOp(iStage, 0, 0, 0, 1, 0);
                     iStage++;
                     iNumStages++;
                 }
@@ -331,101 +331,101 @@ void AWorldMaterialHAL::PreRender()
                 if (bTwoMaps == TTRUE) {
                     GXColor oColour0 = { 0x80, 0x80, 0, 0 };
                     GXColor oColour1 = { 0, 0, 0x80, 0x80 };
-                    fn_8003DEC0(3, oColour0);
-                    fn_8003DEC0(2, oColour1);
-                    fn_8003DFD8(iStage, 0, 1);
-                    fn_8003DFD8(iStage + 1, 0, 2);
-                    fn_8003DD68(iStage, 15, 8, 6, 15);
-                    fn_8003DDF0(iStage, 0, 0, 0, 0, 0);
-                    fn_8003E170(iStage, i, i, 4);
-                    fn_8003DD68(iStage + 1, 15, 8, 4, 15);
-                    fn_8003DDF0(iStage + 1, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage + 1, 7, 6, 4, 7);
-                    fn_8003DE58(iStage + 1, 0, 0, 0, 1, 0);
-                    fn_8003E170(iStage + 1, i, i + 1, 4);
-                    fn_8003DD68(iStage + 2, 15, 10, 0, 15);
-                    fn_8003DDF0(iStage + 2, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage + 2, 7, 5, 0, 7);
-                    fn_8003DE58(iStage + 2, 0, 0, 0, 1, 0);
-                    fn_8003E170(iStage + 2, 0xFF, 0xFF, 4);
+                    GXSetTevColor(3, oColour0);
+                    GXSetTevColor(2, oColour1);
+                    GXSetTevSwapMode(iStage, 0, 1);
+                    GXSetTevSwapMode(iStage + 1, 0, 2);
+                    GXSetTevColorIn(iStage, 15, 8, 6, 15);
+                    GXSetTevColorOp(iStage, 0, 0, 0, 0, 0);
+                    GXSetTevOrder(iStage, i, i, 4);
+                    GXSetTevColorIn(iStage + 1, 15, 8, 4, 15);
+                    GXSetTevColorOp(iStage + 1, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage + 1, 7, 6, 4, 7);
+                    GXSetTevAlphaOp(iStage + 1, 0, 0, 0, 1, 0);
+                    GXSetTevOrder(iStage + 1, i, i + 1, 4);
+                    GXSetTevColorIn(iStage + 2, 15, 10, 0, 15);
+                    GXSetTevColorOp(iStage + 2, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage + 2, 7, 5, 0, 7);
+                    GXSetTevAlphaOp(iStage + 2, 0, 0, 0, 1, 0);
+                    GXSetTevOrder(iStage + 2, 0xFF, 0xFF, 4);
                     iStage += 3;
                     iNumStages += 3;
                 } else {
                     GXColor oColour = { 0x80, 0x80, 0x80, 0x80 };
                     TINT iColour = i == 0 ? 15 : 0;
                     TINT iAlpha = i == 0 ? 7 : 0;
-                    fn_8003DEC0(1, oColour);
-                    fn_8003DD68(iStage, 15, 8, 10, iColour);
-                    fn_8003DDF0(iStage, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage, 7, 4, 5, iAlpha);
-                    fn_8003DE58(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevColor(1, oColour);
+                    GXSetTevColorIn(iStage, 15, 8, 10, iColour);
+                    GXSetTevColorOp(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage, 7, 4, 5, iAlpha);
+                    GXSetTevAlphaOp(iStage, 0, 0, 0, 1, 0);
                     iStage++;
                     iNumStages++;
-                    fn_8003DD68(iStage, 15, 0, 12, 15);
-                    fn_8003DDF0(iStage, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage, 7, 0, 1, 7);
-                    fn_8003DE58(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevColorIn(iStage, 15, 0, 12, 15);
+                    GXSetTevColorOp(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage, 7, 0, 1, 7);
+                    GXSetTevAlphaOp(iStage, 0, 0, 0, 1, 0);
                     iStage++;
                     iNumStages++;
                 }
                 break;
             case 3:
                 if (bTwoMaps == TTRUE) {
-                    fn_8003DFD8(iStage, 0, 1);
-                    fn_8003DFD8(iStage + 1, 0, 2);
-                    fn_8003DD68(iStage, 15, 8, 6, 0);
-                    fn_8003DDF0(iStage, 1, 0, 0, 0, 0);
-                    fn_8003E170(iStage, i, i, 4);
+                    GXSetTevSwapMode(iStage, 0, 1);
+                    GXSetTevSwapMode(iStage + 1, 0, 2);
+                    GXSetTevColorIn(iStage, 15, 8, 6, 0);
+                    GXSetTevColorOp(iStage, 1, 0, 0, 0, 0);
+                    GXSetTevOrder(iStage, i, i, 4);
                     iStage++;
                     iNumStages++;
-                    fn_8003DD68(iStage, 15, 8, 4, 0);
-                    fn_8003DDF0(iStage, 0, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage, 7, 6, 4, 0);
-                    fn_8003DE58(iStage, 0, 0, 0, 1, 0);
-                    fn_8003E170(iStage, i, i + 1, 4);
+                    GXSetTevColorIn(iStage, 15, 8, 4, 0);
+                    GXSetTevColorOp(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage, 7, 6, 4, 0);
+                    GXSetTevAlphaOp(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevOrder(iStage, i, i + 1, 4);
                     iStage++;
                     iNumStages++;
                 } else {
-                    fn_8003DD68(iStage, 15, 8, 12, 0);
-                    fn_8003DDF0(iStage, 1, 0, 0, 1, 0);
-                    fn_8003DDAC(iStage, 7, 7, 7, 0);
-                    fn_8003DE58(iStage, 0, 0, 0, 1, 0);
+                    GXSetTevColorIn(iStage, 15, 8, 12, 0);
+                    GXSetTevColorOp(iStage, 1, 0, 0, 1, 0);
+                    GXSetTevAlphaIn(iStage, 7, 7, 7, 0);
+                    GXSetTevAlphaOp(iStage, 0, 0, 0, 1, 0);
                     iStage++;
                     iNumStages++;
                 }
                 break;
             case 4:
-                fn_8003DD68(iStage, 0, 8, 9, 15);
-                fn_8003DDF0(iStage, 0, 0, 0, 1, 0);
-                fn_8003DDAC(iStage, 7, 7, 7, 0);
-                fn_8003DE58(iStage, 0, 0, 0, 1, 0);
+                GXSetTevColorIn(iStage, 0, 8, 9, 15);
+                GXSetTevColorOp(iStage, 0, 0, 0, 1, 0);
+                GXSetTevAlphaIn(iStage, 7, 7, 7, 0);
+                GXSetTevAlphaOp(iStage, 0, 0, 0, 1, 0);
                 iStage++;
                 iNumStages++;
                 break;
             }
         } else {
             iNumStages++;
-            fn_8003E170(iStage, 0xFF, 0xFF, 4);
-            fn_8003DCDC(iStage, 4);
+            GXSetTevOrder(iStage, 0xFF, 0xFF, 4);
+            GXSetTevOp(iStage, 4);
         }
     }
 
-    fn_8003C930(1);
+    GXSetNumChans(1);
     if (m_aiStageModes[0] == 6) {
-        fn_8003C96C(0, 0, 0, 0, 1, 0, 2);
-        fn_8003C96C(2, 0, 0, 1, 1, 0, 2);
+        GXSetChanCtrl(0, 0, 0, 0, 1, 0, 2);
+        GXSetChanCtrl(2, 0, 0, 1, 1, 0, 2);
     } else {
-        fn_8003C96C(0, 0, 1, 1, 1, 0, 2);
-        fn_8003C96C(2, 0, 0, 1, 1, 0, 2);
+        GXSetChanCtrl(0, 0, 1, 1, 1, 0, 2);
+        GXSetChanCtrl(2, 0, 0, 1, 1, 0, 2);
     }
-    fn_8003E30C((TUINT8)iNumStages);
+    GXSetNumTevStages((TUINT8)iNumStages);
 
     if (m_eFlags & 1)
-        fn_8003BAF4(0);
+        GXSetCullMode(0);
     else if (m_eFlags & 4)
-        fn_8003BAF4(2);
+        GXSetCullMode(2);
     else
-        fn_8003BAF4(1);
+        GXSetCullMode(1);
 
     if (m_aiDepthTest[0]) {
         SetDepthFlags(3);
@@ -434,26 +434,26 @@ void AWorldMaterialHAL::PreRender()
         SetDepthFlags(2);
     }
 
-    fn_8003E74C(0);
+    GXSetZCompLoc(0);
     switch (m_eBlendMode) {
     case 0:
-        fn_8003E74C(bAlpha == true ? 0 : 1);
+        GXSetZCompLoc(bAlpha == true ? 0 : 1);
         m_uiAlphaReference = 0x80;
         break;
     case 3:
         m_uiAlphaReference = 1;
         ClearDepthFlags(2);
-        fn_8003E66C(1, 4, 1, 0xF);
+        GXSetBlendMode(1, 4, 1, 0xF);
         break;
     case 1:
         m_uiAlphaReference = 1;
         ClearDepthFlags(2);
-        fn_8003E66C(1, 4, 5, 0xF);
+        GXSetBlendMode(1, 4, 5, 0xF);
         break;
     case 10:
         m_uiAlphaReference = 1;
         SetDepthFlags(2);
-        fn_8003E66C(1, 4, 5, 0xF);
+        GXSetBlendMode(1, 4, 5, 0xF);
         break;
     case 2:
         m_uiAlphaReference = 1;
@@ -462,26 +462,26 @@ void AWorldMaterialHAL::PreRender()
     case 8:
         m_uiAlphaReference = 0x80;
         ClearDepthFlags(2);
-        fn_8003E66C(1, 4, 5, 0xF);
+        GXSetBlendMode(1, 4, 5, 0xF);
         break;
     case 9:
         m_uiAlphaReference = 0;
         ClearDepthFlags(2);
-        fn_8003E66C(1, 4, 5, 0xF);
+        GXSetBlendMode(1, 4, 5, 0xF);
         break;
     case 5:
         m_uiAlphaReference = 0;
         ClearDepthFlags(2);
         break;
     case 6:
-        fn_8003BAF4(0);
+        GXSetCullMode(0);
         m_uiAlphaReference = 1;
         SetDepthFlags(2);
-        fn_8003E66C(0, 4, 5, 0xF);
-        fn_8003E6C0(0);
+        GXSetBlendMode(0, 4, 5, 0xF);
+        GXSetColorUpdate(0);
         break;
     default:
-        fn_8003E0A0(6, 0, 1, 0, 0);
+        GXSetAlphaCompare(6, 0, 1, 0, 0);
         ClearDepthFlags(2);
         break;
     }
@@ -513,7 +513,7 @@ TBOOL AWorldMeshHAL::Render()
 
 void AWorldMeshData::Draw()
 {
-    fn_8003E96C(m_pDisplayList, m_uiDisplayListSize);
+    GXCallDisplayList(m_pDisplayList, m_uiDisplayListSize);
 }
 
 void AWorldShaderHAL::Render(void *a_pRenderPacket)
@@ -524,54 +524,54 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     TUINT8 uiAlpha = pPacket->m_uiAlpha;
     TVector3 vColour = pPacket->m_vAmbientColour;
     GXColor oColour = { (TUINT8)(vColour.x * 255.0f), (TUINT8)(vColour.y * 255.0f), (TUINT8)(vColour.z * 255.0f), uiAlpha };
-    fn_8003C848(4, oColour);
+    GXSetChanMatColor(4, oColour);
 
     if (s_uiDepthFlags != pMaterial->m_uiDepthFlags) {
-        fn_8003E718((TUINT8)pMaterial->IsDepthFlag(1), 3, pMaterial->IsDepthFlag(2));
+        GXSetZMode((TUINT8)pMaterial->IsDepthFlag(1), 3, pMaterial->IsDepthFlag(2));
         s_uiDepthFlags = pMaterial->m_uiDepthFlags;
     }
 
     TINT iColours;
     if (pData->m_uiHasAlpha & 0x80) {
         iColours = 3;
-        fn_8003C96C(2, 0, 0, 1, 1, 0, 2);
-        fn_8003E0A0(6, 1, 1, 0, 0);
-        fn_8003E66C(1, 4, 5, 0xF);
+        GXSetChanCtrl(2, 0, 0, 1, 1, 0, 2);
+        GXSetAlphaCompare(6, 1, 1, 0, 0);
+        GXSetBlendMode(1, 4, 5, 0xF);
     } else {
         iColours = 0;
-        fn_8003C96C(2, 0, 0, 0, 1, 0, 2);
+        GXSetChanCtrl(2, 0, 0, 0, 1, 0, 2);
         if (pMaterial->m_eBlendMode == 0) {
             if (uiAlpha <= 0xFD) {
-                fn_8003E0A0(6, (TUINT8)(uiAlpha * 0.5f), 1, 0, 0);
-                fn_8003E66C(1, 4, 5, 0xF);
+                GXSetAlphaCompare(6, (TUINT8)(uiAlpha * 0.5f), 1, 0, 0);
+                GXSetBlendMode(1, 4, 5, 0xF);
             } else {
-                fn_8003E0A0(6, 0x80, 1, 0, 0);
-                fn_8003E66C(0, 4, 5, 0xF);
+                GXSetAlphaCompare(6, 0x80, 1, 0, 0);
+                GXSetBlendMode(0, 4, 5, 0xF);
             }
         } else {
-            fn_8003E0A0(6, pMaterial->m_uiAlphaReference, 1, 0, 0);
+            GXSetAlphaCompare(6, pMaterial->m_uiAlphaReference, 1, 0, 0);
         }
     }
 
-    fn_8003A55C();
-    fn_80039CD4(9, pData->m_uiPositionType);
-    fn_80039CD4(11, pData->m_uiHasAlpha & 0x7F);
-    fn_80039CD4(13, pData->m_uiTexCoordType);
-    fn_8003A594(0, 9, 1, 3, pData->m_uiPositionFrac);
-    fn_8003A594(0, 11, 0, iColours, 0);
-    fn_8003A594(0, 13, 1, 3, 8);
-    fn_8003ADBC();
-    fn_8003AD78(9, pData->m_pPositions, 6);
-    fn_8003AD78(11, pData->m_pColours, 2);
-    fn_8003AD78(13, pData->m_pTexCoords, 4);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, pData->m_uiPositionType);
+    GXSetVtxDesc(11, pData->m_uiHasAlpha & 0x7F);
+    GXSetVtxDesc(13, pData->m_uiTexCoordType);
+    GXSetVtxAttrFmt(0, 9, 1, 3, pData->m_uiPositionFrac);
+    GXSetVtxAttrFmt(0, 11, 0, iColours, 0);
+    GXSetVtxAttrFmt(0, 13, 1, 3, 8);
+    GXInvalidateVtxCache();
+    GXSetArray(9, pData->m_pPositions, 6);
+    GXSetArray(11, pData->m_pColours, 2);
+    GXSetArray(13, pData->m_pTexCoords, 4);
 
     TMatrix44 oOffset = TMatrix44::IDENTITY;
     oOffset.SetTranslation3(pData->m_fX, pData->m_fY, pData->m_fZ);
     pPacket->m_oModelViewMatrix = pPacket->m_oModelViewMatrix * oOffset;
     GXMatrix oModelView;
     ConvertMatrixToGX(&oModelView, &pPacket->m_oModelViewMatrix);
-    fn_8003EB54(&oModelView, 0);
-    fn_8003EBF4(0);
+    GXLoadPosMtxImm(&oModelView, 0);
+    GXSetCurrentMtx(0);
     pData->Draw();
 }
 
@@ -584,7 +584,7 @@ TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pData)
 {
     Validate();
     m_pData = a_pData;
-    fn_80013F34(a_pData->m_pDisplayList, a_pData->m_uiDisplayListSize);
+    DCFlushRange(a_pData->m_pDisplayList, a_pData->m_uiDisplayListSize);
     m_State |= State_Created;
     return TTRUE;
 }

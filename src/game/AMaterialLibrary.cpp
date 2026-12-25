@@ -50,7 +50,7 @@ TBOOL ATextureData::Create(void *a_pDescription)
     case 0x30F: uiFormat = 9; uiType = 2; break;
     case 0x310: iFlags = 0x10; uiFormat = 9; uiType = 0; break;
     }
-    m_pTexture = pFactory->CreateTexture(uiFormat, uiType, pDesc->m_uiWidth, pDesc->m_uiHeight, iFlags | 4, pDesc->m_uiUnk2C, pDesc->m_pData, pDesc->m_pUnk1C, pDesc->m_pUnk20);
+    m_pTexture = pFactory->CreateTexture(uiFormat, uiType, pDesc->m_uiWidth, pDesc->m_uiHeight, iFlags | 4, pDesc->m_uiNumMipLevels, pDesc->m_pData, pDesc->m_pPalette1, pDesc->m_pPalette2);
     return TTRUE;
 }
 

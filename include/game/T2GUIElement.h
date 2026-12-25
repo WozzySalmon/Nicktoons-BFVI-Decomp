@@ -76,7 +76,7 @@ public:
     // How it is placed in its parent.
     void SetAnchors(TINT a_iAnchor, TINT a_iPivot) TSTRIPPED;
     T2GUITransform &GetTransform() TSTRIPPED;
-    void SetGroups(TINT a_iUnk) TSTRIPPED;
+    void SetGroups(TINT a_iGroups) TSTRIPPED;
 
     T2GUIElement *m_pParent;      // 0xC
     T2GUITransform m_oTransform;  // 0x10
@@ -156,9 +156,9 @@ inline T2GUITransform &T2GUIElement::GetTransform()
     return m_oTransform;
 }
 
-inline void T2GUIElement::SetGroups(TINT a_iUnk)
+inline void T2GUIElement::SetGroups(TINT a_iGroups)
 {
-    m_iGroups = a_iUnk;
+    m_iGroups = a_iGroups;
 }
 
 inline TBOOL T2GUIElement::IsVisible() const

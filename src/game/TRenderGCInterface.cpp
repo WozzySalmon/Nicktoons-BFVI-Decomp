@@ -19,9 +19,9 @@ struct TRenderSceneEvent {
     TUINT8 m_aUnk[8];
 };
 
-extern void fn_8003B4AC() __asm__("fn_8003B4AC");
-extern void fn_8004256C() __asm__("fn_8004256C");
-extern void fn_80042684() __asm__("fn_80042684");
+extern void GXDrawDone() __asm__("GXDrawDone");
+extern void BeginFrame() __asm__("fn_8004256C");
+extern void EndFrame() __asm__("fn_80042684");
 extern TINT g_iClearWithCopy;
 
 TClass *TRenderGCInterface::GetClass() const { return &ms_oClass; }
@@ -86,7 +86,7 @@ TINT TRenderGCInterface::Update(TFLOAT a_fDeltaTime)
 
 void TRenderGCInterface::WaitForEndOfRender()
 {
-    fn_8003B4AC();
+    GXDrawDone();
 }
 
 TINT TRenderGCInterface::BeginScene()
@@ -96,7 +96,7 @@ TINT TRenderGCInterface::BeginScene()
         g_iClearWithCopy = 1;
         TRenderSceneEvent oEvent;
         m_BeginSceneEmitter.Throw(&oEvent);
-        fn_8004256C();
+        BeginFrame();
     }
     return 1;
 }
@@ -105,7 +105,7 @@ TINT TRenderGCInterface::EndScene()
 {
     TRenderSceneEvent oEvent;
     m_EndSceneEmitter.Throw(&oEvent);
-    fn_80042684();
+    EndFrame();
     m_bInScene = TFALSE;
     TRenderInterface::EndScene();
     return 1;

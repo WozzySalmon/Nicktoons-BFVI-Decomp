@@ -75,7 +75,7 @@ public:
     virtual TFLOAT GetFleeRange();
     // Runs the states of an AI task (AAISchedule::StartTask).
     virtual void StartStatesForTask(TINT a_eTask);
-    virtual TINT Unk7F0C4A4C() __asm__("Unk7F0C4A4C__11ACharEntity");
+    virtual TINT ACharEntity_Unk7F0C4A4C() __asm__("Unk7F0C4A4C__11ACharEntity");
     virtual void HandleTaskFailed(TINT a_eTask);
     virtual void HandleTaskFinished(TINT a_eTask, TBOOL a_bScheduleDone);
     virtual TINT GetMaxLife();
@@ -175,7 +175,7 @@ inline TFLOAT ACharEntity::GetVisualRange() { return 5.0f; }
 inline TFLOAT ACharEntity::GetWalkSpeed() { return 1.5f; }
 inline TFLOAT ACharEntity::GetRunSpeed() { return 4.0f; }
 inline TFLOAT ACharEntity::GetFleeRange() { return 5.0f; }
-inline TINT ACharEntity::Unk7F0C4A4C() { return 1; }
+inline TINT ACharEntity::ACharEntity_Unk7F0C4A4C() { return 1; }
 inline TINT ACharEntity::GetMaxLife() { return 5; }
 inline TBOOL ACharEntity::IsDead() { return m_iHealth <= 0; }
 inline void ACharEntity::OnRecoil(TINT a_iRecoil) {}

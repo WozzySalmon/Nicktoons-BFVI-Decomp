@@ -201,7 +201,7 @@ public:
     }
 
     // The element is stored through operator[] after the count has grown
-    // (APictureHudElement::Unk7F0192B0).
+    // (APictureHudElement::AddPicture).
     void Push(const T &a_rElement)
     {
         GrowBy(1);

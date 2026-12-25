@@ -65,7 +65,7 @@ public:
     void GetScaledBoneTransform(TINT a_iNode, TMatrix44 *a_pMatrix);
     void GetBoneMatrix(TINT a_iNode, TMatrix44 *a_pMatrix);
     // Takes the scene object, and deletes it.
-    void SetSceneObject(TModelSceneObject *a_pUnk);
+    void SetSceneObject(TModelSceneObject *a_pSceneObject);
     void ReleaseSceneObject();
     void SetVisible(TBOOL a_bVisible) TSTRIPPED;
     TBOOL IsVisible() const TSTRIPPED;

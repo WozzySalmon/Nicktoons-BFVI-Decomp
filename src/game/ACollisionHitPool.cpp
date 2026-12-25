@@ -32,14 +32,14 @@ ACollisionHitPool::~ACollisionHitPool()
     }
 }
 
-ACollisionHits *ACollisionHitPool::Allocate(TINT a_iUnk)
+ACollisionHits *ACollisionHitPool::Allocate(TINT a_iObject)
 {
     if (m_oFree.IsEmpty() || m_oInUse.IsFull())
         return TNULL;
     ACollisionHits *pHits = TNULL;
     pHits = m_oFree.Top();
     m_oFree.Pop();
-    pHits->m_iObject = a_iUnk;
+    pHits->m_iObject = a_iObject;
     m_oInUse.Push(pHits);
     return pHits;
 }

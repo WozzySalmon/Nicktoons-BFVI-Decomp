@@ -29,14 +29,14 @@ extern T2GUIFont *g_pRekordFont;
 extern TFLOAT g_fSoundTestTime;
 
 // FMOD's memory now and at most, and what is used of the sound memory.
-extern "C" void fn_7F1AAAE0(TUINT *a_pCurrent, TUINT *a_pMax);
-extern "C" void fn_7F1B1264(TINT *a_pUsed);
+extern "C" void FSOUND_GetMemoryStats(TUINT *a_pCurrent, TUINT *a_pMax);
+extern "C" void FMOD_GetAudioMemoryUsed(TINT *a_pUsed) __asm__("fn_7F1B1264");
 
 void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax);
 TINT GetSoundMemoryLeft();
 void LoadModelSounds();
 // Whether the sounds of a model's animations are loaded.
-void fn_7F027BC0(ASoundBreakpointComponent *a_pSounds) __asm__("LoadSounds__25ASoundBreakpointComponent");
+void ASoundBreakpointComponent_LoadSounds(ASoundBreakpointComponent *a_pSounds) __asm__("LoadSounds__25ASoundBreakpointComponent");
 
 // The linker left the constructor out; its console variable's name and two
 // numbers are left (what the numbers were for is a guess).
@@ -62,7 +62,7 @@ void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax)
 {
     TUINT uiCurrent;
     TUINT uiMax;
-    fn_7F1AAAE0(&uiCurrent, &uiMax);
+    FSOUND_GetMemoryStats(&uiCurrent, &uiMax);
     a_riCurrent = uiCurrent;
     a_riMax = uiMax;
 }
@@ -70,7 +70,7 @@ void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax)
 TINT GetSoundMemoryLeft()
 {
     TINT iUsed = -1;
-    fn_7F1B1264(&iUsed);
+    FMOD_GetAudioMemoryUsed(&iUsed);
     return iUsed - 250000;
 }
 
@@ -79,7 +79,7 @@ void LoadModelSounds()
     T2DList<ABaseEntity> *pEntities = &AEntityFactory::ms_pSingleton->m_oEntities;
     for (T2DList<ABaseEntity>::Iterator it = pEntities->Begin(); it != pEntities->End(); ++it) {
         if (it->IsA(&AVisibleEntity::ms_oClass))
-            fn_7F027BC0(it->GetModelComponent()->m_pModelInstance->m_pSoundBreakpoints);
+            ASoundBreakpointComponent_LoadSounds(it->GetModelComponent()->m_pModelInstance->m_pSoundBreakpoints);
     }
 
     AEnemyManager *pManager = AEnemyManager::ms_pSingleton;
@@ -88,7 +88,7 @@ void LoadModelSounds()
         pSquad = pManager->GetActiveList(i);
         if (pManager->GetNumEnemies(i) > 0) {
             AEnemy *pEnemy = pManager->CreateEnemy(i, TVector4::VEC_ZERO, TVector4::VEC_POSX, 0, 1, 0, -1, 0, -1);
-            fn_7F027BC0(pEnemy->GetModelComponent()->m_pModelInstance->m_pSoundBreakpoints);
+            ASoundBreakpointComponent_LoadSounds(pEnemy->GetModelComponent()->m_pModelInstance->m_pSoundBreakpoints);
             pManager->ReleaseEnemy(pEnemy);
         }
     }

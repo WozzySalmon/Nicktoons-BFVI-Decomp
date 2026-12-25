@@ -100,7 +100,7 @@ public:
     // Inverts a matrix without scale in place (TCameraObject::Render).
     void InvertOrthogonal();
     // The game has no copy of the TSTRIPPED functions (see Defines.h): only
-    // their constants are in the file's .rodata, before Unk7F292E54's: 0.0f
+    // their constants are in the file's .rodata, before IsLeftHanded's: 0.0f
     // and 1.0f twice, 0.0f, then 0.0f and the double 1.0, then OpenToshi's
     // IsOrthonormal's and IsOrthogonal's; and 0.0f, 1.0f after it. Invert
     // and the two Is functions are OpenToshi's; the others are made up.
@@ -113,7 +113,7 @@ public:
     TFLOAT UnkStripped() const TSTRIPPED;
     // TTRUE if the basis is left-handed (the right and up rows' cross
     // product points away from the forward row).
-    TBOOL Unk7F292E54() const;
+    TBOOL IsLeftHanded() const;
     void SetTranslationOnly(const TVector3 &a_rcTranslation) TSTRIPPED;
     void Scale(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
     void Scale(const TVector4 &a_rcScalars);
@@ -180,7 +180,7 @@ public:
     // Moves the origin by (a_fX, a_fY, a_fZ) along the matrix's own axes
     // (the original Toshi's Translate; OpenBarnyard has it as a static
     // TranslateMatrix in PGUITRDisplayContext). The offset is a named local:
-    // AWeaponFoamGloves::Unk7F190DB8 matches only with it.
+    // AWeaponFoamGloves::UpdateGloves matches only with it.
     void Translate(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
     {
         TVector4 vPos(a_fX, a_fY, a_fZ, 1.0f);

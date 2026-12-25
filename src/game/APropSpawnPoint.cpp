@@ -23,7 +23,7 @@ public:
 extern AGameEventManager *g_pGameEventManager __asm__("_17AGameEventManager.ms_pSingleton");
 extern void *g_pPlayerManager __asm__("_14APlayerManager.ms_pSingleton");
 
-void fn_7F10D620(void *a_pObj, const TVector4 *a_pVec) __asm__("SetPosition__14APlayerManagerRC8TVector4");
+void APlayerManager_SetPosition(void *a_pObj, const TVector4 *a_pVec) __asm__("SetPosition__14APlayerManagerRC8TVector4");
 
 TClass *APropSpawnPoint::GetClass() const { return &ms_oClass; }
 TObject *APropSpawnPoint::CreateTObject() { return (TObject *)new APropSpawnPoint(); }
@@ -54,5 +54,5 @@ void APropSpawnPoint::ProcessParams(AEntityParams *a_pProperties)
 void APropSpawnPoint::PostCreate()
 {
     if (m_bActive == TTRUE)
-        fn_7F10D620(g_pPlayerManager, &GetPosition());
+        APlayerManager_SetPosition(g_pPlayerManager, &GetPosition());
 }

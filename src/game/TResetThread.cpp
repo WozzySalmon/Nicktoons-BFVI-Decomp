@@ -4,7 +4,7 @@
 #include "toshi/TMemory.h"
 #include "game/TResetThread.h"
 
-extern "C" TBOOL fn_80018A2C(); // OSGetResetButtonState
+extern "C" TBOOL OSGetResetButtonState();
 
 TResetThread::TResetThread()
 {
@@ -30,11 +30,11 @@ void TResetThread::Main()
 {
     while (!m_bReset) {
         if (m_bPressed) {
-            if (!fn_80018A2C()) {
+            if (!OSGetResetButtonState()) {
                 m_bReset = TTRUE;
                 break;
             }
-        } else if (fn_80018A2C()) {
+        } else if (OSGetResetButtonState()) {
             m_bPressed = TTRUE;
         }
         TThread::Sleep(20);

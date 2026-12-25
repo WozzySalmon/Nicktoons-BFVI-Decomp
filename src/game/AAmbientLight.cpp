@@ -26,8 +26,8 @@ public:
     void GetColour(const TVector4 &a_rcPosition, TFLOAT a_fDistance, TUINT8 &a_ruiR, TUINT8 &a_ruiG, TUINT8 &a_ruiB);
 };
 
-TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
-TFLOAT sqrtf(TFLOAT a_fValue) __asm__("fn_7F1E897C");
+TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("__ieee754_powf");
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 TClass *AAmbientLight::GetClass() const { return &ms_oClass; }
 TObject *AAmbientLight::CreateTObject() { return (TObject *)new AAmbientLight(); }

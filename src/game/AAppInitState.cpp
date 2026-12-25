@@ -68,7 +68,7 @@ extern ATextureLibrary *g_pParticleTextures;
 extern AMoviePlayer *g_pMoviePlayer __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
 void fn_7F0110B0() __asm__("fn_7F0110B0");
-void fn_7F011128() __asm__("RegisterStaticCVars__12AStaticCVars");
+void AStaticCVars_RegisterStaticCVars() __asm__("RegisterStaticCVars__12AStaticCVars");
 void StartLevelSoundLoad(TINT a_iUnk) __asm__("StartLevelSoundLoad__Fi");
 void UpdateLevelSoundLoad() __asm__("UpdateLevelSoundLoad__Fv");
 TINT IsLevelSoundLoading() __asm__("IsLevelSoundLoading__Fv");
@@ -77,7 +77,7 @@ void SetMusicVolume(TFLOAT a_fUnk) __asm__("SetMusicVolume__Ff");
 void SetEffectsVolume(TFLOAT a_fUnk) __asm__("SetEffectsVolume__Ff");
 void SetSpeechVolume(TFLOAT a_fUnk) __asm__("SetSpeechVolume__Ff");
 void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__Fi");
-void fn_7F00FF48() __asm__("Create__16ABINKMoviePlayer");
+void ABINKMoviePlayer_Create() __asm__("Create__16ABINKMoviePlayer");
 
 TClass *AAppInitState::GetClass() const { return &ms_oClass; }
 TObject *AAppInitState::CreateTObject() { return (TObject *)new AAppInitState(); }
@@ -128,7 +128,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         new ACheatManager();
         new APlayerManager();
         ALocaleManager::Create();
-        fn_7F011128();
+        AStaticCVars_RegisterStaticCVars();
         new ASoundManager();
         ASoundManager *pUnkD0 = ASoundManager::GetSingleton();
         pUnkD0->OnCreate();
@@ -150,7 +150,7 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         SetEffectsVolume(rObj.m_fEffectsVolume);
         SetSpeechVolume(rObj.m_fSpeechVolume);
         SetSpeakerMode(rObj.GetSpeakerMode());
-        fn_7F00FF48();
+        ABINKMoviePlayer_Create();
         g_pMoviePlayer->OnCreate();
         new ASubtitleManager();
         ASubtitleManager::ms_pSingleton->Load(T2Locale::ms_pSingleton->m_iLangId);

@@ -23,7 +23,7 @@ void SetSpeechVolume(TFLOAT a_fValue) __asm__("SetSpeechVolume__Ff");
 
 void SetSpeakerMode(TINT a_iValue) __asm__("SetSpeakerMode__Fi");
 
-TINT fn_800194E8() __asm__("fn_800194E8");
+TINT OSGetSoundMode() __asm__("OSGetSoundMode");
 
 TBOOL ASaveSlot::IsValid()
 {
@@ -115,7 +115,7 @@ void AGameSettings::Reset()
     m_fEffectsVolume = 1.0f;
     m_fSpeechVolume = 1.0f;
     m_fMusicVolume = 0.7f;
-    if (fn_800194E8() == 0)
+    if (OSGetSoundMode() == 0)
         m_uiSpeakerMode = 0;
     else
         m_uiSpeakerMode = 1;
@@ -130,7 +130,7 @@ void AGameSettings::Apply()
     ::SetEffectsVolume(m_fEffectsVolume);
     ::SetSpeechVolume(m_fSpeechVolume);
     ::SetMusicVolume(m_fMusicVolume);
-    if (fn_800194E8() == 0)
+    if (OSGetSoundMode() == 0)
         m_uiSpeakerMode = 0;
     else
         m_uiSpeakerMode = 1;

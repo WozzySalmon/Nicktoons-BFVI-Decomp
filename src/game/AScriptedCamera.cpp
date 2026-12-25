@@ -10,14 +10,14 @@
 
 extern const TFLOAT g_fHalfPi;
 
-TINT fn_7F0269B4(AModelInstance *a_pModel, const TCHAR *a_szBone) __asm__("GetNode__14AModelInstancePCc");
+TINT AModelInstance_GetNode(AModelInstance *a_pModel, const TCHAR *a_szBone) __asm__("GetNode__14AModelInstancePCc");
 void UpdateAnimation(AModelInstance *a_pModel, TFLOAT a_fDeltaTime) __asm__("UpdateAnimation__14AModelInstancef");
-TINT fn_7F028700(TModelAnimInterface *a_pAnim, const TCHAR *a_szName) __asm__("GetAnimID__19TModelAnimInterfacePCc");
-TAnimation *fn_7F028614(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("AddAnim__19TModelAnimInterfacesfff");
+TINT TModelAnimInterface_GetAnimID(TModelAnimInterface *a_pAnim, const TCHAR *a_szName) __asm__("GetAnimID__19TModelAnimInterfacePCc");
+TAnimation *TModelAnimInterface_AddAnim(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("AddAnim__19TModelAnimInterfacesfff");
 TBOOL GetAnimation(TModelAnimInterface *a_pAnim, TINT16 a_iSequence) __asm__("GetAnimation__19TModelAnimInterfaces");
-void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("StopAllAnims__19TModelAnimInterfacef");
-void fn_7F16CFA4(TMatrix44 *a_pMatrix, TFLOAT a_fAngle) __asm__("RotateY2__9TMatrix44f");
-void fn_7F029068(ACamera *a_pCamera, TFLOAT a_fDeltaTime) __asm__("Update__7ACameraf");
+void TModelAnimInterface_StopAllAnims(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("StopAllAnims__19TModelAnimInterfacef");
+void TMatrix44_RotateY2(TMatrix44 *a_pMatrix, TFLOAT a_fAngle) __asm__("RotateY2__9TMatrix44f");
+void ACamera_Update(ACamera *a_pCamera, TFLOAT a_fDeltaTime) __asm__("Update__7ACameraf");
 
 TClass *AScriptedCamera::GetClass() const { return &ms_oClass; }
 TObject *AScriptedCamera::CreateTObject() { return (TObject *)new AScriptedCamera(); }
@@ -41,7 +41,7 @@ TBOOL AScriptedCamera::InitialiseActor(const TCHAR *a_szFileName)
     if (AModelFactory::ms_pSingleton->HasModel(a_szFileName)) {
         m_pModelInstance = AModelFactory::ms_pSingleton->CreateInstance(a_szFileName, 1);
         m_bLoaded = m_pModelInstance->m_pModel->IsLoaded();
-        m_iBone = fn_7F0269B4(m_pModelInstance, "ss_cam_pos");
+        m_iBone = AModelInstance_GetNode(m_pModelInstance, "ss_cam_pos");
     }
     return m_bLoaded;
 }
@@ -69,23 +69,23 @@ void AScriptedCamera::Update(TFLOAT a_fDeltaTime)
 
             pSkeleton = m_pModelInstance->m_pAnimInterface->m_pSkeleton;
             TMatrix44 mMatrix = pSkeleton->GetBoneTransformCurrent(m_iBone);
-            fn_7F16CFA4(&mMatrix, g_fHalfPi);
+            TMatrix44_RotateY2(&mMatrix, g_fHalfPi);
             SetMatrix(mMatrix);
 
             if (m_pModelInstance->m_pAnimInterface->IsAnimationFinished((TINT16)m_iSequence))
                 StopAnimation();
         }
     }
-    fn_7F029068(this, a_fDeltaTime);
+    ACamera_Update(this, a_fDeltaTime);
 }
 
 TBOOL AScriptedCamera::PlayAnimation(const TCHAR *a_szName)
 {
-    m_iSequence = fn_7F028700(m_pModelInstance->m_pAnimInterface, a_szName);
+    m_iSequence = TModelAnimInterface_GetAnimID(m_pModelInstance->m_pAnimInterface, a_szName);
     if (m_iSequence == -1)
         return TFALSE;
 
-    m_pAnimation = fn_7F028614(m_pModelInstance->m_pAnimInterface, (TINT16)m_iSequence, 0.0f, 1.0f, 1.0f);
+    m_pAnimation = TModelAnimInterface_AddAnim(m_pModelInstance->m_pAnimInterface, (TINT16)m_iSequence, 0.0f, 1.0f, 1.0f);
     if (m_pAnimation != TNULL) {
         m_fAnimationTime = 0.0f;
         return TTRUE;
@@ -106,7 +106,7 @@ TFLOAT AScriptedCamera::UnkStripped2() { return 0.0f; }
 
 void AScriptedCamera::StopAnimation()
 {
-    fn_7F02885C(m_pModelInstance->m_pAnimInterface, 0.0f);
+    TModelAnimInterface_StopAllAnims(m_pModelInstance->m_pAnimInterface, 0.0f);
     m_pAnimation = TNULL;
 }
 

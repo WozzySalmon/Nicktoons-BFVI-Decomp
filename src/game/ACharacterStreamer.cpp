@@ -13,7 +13,7 @@
 #include "toshi/TStringManager.h"
 #include "string.h"
 
-extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...); // sprintf
+extern "C" int sprintf(char *a_szBuffer, const char *a_szFormat, ...) __asm__("fn_80007FF0");
 
 ACharacterStreamer *g_pLevelStreamer = TNULL;
 ACharacterStreamer *g_pCommonStreamer = TNULL;
@@ -54,16 +54,16 @@ void ACharacterStreamer::ReadFileList(const TCHAR *a_szFolder)
         if (IsKeyLibrary(szLine)) {
             pCharacter = &m_aCharacters[m_iNumCharacters++];
             if (HasKeyLibrary(szLine))
-                fn_80007FF0(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
+                sprintf(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
             pCharacter->m_strKeyLibrary = strFile;
             pCharacter->m_iNumModels = 0;
         } else if (IsTextures(szLine)) {
             if (HasTextures(szLine))
-                fn_80007FF0(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
+                sprintf(szMessage, "The file [%s] is being loaded twice, is it in Common already?", szLine);
             pCharacter->m_strTextures = strFile;
         } else if (IsModel(szLine)) {
             if (HasModel(szLine))
-                fn_80007FF0(szMessage, "The model [%s] is being loaded twice, is it in Common already?", szLine);
+                sprintf(szMessage, "The model [%s] is being loaded twice, is it in Common already?", szLine);
             if (!IsPlayerFile(pCharacter->m_strKeyLibrary) || ACostumeManager::ms_pSingleton->IsModelUsed(szLine))
                 pCharacter->m_astrModels[pCharacter->m_iNumModels++] = strFile;
         }

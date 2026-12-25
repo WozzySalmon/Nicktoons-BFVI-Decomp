@@ -6,18 +6,18 @@
 
 // Nintendo's SDK (names as in its headers, from what the calls do).
 extern "C" {
-void fn_8001248C(); // OSInit
-void fn_8001FCC4(); // DVDInit
-void fn_80024328(); // VIInit
-void fn_80026BF8(); // PADInit
-void fn_8003295C();
-void fn_80014BF8(const TCHAR *a_szFormat, ...); // OSReport
-TUINT fn_800137D8(TUINT a_uiArenaLo, TUINT a_uiArenaHi, TINT a_iMaxHeaps); // OSInitAlloc
-TINT fn_80013848(TUINT a_uiArenaLo, TUINT a_uiArenaHi);                    // OSCreateHeap
-TINT fn_800137C8(TINT a_iHeap);                                            // OSSetCurrentHeap
-TUINT fn_80013C14();                                                       // OSGetArenaHi
-TUINT fn_80013C1C();                                                       // OSGetArenaLo
-void fn_80013C2C(TUINT a_uiArenaLo);                                       // OSSetArenaLo
+void OSInit() __asm__("fn_8001248C");
+void DVDInit();
+void VIInit();
+void PADInit();
+void CARDInit();
+void OSReport(const TCHAR *a_szFormat, ...);
+TUINT OSInitAlloc(TUINT a_uiArenaLo, TUINT a_uiArenaHi, TINT a_iMaxHeaps);
+TINT OSCreateHeap(TUINT a_uiArenaLo, TUINT a_uiArenaHi);
+TINT OSSetCurrentHeap(TINT a_iHeap);
+TUINT OSGetArenaHi();
+TUINT OSGetArenaLo();
+void OSSetArenaLo(TUINT a_uiArenaLo);
 }
 
 // The memory functions something in libsn or the SDK uses.
@@ -50,16 +50,16 @@ static inline void OSInitFastCast()
 void InitialiseHeap();
 void InitialiseHeap()
 {
-    fn_80013C1C();
-    fn_80013C14();
-    TUINT uiArenaLo = fn_80013C1C();
-    TUINT uiArenaHi = fn_80013C14();
-    uiArenaLo = fn_800137D8(uiArenaLo, uiArenaHi, 1);
-    fn_80013C2C(uiArenaLo);
+    OSGetArenaLo();
+    OSGetArenaHi();
+    TUINT uiArenaLo = OSGetArenaLo();
+    TUINT uiArenaHi = OSGetArenaHi();
+    uiArenaLo = OSInitAlloc(uiArenaLo, uiArenaHi, 1);
+    OSSetArenaLo(uiArenaLo);
     uiArenaLo = (uiArenaLo + 0x1F) & ~0x1F;
     uiArenaHi = uiArenaHi & ~0x1F;
-    fn_800137C8(fn_80013848(uiArenaLo, uiArenaHi));
-    fn_80013C2C(uiArenaHi);
+    OSSetCurrentHeap(OSCreateHeap(uiArenaLo, uiArenaHi));
+    OSSetArenaLo(uiArenaHi);
 }
 
 void *AllocateMemory(TUINT a_uiSize);
@@ -71,15 +71,15 @@ void *AllocateMemory(TUINT a_uiSize)
 void InitialiseGC();
 void InitialiseGC()
 {
-    fn_8001248C();
-    fn_80014BF8("\nGCInit...\n====================\n");
+    OSInit();
+    OSReport("\nGCInit...\n====================\n");
     OSInitFastCast();
-    fn_8001FCC4();
-    fn_80024328();
-    fn_80026BF8();
-    fn_8003295C();
+    DVDInit();
+    VIInit();
+    PADInit();
+    CARDInit();
     InitialiseHeap();
     g_cbSystemAlloc = AllocateMemory;
     g_cbSystemFree = TFree;
-    fn_80014BF8("\nGCInit Done...\n====================\n");
+    OSReport("\nGCInit Done...\n====================\n");
 }

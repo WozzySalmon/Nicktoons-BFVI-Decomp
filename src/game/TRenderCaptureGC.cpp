@@ -5,7 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TRenderCaptureGC.h"
 
-extern "C" void fn_80008D68(void *a_pMemory); // free, probably
+extern "C" void free(void *a_pMemory) __asm__("fn_80008D68");
 
 TRenderCaptureGC::TRenderCaptureGC()
 {
@@ -55,7 +55,7 @@ void *TRenderCaptureGC::ObtainBuffer()
 void TRenderCaptureGC::ReleaseBuffer()
 {
     if (m_pBuffer) {
-        fn_80008D68(m_pBuffer);
+        free(m_pBuffer);
         m_pBuffer = TNULL;
     }
 }

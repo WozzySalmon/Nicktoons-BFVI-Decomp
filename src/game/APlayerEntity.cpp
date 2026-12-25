@@ -48,7 +48,9 @@
 #include "toshi/TTRB.h"
 #include "toshi/TCollision.h"
 
-extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue);              // sinf
+// sinf under another name: GCC knows `sinf` itself, as a function that reads no memory,
+// and the original's code reads ms_pData again after the call.
+extern "C" TFLOAT Sine(TFLOAT a_fValue) __asm__("sinf");
 
 extern const TFLOAT g_fOnGroundTime;
 extern const TFLOAT g_fMinSpeed;
@@ -304,7 +306,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             break;
     case 6:
     case 7: {
-        if (!m_bHuman && Unk86())
+        if (!m_bHuman && DoesAIBlock())
             break;
         AAttackMessage *pMessage = (AAttackMessage *)a_rcPacket.m_pData;
         if (CanBeHit(pMessage->m_eType) != TTRUE)
@@ -346,7 +348,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         break;
     }
     case 0x20: {
-        if (!m_bHuman && Unk86())
+        if (!m_bHuman && DoesAIBlock())
             break;
         ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rcPacket.m_pData;
         if (CanBeHit(0x25) != TTRUE)
@@ -682,7 +684,7 @@ void APlayerEntity::PreRenderUpdate()
         oMatrix.RotateY(vEuler.y + g_fPi);
         TVector4 vOffset = TVector4::VEC_ZERO;
         if (HasPlayerFlag(FLAG_InBobbingWind) == TTRUE)
-            vOffset.y = ms_pData->m_fWindBob * (fn_7F1E8E0C(m_fBobTime * ms_pData->m_fWindBobSpeed - g_fHalfPi) * 0.5f + 0.5f);
+            vOffset.y = ms_pData->m_fWindBob * (Sine(m_fBobTime * ms_pData->m_fWindBobSpeed - g_fHalfPi) * 0.5f + 0.5f);
         oMatrix.SetTranslation(GetPosition() + vOffset);
         GetModelComponent()->m_pModelInstance->SetMatrix(oMatrix);
     }
@@ -1182,7 +1184,7 @@ TBOOL APlayerEntity::CanGoOnAttacking()
     return TFALSE;
 }
 
-void APlayerEntity::Unk120(TFLOAT a_fDeltaTime)
+void APlayerEntity::UpdateEnergyUse(TFLOAT a_fDeltaTime)
 {
     if (m_pEntry->m_fEnergy == ms_pData->m_fMaxEnergy && IsUsePressed(this) == TTRUE) {
         m_uiButtons |= BUTTON_Use;

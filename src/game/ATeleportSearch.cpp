@@ -22,7 +22,7 @@
 extern const TFLOAT g_fMaxFloat;
 
 // tanf.
-extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue);
+extern "C" TFLOAT tanf(TFLOAT a_fValue);
 
 // The search that is running: only one at a time.
 static ATeleportSearch *s_pActiveSearch = TNULL;
@@ -188,7 +188,7 @@ TFLOAT GetTeleportSearchRange(const TVector4 &a_rcPosition)
     ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     TFLOAT fHalfFOV = pCamera->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fDistance = TVector4::Distance(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), a_rcPosition);
-    return fDistance * s_fRangeScale * fn_7F1E8EE8(fHalfFOV);
+    return fDistance * s_fRangeScale * tanf(fHalfFOV);
 }
 
 TBOOL TeleportBlockerFunctor::HitNonSolidObject(ACollisionObject *a_pObject)

@@ -20,8 +20,8 @@
 extern "C" {
 // The memory-card library's set-up and the unmount of a slot (CARDInit and
 // CARDUnmount).
-void fn_8003295C();
-TINT fn_80034D04(TINT a_iChannel);
+void CARDInit();
+TINT CARDUnmount(TINT a_iChannel);
 }
 
 TDEFINE_CLASS_NORUNTIME(SaveLoadSKU, SaveLoad, 0x10000, 1);
@@ -44,7 +44,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE_No
     m_iFilesFree = 0;
     m_pSaveData = a_pSaveData;
     ms_pSingleton = this;
-    fn_8003295C();
+    CARDInit();
 
     T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
     TFLOAT fWidth, fHeight;
@@ -130,7 +130,7 @@ void SaveLoadSKU::StartEndLevelSave()
     m_pJob = new GCCheckCardState();
 }
 
-void SaveLoadSKU::Unk19()
+void SaveLoadSKU::StartHeaderSave()
 {
     FillFileHeader();
     m_pSaveData->ResetHeader();
@@ -175,7 +175,7 @@ void SaveLoadSKU::StartNewGameLoad()
     m_pJob = new GCCheckCardState();
 }
 
-void SaveLoadSKU::Unk25()
+void SaveLoadSKU::StartChangedCardLoad()
 {
     m_iMode = MODE_ChangedCardLoad;
     m_pJob = new GCCheckCardState();
@@ -255,7 +255,7 @@ void SaveLoadSKU::OnDeactivate()
 void SaveLoadSKU::UnmountIfNeeded()
 {
     if (m_bUnmount) {
-        m_iCardResult = fn_80034D04(0);
+        m_iCardResult = CARDUnmount(0);
         m_bUnmount = TFALSE;
     }
 }

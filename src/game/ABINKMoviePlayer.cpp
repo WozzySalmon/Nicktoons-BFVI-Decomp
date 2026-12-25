@@ -20,36 +20,36 @@
 
 extern "C" {
 // RAD's Bink library.
-void BinkSetMemory(void *(*a_pAlloc)(TUINT), void (*a_pFree)(void *)) __asm__("fn_7F19744C");
-TINT BinkSoundUseAX(void *a_pCallbacks) __asm__("fn_7F1942D8");
-TINT BinkSetSoundSystem(TINT (*a_pOpen)(void *), void *a_pParam) __asm__("fn_7F1943A0");
-HBINK BinkOpen(const TCHAR *a_szName, TUINT32 a_uiFlags) __asm__("fn_7F194B9C");
-const TCHAR *BinkGetError() __asm__("fn_7F194394");
-void BinkSetIOSize(TUINT32 a_uiSize) __asm__("fn_7F194950");
-void BinkSetSoundTrack(TUINT32 a_uiTotalTracks, TUINT32 *a_puiTrackIDs) __asm__("fn_7F19495C");
-void BinkClose(HBINK a_hBink) __asm__("fn_7F196D54");
-TINT BinkDoFrame(HBINK a_hBink) __asm__("fn_7F196204");
+void BinkSetMemory(void *(*a_pAlloc)(TUINT), void (*a_pFree)(void *)) __asm__("BinkSetMemory");
+TINT BinkSoundUseAX(void *a_pCallbacks) __asm__("BinkSoundUseAX");
+TINT BinkSetSoundSystem(TINT (*a_pOpen)(void *), void *a_pParam) __asm__("BinkSetSoundSystem");
+HBINK BinkOpen(const TCHAR *a_szName, TUINT32 a_uiFlags) __asm__("BinkOpen");
+const TCHAR *BinkGetError() __asm__("BinkGetError");
+void BinkSetIOSize(TUINT32 a_uiSize) __asm__("BinkSetIOSize");
+void BinkSetSoundTrack(TUINT32 a_uiTotalTracks, TUINT32 *a_puiTrackIDs) __asm__("BinkSetSoundTrack");
+void BinkClose(HBINK a_hBink) __asm__("BinkClose");
+TINT BinkDoFrame(HBINK a_hBink) __asm__("BinkDoFrame");
 TINT BinkCopyToBuffer(HBINK a_hBink, void *a_pDest, TINT a_iDestPitch, TUINT32 a_uiDestHeight, TUINT32 a_uiDestX,
-                      TUINT32 a_uiDestY, TUINT32 a_uiFlags) __asm__("fn_7F195A80");
+                      TUINT32 a_uiDestY, TUINT32 a_uiFlags) __asm__("BinkCopyToBuffer");
 TINT BinkCopyToBufferRect(HBINK a_hBink, void *a_pDest, TINT a_iDestPitch, TUINT32 a_uiDestHeight, TUINT32 a_uiDestX,
                           TUINT32 a_uiDestY, TUINT32 a_uiSrcX, TUINT32 a_uiSrcY, TUINT32 a_uiSrcW, TUINT32 a_uiSrcH,
-                          TUINT32 a_uiFlags) __asm__("fn_7F195AC0");
-void BinkNextFrame(HBINK a_hBink) __asm__("fn_7F19680C");
-TINT BinkWait(HBINK a_hBink) __asm__("fn_7F196F64");
-TINT BinkPause(HBINK a_hBink, TINT a_iPause) __asm__("fn_7F197124");
-void BinkGoto(HBINK a_hBink, TUINT32 a_uiFrame, TINT a_iFlags) __asm__("fn_7F196B18");
-void BinkSetVolume(HBINK a_hBink, TUINT32 a_uiTrackID, TINT a_iVolume) __asm__("fn_7F197254");
-void BinkSetSoundOnOff(HBINK a_hBink, TINT a_iOnOff) __asm__("fn_7F1972D8");
+                          TUINT32 a_uiFlags) __asm__("BinkCopyToBufferRect");
+void BinkNextFrame(HBINK a_hBink) __asm__("BinkNextFrame");
+TINT BinkWait(HBINK a_hBink) __asm__("BinkWait");
+TINT BinkPause(HBINK a_hBink, TINT a_iPause) __asm__("BinkPause");
+void BinkGoto(HBINK a_hBink, TUINT32 a_uiFrame, TINT a_iFlags) __asm__("BinkGoto");
+void BinkSetVolume(HBINK a_hBink, TUINT32 a_uiTrackID, TINT a_iVolume) __asm__("BinkSetVolume");
+void BinkSetSoundOnOff(HBINK a_hBink, TINT a_iOnOff) __asm__("BinkSetSoundOnOff");
 
-TINT fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...); // sprintf
+TINT sprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");
 
 // Nintendo's SDK. Bink's sound memory; then the data cache, GX and the
 // matrices.
-void *fn_80028568(TUINT a_uiSize);
-void fn_800285D0(TUINT *a_puiLength);
-void fn_8003D488();
-void fn_8003BCD4(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight);
-void fn_8003BD50(TUINT16 a_uiWidth, TUINT16 a_uiHeight);
+void *ARAlloc(TUINT a_uiSize);
+void ARFree(TUINT *a_puiLength);
+void GXInvalidateTexAll();
+void GXSetDispCopySrc(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight);
+void GXSetDispCopyDst(TUINT16 a_uiWidth, TUINT16 a_uiHeight);
 }
 
 extern TTextureFactoryHAL *g_pTextureFactory;
@@ -142,13 +142,13 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
     if (IsMoviePlaying() == TTRUE && m_bToTexture == TFALSE) {
         TINT iHeight = ASubtitleManager::ms_pSingleton->HasSubtitles() ? MOVIE_HEIGHT_SUBTITLES : MOVIE_HEIGHT;
         BinkCopyToBufferRect(m_hBink, g_oVideoState.m_pFrameBuffer, MOVIE_WIDTH * 2, MOVIE_HEIGHT, 0, 0, 0, 0, MOVIE_WIDTH, iHeight, 0x8000000D);
-        fn_80013F64(g_oVideoState.m_pFrameBuffer, ((g_oVideoState.m_oMode.m_uiWidth + 15) & 0xFFF0) * iHeight * 2);
+        DCStoreRange(g_oVideoState.m_pFrameBuffer, ((g_oVideoState.m_oMode.m_uiWidth + 15) & 0xFFF0) * iHeight * 2);
     } else {
         TUINT32 uiColour = 0xFFFFFFFF;
         void *pPixels = m_pTexture->Lock();
         BinkCopyToBuffer(m_hBink, pPixels, m_pTexture->m_auiSize98[0] * 4, m_pTexture->m_auiSize98[1], 0, 0, 0x80000005);
-        fn_80013F64(pPixels, m_pTexture->m_auiSize98[0] * m_pTexture->m_auiSize98[1] * 4);
-        fn_8003D488();
+        DCStoreRange(pPixels, m_pTexture->m_auiSize98[0] * m_pTexture->m_auiSize98[1] * 4);
+        GXInvalidateTexAll();
         m_pTexture->Unlock();
 
         TFLOAT fZero = 0.0f;
@@ -157,40 +157,40 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
         TFLOAT fU = (TFLOAT)m_hBink->Width / (TFLOAT)uiWidth;
         TFLOAT fV = (TFLOAT)m_hBink->Height / (TFLOAT)uiHeight;
 
-        fn_8003BAF4(0);
-        fn_8003E0A0(7, 0, 1, 7, 0);
-        fn_8003E718(0, 7, 0);
-        fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
-        fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
-        fn_8003EDC4(1.0f, 1.0f, 640.0f, 448.0f, fZero, 1.0f);
+        GXSetCullMode(0);
+        GXSetAlphaCompare(7, 0, 1, 7, 0);
+        GXSetZMode(0, 7, 0);
+        GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+        GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+        GXSetViewport(1.0f, 1.0f, 640.0f, 448.0f, fZero, 1.0f);
 
         GXMatrix44 oProjection;
-        fn_8001F160(&oProjection, fZero, 448.0f, fZero, 640.0f, fZero, -16777215.0f);
-        fn_8003E9DC(&oProjection, 1);
+        C_MTXOrtho(&oProjection, fZero, 448.0f, fZero, 640.0f, fZero, -16777215.0f);
+        GXSetProjection(&oProjection, 1);
         GXMatrix oModelView;
-        fn_8001EFE0(&oModelView);
-        fn_8003EBA4(&oModelView, 0);
-        fn_8003EB54(&oModelView, 0);
-        fn_8003EBF4(0);
+        PSMTXIdentity(&oModelView);
+        GXLoadNrmMtxImm(&oModelView, 0);
+        GXLoadPosMtxImm(&oModelView, 0);
+        GXSetCurrentMtx(0);
 
-        fn_8003A594(1, 9, 1, 4, 0);
-        fn_8003A594(1, 13, 1, 4, 0);
-        fn_8003A594(1, 11, 1, 5, 0);
+        GXSetVtxAttrFmt(1, 9, 1, 4, 0);
+        GXSetVtxAttrFmt(1, 13, 1, 4, 0);
+        GXSetVtxAttrFmt(1, 11, 1, 5, 0);
         m_pTexture->Bind(0, 0);
-        fn_8003B04C(1);
-        fn_8003ADCC(0, 1, 4, 0x3C, 0, 0x7D);
-        fn_8003C930(1);
-        fn_8003E30C(1);
-        fn_8003DCDC(0, 3);
-        fn_8003E170(0, 0, 0, 0xFF);
-        fn_8003E66C(0, 1, 0, 15);
-        fn_8003E880(1, 0);
-        fn_8003A55C();
-        fn_80039CD4(9, 1);
-        fn_80039CD4(11, 1);
-        fn_80039CD4(13, 1);
-        fn_8003ADBC();
-        fn_8003B8D4(0x80, 1, 4);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetNumChans(1);
+        GXSetNumTevStages(1);
+        GXSetTevOp(0, 3);
+        GXSetTevOrder(0, 0, 0, 0xFF);
+        GXSetBlendMode(0, 1, 0, 15);
+        GXSetDstAlpha(1, 0);
+        GXClearVtxDesc();
+        GXSetVtxDesc(9, 1);
+        GXSetVtxDesc(11, 1);
+        GXSetVtxDesc(13, 1);
+        GXInvalidateVtxCache();
+        GXBegin(0x80, 1, 4);
 
         GXPosition3f32(fZero, fZero, fZero);
         GXColor1u32(uiColour);
@@ -205,7 +205,7 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
         GXColor1u32(uiColour);
         GXTexCoord2f32(fZero, fV);
 
-        fn_8003E718(1, 3, 1);
+        GXSetZMode(1, 3, 1);
     }
 }
 
@@ -231,7 +231,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
 
     TCHAR szFileName[0x100];
     strcpy(m_szMovieName, a_szName);
-    fn_80007FF0(szFileName, "Data/Movies/%s.bik", m_szMovieName);
+    sprintf(szFileName, "Data/Movies/%s.bik", m_szMovieName);
     TLoadingCallback::ms_pInstance->InvokeCallback();
     TResetMonitor::GetSingleton()->ExitOnReset(1);
 
@@ -272,8 +272,8 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
 
     if (!m_bToTexture) {
         if (ASubtitleManager::ms_pSingleton->HasSubtitles() == TTRUE) {
-            fn_8003BCD4(0, MOVIE_HEIGHT_SUBTITLES, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
-            fn_8003BD50(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
+            GXSetDispCopySrc(0, MOVIE_HEIGHT_SUBTITLES, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
+            GXSetDispCopyDst(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
             g_oVideoState.m_iFrameBufferOffset = ((g_oVideoState.m_oMode.m_uiWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;
         } else {
             g_oVideoState.m_bCopiesDisplay = TFALSE;
@@ -328,8 +328,8 @@ void ABINKMoviePlayer::SoundOn()
 
 void ABINKMoviePlayer::ResetDisplayCopy()
 {
-    fn_8003BCD4(0, 0, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
-    fn_8003BD50(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
+    GXSetDispCopySrc(0, 0, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
+    GXSetDispCopyDst(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
     g_oVideoState.m_iFrameBufferOffset = 0;
     g_oVideoState.m_bCopiesDisplay = TTRUE;
 }
@@ -377,12 +377,12 @@ void BinkFree(void *a_pMem)
 
 void *BinkSoundAlloc(TUINT a_uiSize)
 {
-    return fn_80028568(a_uiSize);
+    return ARAlloc(a_uiSize);
 }
 
 void BinkSoundFree(void *a_pMem)
 {
-    fn_800285D0(TNULL);
+    ARFree(TNULL);
 }
 
 TBOOL ABINKMoviePlayer::IsMoviePlaying() { return m_bIsPlaying; }

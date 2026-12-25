@@ -77,7 +77,7 @@ public:
     static TINT GetDevicePort(TInputDevice *a_pDevice);
     // Whether any button is down.
     TBOOL IsAnyButtonPressed();
-    void SetContext(TINT a_iUnk);
+    void SetContext(TINT a_iContext);
     void SetDeviceButtonConfig(TINT a_iValue);
     // The one with this device, or TNULL.
     AInputDeviceHandle *GetDeviceHandle(void *a_pDevice);

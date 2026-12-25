@@ -14,12 +14,12 @@
 // functions only give those constants, in the original's order.
 
 // acosf, sinf, sqrtf, atan2f, asinf and TMath::SinCos (not identified yet).
-extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E7C20(TFLOAT a_fY, TFLOAT a_fX);
-extern "C" TFLOAT fn_7F1E79F4(TFLOAT a_fValue);
-void fn_7F16A050(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
+extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
+extern "C" TFLOAT sinf(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_atan2f(TFLOAT a_fY, TFLOAT a_fX);
+extern "C" TFLOAT __ieee754_asinf(TFLOAT a_fValue);
+void TMath_SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // Three globals built in the file's static initialiser. The first is
 // (0, 0, 0, 1), the identity, which the game uses as a quaternion; the
@@ -96,7 +96,7 @@ void TQuaternion::RotateAroundAxis(const TVector3 &a_rcAxis, TFLOAT a_fAngle)
 {
     TFLOAT fSin;
     TFLOAT fCos;
-    fn_7F16A050(a_fAngle * 0.5f, fSin, fCos);
+    TMath_SinCos(a_fAngle * 0.5f, fSin, fCos);
     TQuaternion qRotation;
     qRotation.x = a_rcAxis.x * fSin;
     qRotation.y = a_rcAxis.y * fSin;
@@ -109,7 +109,7 @@ void TQuaternion::SetRotation(const TVector3 &a_rcAxis, TFLOAT a_fAngle)
 {
     TFLOAT fSin;
     TFLOAT fCos;
-    fn_7F16A050(a_fAngle * 0.5f, fSin, fCos);
+    TMath_SinCos(a_fAngle * 0.5f, fSin, fCos);
     x = a_rcAxis.x * fSin;
     y = a_rcAxis.y * fSin;
     z = a_rcAxis.z * fSin;
@@ -156,10 +156,10 @@ void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const 
     TFLOAT fScale0;
     TFLOAT fScale1;
     if (1.0f - fDot > 0.001f) {
-        TFLOAT fOmega = fn_7F1E77A8(fDot);
-        TFLOAT fOneOverSin = 1.0f / fn_7F1E8E0C(fOmega);
-        fScale0 = fn_7F1E8E0C((1.0f - a_fProgress) * fOmega) * fOneOverSin;
-        fScale1 = fn_7F1E8E0C(a_fProgress * fOmega) * fOneOverSin;
+        TFLOAT fOmega = __ieee754_acosf(fDot);
+        TFLOAT fOneOverSin = 1.0f / sinf(fOmega);
+        fScale0 = sinf((1.0f - a_fProgress) * fOmega) * fOneOverSin;
+        fScale1 = sinf(a_fProgress * fOmega) * fOneOverSin;
     } else {
         fScale0 = 1.0f - a_fProgress;
         fScale1 = a_fProgress;
@@ -185,7 +185,7 @@ void TQuaternion::Nlerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const 
         qStep.AsVector4().Multiply4(qStep.AsVector4(), a_fProgress);
         Add(a_rOut, qStep, a_rStart);
     }
-    a_rOut /= fn_7F1E897C(a_rOut.x * a_rOut.x + a_rOut.y * a_rOut.y + a_rOut.z * a_rOut.z + a_rOut.w * a_rOut.w);
+    a_rOut /= __ieee754_sqrtf(a_rOut.x * a_rOut.x + a_rOut.y * a_rOut.y + a_rOut.z * a_rOut.z + a_rOut.w * a_rOut.w);
 }
 
 TSTRIPPED void TQuaternion_Stripped3(TFLOAT *a_pfOut)
@@ -230,18 +230,18 @@ void TQuaternion::GetEulerXYZ(TVector3 &a_rOutVec) const
     if (fVal1 > 1.0f)
         fVal1 = 1.0f;
 
-    TFLOAT fVal2 = fn_7F1E897C(1.0f - fVal1 * fVal1);
+    TFLOAT fVal2 = __ieee754_sqrtf(1.0f - fVal1 * fVal1);
     if (matrix.m_f11 < 0.0f && matrix.m_f33 < 0.0f)
         fVal2 = -fVal2;
 
     if (fVal2 > 0.001f || fVal2 < -0.001f) {
         TFLOAT fVal3 = 1.0f / fVal2;
-        a_rOutVec.x = fn_7F1E7C20(matrix.m_f32 * fVal3, matrix.m_f33 * fVal3);
-        a_rOutVec.y = fn_7F1E7C20(fVal1, fVal2);
-        a_rOutVec.z = fn_7F1E7C20(matrix.m_f21 * fVal3, matrix.m_f11 * fVal3);
+        a_rOutVec.x = __ieee754_atan2f(matrix.m_f32 * fVal3, matrix.m_f33 * fVal3);
+        a_rOutVec.y = __ieee754_atan2f(fVal1, fVal2);
+        a_rOutVec.z = __ieee754_atan2f(matrix.m_f21 * fVal3, matrix.m_f11 * fVal3);
     } else {
-        a_rOutVec.x = fn_7F1E7C20(-matrix.m_f32, matrix.m_f22);
-        a_rOutVec.y = -fn_7F1E79F4(fVal1);
+        a_rOutVec.x = __ieee754_atan2f(-matrix.m_f32, matrix.m_f22);
+        a_rOutVec.y = -__ieee754_asinf(fVal1);
         a_rOutVec.z = 0.0f;
     }
 }
@@ -250,13 +250,13 @@ void TQuaternion::SetFromEulerYX(const TFLOAT *a_pfAngles)
 {
     TFLOAT fSin;
     TFLOAT fCos;
-    fn_7F16A050(a_pfAngles[0] * 0.5f, fSin, fCos);
+    TMath_SinCos(a_pfAngles[0] * 0.5f, fSin, fCos);
     TQuaternion qX;
     qX.x = fSin;
     qX.y = 0.0f;
     qX.z = 0.0f;
     qX.w = fCos;
-    fn_7F16A050(a_pfAngles[1] * 0.5f, fSin, fCos);
+    TMath_SinCos(a_pfAngles[1] * 0.5f, fSin, fCos);
     TQuaternion qY;
     // DEADLOCAL: 16 bytes of the original's frame, after qY, that no instruction
     // touches. The type and name are guesses (a third one, for the Z axis?).

@@ -211,7 +211,7 @@ public:
     };
 
     // The older, top-index-first stack in OpenBarnyard (its methods are
-    // out of line in this game: fn_7F2B9CD0 and the ones after it).
+    // out of line in this game: Clear and the ones after it).
     struct PreprocessorStack {
         static const TINT MAX_STATES = 32;
 

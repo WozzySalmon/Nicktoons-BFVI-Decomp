@@ -10,24 +10,24 @@
 #include "toshi/TMemory.h"
 
 // Nintendo's DVD library: the drive's status, and whether it is ready again.
-extern "C" TINT fn_80022160();
-extern "C" TINT fn_800225C0();
+extern "C" TINT DVDGetDriveStatus();
+extern "C" TINT DVDCheckDisk();
 
 // The C functions that show the picture: set up, start a frame, print a text,
 // end the frame and finish.
-extern "C" void fn_800426E0();
-extern "C" void fn_8004216C();
-extern "C" void fn_8004256C();
-extern "C" void fn_800421D4(TINT a_iX, TINT a_iY, const TCHAR *a_szText);
-extern "C" void fn_80042684();
-extern "C" void fn_80042848();
+extern "C" void PrepareErrorScreen() __asm__("fn_800426E0");
+extern "C" void InitialiseErrorText() __asm__("fn_8004216C");
+extern "C" void BeginFrame() __asm__("fn_8004256C");
+extern "C" void DrawErrorText(TINT a_iX, TINT a_iY, const TCHAR *a_szText) __asm__("fn_800421D4");
+extern "C" void EndFrame() __asm__("fn_80042684");
+extern "C" void RestoreAfterErrorScreen() __asm__("fn_80042848");
 
 // FMOD: FSOUND_Update, FSOUND_IsPlaying, FSOUND_GetPaused and
 // FSOUND_SetPaused.
-extern "C" void fn_7F1ADDA8();
-extern "C" TBOOL fn_7F1B0780(TINT a_iChannel);
-extern "C" signed char fn_7F1B0184(TINT a_iChannel);
-extern "C" signed char fn_7F1B0070(TINT a_iChannel, signed char a_bPause);
+extern "C" void FSOUND_Update();
+extern "C" TBOOL FSOUND_IsPlaying(TINT a_iChannel);
+extern "C" signed char FSOUND_GetPaused(TINT a_iChannel);
+extern "C" signed char FSOUND_SetPaused(TINT a_iChannel, signed char a_bPause);
 
 // The messages of each language: cover open, no disc, wrong disc, retry and
 // fatal error (in main.dol).
@@ -64,7 +64,7 @@ void ADiscErrorScreen::Check()
 
 TBOOL ADiscErrorScreen::IsError()
 {
-    switch (fn_80022160()) {
+    switch (DVDGetDriveStatus()) {
     case -1:
     case 4:
     case 5:
@@ -84,17 +84,17 @@ void ADiscErrorScreen::Show()
 
     const TVideoState::Mode &rcMode = g_oVideoState.m_oMode;
     do {
-        TINT iStatus = fn_80022160();
+        TINT iStatus = DVDGetDriveStatus();
         const TCHAR *szStatus = GetMessage(iStatus);
         if (szStatus)
             szMessage = szStatus;
         if (iStatus != -1)
             TResetMonitor::GetSingleton()->ExitOnReset(1);
-        fn_7F1ADDA8();
-        fn_8004256C();
-        fn_800421D4(45, (rcMode.m_uiHeight >> 1) - 36, szMessage);
-        fn_80042684();
-    } while (fn_800225C0() == 0);
+        FSOUND_Update();
+        BeginFrame();
+        DrawErrorText(45, (rcMode.m_uiHeight >> 1) - 36, szMessage);
+        EndFrame();
+    } while (DVDCheckDisk() == 0);
 
     Resume();
 }
@@ -124,18 +124,18 @@ const TCHAR *ADiscErrorScreen::GetMessage(TINT a_iStatus)
 
 void ADiscErrorScreen::Pause()
 {
-    fn_800426E0();
-    fn_8004216C();
+    PrepareErrorScreen();
+    InitialiseErrorText();
 
     for (TINT i = 0; i < 64; i++) {
         s_abChannelPaused[i] = 1;
-        if (fn_7F1B0780(i)) {
-            s_abChannelPaused[i] = fn_7F1B0184(i);
+        if (FSOUND_IsPlaying(i)) {
+            s_abChannelPaused[i] = FSOUND_GetPaused(i);
             if (!s_abChannelPaused[i])
-                fn_7F1B0070(i, 1);
+                FSOUND_SetPaused(i, 1);
         }
     }
-    fn_7F1ADDA8();
+    FSOUND_Update();
 
     ABINKMoviePlayer *pPlayer = (ABINKMoviePlayer *)AMoviePlayer::GetSingleton();
     TBOOL bPlayer = pPlayer != TNULL;
@@ -157,13 +157,13 @@ void ADiscErrorScreen::Pause()
 
 void ADiscErrorScreen::Resume()
 {
-    fn_80042848();
+    RestoreAfterErrorScreen();
 
     for (TINT i = 0; i < 64; i++) {
         if (!s_abChannelPaused[i])
-            fn_7F1B0070(i, 0);
+            FSOUND_SetPaused(i, 0);
     }
-    fn_7F1ADDA8();
+    FSOUND_Update();
 
     ABINKMoviePlayer *pPlayer = (ABINKMoviePlayer *)AMoviePlayer::GetSingleton();
     TBOOL bPlayer = pPlayer != TNULL;

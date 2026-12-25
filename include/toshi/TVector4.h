@@ -48,7 +48,7 @@ public:
     const TFLOAT &operator[](TINT a_iIndex) const { return AsArray()[a_iIndex]; }
     TFLOAT &operator[](TINT a_iIndex) { return AsArray()[a_iIndex]; }
     // User-declared, as in the original: with it, functions in AAIBehaviour,
-    // AParticleDrag, APlayerBehaviour, AWeaponBubbleWand, Unk7F1522BC and
+    // AParticleDrag, APlayerBehaviour, AWeaponBubbleWand, GetClass and
     // TVector4.cpp match (GCC no longer merges two copies of one vector).
     TVector4(const TVector4 &a_rcOther) { *this = a_rcOther; }
     TVector4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW = 1.0f) { Set(a_fX, a_fY, a_fZ, a_fW); }
@@ -56,7 +56,7 @@ public:
     explicit TVector4(const TVector3 &a_rcVec) { Set(a_rcVec); }
 
     // Copies a_rcVec (Set or operator=).
-    void Unk7F298D20(const TVector4 &a_rcVec);
+    void Copy(const TVector4 &a_rcVec);
     void Abs4(const TVector4 &a_rcVec);
     void Multiply(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     void Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar);
@@ -73,7 +73,7 @@ public:
     bool IsEqual(const TVector4 &a_rcVec) const;
     // Inline over IsEqual: its this is a copy of the caller's argument (not
     // marked as a pointer), so ProDG's alias analysis can't tell later reads
-    // through that register from stack stores (ABeamEffect::Unk7F1DD554).
+    // through that register from stack stores (ABeamEffect::StretchModels).
     bool operator==(const TVector4 &a_rcVec) const { return IsEqual(a_rcVec); }
     TFLOAT MagnitudeSqXZ() const;
     TFLOAT MagnitudeSq() const;
@@ -127,8 +127,8 @@ public:
     // Returns a unit vector perpendicular to a_rcVec, with x or y 0 (the
     // larger of |x| and |y| stays). Static and by value: callers pass the
     // result's address in r3 and use that object, not the returned pointer
-    // (AZombieBase::Unk7F1A5BB0).
-    static TVector4 Unk7F2995A8(const TVector4 &a_rcVec);
+    // (AZombieBase::IsSummonSpaceFree).
+    static TVector4 GetPerpendicular(const TVector4 &a_rcVec);
     // Returns a_rcVec rotated by a_fAngle around a_rcAxis (Rodrigues).
     static TVector4 RotateAboutAxis(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);
     // OpenToshi's MultiplyAdd: base + a * b (xyz), with base's w.

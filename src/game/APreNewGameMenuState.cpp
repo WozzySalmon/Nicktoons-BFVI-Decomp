@@ -36,7 +36,7 @@ TBOOL APreNewGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iState = 2;
         AFrontEndNewGameLoad *pLoad = new AFrontEndNewGameLoad(this, m_pFile);
         if (AAutosaveManager::GetSingleton()->WasCardChanged())
-            pLoad->Unk25();
+            pLoad->StartChangedCardLoad();
         else
             pLoad->StartNewGameLoad();
         AGameStateController::ms_pSingleton->PushState(pLoad);

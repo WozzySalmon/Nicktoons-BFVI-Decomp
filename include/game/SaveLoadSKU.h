@@ -23,10 +23,10 @@ public:
         MODE_NewGameSave = 3,       // StartNewGameSave
         MODE_SettingsSave = 4,       // StartSettingsSave
         MODE_EndLevelSave = 5,       // StartEndLevelSave
-        MODE_HeaderSave = 6,       // Unk19
+        MODE_HeaderSave = 6,       // StartHeaderSave
         MODE_Autosave = 7,   // StartAutosave: shows nothing
         MODE_AutosaveCheck = 8,       // StartAutosaveCheck
-        MODE_ChangedCardLoad = 9,       // Unk25
+        MODE_ChangedCardLoad = 9,       // StartChangedCardLoad
         MODE_None = 10
     };
 
@@ -41,13 +41,13 @@ public:
     virtual void StartLoad();
     virtual void StartSettingsSave();
     virtual void StartEndLevelSave();
-    virtual void Unk19();
+    virtual void StartHeaderSave();
     virtual void StartAutosave();
     virtual void StartAutosaveCheck();
     virtual void StartLoadGameLoad();
     virtual void StartNewGameLoad();
     virtual void StartNewGameSave();
-    virtual void Unk25();
+    virtual void StartChangedCardLoad();
     // The operation's result.
     virtual TINT GetResult() { return m_iResult; }
 

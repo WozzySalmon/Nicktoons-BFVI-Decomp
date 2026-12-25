@@ -4,9 +4,9 @@
 #include "game/ASoundReverb.h"
 
 // FMOD's functions for the two auxiliary channels.
-TBOOL fn_7F1B0ED0(TINT a_iAux, TFLOAT a_fDecayTime, TFLOAT a_fReflectionsDelay, TFLOAT a_fReverbDelay,
+TBOOL FMOD_StartReverb(TINT a_iAux, TFLOAT a_fDecayTime, TFLOAT a_fReflectionsDelay, TFLOAT a_fReverbDelay,
                   TFLOAT a_fModulationTime, TFLOAT a_fModulationDepth) __asm__("fn_7F1B0ED0");
-TBOOL fn_7F1B0D88(TINT a_iAux) __asm__("fn_7F1B0D88");
+TBOOL FMOD_StopReverb(TINT a_iAux) __asm__("fn_7F1B0D88");
 
 // The reverbs of the first PlayStation, from FMOD's header.
 #define FSOUND_PRESET_PSX_OFF { 1, 0.0f, 0.0f, 0, 0, 0, 0.01f, 0.0f, 0.0f, 0, 0.0f, { 0.0f, 0.0f, 0.0f }, 0, 0.0f, { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xF }
@@ -69,13 +69,13 @@ TBOOL ASoundReverb::ApplyPreset(TINT a_iOn, TINT a_iPreset)
     TBOOL bResult = TFALSE;
     if (a_iOn == 1 && a_iPreset != PRESET_Off) {
         FSOUND_REVERB_PROPERTIES oProperties = m_oPresets.Find(ReverbPreset(a_iPreset))->m_oProperties;
-        bResult = fn_7F1B0ED0(0, oProperties.DecayTime, oProperties.ReflectionsDelay, oProperties.ReverbDelay,
+        bResult = FMOD_StartReverb(0, oProperties.DecayTime, oProperties.ReflectionsDelay, oProperties.ReverbDelay,
                               oProperties.ModulationTime, oProperties.ModulationDepth) != 0;
-        bResult = (bResult | fn_7F1B0ED0(1, oProperties.DecayTime, oProperties.ReflectionsDelay, oProperties.ReverbDelay,
+        bResult = (bResult | FMOD_StartReverb(1, oProperties.DecayTime, oProperties.ReflectionsDelay, oProperties.ReverbDelay,
                                          oProperties.ModulationTime, oProperties.ModulationDepth)) != 0;
     } else {
-        bResult = fn_7F1B0D88(0) != 0;
-        bResult = (bResult | (fn_7F1B0D88(1) != 0)) != 0;
+        bResult = FMOD_StopReverb(0) != 0;
+        bResult = (bResult | (FMOD_StopReverb(1) != 0)) != 0;
     }
     return bResult;
 }

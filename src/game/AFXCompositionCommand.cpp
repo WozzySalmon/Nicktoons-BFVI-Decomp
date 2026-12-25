@@ -9,7 +9,7 @@
 #include "toshi/TParticleSystem.h"
 #include "toshi/TModelSceneObject.h"
 
-extern "C" TFLOAT fn_7F1E8C84(TFLOAT a_fValue); // cosf
+extern "C" TFLOAT cosf(TFLOAT a_fValue);
 
 extern const TFLOAT g_fPi; // pi
 extern const TFLOAT g_fTwoPi; // 2 pi
@@ -370,6 +370,6 @@ TBOOL AFXCompositionCommand::IsPersistentCommand()
 TFLOAT AFXCompositionCommand::CalculateBlendValue(TFLOAT a_fPercent)
 {
     if (m_uiFlags & FLAGS_SMOOTH)
-        return 1.0f - (fn_7F1E8C84(a_fPercent * g_fPi) + 1.0f) * 0.5f;
+        return 1.0f - (cosf(a_fPercent * g_fPi) + 1.0f) * 0.5f;
     return a_fPercent;
 }

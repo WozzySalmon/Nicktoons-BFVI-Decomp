@@ -5,7 +5,7 @@
 
 // A holder of two buffers that its virtual destructor frees (0x24 bytes:
 // the vtable pointer follows the data, at 0x20). Named after its
-// destructor; the destructor and the vtable are in game/Unk7F02EB14.cpp,
+// destructor; the destructor and the vtable are in game/AJoinManager.cpp,
 // the constructor is elsewhere.
 class ATwoBuffers {
 public:

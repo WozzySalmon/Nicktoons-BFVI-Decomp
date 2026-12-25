@@ -49,21 +49,21 @@ public:
     // (a_fUpper - a_fLower) into the scale constant; the original doesn't.
     // With a range of 1 (-0.5f, 0.5f) the product folds away: a_fLower is
     // then loaded before the random code and added by an fmadds
-    // (game/Unk7F1F4810.cpp's star directions).
+    // (game/APopperShieldEffect.cpp's star directions).
     TFLOAT GetFloatMinMax(TFLOAT a_fLower, TFLOAT a_fUpper)
     {
         return (a_fUpper - a_fLower) * GetFloat() + a_fLower;
     }
 
     // (a_fUpper - a_fLower) times a random float in [0, 1): GetFloatMinMax
-    // without adding a_fLower (AEnemy's pickup-drop roll, fn_7F0BE5E0).
+    // without adding a_fLower (AEnemy's pickup-drop roll, DropPickups).
     TFLOAT GetFloatRange(TFLOAT a_fLower, TFLOAT a_fUpper)
     {
         return (a_fUpper - a_fLower) * GetFloat();
     }
 
     // a_fMax times a random float in [0, 1): the argument is read before the
-    // random number (AProjectileDoodleBob's Unk7F17CCCC).
+    // random number (AProjectileDoodleBob's AddRandomVelocity).
     TFLOAT GetFloatMax(TFLOAT a_fMax)
     {
         return a_fMax * GetFloat();

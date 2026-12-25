@@ -18,7 +18,7 @@
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Prepares what an enemy of this kind needs.
-void Unk7F0D7710(TINT a_iKind) __asm__("GetEnemyClass__Fi");
+void GetEnemyClass_(TINT a_iKind) __asm__("GetEnemyClass__Fi");
 
 AEntityFactory::AEntityFactory()
     : m_oTypes(-1), m_oEnemyCounts(&g_oGlobalAllocator), m_iFlagsCount(0)
@@ -202,7 +202,7 @@ void AEntityFactory::CreatePools()
     AEnemyManager *pManager = AEnemyManager::ms_pSingleton;
     for (it = m_oEnemyCounts.Begin(); it != itEnd; ++it) {
         TResetMonitor::ms_pSingleton->ExitOnReset(1);
-        Unk7F0D7710(it->m_First);
+        GetEnemyClass_(it->m_First);
         iCount += it->m_Second.m_iCount;
         pManager->InitEnemyPool(it->m_First, it->m_Second.m_iCount);
         TResetMonitor::ms_pSingleton->ExitOnReset(1);

@@ -26,7 +26,7 @@ public:
     virtual void Begin();
 
     // Sets the job up.
-    void Init(AAINavigator *a_pNavigator, const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnk,
+    void Init(AAINavigator *a_pNavigator, const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnused34,
               const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer) TSTRIPPED;
     TBOOL IsSuccessful() const TSTRIPPED;
 
@@ -45,14 +45,14 @@ public:
 
 inline ABuildPathJob::ABuildPathJob() {}
 
-inline void ABuildPathJob::Init(AAINavigator *a_pNavigator, const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnk,
+inline void ABuildPathJob::Init(AAINavigator *a_pNavigator, const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnused34,
                                 const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer)
 {
     m_pNavigator = a_pNavigator;
     m_oState.m_vStart = a_rvStart;
     m_vGoal = a_rvGoal;
     m_fRadius = a_fRadius;
-    m_bUnused34 = a_bUnk;
+    m_bUnused34 = a_bUnused34;
     m_eGroundGoal = a_eGroundGoal;
     m_bHasFacing = a_pFacing != TNULL;
     m_eDoubleBuffer = a_eDoubleBuffer;

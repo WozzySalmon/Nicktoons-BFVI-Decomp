@@ -16,8 +16,8 @@ TWCHAR g_wszNullString[2] = { 0 };
 T2Allocator *(*g_cbString16Allocator)() = TString16::GetDefaultAllocatorCB;
 
 // SN's C library (main.dol): wcslen, wcsncpy.
-extern "C" TINT fn_80009834(const TWCHAR *a_wszString);
-extern "C" TWCHAR *fn_800098D4(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength);
+extern "C" TINT wcslen(const TWCHAR *a_wszString) __asm__("fn_80009834");
+extern "C" TWCHAR *wcsncpy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength) __asm__("fn_800098D4");
 
 // Frees with the string's allocator, or TFree without one. Written out at each
 // use: an inline function evaluates its argument once, before the test.
@@ -175,14 +175,14 @@ TString16 TString16::Mid(TINT a_iFirst, TINT a_iCount) const
     }
 
     TString16 strResult(a_iCount);
-    fn_800098D4(strResult.m_pBuffer, m_pBuffer + a_iFirst, a_iCount);
+    wcsncpy(strResult.m_pBuffer, m_pBuffer + a_iFirst, a_iCount);
     strResult.m_pBuffer[a_iCount] = 0;
     return strResult;
 }
 
 void TString16::Copy(const TWCHAR *a_wszSrc, TINT a_iSize)
 {
-    TINT iSrcLen = a_wszSrc ? fn_80009834(a_wszSrc) : 0;
+    TINT iSrcLen = a_wszSrc ? wcslen(a_wszSrc) : 0;
 
     if (a_iSize > iSrcLen || a_iSize == -1) {
         a_iSize = iSrcLen;
@@ -190,7 +190,7 @@ void TString16::Copy(const TWCHAR *a_wszSrc, TINT a_iSize)
 
     AllocBuffer(a_iSize, TTRUE);
     if (a_iSize != 0) {
-        fn_800098D4(m_pBuffer, a_wszSrc, a_iSize);
+        wcsncpy(m_pBuffer, a_wszSrc, a_iSize);
     }
     m_pBuffer[a_iSize] = 0;
 }
@@ -218,7 +218,7 @@ void TString16::Copy(const TString16 &a_rSrc, TINT a_iSize)
 
     AllocBuffer(a_iSize, TTRUE);
     if (a_iSize != 0) {
-        fn_800098D4(m_pBuffer, a_rSrc.m_pBuffer, a_iSize);
+        wcsncpy(m_pBuffer, a_rSrc.m_pBuffer, a_iSize);
     }
     m_pBuffer[a_iSize] = 0;
 }

@@ -63,16 +63,16 @@ AModelInstance::~AModelInstance()
     delete m_pAnimInterface;
 }
 
-void AModelInstance::SetSceneObject(TModelSceneObject *a_pUnk)
+void AModelInstance::SetSceneObject(TModelSceneObject *a_pSceneObject)
 {
-    m_pSceneObject = a_pUnk;
-    TModelInstance *pModelInstance = a_pUnk->m_pModelInstance;
+    m_pSceneObject = a_pSceneObject;
+    TModelInstance *pModelInstance = a_pSceneObject->m_pModelInstance;
     pModelInstance->m_fnCustomRenderCb = RenderModelInstance;
     pModelInstance->m_pCustomRenderCbUserData = this;
     m_pAnimInterface->SetSkeletonInstance(pModelInstance->m_pSkeletonInstance);
     if (m_pModel->m_pCollision != TNULL) {
         m_pCollisionInstance = new ACollisionModelInstance();
-        m_pCollisionInstance->Create(m_pModel->m_pCollision, a_pUnk);
+        m_pCollisionInstance->Create(m_pModel->m_pCollision, a_pSceneObject);
     }
     if (m_pSoundBreakpoints != TNULL)
         m_pSoundBreakpoints->PatchAnimIDs();

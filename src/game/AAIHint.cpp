@@ -10,7 +10,7 @@
 #include "game/AEntityFlags.h"
 #include "game/AWaypointData.h"
 
-void fn_7F0C2134(AAIHint *a_pHint, TINT a_iUnk) __asm__("SetHash__11ABaseEntityi");
+void ABaseEntity_SetHash(AAIHint *a_pHint, TINT a_iUnk) __asm__("SetHash__11ABaseEntityi");
 
 TDEFINE_CLASS(AAIHint, AInvisibleEntity, 0x0, 16);
 
@@ -86,7 +86,7 @@ const TCHAR *AAIHint::GetAnimation() const
 
 void AAIHint::ClearHash()
 {
-    fn_7F0C2134(this, 0);
+    ABaseEntity_SetHash(this, 0);
 }
 
 void AAIHint::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)

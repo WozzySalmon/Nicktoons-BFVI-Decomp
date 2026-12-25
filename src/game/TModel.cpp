@@ -11,7 +11,7 @@
 #include "toshi/TUtil.h"
 
 // SN's C library: sprintf.
-extern "C" int fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...);
+extern "C" int sprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");
 
 extern const TCHAR *g_szLoadingAsset;
 extern TCHAR g_szSymbolName[];
@@ -266,7 +266,7 @@ void TModelInstance::Render()
 const TCHAR *TModel::TranslateSymbolName(const TCHAR *a_szName)
 {
     if (g_szLoadingAsset) {
-        fn_80007FF0(g_szSymbolName, "%s_%s", g_szLoadingAsset, a_szName);
+        sprintf(g_szSymbolName, "%s_%s", g_szLoadingAsset, a_szName);
         return g_szSymbolName;
     }
     return a_szName;

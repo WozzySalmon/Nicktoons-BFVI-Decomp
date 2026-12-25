@@ -5,7 +5,7 @@
 #include "toshi/TCollision.h"
 #include "toshi/TMath.h"
 
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 extern const TFLOAT g_fMaxFloat; // the largest float
 
 // 1.0f, -1.0f or 0.0f.
@@ -191,7 +191,7 @@ TBOOL TCollision::AABBSweptvsTriangle(const TVector4 &a_rcCenter, const TVector4
     const TVector4 *apEdgeDirs[3] = {&aEdgeDirs[0], &aEdgeDirs[1], &aEdgeDirs[2]};
 
     // Never read.
-    static TFLOAT s_fOneOverSqrt8 = 1.0f / fn_7F1E897C(8.0f);
+    static TFLOAT s_fOneOverSqrt8 = 1.0f / __ieee754_sqrtf(8.0f);
 
     for (TINT i = 0; i < 12; i++) {
         const TVector4 &rcEdgeStart = reinterpret_cast<const TVector4 *>(s_afEdges)[i * 2];

@@ -7,8 +7,8 @@
 // pixels, with GX's texture and palette objects.
 class TTextureResourceHAL {
 public:
-    TTextureResourceHAL(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
-                 TUINT a_ui5, void *a_pData, void *a_pUnk0, void *a_pUnk1);
+    TTextureResourceHAL(TUINT a_uiFormat, TUINT a_uiPaletteFormat, TUINT a_uiWidth, TUINT a_uiHeight, TUINT a_uiFlags,
+                 TUINT a_uiNumMipLevels, void *a_pData, void *a_pPalette1, void *a_pPalette2);
 
     // Frees the pixels and palettes unless they were given to it.
     ~TTextureResourceHAL();

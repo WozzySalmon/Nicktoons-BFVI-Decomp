@@ -55,6 +55,6 @@ TBOOL IsSoundLooping(TINT a_iSound);
 TBOOL IsSoundLoaded(TINT a_iSound);
 
 // Stops the speech (its code is in the sound library).
-extern "C" void fn_7F1ADDA8();
+extern "C" void FSOUND_Update();
 
 #endif

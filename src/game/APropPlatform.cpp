@@ -26,7 +26,7 @@
 #include "toshi/TStringManager.h"
 
 TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
-TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 
 extern const TFLOAT g_fGroundCos;
 extern const TFLOAT g_fTwoPi;
@@ -542,7 +542,7 @@ TFLOAT APlatformOscillator::Update(TFLOAT a_fDeltaTime)
         if (IsFlagged(FLAG_BobAtEnd))
             m_fAmplitude -= m_fDampening * a_fDeltaTime;
         m_fPhase += m_fAccelDown * a_fDeltaTime;
-        TFLOAT fSin = Unk7F1E8E0C(m_fPhase * g_fTwoPi);
+        TFLOAT fSin = sinf(m_fPhase * g_fTwoPi);
         if (m_fAmplitude <= 0.0f) {
             m_fAmplitude = 0.0f;
             m_uiFlags &= ~(FLAG_Unk20 | FLAG_BobAtEnd);

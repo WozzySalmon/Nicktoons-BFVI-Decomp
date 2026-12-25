@@ -6,7 +6,7 @@
 #include "toshi/TStringManager.h"
 
 extern "C" TINT strcmp(const TCHAR *a_szA, const TCHAR *a_szB);
-extern "C" TINT fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...); // sprintf
+extern "C" TINT sprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");
 
 AEntityData::AEntityData()
 {
@@ -23,7 +23,7 @@ AEntityData::~AEntityData()
 TTRB *AEntityData::LoadFile(const TCHAR *a_szName)
 {
     TCHAR szPath[128];
-    fn_80007FF0(szPath, "data/entities/%s", a_szName);
+    sprintf(szPath, "data/entities/%s", a_szName);
     TTRB *pTRB = new TTRB();
     pTRB->Load(szPath, 0);
     return pTRB;

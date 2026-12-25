@@ -119,7 +119,7 @@ public:
     // second read, held in a local. Testing the stored member instead
     // (OpenBarnyard's Increment) lets GCC see that a GetString8 test after
     // a copy is the same test and jump straight to the empty string; the
-    // original doesn't (ANickToonsWorldState's fn_7F06EE14,
+    // original doesn't (ANickToonsWorldState's TriggerEntitiesNamed,
     // ASoundBank::LoadBank). Testing the first read differs where the two
     // reads stay separate loads (ACalamitous's generator callbacks: the
     // second goes through an address kept from an earlier copy).
@@ -148,7 +148,7 @@ public:
     // The copy starts empty (the TRef's constructor) and assigns: the
     // original stores 0, compares it with the other pointer and only then
     // adds the reference (AActorBoxGhost's constructor, passing a TPString8
-    // by value to fn_7F13E2C0). OpenBarnyard's direct copy gives three
+    // by value to CreateNamedAnimation). OpenBarnyard's direct copy gives three
     // instructions fewer there; no other unit changed.
     TPString8(const TPString8 &a_rOther) { *this = a_rOther; }
 

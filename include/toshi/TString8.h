@@ -9,50 +9,50 @@ class T2Allocator;
 // src/game/TString8.cpp, in the order of the declarations below.
 class TString8 {
 public:
-    static T2Allocator *GetDefaultAllocatorCB(); // fn_7F29FF84
-    static T2Allocator *GetAllocator();          // fn_7F29FF8C
+    static T2Allocator *GetDefaultAllocatorCB();
+    static T2Allocator *GetAllocator();
 
     TString8(T2Allocator *a_pAllocator = TNULL);
-    TString8(TINT a_iLength, T2Allocator *a_pAllocator = TNULL);                  // fn_7F2A0020
+    TString8(TINT a_iLength, T2Allocator *a_pAllocator = TNULL);
     TString8(const TCHAR *a_szSrc, T2Allocator *a_pAllocator = TNULL);
-    TString8(const TWCHAR *a_wszSrc, T2Allocator *a_pAllocator = TNULL) TSTRIPPED;          // fn_7F2A00F0
-    TString8(const TString8 &a_rSrc, T2Allocator *a_pAllocator = TNULL);          // fn_7F2A0150
-    ~TString8();                                                          // fn_7F2A01B0
+    TString8(const TWCHAR *a_wszSrc, T2Allocator *a_pAllocator = TNULL) TSTRIPPED;
+    TString8(const TString8 &a_rSrc, T2Allocator *a_pAllocator = TNULL);
+    ~TString8();
 
     // Makes room for a_iLength characters. Returns TTRUE if it allocated a new
     // buffer.
-    TBOOL AllocBuffer(TINT a_iLength, TBOOL a_bFreeMemory = TTRUE); // fn_7F2A01F0
-    void FreeBuffer();                                             // fn_7F2A032C
-    void Reset();                                                  // fn_7F2A0390
-    const TCHAR *GetString(TINT a_iIndex = 0) const;               // fn_7F2A03AC
-    TBOOL IsIndexValid(TINT a_iIndex) const;                       // fn_7F2A03F4
-    TString8 Mid(TINT a_iFirst, TINT a_iCount) const;              // fn_7F2A0414
+    TBOOL AllocBuffer(TINT a_iLength, TBOOL a_bFreeMemory = TTRUE);
+    void FreeBuffer();
+    void Reset();
+    const TCHAR *GetString(TINT a_iIndex = 0) const;
+    TBOOL IsIndexValid(TINT a_iIndex) const;
+    TString8 Mid(TINT a_iFirst, TINT a_iCount) const;
     // The first a_iCount characters (inline: the call is to Mid).
     TString8 Left(TINT a_iCount) const { return Mid(0, a_iCount); }
 
-    void Copy(const TCHAR *a_szSrc, TINT a_iSize = -1);   // fn_7F2A04E4
-    void Copy(const TWCHAR *a_wszSrc, TINT a_iSize = -1) TSTRIPPED; // fn_7F2A0578
-    void Copy(const TString8 &a_rSrc, TINT a_iSize = -1); // fn_7F2A0604
+    void Copy(const TCHAR *a_szSrc, TINT a_iSize = -1);
+    void Copy(const TWCHAR *a_wszSrc, TINT a_iSize = -1) TSTRIPPED;
+    void Copy(const TString8 &a_rSrc, TINT a_iSize = -1);
     TString8 &Format(const TCHAR *a_szFormat, ...);
 
-    TINT Compare(const TCHAR *a_szString, TINT a_iLength = -1) const;       // fn_7F2A0744
-    TINT CompareNoCase(const TCHAR *a_szString, TINT a_iLength = -1) const; // fn_7F2A077C
+    TINT Compare(const TCHAR *a_szString, TINT a_iLength = -1) const;
+    TINT CompareNoCase(const TCHAR *a_szString, TINT a_iLength = -1) const;
 
-    TString8 &Concat(const TString8 &a_rString, TINT a_iSize = -1); // fn_7F2A07B4
-    TString8 &Concat(const TCHAR *a_szString, TINT a_iSize = -1);   // fn_7F2A0898
+    TString8 &Concat(const TString8 &a_rString, TINT a_iSize = -1);
+    TString8 &Concat(const TCHAR *a_szString, TINT a_iSize = -1);
     // Removes a_iCount characters from a_iFirst. Not in OpenBarnyard's TString8.
-    TString8 &Remove(TINT a_iFirst, TINT a_iCount); // fn_7F2A097C
+    TString8 &Remove(TINT a_iFirst, TINT a_iCount);
 
-    // fn_7F2A0A54, between Remove and Find, is an empty function. The game calls
+    // between Remove and Find, is an empty function. The game calls
     // it with a TString8 right after Format (a debug print compiled out?). Its
     // name and arguments are unknown: TString8.cpp defines it as a free
     // function under its address name.
-    TINT Find(const TCHAR *a_szFind, TINT a_iPos = 0) const;     // fn_7F2A0A58
-    TINT Find(TCHAR a_cFind, TINT a_iPos = 0) const;             // fn_7F2A0AC4
-    TINT FindReverse(TCHAR a_cFind, TINT a_iPos = -1) const;     // fn_7F2A0B30
+    TINT Find(const TCHAR *a_szFind, TINT a_iPos = 0) const;
+    TINT Find(TCHAR a_cFind, TINT a_iPos = 0) const;
+    TINT FindReverse(TCHAR a_cFind, TINT a_iPos = -1) const;
     TString8 &MakeUpper() TSTRIPPED; // removed by the linker: nothing calls it
-    TString8 &MakeLower();                                       // fn_7F2A0BF4
-    void Truncate(TINT a_iLength);                               // fn_7F2A0C34
+    TString8 &MakeLower();
+    void Truncate(TINT a_iLength);
 
     // Always inlined (AVideoMenuState::OnRemoval keeps the string's address in
     // a register for it), so its real name is unknown.
@@ -79,18 +79,18 @@ public:
     // inline in the class, but here other files call them out of line, and so do
     // the ones below (operator== calls the conversion operator), so they are
     // normal functions.
-    operator const TCHAR *() const;                          // fn_7F2A0CE8
-    const TCHAR &operator[](TINT a_iIndex) const;            // fn_7F2A0CF0
-    TCHAR &operator[](TINT a_iIndex);                        // fn_7F2A0CFC
-    TString8 &operator=(const TString8 &a_rSrc);             // fn_7F2A0D0C
+    operator const TCHAR *() const;
+    const TCHAR &operator[](TINT a_iIndex) const;
+    TCHAR &operator[](TINT a_iIndex);
+    TString8 &operator=(const TString8 &a_rSrc);
     TString8 &operator=(const TCHAR *a_szSrc);
-    TString8 *operator+=(const TString8 &a_rString);         // fn_7F2A0D74
+    TString8 *operator+=(const TString8 &a_rString);
     TString8 *operator+=(const TCHAR *a_szString);
-    TString8 operator+(const TString8 &a_rString) const;     // fn_7F2A0DDC
-    TString8 operator+(const TCHAR *a_szString) const;       // fn_7F2A0E40
-    friend TString8 operator+(const TCHAR *a_szString, const TString8 &a_rString) TSTRIPPED; // fn_7F2A0EC4
-    TBOOL operator==(const TString8 &a_rString) const;       // fn_7F2A0F28
-    TBOOL operator==(const TCHAR *a_szString) const;         // fn_7F2A0F70
+    TString8 operator+(const TString8 &a_rString) const;
+    TString8 operator+(const TCHAR *a_szString) const;
+    friend TString8 operator+(const TCHAR *a_szString, const TString8 &a_rString) TSTRIPPED;
+    TBOOL operator==(const TString8 &a_rString) const;
+    TBOOL operator==(const TCHAR *a_szString) const;
     // The string as a number. The name is unknown.
     TINT ToInt() const;
 

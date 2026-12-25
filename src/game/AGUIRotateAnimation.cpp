@@ -27,12 +27,12 @@ void AGUIRotateAnimation::Init()
     Start(oSettings, TNULL, bForwards, fUnk80);
 }
 
-void AGUIRotateAnimation::Start(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnk80)
+void AGUIRotateAnimation::Start(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnused80)
 {
     m_oValue.SetSettings(a_rcSettings);
     AddElement(a_pElement);
     m_bForwards = a_bForwards;
-    m_fUnused80 = a_fUnk80;
+    m_fUnused80 = a_fUnused80;
     m_oValue.SetPlaying(TTRUE, TFALSE);
 }
 

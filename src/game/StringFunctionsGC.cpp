@@ -6,7 +6,7 @@
 #include <new>
 #include "toshi/Defines.h"
 
-extern "C" TINT fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...); // sprintf
+extern "C" TINT sprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");
 
 // A-Z to a-z; other characters stay as they are.
 static inline TWCHAR ToLower16(TWCHAR a_wcChar)
@@ -47,13 +47,13 @@ TCHAR *IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix)
 {
     switch (a_iRadix) {
     case 8:
-        fn_80007FF0(a_szString, "%o", a_iValue);
+        sprintf(a_szString, "%o", a_iValue);
         break;
     case 10:
-        fn_80007FF0(a_szString, "%d", a_iValue);
+        sprintf(a_szString, "%d", a_iValue);
         break;
     case 16:
-        fn_80007FF0(a_szString, "%x", a_iValue);
+        sprintf(a_szString, "%x", a_iValue);
         break;
     }
     return a_szString;

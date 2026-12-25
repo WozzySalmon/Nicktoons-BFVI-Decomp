@@ -11,11 +11,11 @@
 #include <string.h>
 
 // The OS heap functions (Nintendo SDK): OSAllocFromHeap, OSFreeToHeap, OSCheckHeap.
-extern "C" void *fn_80013650(TINT a_iHeap, TUINT a_uiSize);
+extern "C" void *OSAllocFromHeap(TINT a_iHeap, TUINT a_uiSize);
 
-extern "C" void fn_8001374C(TINT a_iHeap, void *a_pMem);
+extern "C" void OSFreeToHeap(TINT a_iHeap, void *a_pMem);
 
-extern "C" TINT fn_800138B4(TINT a_iHeap);
+extern "C" TINT OSCheckHeap(TINT a_iHeap);
 
 static inline void *TAlignPointerUp(void *a_pPtr, TUINT a_uiAlignment)
 {
@@ -93,20 +93,20 @@ void TMemory::Deinitialise()
 
 TUINT TMemory::GetFreePhysicalMemory()
 {
-    return fn_800138B4(0);
+    return OSCheckHeap(0);
 }
 
 void TMemory::SysFree(void *a_pMem)
 {
     if (a_pMem)
-        fn_8001374C(0, a_pMem);
+        OSFreeToHeap(0, a_pMem);
 }
 
 void *TMemory::SysAlloc(TUINT a_uiSize)
 {
     if (a_uiSize == 0)
         a_uiSize = 1;
-    return fn_80013650(0, a_uiSize);
+    return OSAllocFromHeap(0, a_uiSize);
 }
 
 void *TMemory::SysAllocClear(TUINT a_uiSize)

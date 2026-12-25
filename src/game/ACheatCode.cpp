@@ -11,7 +11,7 @@
 #include "game/GUIHelpers.h"
 #include "game/AGUIManager.h"
 
-TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
+TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("__ieee754_powf");
 
 ACheatCode::ACheatCode()
     : m_oDigits(1, NUM_DIGITS, 0.0f, AGUIManager::ms_pSingleton->m_pData->m_fCheatDigitGap),

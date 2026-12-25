@@ -5,11 +5,11 @@
 #include "toshi/TVector4.h"
 
 // sqrtf, acosf, cosf, sinf and TMath::SinCos (not identified yet).
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E8C84(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue);
-void fn_7F16A050(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
+extern "C" TFLOAT cosf(TFLOAT a_fValue);
+extern "C" TFLOAT sinf(TFLOAT a_fValue);
+void TMath_SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // TMath::PI, with the other math constants in .sdata2.
 extern const TFLOAT g_fPi;
@@ -118,19 +118,19 @@ TFLOAT TVector4::MagnitudeSq() const
 
 TFLOAT TVector4::Magnitude() const
 {
-    return fn_7F1E897C(x * x + y * y + z * z);
+    return __ieee754_sqrtf(x * x + y * y + z * z);
 }
 
 TFLOAT TVector4::MagnitudeXZ() const
 {
-    return fn_7F1E897C(x * x + z * z);
+    return __ieee754_sqrtf(x * x + z * z);
 }
 
 TFLOAT TVector4::NormaliseXZ()
 {
     TFLOAT fMag = MagnitudeSqXZ();
     if (fMag != 0.0f) {
-        fMag = fn_7F1E897C(fMag);
+        fMag = __ieee754_sqrtf(fMag);
         y = 0.0f;
         x = x / fMag;
         z = z / fMag;
@@ -146,7 +146,7 @@ void TVector4::Normalise()
 {
     TFLOAT fMagnitudeSq = MagnitudeSq();
     if (fMagnitudeSq != 0.0f) {
-        TFLOAT fMultiplier = 1.0f / fn_7F1E897C(fMagnitudeSq);
+        TFLOAT fMultiplier = 1.0f / __ieee754_sqrtf(fMagnitudeSq);
         x *= fMultiplier;
         y *= fMultiplier;
         z *= fMultiplier;
@@ -161,7 +161,7 @@ TFLOAT TVector4::NormaliseMag()
 {
     TFLOAT fMagnitudeSq = MagnitudeSq();
     if (fMagnitudeSq != 0.0f) {
-        TFLOAT fMultiplier = 1.0f / fn_7F1E897C(fMagnitudeSq);
+        TFLOAT fMultiplier = 1.0f / __ieee754_sqrtf(fMagnitudeSq);
         x *= fMultiplier;
         y *= fMultiplier;
         z *= fMultiplier;
@@ -197,14 +197,14 @@ TFLOAT TVector4::Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
     TFLOAT fX = a_rcVec2.x - a_rcVec1.x;
     TFLOAT fY = a_rcVec2.y - a_rcVec1.y;
     TFLOAT fZ = a_rcVec2.z - a_rcVec1.z;
-    return fn_7F1E897C(fX * fX + fY * fY + fZ * fZ);
+    return __ieee754_sqrtf(fX * fX + fY * fY + fZ * fZ);
 }
 
 TFLOAT TVector4::DistanceXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
 {
     TFLOAT fX = a_rcVec2.x - a_rcVec1.x;
     TFLOAT fZ = a_rcVec2.z - a_rcVec1.z;
-    return fn_7F1E897C(fX * fX + fZ * fZ);
+    return __ieee754_sqrtf(fX * fX + fZ * fZ);
 }
 
 void TVector4::CrossProduct(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
@@ -231,7 +231,7 @@ void TVector4::Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLO
 void TVector4::RotateX(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    fn_7F16A050(a_fAngle, fSin, fCos);
+    TMath_SinCos(a_fAngle, fSin, fCos);
     TFLOAT fNewY = y * fCos - z * fSin;
     z = z * fCos + y * fSin;
     y = fNewY;
@@ -240,7 +240,7 @@ void TVector4::RotateX(TFLOAT a_fAngle)
 void TVector4::RotateY(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    fn_7F16A050(a_fAngle, fSin, fCos);
+    TMath_SinCos(a_fAngle, fSin, fCos);
     TFLOAT fX = x;
     x = fX * fCos + z * fSin;
     z = z * fCos - fX * fSin;
@@ -249,7 +249,7 @@ void TVector4::RotateY(TFLOAT a_fAngle)
 void TVector4::RotateZ(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    fn_7F16A050(a_fAngle, fSin, fCos);
+    TMath_SinCos(a_fAngle, fSin, fCos);
     TFLOAT fX = x;
     TFLOAT fY = y;
     x = fX * fCos - fY * fSin;
@@ -263,7 +263,7 @@ TFLOAT TVector4::GetAngleBetweenVector(const TVector4 &a_rcVec) const
         return 0.0f;
     if (fCos < -1.0f)
         return g_fPi;
-    return fn_7F1E77A8(fCos);
+    return __ieee754_acosf(fCos);
 }
 
 TBOOL TVector4::IsNormalised(TFLOAT a_fVal) const
@@ -279,7 +279,7 @@ void TVector4::ClampLength(TFLOAT a_fMaxLength)
 {
     TFLOAT fMagSq = MagnitudeSq();
     if (fMagSq > a_fMaxLength * a_fMaxLength) {
-        TFLOAT fScale = a_fMaxLength / fn_7F1E897C(fMagSq);
+        TFLOAT fScale = a_fMaxLength / __ieee754_sqrtf(fMagSq);
         x *= fScale;
         y *= fScale;
         z *= fScale;
@@ -290,7 +290,7 @@ void TVector4::ClampLengthXZ(TFLOAT a_fMaxLength)
 {
     TFLOAT fMagSq = MagnitudeSqXZ();
     if (fMagSq > a_fMaxLength * a_fMaxLength) {
-        TFLOAT fScale = a_fMaxLength / fn_7F1E897C(fMagSq);
+        TFLOAT fScale = a_fMaxLength / __ieee754_sqrtf(fMagSq);
         x *= fScale;
         z *= fScale;
     }
@@ -314,8 +314,8 @@ TVector4 TVector4::RotateAboutAxis(const TVector4 &a_rcVec, const TVector4 &a_rc
     TVector4 oCross;
     oCross.CrossProduct(a_rcAxis, a_rcVec);
     TFLOAT fDot = a_rcVec.DotProduct3(a_rcAxis);
-    TVector4 vResult(a_rcVec * fn_7F1E8C84(a_fAngle) + oCross * fn_7F1E8E0C(a_fAngle) +
-                     a_rcAxis * fDot * (1.0f - fn_7F1E8C84(a_fAngle)));
+    TVector4 vResult(a_rcVec * cosf(a_fAngle) + oCross * sinf(a_fAngle) +
+                     a_rcAxis * fDot * (1.0f - cosf(a_fAngle)));
     return vResult;
 }
 

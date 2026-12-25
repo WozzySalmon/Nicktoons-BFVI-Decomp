@@ -10,7 +10,7 @@
 extern "C" {
 void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
 int memcmp(const void *a_pA, const void *a_pB, unsigned int a_uiSize);
-void fn_80013F34(void *a_pData, TUINT a_uiSize);
+void DCFlushRange(void *a_pData, TUINT a_uiSize);
 }
 
 static inline const TINT &MinRef(const TINT &a_rA, const TINT &a_rB)
@@ -40,7 +40,7 @@ TTRB::~TTRB()
     Close();
 }
 
-TTRB::ERROR TTRB::Load(const TCHAR *a_szFilePath, TUINT32 a_uiUnknown)
+TTRB::ERROR TTRB::Load(const TCHAR *a_szFilePath, TUINT32 a_uiUnused1A8)
 {
     if (m_oTTSFI.Open(a_szFilePath) != ERROR_OK)
         return ERROR_NO_HEADER;
@@ -51,7 +51,7 @@ TTRB::ERROR TTRB::Load(const TCHAR *a_szFilePath, TUINT32 a_uiUnknown)
         return ERROR_NOT_TRBF;
     }
 
-    m_uiUnused1A8 = a_uiUnknown;
+    m_uiUnused1A8 = a_uiUnused1A8;
 
     if (!ProcessForm(m_oTTSFI, pForm)) {
         m_oTTSFI.Close();
@@ -194,7 +194,7 @@ TBOOL TTRB::ProcessForm(TTSFI &a_rTTSF, TFORM *a_pForm)
     SecInfo *pSect = (SecInfo *)(m_pHeader + 1);
     for (TINT i = 0; i < m_pHeader->m_iSectionCount; i++, pSect++) {
         if (pSect->m_pData != TNULL)
-            fn_80013F34(pSect->m_pData, pSect->m_uiSize);
+            DCFlushRange(pSect->m_pData, pSect->m_uiSize);
     }
 
     a_rTTSF.PopForm();

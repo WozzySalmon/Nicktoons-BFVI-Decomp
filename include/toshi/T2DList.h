@@ -6,7 +6,7 @@
 
 // Toshi's other doubly linked list, OpenBarnyard's T2GenericDList (inline
 // there). The node's insert and remove functions and two of the list's are
-// out of line here, in src/game/Unk7F299E00.cpp; the constructor and
+// out of line here, in src/game/T2GenericDList.cpp; the constructor and
 // IsLinked are inline, as in OpenBarnyard. OpenBarnyard's classes in such
 // lists derive from T2DList<T>::Node, a typed wrapper of Node.
 class T2GenericDList {
@@ -52,7 +52,7 @@ public:
 
     // Empty, as in OpenBarnyard (it only asserts that the list is empty):
     // a local list then takes its stack slot where it is declared
-    // (AAINetwork::Unk7F1B002C).
+    // (AAINetwork::BuildSegments).
     ~T2DList() {}
 
     class Iterator {

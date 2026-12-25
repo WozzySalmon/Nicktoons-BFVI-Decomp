@@ -177,8 +177,8 @@ public:
     // Does its player push buttons to get free?
     virtual TBOOL IsStruggling();
     virtual void Teleport(const TVector4 &a_rcPosition);
-    virtual TINT Unk85();
-    virtual TINT Unk86();
+    virtual TINT DoesAIFightBack();
+    virtual TINT DoesAIBlock();
     // It fell into a death zone, or it is back.
     virtual void SetInDeathZone(TBOOL a_bInDeathZone);
     // The level goes on from the last checkpoint.
@@ -224,7 +224,7 @@ public:
     virtual void UpdateUse(TFLOAT a_fDeltaTime);
     virtual void UpdateSwap(TFLOAT a_fDeltaTime);
     virtual void UpdateDeath(TFLOAT a_fDeltaTime);
-    virtual void Unk120(TFLOAT a_fDeltaTime);
+    virtual void UpdateEnergyUse(TFLOAT a_fDeltaTime);
     virtual void UpdateFidget(TFLOAT a_fDeltaTime);
     virtual void UpdatePound(TFLOAT a_fDeltaTime);
     virtual void UpdateFloating(TFLOAT a_fDeltaTime);
@@ -438,8 +438,8 @@ inline TBOOL APlayerEntity::IsClimbState(TINT a_iState)
 // The original emits these in this order in APlayerEntity.cpp.
 inline TINT APlayerEntity::GetCharacter() { return -1; }
 inline TBOOL APlayerEntity::IsTrapped() { return m_bTrapped; }
-inline TINT APlayerEntity::Unk85() { return 0; }
-inline TINT APlayerEntity::Unk86() { return 0; }
+inline TINT APlayerEntity::DoesAIFightBack() { return 0; }
+inline TINT APlayerEntity::DoesAIBlock() { return 0; }
 inline TINT APlayerEntity::Unk102() { return -1; }
 inline TINT APlayerEntity::Unk103() { return 0; }
 inline TINT APlayerEntity::GetNextAttackState(TINT a_iState) { return -1; }

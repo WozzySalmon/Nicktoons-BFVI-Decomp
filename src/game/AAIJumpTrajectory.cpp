@@ -13,7 +13,7 @@
 #include "toshi/TMath.h"
 
 // sqrtf.
-TFLOAT Unk7F1E897C(TFLOAT a_fValue) __asm__("fn_7F1E897C");
+TFLOAT __ieee754_sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 extern const TFLOAT g_fEpsilon;
 extern const TFLOAT g_fOnGroundTime;
@@ -85,7 +85,7 @@ TBOOL AAIJumpTrajectory::CheckSingleJump(const TVector4 &a_rvStart, const TVecto
     if (fHighest - a_rvStart.y > fJumpHeight)
         return TFALSE;
 
-    TFLOAT fFallTime = Unk7F1E897C(2.0f * (a_rvStart.y + fJumpHeight - a_rvGoal.y) / a_fGravity);
+    TFLOAT fFallTime = __ieee754_sqrtf(2.0f * (a_rvStart.y + fJumpHeight - a_rvGoal.y) / a_fGravity);
     TFLOAT fMoveTime = a_fDistance / a_fSpeed;
     TFLOAT fTotalTime = a_fJumpSpeed / a_fGravity + fFallTime;
     if (fMoveTime > fTotalTime)
@@ -141,14 +141,14 @@ TBOOL AAIJumpTrajectory::CheckDoubleJump(const TVector4 &a_rvStart, const TVecto
 
     TFLOAT fMoveTime = a_fDistance * 0.5f / a_fSpeed;
     TFLOAT fJumpTime = a_fJumpSpeed / a_fGravity;
-    if (fMoveTime > fJumpTime + Unk7F1E897C(2.0f * (a_rvStart.y + fJumpHeight - vMiddle.y) / a_fGravity))
+    if (fMoveTime > fJumpTime + __ieee754_sqrtf(2.0f * (a_rvStart.y + fJumpHeight - vMiddle.y) / a_fGravity))
         return TFALSE;
 
     m_oTrajectory.m_fSecondJumpSpeed = a_fJumpSpeed;
     m_oTrajectory.m_fSecondJumpTime = fJumpTime;
     m_oTrajectory.m_fTotalTime =
         m_oTrajectory.m_fSecondJumpTime +
-        (fJumpTime + Unk7F1E897C(2.0f * (a_rvStart.y + fJumpHeight + fJumpHeight - a_rvGoal.y) / a_fGravity));
+        (fJumpTime + __ieee754_sqrtf(2.0f * (a_rvStart.y + fJumpHeight + fJumpHeight - a_rvGoal.y) / a_fGravity));
 
     TVector4 vDirection = a_rvGoal - a_rvStart;
     vDirection.NormaliseXZ();

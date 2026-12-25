@@ -62,8 +62,8 @@ public:
     TTRB();
     ~TTRB();
 
-    ERROR Load(const TCHAR *a_szFilePath, TUINT32 a_uiUnknown);
-    ERROR Load(TFile *a_pFile, TUINT32 a_uiUnknown);
+    ERROR Load(const TCHAR *a_szFilePath, TUINT32 a_uiUnused1A8);
+    ERROR Load(TFile *a_pFile, TUINT32 a_uiUnused1A8);
     void Close();
     TBOOL ProcessForm(TTSFI &a_rTTSF, TFORM *a_pForm);
     void DeleteSymbolTable();

@@ -8,15 +8,15 @@
 #include "toshi/TVector4.h"
 
 // The C library's sqrtf, fmodf, sinf, cosf, atan2f, asinf, acosf, logf and powf.
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E7E40(TFLOAT a_fX, TFLOAT a_fY);
-extern "C" TFLOAT fn_7F1E8E0C(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E8C84(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E7C20(TFLOAT a_fY, TFLOAT a_fX);
-extern "C" TFLOAT fn_7F1E8A74(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_fmodf(TFLOAT a_fX, TFLOAT a_fY);
+extern "C" TFLOAT sinf(TFLOAT a_fValue);
+extern "C" TFLOAT cosf(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_atan2f(TFLOAT a_fY, TFLOAT a_fX);
+extern "C" TFLOAT atanf(TFLOAT a_fValue);
+extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F1E8008(TFLOAT a_fValue);
-extern "C" TFLOAT fn_7F1E8288(TFLOAT a_fBase, TFLOAT a_fExponent);
+extern "C" TFLOAT __ieee754_powf(TFLOAT a_fBase, TFLOAT a_fExponent);
 
 static TSTRIPPED void TMath_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
 static TSTRIPPED void TMath_Stripped02(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 0.1f; }
@@ -48,7 +48,7 @@ TINT TMath::RayVsCircle3D(const TVector4 &a_rcRayOrigin, const TVector4 &a_rcRay
     if (fDisc < 0.0f)
         return 0;
 
-    TFLOAT fRoot = fn_7F1E897C(fDisc);
+    TFLOAT fRoot = __ieee754_sqrtf(fDisc);
     a_rfNear = (-fDot - fRoot) * 0.5f;
     a_rfFar = (-fDot + fRoot) * 0.5f;
     return 2;
@@ -112,9 +112,9 @@ static TSTRIPPED void TMath_Stripped20(TFLOAT *a_pOut) { a_pOut[0] = 3.1415927f;
 void TMath::NormaliseAngle(TFLOAT &a_rfValue)
 {
     if (a_rfValue > PI)
-        a_rfValue = fn_7F1E7E40(a_rfValue + PI, PI * 2) - PI;
+        a_rfValue = __ieee754_fmodf(a_rfValue + PI, PI * 2) - PI;
     else if (a_rfValue < -PI)
-        a_rfValue = fn_7F1E7E40(a_rfValue - PI, PI * 2) + PI;
+        a_rfValue = __ieee754_fmodf(a_rfValue - PI, PI * 2) + PI;
 }
 
 void TMath::Clip(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax)
@@ -143,9 +143,9 @@ TFLOAT TMath::Gain075(TFLOAT a_fValue)
     static TFLOAT s_fExponent = s_fLogQuarter * s_fOneOverLogHalf;
 
     if (a_fValue < 0.5f)
-        return fn_7F1E8288(a_fValue * 2.0f, s_fExponent) * 0.5f;
+        return __ieee754_powf(a_fValue * 2.0f, s_fExponent) * 0.5f;
 
-    return 1.0f - fn_7F1E8288(2.0f - a_fValue * 2.0f, s_fExponent) * 0.5f;
+    return 1.0f - __ieee754_powf(2.0f - a_fValue * 2.0f, s_fExponent) * 0.5f;
 }
 
 TFLOAT TMath::Gain(TFLOAT a_fGain, TFLOAT a_fValue)
@@ -160,7 +160,7 @@ TFLOAT TMath::Bias(TFLOAT a_fBias, TFLOAT a_fValue)
 {
     TFLOAT fLog = fn_7F1E8008(a_fBias);
     static TFLOAT s_fOneOverLogHalf = 1.0f / fn_7F1E8008(0.5f);
-    return fn_7F1E8288(a_fValue, fLog * s_fOneOverLogHalf);
+    return __ieee754_powf(a_fValue, fLog * s_fOneOverLogHalf);
 }
 
 TINT TMath::Round(TFLOAT a_fVal)
@@ -190,15 +190,15 @@ TINT TMath::CeilToInt(TFLOAT a_fVal)
 
 void TMath::SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos)
 {
-    a_rfSin = fn_7F1E8E0C(a_fAngle);
-    a_rfCos = fn_7F1E8C84(a_fAngle);
+    a_rfSin = sinf(a_fAngle);
+    a_rfCos = cosf(a_fAngle);
 }
 
 TFLOAT TMath::AngleBetweenXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
 {
     TFLOAT fDot = a_rcA.x * a_rcB.x + a_rcA.z * a_rcB.z;
     TFLOAT fCross = a_rcA.x * a_rcB.z - a_rcA.z * a_rcB.x;
-    return -fn_7F1E7C20(fCross, fDot);
+    return -__ieee754_atan2f(fCross, fDot);
 }
 
 // The Hermite basis (OpenToshi's s_mHermite), built by the file's static
@@ -253,11 +253,11 @@ TBOOL TMath::ConeVsSphere(const TVector4 &a_rcApex, const TVector4 &a_rcDirectio
         TFLOAT fDot = TVector4::DotProduct3(vToCenter, a_rcDirection);
 
         if (fDot >= 0.0f) {
-            TFLOAT fOneOverDist = 1.0f / fn_7F1E897C(fDistSq);
-            TFLOAT fSphereAngle = fn_7F1E8A74(a_fRadius * fOneOverDist);
+            TFLOAT fOneOverDist = 1.0f / __ieee754_sqrtf(fDistSq);
+            TFLOAT fSphereAngle = atanf(a_fRadius * fOneOverDist);
             TFLOAT fCos = fDot * fOneOverDist;
             Clip(fCos, -1.0f, 1.0f);
-            return fn_7F1E77A8(fCos) - fSphereAngle <= a_fAngle;
+            return __ieee754_acosf(fCos) - fSphereAngle <= a_fAngle;
         }
     }
 
@@ -448,7 +448,7 @@ TBOOL TMath::SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_r
         const TVector4 *apEdgeDirs[3] = {&aEdgeDirs[0], &aEdgeDirs[1], &aEdgeDirs[2]};
 
         // Never read.
-        static TFLOAT s_fOneOverSqrt8 = 1.0f / fn_7F1E897C(8.0f);
+        static TFLOAT s_fOneOverSqrt8 = 1.0f / __ieee754_sqrtf(8.0f);
 
         TVector4 vecMid;
         TVector4 vecStart;
@@ -693,9 +693,9 @@ TBOOL TMath::SphereVsLine(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TV
         if (a_pNumHits)
             *a_pNumHits = 2;
         if (a_pNearIntersection)
-            *a_pNearIntersection = (fn_7F1E897C(fDiscriminant) - fB) / (fA * 2.0f);
+            *a_pNearIntersection = (__ieee754_sqrtf(fDiscriminant) - fB) / (fA * 2.0f);
         if (a_pFarIntersection)
-            *a_pFarIntersection = (-fB - fn_7F1E897C(fDiscriminant)) / (fA * 2.0f);
+            *a_pFarIntersection = (-fB - __ieee754_sqrtf(fDiscriminant)) / (fA * 2.0f);
     }
 
     return TTRUE;
@@ -832,7 +832,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
             continue;
 
         // The circle where the sphere cuts that plane.
-        TFLOAT fCircleRadius = fn_7F1E897C(a_fRadius * a_fRadius - fEdgeDist * fEdgeDist);
+        TFLOAT fCircleRadius = __ieee754_sqrtf(a_fRadius * a_fRadius - fEdgeDist * fEdgeDist);
         TVector4 vecCircleCenter;
         vecCircleCenter.Set(a_rcCenter.AsVector3() - oEdgePlane.m_Normal * oEdgePlane.GetDistance(a_rcCenter));
         TVector4 vecClosest;

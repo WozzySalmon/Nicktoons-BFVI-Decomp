@@ -45,8 +45,8 @@ public:
     void Destroy();
     void LoadData();
     void FreeData();
-    void SetEndLevel(TINT a_iUnk4, TINT a_iUnk8);
-    void SetShowEndLevel(TINT a_iUnk4);
+    void SetEndLevel(TINT a_iShow, TINT a_iNext);
+    void SetShowEndLevel(TINT a_iShow);
     void ShowType1();
     void HideType1();
     void ShowType2();

@@ -63,12 +63,12 @@ void ACheatManager::InitHoldButtons()
     }
 }
 
-void ACheatManager::Enable(TBOOL a_bEnable, TBOOL a_bUnk)
+void ACheatManager::Enable(TBOOL a_bEnable, TBOOL a_bUnused60)
 {
     if (!m_bEnabled && a_bEnable)
         Clear();
     m_bEnabled = a_bEnable;
-    m_bUnused60 = a_bUnk;
+    m_bUnused60 = a_bUnused60;
 }
 
 void ACheatManager::Update()

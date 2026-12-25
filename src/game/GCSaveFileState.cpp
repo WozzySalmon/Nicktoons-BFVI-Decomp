@@ -18,14 +18,14 @@
 #define CARD_SET_ICON_SPEED(stat, n, f) \
     ((stat)->m_uiIconSpeed = (TUINT16)(((stat)->m_uiIconSpeed & ~(3 << (2 * (n)))) | ((f) << (2 * (n)))))
 
-GCSaveFileState::GCSaveFileState(TINT a_iUnk)
+GCSaveFileState::GCSaveFileState(TINT a_iShowSaved)
 {
     m_iStep = 0;
     m_iFileNo = -1;
-    m_iShowSaved = a_iUnk;
+    m_iShowSaved = a_iShowSaved;
     m_fTime = 0.0f;
     if (m_pSKU->m_iMode != SaveLoadSKU::MODE_Autosave) {
-        if (m_pSKU->m_iFileNo >= 0 && a_iUnk)
+        if (m_pSKU->m_iFileNo >= 0 && a_iShowSaved)
             m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1EA), 0.0f);
         else
             m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1D7), 0.0f);

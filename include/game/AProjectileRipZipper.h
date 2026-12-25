@@ -17,7 +17,7 @@ public:
     virtual void OnHitPlayer(AProjectileHit *a_pUnk);
     virtual void OnHitEntity(AProjectileHit *a_pUnk);
 
-    void ActivateWithRadius(ABaseEntity *a_pOwner, TFLOAT a_fUnk);
+    void ActivateWithRadius(ABaseEntity *a_pOwner, TFLOAT a_fRadius);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 

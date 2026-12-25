@@ -8,7 +8,7 @@
 #include "game/APlayerHud.h"
 #include "game/AGUIManager.h"
 
-TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 
 ATrophyPicture::ATrophyPicture()
     : m_uiState(STATE_Locked), m_pLocked(TNULL), m_pBack(TNULL), m_pLockedBack(TNULL), m_iTrophy(-1), m_fAngle(0.0f), m_fTime(0.0f)
@@ -123,7 +123,7 @@ void ATrophyPicture::Tick(TFLOAT a_fDeltaTime)
     if (m_uiState > STATE_Shown) {
         m_fTime += a_fDeltaTime * 4.0f;
         TMath::NormaliseAngle(m_fTime);
-        fScale = Pulse(0.05f, Unk7F1E8E0C(m_fTime));
+        fScale = Pulse(0.05f, sinf(m_fTime));
         TFLOAT fX, fY;
         m_oPicture.m_oTransform.GetTranslation(fX, fY);
         m_oPicture.m_oTransform.SetIdentity();

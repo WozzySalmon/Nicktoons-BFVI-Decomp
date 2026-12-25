@@ -7,7 +7,7 @@
 #include "toshi/TViewport.h"
 
 // Nintendo's GX library: GXSetProjection.
-void fn_8003E9DC(const TMatrix44 &a_rcMatrix, TINT a_eType) __asm__("fn_8003E9DC");
+void GXSetProjection(const TMatrix44 &a_rcMatrix, TINT a_eType) __asm__("GXSetProjection");
 
 TRenderContextGC::TRenderContextGC(TRenderInterface *a_pRenderer) : TRenderContext(a_pRenderer) {}
 
@@ -132,7 +132,7 @@ void TRenderContextGC::ComputeOrthographicFrustum()
 void TRenderContextGC::ApplyProjection()
 {
     if (m_eCameraMode == 0)
-        fn_8003E9DC(m_oProjectionMatrix, 0);
+        GXSetProjection(m_oProjectionMatrix, 0);
     else
-        fn_8003E9DC(m_oProjectionMatrix, 1);
+        GXSetProjection(m_oProjectionMatrix, 1);
 }

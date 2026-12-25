@@ -11,7 +11,7 @@
 extern "C" {
 void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
 int memcmp(const void *a_pA, const void *a_pB, unsigned int a_uiSize);
-void fn_80013F34(void *a_pData, TUINT a_uiSize);
+void DCFlushRange(void *a_pData, TUINT a_uiSize);
 }
 
 extern const TCHAR g_acMagicTSFL[4] = { 'T', 'S', 'F', 'L' };

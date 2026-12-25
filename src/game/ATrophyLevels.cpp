@@ -22,7 +22,7 @@
 #include "game/AGameStateController.h"
 
 
-TFLOAT Unk7F1E8E0C(TFLOAT a_fValue) __asm__("fn_7F1E8E0C"); // the sine
+TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 
 // The levels: a picture, the level and the number of its name.
 struct LevelInfo {
@@ -241,7 +241,7 @@ void ATrophyLevels::SelectLevel(TINT a_iColumn, TINT a_iRow)
     m_iColumn = a_iColumn;
     m_iRow = a_iRow;
 
-    TFLOAT fScale = 0.05f * (Unk7F1E8E0C(m_fTime) + 1.0f) + 1.0f;
+    TFLOAT fScale = 0.05f * (sinf(m_fTime) + 1.0f) + 1.0f;
     pLevel = &m_pRows[m_iRow].m_pLevels[m_iColumn];
     TBOOL bDone = pGame->IsLevelDone(TString8(pLevel->m_szLevel));
     if (bDone) {

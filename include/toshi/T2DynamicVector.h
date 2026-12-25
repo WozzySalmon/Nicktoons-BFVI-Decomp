@@ -175,7 +175,7 @@ T *T2DynamicVector<T>::PushBack()
 }
 
 // OpenBarnyard's PushBack(const T&): copy-constructs the new last element
-// (the TRef<AModelInstance> copy in game/Unk7F055728.cpp compares the
+// (the TRef<AModelInstance> copy in game/ARenderer.cpp compares the
 // pointer; the animated-value vector in game/AWalkerShield.cpp copies a
 // word pair).
 template <class T>

@@ -25,7 +25,7 @@ public:
     TBOOL SetRequestedGoal(const TVector4 &a_rcGoal);
     // Can a_pOwner climb from a_rcStart to a_rcGoal? What blocks it goes to
     // a_pObstruction.
-    TBOOL CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnk,
+    TBOOL CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const TVector4 &a_rcGoal, TFLOAT a_fUnused34,
                       TUINT a_uiFlags, APathfindingComponent::Obstruction *a_pObstruction);
     // The velocity to the goal; TTRUE when the owner is there. The time isn't
     // used.

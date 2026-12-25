@@ -23,7 +23,7 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
-void fn_7F1413B4(const TVector4 *a_pPosition) __asm__("MovePlayersTo__FRC8TVector4");
+void MovePlayersTo_(const TVector4 *a_pPosition) __asm__("MovePlayersTo__FRC8TVector4");
 
 TClass *APropDestination::GetClass() const { return &ms_oClass; }
 TObject *APropDestination::CreateTObject() { return (TObject *)new APropDestination(); }
@@ -52,7 +52,7 @@ void APropDestination::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     if (m_bReached == TTRUE)
         return;
     if ((a_rPacket.m_iMessage == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iMessage == 1) {
-        fn_7F1413B4(&GetPosition());
+        MovePlayersTo_(&GetPosition());
         if (TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
             ((AGameCamera *)TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
         m_bReached = TTRUE;

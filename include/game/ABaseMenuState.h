@@ -30,7 +30,7 @@ public:
     void ShowButtonPrompts(TBOOL a_bUnk);
     void PlaceButtonPrompts(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4);
     void Enter(TINT a_iArg) __asm__("Enter__14ABaseMenuStatei");
-    TBOOL Unk7F0453F4(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
+    TBOOL AGameState_OnUpdate(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
 
     AGUIMenu m_oMenu;   // 0x2C: the list of texts
     AButtonPromptBar m_oPrompts;  // 0x290: the button prompts

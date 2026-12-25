@@ -170,14 +170,14 @@ public:
 // sound manager) and fades it in over m_fDuration.
 class AMusicStreamCommand : public AMusicCommand {
 public:
-    AMusicStreamCommand(AMusicManager *a_pManager, TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fDuration)
+    AMusicStreamCommand(AMusicManager *a_pManager, TINT a_iTrack, TINT a_iStreamArgument2, TINT a_iStreamArgument1, TFLOAT a_fDuration)
     {
         m_pManager = a_pManager;
         m_iTrack = a_iTrack;
-        m_iStreamArgument2 = a_iUnk10;
+        m_iStreamArgument2 = a_iStreamArgument2;
         m_fElapsed = 0.0f;
         m_fDuration = a_fDuration;
-        m_iStreamArgument1 = a_iUnk1C;
+        m_iStreamArgument1 = a_iStreamArgument1;
     }
     virtual ~AMusicStreamCommand() {}
     virtual TINT GetType() { return 4; }
@@ -331,16 +331,16 @@ void AMusicManager::ClearQueue()
     m_pCommand = TNULL;
 }
 
-void AMusicManager::QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AMusicManager::QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fMaxPause)
 {
-    m_fMaxPause = a_fUnk2;
+    m_fMaxPause = a_fMaxPause;
     m_iTrack = a_iId;
     QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iId, a_fUnk1));
 }
 
-void AMusicManager::QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AMusicManager::QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fMaxPause)
 {
-    m_fMaxPause = a_fUnk2;
+    m_fMaxPause = a_fMaxPause;
     m_iTrack = a_iTrack;
     if (a_iUnk1C == 0)
         QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iTrack, a_fUnk1));
@@ -458,7 +458,7 @@ void AMusicManager::SetPaused(TBOOL a_bPause)
         PauseSound(m_iVoice, a_bPause);
         if (a_bPause) {
             if (m_iPaused == 1) {
-                fn_7F1ADDA8();
+                FSOUND_Update();
                 m_iPaused = 0;
                 ASimpleVOManager::ms_pSingleton->m_iPaused = 0;
             }
@@ -532,21 +532,21 @@ void AMusicManager::StopAll()
     ClearQueue();
     Stop();
     ResetSound();
-    fn_7F1ADDA8();
+    FSOUND_Update();
 }
 
 void AMusicManager::PauseNow()
 {
     ClearQueue();
     SetPaused(TTRUE);
-    fn_7F1ADDA8();
+    FSOUND_Update();
 }
 
-void AMusicManager::SetPausedFlag(TINT a_iUnk)
+void AMusicManager::SetPausedFlag(TINT a_iPaused)
 {
-    m_iPaused = a_iUnk;
+    m_iPaused = a_iPaused;
     if (ASimpleVOManager::IsSingletonCreated() == TTRUE)
-        ASimpleVOManager::ms_pSingleton->m_iPaused = a_iUnk;
+        ASimpleVOManager::ms_pSingleton->m_iPaused = a_iPaused;
 }
 
 TBOOL AMusicManager::IsCurrentCommand(TINT a_iType)

@@ -18,7 +18,7 @@
 #include "toshi/TTRB.h"
 #include "toshi/TVector2.h"
 
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 extern const TFLOAT g_fGroundCos;
 extern const TFLOAT g_fMaxFloat;
 extern const TFLOAT g_fEpsilon;
@@ -193,7 +193,7 @@ TBOOL AGndMotorComponent::GetClosestPointOnSegment2D(const TVector2 &a_rcStart, 
     TFLOAT fAlong = vToPoint.DotProduct(vEdge);
     if (fAlong < 0.0f)
         return TFALSE;
-    TFLOAT fLength = fn_7F1E897C(fLenSq);
+    TFLOAT fLength = __ieee754_sqrtf(fLenSq);
     TFLOAT fInvLength = 1.0f / fLength;
     fAlong *= fInvLength;
     if (fAlong >= 0.0f && fAlong <= fLength) {

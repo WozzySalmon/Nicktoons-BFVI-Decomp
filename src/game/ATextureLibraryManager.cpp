@@ -8,7 +8,7 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
-extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...);
+extern "C" int sprintf(char *a_szBuffer, const char *a_szFormat, ...) __asm__("fn_80007FF0");
 
 // How many textures there can be at a time.
 enum { MAX_TEXTURES = 0x400 };
@@ -163,7 +163,7 @@ void ATextureLibraryManager::WalkTextures()
 const TCHAR *ATextureLibraryManager::GetSymbolName(const TCHAR *a_szName)
 {
     if (ms_szPrefix) {
-        fn_80007FF0(s_szSymbolName, "%s_%s", ms_szPrefix, a_szName);
+        sprintf(s_szSymbolName, "%s_%s", ms_szPrefix, a_szName);
         return s_szSymbolName;
     }
     return a_szName;

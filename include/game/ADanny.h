@@ -147,8 +147,8 @@ public:
     virtual void CreateBehaviour();
     virtual void CreateSchedule();
     virtual TINT GetCharacter() { return 1; }
-    virtual TINT Unk85();
-    virtual TINT Unk86();
+    virtual TINT DoesAIFightBack();
+    virtual TINT DoesAIBlock();
     virtual TFLOAT GetTargetRange();
     virtual const TCHAR *GetIconSection();
     virtual TBOOL CanBeHit(TINT a_iType);

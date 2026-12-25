@@ -55,7 +55,7 @@ public:
 // Asks whether to format the card, and formats it (0x1360 bytes).
 class GCFormatCardState : public GCSaveLoadState {
 public:
-    GCFormatCardState(TINT a_iUnk1, TBOOL a_bMessage);
+    GCFormatCardState(TINT a_iNoIsMinus3, TBOOL a_bMessage);
     virtual ~GCFormatCardState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
@@ -125,7 +125,7 @@ public:
 // Shows the text a_iText with two or three answers (0x1364 bytes).
 class GCQuestionState : public GCSaveLoadState {
 public:
-    GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3, TBOOL a_bMessage);
+    GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iFirstIsMinus6, TINT a_iCanRetry, TBOOL a_bMessage);
     virtual ~GCQuestionState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 
@@ -149,7 +149,7 @@ public:
 // data, closes it and sets its icon and comment.
 class GCSaveFileState : public GCSaveLoadState {
 public:
-    GCSaveFileState(TINT a_iUnk);
+    GCSaveFileState(TINT a_iShowSaved);
     virtual ~GCSaveFileState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
@@ -180,22 +180,22 @@ public:
 // The memory-card library (Nintendo's SDK). The names are the SDK's, chosen by
 // the arguments and the order of the calls; the code isn't in this project.
 extern "C" {
-TINT CARDProbeEx(TINT a_iChannel, TINT *a_piMemSize, TINT *a_piSectorSize) __asm__("fn_800343C0");
-TINT CARDMountAsync(TINT a_iChannel, void *a_pWorkArea, void (*a_fnDetach)(), void (*a_fnAttach)(TINT, TINT)) __asm__("fn_80034AC8");
-TINT CARDCheckAsync(TINT a_iChannel, void *a_pCallback) __asm__("fn_800342CC");
-TINT CARDGetResultCode(TINT a_iChannel) __asm__("fn_80032B64");
-TINT CARDGetSerialNo(TINT a_iChannel, TUINT64 *a_puiSerial) __asm__("fn_80036C34");
-TINT CARDFreeBlocks(TINT a_iChannel, TINT *a_piBytesFree, TINT *a_piFilesFree) __asm__("fn_80032B94");
-TINT CARDFormatAsync(TINT a_iChannel, void *a_pCallback) __asm__("fn_8003554C");
-TINT CARDOpen(TINT a_iChannel, const TCHAR *a_szFileName, CARDFileInfo *a_pFile) __asm__("fn_800359BC");
-TINT CARDFastOpen(TINT a_iChannel, TINT a_iFileNo, CARDFileInfo *a_pFile) __asm__("fn_800358B8");
-TINT CARDClose(CARDFileInfo *a_pFile) __asm__("fn_80035AD8");
-TINT CARDCreateAsync(TINT a_iChannel, const TCHAR *a_szFileName, TUINT a_uiSize, CARDFileInfo *a_pFile, void *a_pCallback) __asm__("fn_80035C64");
-TINT CARDFastDeleteAsync(TINT a_iChannel, TINT a_iFileNo, void *a_pCallback) __asm__("fn_80036688");
-TINT CARDReadAsync(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback) __asm__("fn_8003616C");
-TINT CARDWriteAsync(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback) __asm__("fn_800364D0");
-TINT CARDGetStatus(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat) __asm__("fn_800369AC");
-TINT CARDSetStatusAsync(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat, void *a_pCallback) __asm__("fn_80036AC0");
+TINT CARDProbeEx(TINT a_iChannel, TINT *a_piMemSize, TINT *a_piSectorSize) __asm__("CARDProbeEx");
+TINT CARDMountAsync(TINT a_iChannel, void *a_pWorkArea, void (*a_fnDetach)(), void (*a_fnAttach)(TINT, TINT)) __asm__("CARDMountAsync");
+TINT CARDCheckAsync(TINT a_iChannel, void *a_pCallback) __asm__("CARDCheckAsync");
+TINT CARDGetResultCode(TINT a_iChannel) __asm__("CARDGetResultCode");
+TINT CARDGetSerialNo(TINT a_iChannel, TUINT64 *a_puiSerial) __asm__("CARDGetSerialNo");
+TINT CARDFreeBlocks(TINT a_iChannel, TINT *a_piBytesFree, TINT *a_piFilesFree) __asm__("CARDFreeBlocks");
+TINT CARDFormatAsync(TINT a_iChannel, void *a_pCallback) __asm__("CARDFormatAsync");
+TINT CARDOpen(TINT a_iChannel, const TCHAR *a_szFileName, CARDFileInfo *a_pFile) __asm__("CARDOpen");
+TINT CARDFastOpen(TINT a_iChannel, TINT a_iFileNo, CARDFileInfo *a_pFile) __asm__("CARDFastOpen");
+TINT CARDClose(CARDFileInfo *a_pFile) __asm__("CARDClose");
+TINT CARDCreateAsync(TINT a_iChannel, const TCHAR *a_szFileName, TUINT a_uiSize, CARDFileInfo *a_pFile, void *a_pCallback) __asm__("CARDCreateAsync");
+TINT CARDFastDeleteAsync(TINT a_iChannel, TINT a_iFileNo, void *a_pCallback) __asm__("CARDFastDeleteAsync");
+TINT CARDReadAsync(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback) __asm__("CARDReadAsync");
+TINT CARDWriteAsync(CARDFileInfo *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback) __asm__("CARDWriteAsync");
+TINT CARDGetStatus(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat) __asm__("CARDGetStatus");
+TINT CARDSetStatusAsync(TINT a_iChannel, TINT a_iFileNo, CARDStat *a_pStat, void *a_pCallback) __asm__("CARDSetStatusAsync");
 }
 
 #endif

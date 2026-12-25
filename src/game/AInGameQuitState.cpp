@@ -12,7 +12,7 @@
 
 extern void *g_pMenuBackground __asm__("_t10TSingleton1Z15AMenuBackground.ms_pSingleton");
 
-void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("SetEndLevel__15AMenuBackgroundii");
+void AMenuBackground_SetEndLevel(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("SetEndLevel__15AMenuBackgroundii");
 
 extern AGameEventManager *g_pGameEventManager __asm__("_17AGameEventManager.ms_pSingleton");
 extern AInputManager2 *g_pInputManager2 __asm__("_14AInputManager2.ms_pSingleton");
@@ -53,7 +53,7 @@ void AInGameQuitState::OnRemoval()
         g_pInputManager2->m_oActiveDevice = AInputDeviceHandle();
         AGameEventManager *pUnk = g_pGameEventManager;
         if (pUnk->IsInBaseCamp() == 0 && pUnk->IsInBonusLevel() == 0)
-            fn_7F050D14(g_pMenuBackground, 1, 0);
+            AMenuBackground_SetEndLevel(g_pMenuBackground, 1, 0);
         pUnk->SaveSubQuests(TNULL);
         pUnk->LeaveLevel();
         ABaseMenuState::OnRemoval();

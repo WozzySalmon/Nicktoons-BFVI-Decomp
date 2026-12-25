@@ -115,9 +115,9 @@ void TViewport::SetBackgroundColor(TUINT8 a_cR, TUINT8 a_cG, TUINT8 a_cB, TUINT8
     }
 }
 
-void TViewport::SetMemBlock(void *a_pUnk)
+void TViewport::SetMemBlock(void *a_pMemBlock)
 {
-    m_pMemBlock = a_pUnk;
+    m_pMemBlock = a_pMemBlock;
     ChangeEvent aEvent[1] = { ChangeEvent_MemBlock };
     ChangeSKU(aEvent);
 }

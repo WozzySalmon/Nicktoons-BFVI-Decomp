@@ -15,9 +15,9 @@ class TAnimation;
 
 class TModelAnimInterface;
 
-TAnimation *fn_7F028614(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("AddAnim__19TModelAnimInterfacesfff");
+TAnimation *TModelAnimInterface_AddAnim(TModelAnimInterface *a_pAnim, TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("AddAnim__19TModelAnimInterfacesfff");
 
-void fn_7F02885C(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("StopAllAnims__19TModelAnimInterfacef");
+void TModelAnimInterface_StopAllAnims(TModelAnimInterface *a_pAnim, TFLOAT a_fTime) __asm__("StopAllAnims__19TModelAnimInterfacef");
 
 
 TClass *AProjectileTurretMissile::GetClass() const { return &ms_oClass; }
@@ -64,7 +64,7 @@ void AProjectileTurretMissile::Activate(ABaseEntity *a_pUnk)
     if (m_pModelInstance != TNULL) {
         m_pModelInstance->m_uiFlags |= 1;
         if (m_iSequence != -1)
-            fn_7F028614(m_pModelInstance->m_pAnimInterface, m_iSequence, 0.0f, 1.0f, 1.0f);
+            TModelAnimInterface_AddAnim(m_pModelInstance->m_pAnimInterface, m_iSequence, 0.0f, 1.0f, 1.0f);
         m_pModelInstance->Update(0.1f);
         UpdateModel();
     }
@@ -76,7 +76,7 @@ void AProjectileTurretMissile::Disappear()
     if (m_pModelInstance != TNULL)
     {
         if (m_iSequence != -1)
-            fn_7F02885C(m_pModelInstance->m_pAnimInterface, 0.0f);
+            TModelAnimInterface_StopAllAnims(m_pModelInstance->m_pAnimInterface, 0.0f);
         m_pModelInstance->m_uiFlags &= ~1;
     }
     AGenericProjectile::Deactivate(1);

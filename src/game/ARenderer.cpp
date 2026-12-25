@@ -32,12 +32,12 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TGCBuffer.h"
 
-extern "C" TFLOAT fn_7F1E77A8(TFLOAT a_fValue); // acosf
+extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue); // acosf
 
 // In game/AModelLoaderFile.cpp: they do nothing.
 extern "C" void fn_7F024474();
 extern "C" void fn_7F024478();
-void fn_7F0907A8() __asm__("DrawAll__7AShadow");
+void AShadow_DrawAll() __asm__("DrawAll__7AShadow");
 
 extern TINT g_iNumModelsDrawn;            // the models drawn in this frame
 extern AModelInstance *g_pDrawLaterModel; // the one to draw later
@@ -370,7 +370,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
             AModelFactory::ms_pSingleton->Render();
         }
         AGameStateController::ms_pSingleton->GetCurrentState()->OnRender();
-        fn_7F0907A8();
+        AShadow_DrawAll();
         if (IsCreated(ATerrainInterface::ms_pSingleton))
             ATerrainInterface::ms_pSingleton->Render();
         if (AInstanceRenderer::ms_pSingleton)
@@ -561,7 +561,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(const TVector4 &a_rcPosition, TVecto
         TVector4 vSide;
         vSide.CrossProduct(vFlat, vForward);
         TFLOAT fSide = vSide.DotProduct3(vDown);
-        TFLOAT fAngle = fn_7F1E77A8(fCos) * SignOf(fSide);
+        TFLOAT fAngle = __ieee754_acosf(fCos) * SignOf(fSide);
         if (fAngle >= -fMaxLeft && fAngle <= fMaxRight) {
             bInX = TTRUE;
             a_rvScreen.x = (fWidth * fAngle / fHalfFOV + fWidth) * 0.5f;
@@ -576,7 +576,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(const TVector4 &a_rcPosition, TVecto
 
         TFLOAT fCosY = TVector4::DotProduct3(vFlat, vDelta);
         TMath::Clip(fCosY, -1.0f, 1.0f);
-        TFLOAT fAngleY = fn_7F1E77A8(fCosY) * SignOf(-fUp);
+        TFLOAT fAngleY = __ieee754_acosf(fCosY) * SignOf(-fUp);
         if (fAngleY >= -fMaxTop && fAngleY <= fMaxBottom) {
             bInY = TTRUE;
             a_rvScreen.y = (fHeight * fAngleY / fHalfFOVY + fHeight) * 0.5f;

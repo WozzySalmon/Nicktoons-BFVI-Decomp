@@ -11,10 +11,10 @@
 #include "game/TResetMonitor.h"
 #include <string.h>
 
-TINT Unk80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");      // sprintf
-TINT Unk80008228(TCHAR *a_szBuffer, const TCHAR *a_szFormat, va_list a_vArgs) __asm__("fn_80008228"); // vsprintf
-TINT Unk80008284(TWCHAR *a_wszBuffer, const TWCHAR *a_wszFormat, va_list a_vArgs) __asm__("fn_80008284");
-extern "C" OSThread *fn_80019C3C(); // OSGetCurrentThread
+TINT sprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");      // sprintf
+TINT vsprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, va_list a_vArgs) __asm__("fn_80008228"); // vsprintf
+TINT vswprintf(TWCHAR *a_wszBuffer, const TWCHAR *a_wszFormat, va_list a_vArgs) __asm__("fn_80008284");
+extern "C" OSThread *OSGetCurrentThread();
 
 // Reads of one character, and the end of a read that isn't a whole number
 // of 32-byte blocks, go through this buffer (the drive writes 32-byte
@@ -37,7 +37,7 @@ TBOOL MakeDVDPath(TCHAR *a_szOut, const TCHAR *a_szPath)
     if (*a_szPath == '/' || *a_szPath == '\\')
         a_szPath++;
 
-    Unk80007FF0(a_szOut, "/%s", a_szPath);
+    sprintf(a_szOut, "/%s", a_szPath);
 
     for (TCHAR *p = a_szOut; *p != '\0'; p++) {
         if (*p == '\\')
@@ -172,7 +172,7 @@ TINT TNativeFile::ReadFile(void *a_pBuffer, TINT a_iSize)
 
 TINT TNativeFile::ReadAligned(void *a_pBuffer, TINT a_iSize)
 {
-    TThread *pThread = TThreadManager::ms_pSingleton->FindThread(fn_80019C3C());
+    TThread *pThread = TThreadManager::ms_pSingleton->FindThread(OSGetCurrentThread());
 
     if (pThread == TNULL) {
         DVDReadAsyncPrio(&m_oFileInfo.m_oInfo, a_pBuffer, a_iSize, m_iPosition, DVDCallback, 2);
@@ -233,14 +233,14 @@ TUINT TNativeFile::Tell()
 TINT TNativeFile::VCPrintf(const TCHAR *a_szFormat, va_list a_vArgs)
 {
     TCHAR szBuffer[0x200];
-    TINT iLength = Unk80008228(szBuffer, a_szFormat, a_vArgs);
+    TINT iLength = vsprintf(szBuffer, a_szFormat, a_vArgs);
     return Write(szBuffer, iLength);
 }
 
 TINT TNativeFile::VWPrintf(const TWCHAR *a_wszFormat, va_list a_vArgs)
 {
     TWCHAR wszBuffer[0x200];
-    TINT iLength = Unk80008284(wszBuffer, a_wszFormat, a_vArgs);
+    TINT iLength = vswprintf(wszBuffer, a_wszFormat, a_vArgs);
     return Write(wszBuffer, iLength * sizeof(TWCHAR)) / sizeof(TWCHAR);
 }
 

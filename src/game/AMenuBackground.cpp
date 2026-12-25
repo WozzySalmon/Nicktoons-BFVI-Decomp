@@ -438,21 +438,21 @@ void EnterParentMenuState(TINT a_iId)
     EnterMenuState(iParent);
 }
 
-void ABaseMenuState::Enter(TINT a_iUnk)
+void ABaseMenuState::Enter(TINT a_iMenuID)
 {
-    m_iMenuID = a_iUnk;
+    m_iMenuID = a_iMenuID;
     AGameStateController::ms_pSingleton->PushState(this);
 }
 
-void AMenuBackground::SetEndLevel(TINT a_iUnk4, TINT a_iUnk8)
+void AMenuBackground::SetEndLevel(TINT a_iShow, TINT a_iNext)
 {
-    m_oEndLevel.m_iShow = a_iUnk4;
-    m_oEndLevel.m_iNext = a_iUnk8;
+    m_oEndLevel.m_iShow = a_iShow;
+    m_oEndLevel.m_iNext = a_iNext;
 }
 
-void AMenuBackground::SetShowEndLevel(TINT a_iUnk4)
+void AMenuBackground::SetShowEndLevel(TINT a_iShow)
 {
-    m_oEndLevel.m_iShow = a_iUnk4;
+    m_oEndLevel.m_iShow = a_iShow;
 }
 
 void AMenuBackground::ShowType1()

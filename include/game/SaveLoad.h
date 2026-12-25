@@ -15,13 +15,13 @@ public:
     virtual void StartLoad() = 0;
     virtual void StartSettingsSave() = 0;
     virtual void StartEndLevelSave() = 0;
-    virtual void Unk19() = 0;
+    virtual void StartHeaderSave() = 0;
     virtual void StartAutosave() = 0;
     virtual void StartAutosaveCheck() = 0;
     virtual void StartLoadGameLoad() = 0;
     virtual void StartNewGameLoad() = 0;
     virtual void StartNewGameSave() = 0;
-    virtual void Unk25() = 0;
+    virtual void StartChangedCardLoad() = 0;
     virtual TINT GetResult() = 0;
 
     TINT m_iOldRenderMask;

@@ -6,7 +6,7 @@
 
 class AEntityParams;
 
-void fn_7F0C8D90(AEntityParams *a_pObj, TINT *a_pOut, const char *a_szName) __asm__("GetValue__13AEntityParamsPiPCc");
+void AEntityParams_GetValue(AEntityParams *a_pObj, TINT *a_pOut, const char *a_szName) __asm__("GetValue__13AEntityParamsPiPCc");
 
 TClass *APropClimbable::GetClass() const { return &ms_oClass; }
 TObject *APropClimbable::CreateTObject() { return (TObject *)new APropClimbable(); }
@@ -27,7 +27,7 @@ APropClimbable::~APropClimbable() {}
 void APropClimbable::ProcessParams(AEntityParams *a_pReader) {
     AInvisibleEntity::ProcessParams(a_pReader);
     m_iType = 0;
-    fn_7F0C8D90(a_pReader, &m_iType, "Type");
+    AEntityParams_GetValue(a_pReader, &m_iType, "Type");
 }
 
 void APropClimbable::PostCreate() {

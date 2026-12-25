@@ -10,7 +10,7 @@
 #include "game/AGUIManager.h"
 #include "toshi/T2Locale.h"
 
-TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
+TINT TMath_FloorToInt(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 
 TDEFINE_CLASS_NORUNTIME(ACountdownState, AGameState, 0x10000, 1);
 
@@ -30,7 +30,7 @@ void ACountdownState::OnInsertion()
     GetText().SetFlag170(AGUIText::FLAG170_Scales, TTRUE);
     GetText().SetFlag170(AGUIText::FLAG170_Fades, TTRUE);
     GetText().m_uiFlags170 |= AGUIText::FLAG170_Animated;
-    m_iCount = fn_7F169F80(m_fTime + 1.0f);
+    m_iCount = TMath_FloorToInt(m_fTime + 1.0f);
     ShowCount();
     AGameState::OnInsertion();
 }
@@ -42,7 +42,7 @@ TBOOL ACountdownState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
 
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
-    TINT iCount = fn_7F169F80(m_fTime + 1.0f);
+    TINT iCount = TMath_FloorToInt(m_fTime + 1.0f);
     if (pData->m_fCountdownScaleTime < (TFLOAT)iCount - m_fTime) {
         if (m_iState == 1) {
             GetText().m_oFade.Reset();

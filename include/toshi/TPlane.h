@@ -32,11 +32,8 @@ public:
     }
 
     // Sets the plane through three points (the normal is
-    // counter-clockwise). The file has two copies of this code; neither
-    // returns this, so neither is a constructor. Which one is the Set that
-    // OpenToshi has, and what the other is, can't be seen.
+    // counter-clockwise).
     void Set(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
-    void Unk7F294944(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
 
     // The signed distance of a point from the plane. OpenToshi has a
     // GetDistance too, but its sum starts at y; TMath::SweptSphereVsTriangle

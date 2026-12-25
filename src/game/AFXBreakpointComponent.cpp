@@ -24,7 +24,7 @@
 #include "toshi/TStringManager.h"
 
 extern const TFLOAT g_fHalfPi;
-extern "C" TFLOAT fn_7F1E8EE8(TFLOAT a_fValue); // tan
+extern "C" TFLOAT tanf(TFLOAT a_fValue); // tan
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
@@ -228,7 +228,7 @@ void AFXBreakpointComponent::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
         TVector4 vNormal = TVector4::VEC_NEGY;
         if (pGround->m_iType == 0)
             vNormal = GetHitNormal(oHits.GetArray());
-        vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
+        vNormal.ClampLengthXZ(vNormal.y * tanf(g_fHalfPi - DegToRad(50.0f)));
         vNormal.Normalise();
         a_rMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
         a_rMatrix.RotateX2(-g_fHalfPi);

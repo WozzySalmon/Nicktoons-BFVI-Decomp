@@ -46,8 +46,8 @@ public:
     TUINT8 m_aUnk34[0x14]; // 0x34
 };
 
-void fn_8003E334(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ,
-                 GXColor a_oColour) __asm__("fn_8003E334");
+void GXSetFog(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ,
+                 GXColor a_oColour) __asm__("GXSetFog");
 extern TINT g_iSkipSysMeshes;
 extern TINT g_iSysStateSet;
 
@@ -142,12 +142,12 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TUINT8 *pStream0 = pVertexPool->GetStream(0);
     TUINT8 *pStream1 = pVertexPool->GetStream(1);
     TUINT8 *pStream2 = pVertexPool->GetStream(2);
-    fn_8003AD78(9, pStream0, 0xC);
-    fn_8003AD78(0xB, pStream1, 4);
-    fn_8003AD78(0xD, pStream2, 8);
+    GXSetArray(9, pStream0, 0xC);
+    GXSetArray(0xB, pStream1, 4);
+    GXSetArray(0xD, pStream2, 8);
     ConvertMatrixToGX(&oModelView, &pPacket->m_oModelViewMatrix);
-    fn_8003EB54(&oModelView, 0);
-    fn_8003B8D4(0x98, 0, pIndexPool->m_uiNumIndices);
+    GXLoadPosMtxImm(&oModelView, 0);
+    GXBegin(0x98, 0, pIndexPool->m_uiNumIndices);
 
     TUINT8 *pIndices = (TUINT8 *)pIndexPool->GetIndices();
     TUINT32 i = 0;
@@ -165,39 +165,39 @@ void ASysShaderHAL::Flush()
     TRenderInterface::GetSingleton()->GetCurrentContext();
     m_oOrderTable0.Render();
     m_oOrderTable1.Render();
-    fn_8003E74C(1);
+    GXSetZCompLoc(1);
 }
 
 void ASysShaderHAL::StartFlush()
 {
     g_iSysStateSet = 1;
-    fn_8003E718(1, 3, 0);
-    fn_8003E6C0(1);
-    fn_8003E880(1, 0);
-    fn_8003BAF4(0);
-    fn_8003E0A0(6, 1, 1, 0, 0);
-    fn_8003A55C();
-    fn_80039CD4(9, 3);
-    fn_80039CD4(0xB, 3);
-    fn_80039CD4(0xD, 3);
-    fn_8003A594(0, 9, 1, 4, 0);
-    fn_8003A594(0, 0xB, 1, 5, 0);
-    fn_8003A594(0, 0xD, 1, 4, 0);
+    GXSetZMode(1, 3, 0);
+    GXSetColorUpdate(1);
+    GXSetDstAlpha(1, 0);
+    GXSetCullMode(0);
+    GXSetAlphaCompare(6, 1, 1, 0, 0);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 3);
+    GXSetVtxDesc(0xB, 3);
+    GXSetVtxDesc(0xD, 3);
+    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
+    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
     TRenderInterface::GetSingleton()->GetCurrentContext();
-    fn_8003E66C(1, 4, 5, 0xF);
-    fn_8003C930(1);
-    fn_8003C96C(0, 0, 1, 1, 0, 0, 2);
-    fn_8003C96C(2, 0, 1, 1, 0, 0, 2);
+    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetNumChans(1);
+    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
 }
 
 void ASysShaderHAL::EndFlush()
 {
     GXColor oColour = { 0, 0, 0, 0 };
-    fn_8003E334(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
-    fn_8003E6C0(1);
-    fn_8003E74C(1);
-    fn_8003E718(1, 3, 1);
-    fn_8003E66C(1, 4, 5, 0xF);
+    GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    GXSetColorUpdate(1);
+    GXSetZCompLoc(1);
+    GXSetZMode(1, 3, 1);
+    GXSetBlendMode(1, 4, 5, 0xF);
 }
 
 ASysMaterialHAL::ASysMaterialHAL()
@@ -254,53 +254,53 @@ void ASysMaterialHAL::PreRender()
     g_iSysStateSet = 1;
 
     if (pTexture) {
-        fn_8003DCDC(0, 0);
-        fn_8003E30C(1);
+        GXSetTevOp(0, 0);
+        GXSetNumTevStages(1);
         pTexture->Bind(0, 0);
-        fn_8003B04C(1);
-        fn_8003ADCC(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
     } else {
-        fn_8003B04C(0);
-        fn_8003E30C(1);
-        fn_8003E170(0, 0xFF, 0xFF, 4);
-        fn_8003DCDC(0, 4);
+        GXSetNumTexGens(0);
+        GXSetNumTevStages(1);
+        GXSetTevOrder(0, 0xFF, 0xFF, 4);
+        GXSetTevOp(0, 4);
     }
 
-    fn_8003E66C(1, 4, 5, 0xF);
+    GXSetBlendMode(1, 4, 5, 0xF);
     switch (m_eBlendMode) {
     case 0:
         if (!pTexture)
-            fn_8003E74C(1);
+            GXSetZCompLoc(1);
         else if (pTexture->m_iFormat == 5)
-            fn_8003E74C(0);
+            GXSetZCompLoc(0);
         else if (pTexture->m_iFormat == 6)
-            fn_8003E74C(0);
+            GXSetZCompLoc(0);
         else if (pTexture->m_iPaletteFormat != 2)
-            fn_8003E74C(1);
+            GXSetZCompLoc(1);
         else if (pTexture->m_iFormat == 8)
-            fn_8003E74C(0);
+            GXSetZCompLoc(0);
         else if (pTexture->m_iFormat == 9)
-            fn_8003E74C(0);
+            GXSetZCompLoc(0);
         else if (pTexture->m_iFormat == 10)
-            fn_8003E74C(0);
+            GXSetZCompLoc(0);
         else
-            fn_8003E74C(1);
+            GXSetZCompLoc(1);
         break;
     case 1:
-        fn_8003E74C(0);
+        GXSetZCompLoc(0);
         break;
     case 2:
-        fn_8003E74C(0);
+        GXSetZCompLoc(0);
         break;
     case 3:
-        fn_8003E74C(0);
-        fn_8003E66C(1, 4, 1, 1);
+        GXSetZCompLoc(0);
+        GXSetBlendMode(1, 4, 1, 1);
         break;
     case 4:
-        fn_8003E74C(0);
+        GXSetZCompLoc(0);
         break;
     case 5:
-        fn_8003E74C(0);
+        GXSetZCompLoc(0);
         break;
     }
 }

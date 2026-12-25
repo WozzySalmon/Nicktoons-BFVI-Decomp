@@ -17,10 +17,10 @@ struct TTextureDescription {
     TINT m_iUnused10;
     void *m_pData;          // 0x14
     TINT m_iUnused18;
-    void *m_pUnk1C;         // 0x1C
-    void *m_pUnk20;         // 0x20
+    void *m_pPalette1;         // 0x1C
+    void *m_pPalette2;         // 0x20
     TUINT8 m_aUnk24[8];
-    TUINT m_uiUnk2C;        // 0x2C
+    TUINT m_uiNumMipLevels;        // 0x2C
     TINT m_iUnused30;
 };
 

@@ -146,7 +146,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
             GetPlayer()->SetTrapped(0);
         } else {
             GetPlayer()->SetTrapped(0);
-            if (GetPlayer()->Unk86() && a_rPacket.m_iMessage == 6 && CanFight(a_pEntity)) {
+            if (GetPlayer()->DoesAIBlock() && a_rPacket.m_iMessage == 6 && CanFight(a_pEntity)) {
                 FaceEntity(a_pEntity, TTRUE);
                 if (!pHit->m_vDirection.IsNormalised(0.05f)) {
                     pHit->m_vDirection = GetEntity()->GetPosition() - pHit->m_vPosition;
@@ -168,7 +168,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
         ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rPacket.m_pData;
         if (GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime)) {
             GetPlayer()->SetTrapped(1, pHit->m_fTrapTime);
-        } else if (GetPlayer()->Unk86()) {
+        } else if (GetPlayer()->DoesAIBlock()) {
             FaceEntity(a_pEntity, TTRUE);
             if (!pHit->m_vDirection.IsNormalised(0.05f)) {
                 pHit->m_vDirection = GetEntity()->GetPosition() - pHit->m_vPosition;
@@ -284,7 +284,7 @@ void APlayerBehaviour::SelectSchedule()
         SetSelectedEnemy(m_pAttacker);
         if (m_eAttacker == ATTACKER_Monster)
             eSchedule = BASESCHEDULE_Flee;
-        else if (GetPlayer()->Unk85() == 1 && CanFight(m_pAttacker) && IsNear(m_pAttacker->GetPosition()))
+        else if (GetPlayer()->DoesAIFightBack() == 1 && CanFight(m_pAttacker) && IsNear(m_pAttacker->GetPosition()))
             eSchedule = BASESCHEDULE_Attack;
         else if (HasClosePlayerMoved() == TTRUE)
             eSchedule = BASESCHEDULE_GotoLeader;

@@ -17,8 +17,8 @@
 #include "toshi/TTRB.h"
 #include "toshi/TCollision.h"
 
-extern "C" TINT fn_80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...); // sprintf
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
+extern "C" TINT sprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 extern const TFLOAT g_fMaxFloat;
 extern const TFLOAT g_fEpsilon;
 
@@ -198,7 +198,7 @@ TBOOL ACollisionModel::Create(TINT a_iMesh, TModel *a_pModel)
 
     // The file can have the tree.
     TCHAR szName[0x40];
-    fn_80007FF0(szName, "CollisionTree_%d", a_iMesh);
+    sprintf(szName, "CollisionTree_%d", a_iMesh);
     void *pTree = a_pModel->m_pTRB->GetSymbolAddress(TModel::TranslateSymbolName(szName));
     if (pTree) {
         TINT iNumTris = (TINT)pCollision->m_uiNumIndices / 3;
@@ -215,7 +215,7 @@ TBOOL ACollisionModel::Create(TINT a_iMesh, TModel *a_pModel)
         bBuilt = m_pTree->Load(oCreate, pTree);
         const Opcode::CollisionAABB *pBox = ((Opcode::CollisionAABB **)pTree)[1];
         TVector4 vExtents(pBox->mExtents.x, pBox->mExtents.y, pBox->mExtents.z);
-        m_fRadius = fn_7F1E897C(vExtents.x * vExtents.x + vExtents.y * vExtents.y + vExtents.z * vExtents.z);
+        m_fRadius = __ieee754_sqrtf(vExtents.x * vExtents.x + vExtents.y * vExtents.y + vExtents.z * vExtents.z);
         m_vCenter.Set(pBox->mCenter.x, pBox->mCenter.y, pBox->mCenter.z, 1.0f);
     } else {
         TINT iNumTris = (TINT)pCollision->m_uiNumIndices / 3;
@@ -233,7 +233,7 @@ TBOOL ACollisionModel::Create(TINT a_iMesh, TModel *a_pModel)
         const Opcode::CollisionAABB &rBox = m_pTree->GetRootBox();
         m_vCenter = TVector4(rBox.mCenter.x, rBox.mCenter.y, rBox.mCenter.z);
         TVector4 vExtents(rBox.mExtents.x, rBox.mExtents.y, rBox.mExtents.z);
-        m_fRadius = fn_7F1E897C(vExtents.x * vExtents.x + vExtents.y * vExtents.y + vExtents.z * vExtents.z);
+        m_fRadius = __ieee754_sqrtf(vExtents.x * vExtents.x + vExtents.y * vExtents.y + vExtents.z * vExtents.z);
     }
 
     if (bBuilt) {

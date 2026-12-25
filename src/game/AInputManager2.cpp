@@ -137,9 +137,9 @@ TBOOL AInputManager2::GetButtonDown(TINT a_iAction, ActionMap *a_pActions, void 
     return TFALSE;
 }
 
-void AInputManager2::SetContext(TINT a_iUnk)
+void AInputManager2::SetContext(TINT a_iContext)
 {
-    m_iContext = a_iUnk;
+    m_iContext = a_iContext;
 }
 
 TBOOL AInputManager2::CheckIfValidDevice(const AInputDeviceHandle *a_pController)

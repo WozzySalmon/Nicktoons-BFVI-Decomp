@@ -15,7 +15,7 @@ static TINT s_iMeshIndex;
 
 // The cell whose tree is loaded.
 struct AWorldCellRef {
-    AWorldCellRef(AWorldCell *a_pCell, TINT a_iUnk4) : m_pCell(a_pCell), m_iUnused4(a_iUnk4) {}
+    AWorldCellRef(AWorldCell *a_pCell, TINT a_iUnused4) : m_pCell(a_pCell), m_iUnused4(a_iUnused4) {}
 
     AWorldCell *m_pCell; // 0x0
     TINT m_iUnused4;        // 0x4: never read

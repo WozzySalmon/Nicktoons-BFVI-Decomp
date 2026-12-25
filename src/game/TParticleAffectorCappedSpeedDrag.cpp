@@ -10,7 +10,7 @@
 #include "toshi/TParticleSystem.h"
 #include "toshi/TRandom.h"
 
-extern "C" TFLOAT fn_7F1E897C(TFLOAT a_fValue); // sqrtf
+extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 
 void TParticleAffectorCappedSpeedDrag::Update(TGenericParticles *a_pParticles, TINT a_iStart, TINT a_iEnd, TFLOAT a_fDeltaTime, TParticleAffector::FloatData *a_pData)
 {
@@ -21,7 +21,7 @@ void TParticleAffectorCappedSpeedDrag::Update(TGenericParticles *a_pParticles, T
             TVector4 &rVelocity = a_pParticles->m_avVelocity[i];
             TFLOAT fSpeed = rVelocity.MagnitudeSq();
             if (fSpeed > fMinSpeedSq) {
-                fSpeed = fn_7F1E897C(fSpeed);
+                fSpeed = __ieee754_sqrtf(fSpeed);
                 TFLOAT fNewSpeed = TMath::Max(fSpeed * fScale, a_pData->m_afValues[1]);
                 rVelocity.Multiply(fNewSpeed / fSpeed);
             }

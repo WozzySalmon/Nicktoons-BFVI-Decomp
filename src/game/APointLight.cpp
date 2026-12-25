@@ -27,9 +27,9 @@ public:
                   TVector4 &a_rvDirection);
 };
 
-TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F1E8288");
+TFLOAT powf(TFLOAT a_fX, TFLOAT a_fY) __asm__("__ieee754_powf");
 
-TFLOAT sqrtf(TFLOAT a_fValue) __asm__("fn_7F1E897C");
+TFLOAT sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
 TClass *APointLight::GetClass() const { return &ms_oClass; }
 

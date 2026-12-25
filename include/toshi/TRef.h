@@ -31,9 +31,9 @@ public:
     ~TRef() { *this = (T *)TNULL; }
 
     // a_rOther's pointer is read again after the release (AWeaponWaterSpray's
-    // fn_7F19C988 reloads it: the delete could have changed it).
+    // SetModel reloads it: the delete could have changed it).
     // The other pointer is read first, as in TPString8 (AAnimatableObject's
-    // fn_7F0207F8 loads it before its own).
+    // CreateFromModel loads it before its own).
     TRef &operator=(const TRef &a_rOther)
     {
         T *pOther = a_rOther.m_pPtr;

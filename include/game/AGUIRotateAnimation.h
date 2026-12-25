@@ -14,7 +14,7 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Reset();
     // Starts with these settings, for one more element (or TNULL).
-    virtual void Start(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnk80);
+    virtual void Start(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnused80);
 
     void Init();
     static void GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnk80);
