@@ -23,7 +23,7 @@ public:
     HittableCollisionFunctor(ABaseEntity *a_pThrower) : m_pThrower(a_pThrower) {}
     virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject)
     {
-        if ((a_pObject->m_iType == 1 || a_pObject->m_iType == 2) && (((ABaseEntity *)a_pObject->m_pOwner)->GetFlags() & 0x10))
+        if ((a_pObject->m_iType == 1 || a_pObject->m_iType == 2) && (((ABaseEntity *)a_pObject->m_pOwner)->GetFlags() & AEntityFlags::FLAG_Player))
             return TTRUE;
         return a_pObject == m_pThrower->GetCollisionObject();
     }
@@ -68,17 +68,17 @@ void APickupableComponent::ResetComponent()
 void APickupableComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     switch (a_rcPacket.m_iMessage) {
-        case 2:
+        case AEntityIOPacket::MESSAGE_Use:
             if (m_iState == STATE_Idle) {
-                AEntityIOPacket oPacket(23, TNULL);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PickedUp, TNULL);
                 a_pCaller->HandleEntityIO(m_pOwner, oPacket);
                 m_pThrower = a_pCaller;
                 m_iState = STATE_PickedUp;
                 m_pOwner->GetCollisionObject()->m_iGroups = 0;
             }
             break;
-        case 24:
-        case 25: {
+        case AEntityIOPacket::MESSAGE_Throw:
+        case AEntityIOPacket::MESSAGE_Drop: {
             const ThrowData *pThrow = (const ThrowData *)a_rcPacket.m_pData;
             if (pThrow->m_bThrow) {
                 TMatrix44::MatToQuat(m_qOrientation, m_pOwner->GetTransform());
@@ -96,7 +96,7 @@ void APickupableComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityI
             m_iState = STATE_Dropped;
             break;
         }
-        case 14:
+        case AEntityIOPacket::MESSAGE_Kill:
             m_iState = STATE_Dropped;
             break;
     }
@@ -152,8 +152,8 @@ void APickupableComponent::UpdateOrientation(TFLOAT a_fDeltaTime)
 
 void APickupableComponent::DamageNearbyEntities(TVector4 a_vDirection)
 {
-    AAttackMessage oMessage(15, m_pOwner->GetPosition(), m_iDamage, m_iRecoil, a_vDirection, 1);
-    AEntityIOPacket oPacket(7, &oMessage);
+    AAttackMessage oMessage(AAttackMessage::ATTACK_ThrownShell, m_pOwner->GetPosition(), m_iDamage, m_iRecoil, a_vDirection, 1);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack, &oMessage);
     ACollisionObject *pCollision = m_pOwner->GetCollisionObject();
     TFLOAT fRadius = TMath::Max(m_fDamageRadius, pCollision->GetRadius());
     fRadius += 0.5f;

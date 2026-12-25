@@ -53,7 +53,7 @@ APropVolume::APropVolume()
     m_iDamage = 0;
     m_iRecoil = 0;
     m_iAffectEnemies = 0;
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 APropVolume::~APropVolume() {}
@@ -86,7 +86,7 @@ TVector4 APropVolume::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity)
 void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     AInvisibleEntity *pSender = (AInvisibleEntity *)a_pEntity;
-    if (a_rPacket.m_iMessage == 3) {
+    if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched) {
         AEntityTouch *pTouch = (AEntityTouch *)a_rPacket.m_pData;
         if (m_iAttack == 0) {
             return;
@@ -111,10 +111,10 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             vDirection = pTouch->m_vPosition - GetPosition();
         }
         vDirection.NormaliseXZ();
-        AAttackMessage oHit(0, pTouch->m_vPosition, m_iDamage, m_iRecoil, vDirection, 0);
-        AEntityIOPacket oPacket(7, &oHit);
+        AAttackMessage oHit(AAttackMessage::ATTACK_Other, pTouch->m_vPosition, m_iDamage, m_iRecoil, vDirection, 0);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack, &oHit);
         pSender->HandleEntityIO((ABaseEntity *)(TObject *)this, oPacket);
-    } else if (a_rPacket.m_iMessage == 1) {
+    } else if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         if (m_iSwitchAttackOnTriggered != 0) {
             m_iAttack ^= 1;
         }

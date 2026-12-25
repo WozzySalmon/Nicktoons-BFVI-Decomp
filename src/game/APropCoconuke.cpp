@@ -71,7 +71,7 @@ void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
     case State_Triggered:
         if (m_pPickupable->IsThrown() == TTRUE) {
             m_eState = State_Exploding;
-            m_pFlags->m_uFlags |= 0x100;
+            m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
         }
         break;
     case State_Idle:
@@ -96,7 +96,7 @@ void APropCoconuke::Tick(TFLOAT a_fDeltaTime)
     m_pPickupable->Tick(a_fDeltaTime);
     m_oEffect.Update(a_fDeltaTime);
     TBOOL bShow = TFALSE;
-    if (m_eState == State_Idle && IsFlagged(1 << 2) && (m_pFlags->m_uFlags & 0xE00) == 0x800)
+    if (m_eState == State_Idle && IsFlagged(1 << 2) && (m_pFlags->m_uFlags & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High)
         bShow = TTRUE;
     ShowIcon(bShow);
 }
@@ -109,7 +109,7 @@ void APropCoconuke::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket
 
 void APropCoconuke::Explode()
 {
-    m_pFlags->m_uFlags &= ~0x100;
+    m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
     m_eState = State_Idle;
     SetVisible(TFALSE);
     SetHash(0);

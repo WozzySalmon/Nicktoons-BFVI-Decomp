@@ -23,16 +23,16 @@ AEnemySchedule::AEnemySchedule(ABaseEntity *a_pEntity)
 AEnemySchedule::~AEnemySchedule() {}
 
 // Each schedule's tasks: the task's number and its time (-1: no limit).
-const TScheduleTask AEnemySchedule::ms_aSpawn[] = { { 28, -1.0f }, { 13, 0.5f } };
-const TScheduleTask AEnemySchedule::ms_aStationaryAttack[] = { { 29, 0.0f }, { 9, 0.0f }, { 11, -1.0f }, { 12, -1.0f } };
-const TScheduleTask AEnemySchedule::ms_aSurroundEnemy[] = { { 10, 0.0f }, { 8, -1.0f }, { 9, 0.0f }, { 13, 1.0f } };
-const TScheduleTask AEnemySchedule::ms_aTaunt[] = { { 9, 0.0f }, { 31, -1.0f }, { 13, 0.5f } };
-const TScheduleTask AEnemySchedule::ms_aStareAtEnemy[] = { { 32, 2.0f } };
-const TScheduleTask AEnemySchedule::ms_aGotoScout[] = { { 33, -1.0f } };
-const TScheduleTask AEnemySchedule::ms_aHidden[] = { { 35, 10.0f } };
-const TScheduleTask AEnemySchedule::ms_aStunned[] = { { 34, -1.0f } };
-const TScheduleTask AEnemySchedule::ms_aFall[] = { { 36, -1.0f } };
-const TScheduleTask AEnemySchedule::ms_aChargeWayPoints[] = { { 37, -1.0f } };
+const TScheduleTask AEnemySchedule::ms_aSpawn[] = { { ENEMYTASK_Appear, -1.0f }, { BASETASK_Idle, 0.5f } };
+const TScheduleTask AEnemySchedule::ms_aStationaryAttack[] = { { ENEMYTASK_CheckEnemy, 0.0f }, { BASETASK_FaceEnemy, 0.0f }, { BASETASK_Attack, -1.0f }, { BASETASK_AttackWait, -1.0f } };
+const TScheduleTask AEnemySchedule::ms_aSurroundEnemy[] = { { BASETASK_ChooseAttack, 0.0f }, { BASETASK_GotoAttack, -1.0f }, { BASETASK_FaceEnemy, 0.0f }, { BASETASK_Idle, 1.0f } };
+const TScheduleTask AEnemySchedule::ms_aTaunt[] = { { BASETASK_FaceEnemy, 0.0f }, { ENEMYTASK_Taunt, -1.0f }, { BASETASK_Idle, 0.5f } };
+const TScheduleTask AEnemySchedule::ms_aStareAtEnemy[] = { { ENEMYTASK_StareAtEnemy, 2.0f } };
+const TScheduleTask AEnemySchedule::ms_aGotoScout[] = { { ENEMYTASK_GotoScout, -1.0f } };
+const TScheduleTask AEnemySchedule::ms_aHidden[] = { { ENEMYTASK_Hidden, 10.0f } };
+const TScheduleTask AEnemySchedule::ms_aStunned[] = { { ENEMYTASK_Stunned, -1.0f } };
+const TScheduleTask AEnemySchedule::ms_aFall[] = { { ENEMYTASK_Fall, -1.0f } };
+const TScheduleTask AEnemySchedule::ms_aChargeWayPoints[] = { { ENEMYTASK_ChargeWayPoints, -1.0f } };
 
 void AEnemySchedule::InitialiseStatic()
 {
@@ -53,41 +53,41 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
 {
     m_iNumPaths = 0;
     switch (a_eTask) {
-    case 29:
+    case ENEMYTASK_CheckEnemy:
         if (!m_pEnemyBehaviour->GetSelectedEnemy())
             return TFALSE;
         return m_pEnemyBehaviour->ChooseAttack(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TFALSE) != -1;
-    case 11:
+    case BASETASK_Attack:
         m_pEnemyBehaviour->UpdateEnemyList(0.0f);
         if (!m_pEnemyBehaviour->GetSelectedEnemy())
             return TFALSE;
         if (m_pEnemyBehaviour->GetSelectEnemyType() == 1 &&
             !AEnemyManager::ms_pSingleton->StartAttack(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy()))
             return TFALSE;
-        GetEnemy()->StartStatesForTask(11);
+        GetEnemy()->StartStatesForTask(BASETASK_Attack);
         if (!GetEnemy()->m_bAttackFailed)
             break;
         GetEnemy()->m_bAttackFailed = TFALSE;
-        OnTaskFailed(11);
+        OnTaskFailed(BASETASK_Attack);
         return TFALSE;
-    case 32:
+    case ENEMYTASK_StareAtEnemy:
         return m_pEnemyBehaviour->FaceSelectedEnemy(TFALSE);
-    case 28:
-    case 31:
-    case 34:
-    case 35:
-    case 36:
+    case ENEMYTASK_Appear:
+    case ENEMYTASK_Taunt:
+    case ENEMYTASK_Stunned:
+    case ENEMYTASK_Hidden:
+    case ENEMYTASK_Fall:
         GetEnemy()->StartStatesForTask(a_eTask);
         break;
-    case 30:
+    case ENEMYTASK_Unused:
         break;
-    case 17:
-        AAISchedule::StartTask(17);
+    case BASETASK_Death:
+        AAISchedule::StartTask(BASETASK_Death);
         break;
-    case 1: {
+    case BASETASK_GotoLeader: {
         TVector4 vPoint;
         if (m_pEnemyBehaviour->IsNearLeader()) {
-            OnTaskFinished(1, TFALSE);
+            OnTaskFinished(BASETASK_GotoLeader, TFALSE);
             return TTRUE;
         }
         if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, m_pEnemyBehaviour->m_pLeader, GetEnemy()->GetLeaderRange(), TTRUE, TTRUE, TFALSE,
@@ -97,9 +97,9 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
                                                                                  TNULL, 0, 0);
         break;
     }
-    case 33: {
+    case ENEMYTASK_GotoScout: {
         if (m_pEnemyBehaviour->IsInLeaderRange()) {
-            OnTaskFinished(33, TFALSE);
+            OnTaskFinished(ENEMYTASK_GotoScout, TFALSE);
             return TTRUE;
         }
         TVector4 vPoint = GetEnemy()->GetPosition() - m_pEnemyBehaviour->m_pSquadMember->GetPosition();
@@ -113,21 +113,21 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
                                                                                  TNULL, 0, 0);
         break;
     }
-    case 2: {
+    case BASETASK_Flee: {
         if (m_pGroundGoalJob) {
             if (m_pGroundGoalJob->IsReady()) {
                 TBOOL bSuccessful = m_pGroundGoalJob->IsSuccessful();
                 CancelPathBuildJob();
                 if (bSuccessful)
-                    GetEnemy()->StartStatesForTask(2);
+                    GetEnemy()->StartStatesForTask(BASETASK_Flee);
                 else
-                    OnTaskFailed(2);
+                    OnTaskFailed(BASETASK_Flee);
             }
             break;
         }
         if (TVector4::DistanceSq(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), GetEntity()->GetPosition()) >=
             GetEnemy()->GetFleeRange() * GetEnemy()->GetFleeRange()) {
-            OnTaskFinished(2, TFALSE);
+            OnTaskFinished(BASETASK_Flee, TFALSE);
             return TTRUE;
         }
         TVector4 vPoint;
@@ -138,7 +138,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
                                                                                  TNULL, 0, 0);
         break;
     }
-    case 37: {
+    case ENEMYTASK_ChargeWayPoints: {
         TVector4 vPoint = GetEnemy()->GetPathPoint();
         if (vPoint == TVector4::VEC_ZERO)
             return TFALSE;
@@ -146,15 +146,15 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
                                                                                  TNULL, 0, 0);
         break;
     }
-    case 10:
+    case BASETASK_ChooseAttack:
         if (!m_pEnemyBehaviour->GetSelectedEnemy())
             return TFALSE;
         return m_pEnemyBehaviour->ChooseAttack(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TTRUE) != -1;
-    case 8: {
+    case BASETASK_GotoAttack: {
         if (!m_pEnemyBehaviour->GetSelectedEnemy())
             return TFALSE;
         if (m_pEnemyBehaviour->WithinAttackRange(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), -1)) {
-            OnTaskFinished(8, TFALSE);
+            OnTaskFinished(BASETASK_GotoAttack, TFALSE);
             return TTRUE;
         }
         TVector4 vPoint;
@@ -173,33 +173,33 @@ TBOOL AEnemySchedule::StartTask(TINT a_eTask)
 void AEnemySchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
     switch (a_eTask) {
-    case 29:
-        OnTaskFinished(29, TFALSE);
+    case ENEMYTASK_CheckEnemy:
+        OnTaskFinished(ENEMYTASK_CheckEnemy, TFALSE);
         break;
-    case 11:
+    case BASETASK_Attack:
         if (GetEnemy()->m_bAttackFailed) {
             GetEnemy()->m_bAttackFailed = TFALSE;
-            OnTaskFailed(11);
+            OnTaskFailed(BASETASK_Attack);
             m_pEnemyBehaviour->m_iSurroundResult = -1;
         }
         // fall through
-    case 34:
+    case ENEMYTASK_Stunned:
         if (GetEnemy()->HasFinishedTask(a_eTask))
             OnTaskFinished(a_eTask, TFALSE);
         break;
-    case 31:
+    case ENEMYTASK_Taunt:
         m_pEnemyBehaviour->FaceSelectedEnemy(TFALSE);
         if (m_pEnemyBehaviour->ChooseAttack(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TFALSE) != -1)
-            OnTaskFinished(31, TTRUE);
-        else if (GetEnemy()->HasFinishedTask(31))
-            OnTaskFinished(31, TFALSE);
+            OnTaskFinished(ENEMYTASK_Taunt, TTRUE);
+        else if (GetEnemy()->HasFinishedTask(ENEMYTASK_Taunt))
+            OnTaskFinished(ENEMYTASK_Taunt, TFALSE);
         break;
-    case 28:
-    case 36:
+    case ENEMYTASK_Appear:
+    case ENEMYTASK_Fall:
         if (GetEnemy()->HasFinishedTask(a_eTask))
             OnTaskFinished(a_eTask, TFALSE);
         break;
-    case 35:
+    case ENEMYTASK_Hidden:
         // Until an enemy is near.
         m_fRepathTimer -= a_fDeltaTime;
         if (m_fRepathTimer <= 0.0f) {
@@ -215,9 +215,9 @@ void AEnemySchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         if (IsTaskTimedOut())
             OnTaskFinished(a_eTask, TFALSE);
         break;
-    case 1: {
+    case BASETASK_GotoLeader: {
         TVector4 vPoint;
-        if (HasPathBuildJob(1))
+        if (HasPathBuildJob(BASETASK_GotoLeader))
             break;
         if (IsTaskTimedOut() || !m_pEnemyBehaviour->HasLeader() || m_pEnemyBehaviour->IsLeader()) {
             OnTaskFailed(a_eTask);
@@ -227,10 +227,10 @@ void AEnemySchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         if (m_fRepathTimer <= 0.0f) {
             m_fRepathTimer = GetGotoAttackTimeUpdate();
             if (m_pEnemyBehaviour->IsNearLeader()) {
-                OnTaskFinished(1, TFALSE);
+                OnTaskFinished(BASETASK_GotoLeader, TFALSE);
             } else if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, m_pEnemyBehaviour->m_pLeader, GetEnemy()->GetLeaderRange(), TTRUE,
                                                            TTRUE, TFALSE, TTRUE, TVector4::VEC_ZERO) != 0) {
-                OnTaskFailed(1);
+                OnTaskFailed(BASETASK_GotoLeader);
             } else {
                 m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f,
                                                                                          TFALSE, TNULL, 0, 0);
@@ -240,7 +240,7 @@ void AEnemySchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         break;
     }
-    case 33: {
+    case ENEMYTASK_GotoScout: {
         TVector4 vPoint;
         if (HasPathBuildJob(a_eTask))
             break;
@@ -264,12 +264,12 @@ void AEnemySchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         break;
     }
-    case 8: {
+    case BASETASK_GotoAttack: {
         TVector4 vPoint;
-        if (HasPathBuildJob(8))
+        if (HasPathBuildJob(BASETASK_GotoAttack))
             break;
         if (IsTaskTimedOut()) {
-            OnTaskFailed(8);
+            OnTaskFailed(BASETASK_GotoAttack);
             break;
         }
         m_fRepathTimer -= a_fDeltaTime;
@@ -287,16 +287,16 @@ void AEnemySchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         break;
     }
-    case 37: {
-        if (HasPathBuildJob(37))
+    case ENEMYTASK_ChargeWayPoints: {
+        if (HasPathBuildJob(ENEMYTASK_ChargeWayPoints))
             break;
         if (m_pEnemyBehaviour->GetSelectedEnemy()) {
-            OnTaskFinished(37, TFALSE);
+            OnTaskFinished(ENEMYTASK_ChargeWayPoints, TFALSE);
             break;
         }
         TVector4 vPoint = GetEnemy()->GetPathPoint();
         if (TVector4::VEC_ZERO == vPoint) {
-            OnTaskFailed(37);
+            OnTaskFailed(ENEMYTASK_ChargeWayPoints);
         } else if (TVector4::DistanceSq(vPoint, GetEnemy()->GetPosition()) < 0.9f) {
             TBOOL bLast = GetEnemy()->IsAtLastPathPoint();
             GetEnemy()->NextPathPoint();
@@ -305,27 +305,27 @@ void AEnemySchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
                 m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(GetEntity()->GetPosition(), vPoint, 0.01f,
                                                                                          TFALSE, TNULL, 0, 0);
             } else {
-                OnTaskFinished(37, TFALSE);
+                OnTaskFinished(ENEMYTASK_ChargeWayPoints, TFALSE);
             }
         } else {
             UpdateNavigatorGoal(a_fDeltaTime, TTRUE, TFALSE);
         }
         break;
     }
-    case 32:
+    case ENEMYTASK_StareAtEnemy:
         m_pEnemyBehaviour->FaceSelectedEnemy(TFALSE);
         if (m_pEnemyBehaviour->ChooseAttack(m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TFALSE) != -1)
-            OnTaskFinished(32, TTRUE);
+            OnTaskFinished(ENEMYTASK_StareAtEnemy, TTRUE);
         else if (IsTaskTimedOut())
-            OnTaskFinished(32, TFALSE);
+            OnTaskFinished(ENEMYTASK_StareAtEnemy, TFALSE);
         break;
-    case 13:
+    case BASETASK_Idle:
         if (IsTaskTimedOut() || m_pEnemyBehaviour->GetSelectedEnemy())
-            OnTaskFinished(13, TFALSE);
+            OnTaskFinished(BASETASK_Idle, TFALSE);
         break;
-    case 15:
-        if (GetEnemy()->HasFinishedTask(15) || m_pEnemyBehaviour->GetSelectedEnemy())
-            OnTaskFinished(15, TFALSE);
+    case BASETASK_Fidget:
+        if (GetEnemy()->HasFinishedTask(BASETASK_Fidget) || m_pEnemyBehaviour->GetSelectedEnemy())
+            OnTaskFinished(BASETASK_Fidget, TFALSE);
         break;
     default:
         AAISchedule::UpdateTask(a_eTask, a_fDeltaTime);
@@ -337,20 +337,20 @@ void AEnemySchedule::OnTaskFailed(TINT a_eTask)
 {
     m_fTaskTimeOverride = -1.0f;
     switch (a_eTask) {
-    case 37:
+    case ENEMYTASK_ChargeWayPoints:
         m_pNavigator->ClearGoal(TTRUE);
         break;
-    case 8:
+    case BASETASK_GotoAttack:
         m_pEnemyBehaviour->UpdateFrustration(TFALSE);
         // fall through
-    case 2:
+    case BASETASK_Flee:
         m_pNavigator->ClearGoal(TTRUE);
         break;
-    case 11:
+    case BASETASK_Attack:
         if (m_pEnemyBehaviour->GetSelectEnemyType() == 1)
             AEnemyManager::ms_pSingleton->StopAttack(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy());
         break;
-    case 13:
+    case BASETASK_Idle:
         break;
     }
     AAISchedule::OnTaskFailed(a_eTask);
@@ -360,23 +360,23 @@ void AEnemySchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
     m_fTaskTimeOverride = -1.0f;
     switch (a_eTask) {
-    case 37:
+    case ENEMYTASK_ChargeWayPoints:
         m_pNavigator->ClearGoal(TTRUE);
         break;
-    case 8:
+    case BASETASK_GotoAttack:
         m_pEnemyBehaviour->UpdateFrustration(TTRUE);
         // fall through
-    case 2:
+    case BASETASK_Flee:
         m_pNavigator->ClearGoal(TTRUE);
         break;
-    case 11:
+    case BASETASK_Attack:
         if (m_pEnemyBehaviour->GetSelectEnemyType() == 1)
             AEnemyManager::ms_pSingleton->StopAttack(GetEnemy(), m_pEnemyBehaviour->GetSelectedEnemy());
         break;
-    case 17:
+    case BASETASK_Death:
         GetEnemy()->ReleaseToWrapper();
         break;
-    case 13:
+    case BASETASK_Idle:
         break;
     }
     AAISchedule::OnTaskFinished(a_eTask, a_bNoAdvance);

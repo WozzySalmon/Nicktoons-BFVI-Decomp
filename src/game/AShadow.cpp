@@ -128,7 +128,7 @@ void AShadow::FindGround(const TVector4 &a_rcPosition, ACollisionObject *a_pObje
                 m_ucFlags |= FLAG_VISIBLE | FLAG_ON_GROUND;
                 if (pGround->m_iType == 1 || pGround->m_iType == 2) {
                     // Something that moves: look again in the next frame.
-                    if (((ABaseEntity *)pGround->m_pOwner)->IsFlagged(0x80000))
+                    if (((ABaseEntity *)pGround->m_pOwner)->IsFlagged(AEntityFlags::FLAG_Platform))
                         m_uiFrames = 1;
                 }
             }

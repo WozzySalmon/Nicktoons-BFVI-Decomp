@@ -46,7 +46,7 @@ TClass APropTramp::ms_oClass("APropTramp", &AProp::ms_oClass, APropTramp::Create
 APropTramp::APropTramp()
     : AProp(), m_iState(STATE_Off), m_iAnimIdleOff(-1), m_iAnimIdleOn(-1), m_iAnimActivate(-1)
 {
-    m_pFlags->m_uFlags |= 0x100000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_BounceMat;
     m_pBounceMat = new ABounceMatComponent(this);
 }
 
@@ -72,12 +72,12 @@ void APropTramp::ProcessParams(AEntityParams *a_pProperties)
 
 void APropTramp::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 3) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched) {
         // A character touches it.
         const AEntityTouch *pTouch = (const AEntityTouch *)a_rcPacket.m_pData;
         if (TStringManager::String8CompareNoCase(pTouch->m_szGroup, "mat") == 0 && m_iState == STATE_On)
             m_pBounceMat->AddEntity(a_pEntity);
-    } else if (a_rcPacket.m_iMessage == 1) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         Activate();
     }
 }

@@ -26,6 +26,29 @@ enum BASESCHEDULE {
     BASESCHEDULE_Death
 };
 
+// The steps of the schedules. Players have more from 18 on (APlayerSchedule), enemies from
+// 28 on (AEnemySchedule), and some enemies their own from 38 on. The names are ours.
+enum BASETASK {
+    BASETASK_FindPatrolGoal, // to a random place around it
+    BASETASK_GotoLeader,
+    BASETASK_Flee,
+    BASETASK_MoveToGoal, // without a time limit
+    BASETASK_GotoGoal,
+    BASETASK_Stop,
+    BASETASK_Recoil,
+    BASETASK_RecoilWait, // stands still after it
+    BASETASK_GotoAttack,
+    BASETASK_FaceEnemy,
+    BASETASK_ChooseAttack,
+    BASETASK_Attack,
+    BASETASK_AttackWait, // stands still after it
+    BASETASK_Idle,
+    BASETASK_WaitForGround,
+    BASETASK_Fidget,
+    BASETASK_Block,
+    BASETASK_Death,
+};
+
 struct AAIScheduleComparator {
     static TINT Compare(TINT a_iA, TINT a_iB) { return a_iA - a_iB; }
 };

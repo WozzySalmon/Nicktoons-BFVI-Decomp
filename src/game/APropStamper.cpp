@@ -59,7 +59,7 @@ APropStamper::APropStamper()
     : m_eState(STATE_Waiting), m_iStampAnim(-1), m_fTimer(0.0f), m_fInitDelay(0.0f), m_fGapDelay(0.0f), m_iDamage(0), m_iRecoil(0),
       m_bStampOnce(TFALSE), m_bStamped(TFALSE)
 {
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
 }
 
 APropStamper::~APropStamper() {}
@@ -89,7 +89,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
         }
         break;
     case STATE_Stamping:
-        if ((GetFlags() & 0xE00) == 0x800)
+        if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High)
             Stamp();
         if (IsManualAnimationFinished(m_iStampAnim)) {
             m_bStamped = TTRUE;
@@ -109,7 +109,7 @@ void APropStamper::Stamp()
                                                                             TFALSE, 500, 0, TTRUE);
     for (TUINT i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
-        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
+        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & AEntityFlags::FLAG_Player) || pEntity->IsFlagged(AEntityFlags::FLAG_Enemy)) &&
             GetCollisionObject()->CollideAABB(pEntity->GetCollisionObject()->m_vCenter, pEntity->GetCollisionObject()->GetHalfSize(), 1, TNULL) == TTRUE) {
             TVector4 vDirection;
             const TVector4 &rUp = GetTransform().AsBasisVector4(BASISVECTOR_UP);
@@ -118,9 +118,9 @@ void APropStamper::Stamp()
             else
                 vDirection.Set(rUp.x, rUp.y, rUp.z, 1.0f);
             vDirection.Normalise();
-            AAttackMessage oHit(0, pEntity->GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
+            AAttackMessage oHit(AAttackMessage::ATTACK_Other, pEntity->GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
             AEntityIOPacket oPacket;
-            oPacket.m_iMessage = 7;
+            oPacket.m_iMessage = AEntityIOPacket::MESSAGE_PropAttack;
             oPacket.m_pData = &oHit;
             pEntity->HandleEntityIO(this, oPacket);
         }
@@ -129,7 +129,7 @@ void APropStamper::Stamp()
 
 void APropStamper::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 1) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         switch (m_eState) {
         case STATE_Off:
             if (!m_bStampOnce || !m_bStamped)
@@ -140,7 +140,7 @@ void APropStamper::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
             m_eState = STATE_Off;
             break;
         }
-    } else if (a_rcPacket.m_iMessage == 11) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_TurnOff) {
         m_eState = STATE_Off;
     }
 }

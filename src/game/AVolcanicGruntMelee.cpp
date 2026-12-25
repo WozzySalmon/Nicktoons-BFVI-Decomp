@@ -6,6 +6,7 @@
 #include "game/AVolcanicGruntMeleeBehaviour.h"
 #include "toshi/TMemory.h"
 #include "game/AModelFactory.h"
+#include "game/AAttackMessage.h"
 
 
 TDEFINE_CLASS(AVolcanicGruntMelee, ASandGruntMelee, 0x10000, 16);
@@ -38,7 +39,7 @@ void AVolcanicGruntMelee::CreateSchedule() { m_pSchedule = new AVolcanicGruntMel
 
 void AVolcanicGruntMelee::HitMelee()
 {
-    CheckMeleeCollision(0.0f, 6, 34, GetData()->m_fAttackMinDot, GetData()->m_fAttackRangeMax, GetHalfSize().y * 2.0f,
+    CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_VolcanicGruntMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRangeMax, GetHalfSize().y * 2.0f,
                         0.0f, GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
 }
 

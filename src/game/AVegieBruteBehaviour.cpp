@@ -20,7 +20,7 @@ void AVegieBruteBehaviour::ResetComponent()
 void AVegieBruteBehaviour::JustBeenAttacked(ABaseEntity *a_pAttacker)
 {
     AEnemyBehaviour::JustBeenAttacked(a_pAttacker);
-    if ((a_pAttacker->GetFlags() & 0x10) && m_pSchedule->GetActiveSchedule() == BASESCHEDULE_Recoil) {
+    if ((a_pAttacker->GetFlags() & AEntityFlags::FLAG_Player) && m_pSchedule->GetActiveSchedule() == BASESCHEDULE_Recoil) {
         m_iNumRecoils++;
         if (m_iNumRecoils + 1 >= GetData()->m_iMaxRecoils)
             m_pSchedule->StartSchedule(AVegieBruteSchedule::VEGIEBRUTESCHEDULE_BlockCounter);

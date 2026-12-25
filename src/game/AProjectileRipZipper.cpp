@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/AProjectileRipZipper.h"
 #include "game/APropCatapult.h"
+#include "game/AAttackMessage.h"
 
 TClass *AProjectileRipZipper::GetClass() const { return &ms_oClass; }
 TObject *AProjectileRipZipper::CreateTObject() { return (TObject *)new AProjectileRipZipper(); }
@@ -23,7 +24,7 @@ AProjectileRipZipper::~AProjectileRipZipper() {}
 
 void AProjectileRipZipper::ActivateWithRadius(ABaseEntity *a_pOwner, TFLOAT a_fRadius)
 {
-    m_iAttackType = 0;
+    m_iAttackType = AAttackMessage::ATTACK_Other;
     m_iDamage = 4;
     m_iRecoil = 5;
     m_uiProjectileFlags |= 0xe;

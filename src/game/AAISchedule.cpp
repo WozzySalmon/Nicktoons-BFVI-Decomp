@@ -60,26 +60,26 @@ void AAISchedule::Tick(TFLOAT a_fDeltaTime)
 TBOOL AAISchedule::StartTask(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 0:
+    case BASETASK_FindPatrolGoal:
         // Patrol: somewhere around.
         m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(
             GetEntity()->GetPosition(), GetRandMoveLocation(3.0f, 0.0f), 0.01f, TFALSE, TNULL, 0, 0);
         break;
-    case 1:
+    case BASETASK_GotoLeader:
         return TFALSE;
-    case 5:
+    case BASETASK_Stop:
         GetCharOwner()->StartInvalidTask();
         m_pNavigator->ClearGoal(TTRUE);
         break;
-    case 3:
-    case 4:
+    case BASETASK_MoveToGoal:
+    case BASETASK_GotoGoal:
         if (m_pGroundGoalJob != TNULL)
             break;
         if (!m_pNavigator->IsMoving())
             OnTaskFinished(a_eTask, TFALSE);
         GetCharOwner()->StartStatesForTask(a_eTask);
         break;
-    case 2: {
+    case BASETASK_Flee: {
         // Flee: away from the selected enemy, out of the owner's flee range.
         TVector4 vAway = GetEntity()->GetPosition() - m_pBehaviour->GetSelectedEnemy()->GetPosition();
         TFLOAT fRange = GetCharOwner()->GetFleeRange();
@@ -95,19 +95,19 @@ TBOOL AAISchedule::StartTask(TINT a_eTask)
                                                                                TFALSE, TNULL, 0, 0);
         break;
     }
-    case 10: {
+    case BASETASK_ChooseAttack: {
         ABaseEntity *pEnemy = m_pBehaviour->GetSelectedEnemy();
         if (pEnemy == TNULL)
             return TFALSE;
         return m_pBehaviour->ChooseAttack(pEnemy->GetPosition(), TTRUE, TTRUE) != -1;
     }
-    case 8: {
+    case BASETASK_GotoAttack: {
         // Goto attack: to the optimal attack range of the selected enemy.
         ABaseEntity *pEnemy = m_pBehaviour->GetSelectedEnemy();
         if (pEnemy == TNULL)
             return TFALSE;
         if (m_pBehaviour->WithinAttackRange(pEnemy->GetPosition(), -1)) {
-            OnTaskFinished(8, TFALSE);
+            OnTaskFinished(BASETASK_GotoAttack, TFALSE);
             break;
         }
 
@@ -117,32 +117,32 @@ TBOOL AAISchedule::StartTask(TINT a_eTask)
                                                                                    0.01f, TFALSE, TNULL, 0, 0);
         break;
     }
-    case 12:
+    case BASETASK_AttackWait:
         m_fTaskTimeOverride = GetAttackRecoverTime();
-        GetCharOwner()->StartStatesForTask(12);
+        GetCharOwner()->StartStatesForTask(BASETASK_AttackWait);
         break;
-    case 9:
+    case BASETASK_FaceEnemy:
         GetCharOwner()->StartStatesForTask(a_eTask);
         return m_pBehaviour->FaceSelectedEnemy(TFALSE);
-    case 6:
-    case 7:
-    case 13:
-    case 15:
-    case 16:
-    case 17:
+    case BASETASK_Recoil:
+    case BASETASK_RecoilWait:
+    case BASETASK_Idle:
+    case BASETASK_Fidget:
+    case BASETASK_Block:
+    case BASETASK_Death:
         // Tasks that only run the owner's states.
         GetCharOwner()->StartStatesForTask(a_eTask);
         break;
-    case 11:
+    case BASETASK_Attack:
         GetCharOwner()->StartStatesForTask(a_eTask);
         if (GetCharOwner()->m_bAttackFailed) {
             GetCharOwner()->m_bAttackFailed = TFALSE;
             OnTaskFailed(a_eTask);
         }
         break;
-    case 14:
+    case BASETASK_WaitForGround:
         if (GetCharOwner()->GetMotor()->IsOnGround(g_fOnGroundTime))
-            OnTaskFinished(14, TFALSE);
+            OnTaskFinished(BASETASK_WaitForGround, TFALSE);
         break;
     default:
         return TFALSE;
@@ -153,35 +153,35 @@ TBOOL AAISchedule::StartTask(TINT a_eTask)
 void AAISchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
     switch (a_eTask) {
-    case 0:
+    case BASETASK_FindPatrolGoal:
         if (m_pGroundGoalJob->IsReady()) {
             TBOOL bSuccessful = m_pGroundGoalJob->IsSuccessful();
             CancelPathBuildJob();
             if (!bSuccessful)
-                OnTaskFailed(0);
+                OnTaskFailed(BASETASK_FindPatrolGoal);
             else
-                OnTaskFinished(0, TFALSE);
+                OnTaskFinished(BASETASK_FindPatrolGoal, TFALSE);
         }
         break;
-    case 7:
-    case 12:
-    case 13:
+    case BASETASK_RecoilWait:
+    case BASETASK_AttackWait:
+    case BASETASK_Idle:
         // Finished once their time is up.
         if (IsTaskTimedOut())
             OnTaskFinished(a_eTask, TFALSE);
         break;
-    case 8:
+    case BASETASK_GotoAttack:
         if (m_pGroundGoalJob != TNULL) {
             if (m_pGroundGoalJob->IsReady()) {
                 TBOOL bSuccessful = m_pGroundGoalJob->IsSuccessful();
                 CancelPathBuildJob();
                 if (bSuccessful)
-                    GetCharOwner()->StartStatesForTask(8);
+                    GetCharOwner()->StartStatesForTask(BASETASK_GotoAttack);
                 else
-                    OnTaskFailed(8);
+                    OnTaskFailed(BASETASK_GotoAttack);
             }
         } else if (IsTaskTimedOut()) {
-            OnTaskFailed(8);
+            OnTaskFailed(BASETASK_GotoAttack);
         } else {
             // The goal follows the selected enemy.
             m_fGotoAttackTimer -= a_fDeltaTime;
@@ -194,68 +194,68 @@ void AAISchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
                     m_pGroundGoalJob = GetEntity()->GetPathfinding()->GetNavigator()->BuildPath(
                         GetEntity()->GetPosition(), vGoal, 0.01f, TFALSE, TNULL, 0, 0);
                 else
-                    OnTaskFailed(8);
+                    OnTaskFailed(BASETASK_GotoAttack);
             }
         }
         break;
-    case 2:
+    case BASETASK_Flee:
         if (m_pGroundGoalJob != TNULL) {
             if (m_pGroundGoalJob->IsReady()) {
                 TBOOL bSuccessful = m_pGroundGoalJob->IsSuccessful();
                 CancelPathBuildJob();
                 if (bSuccessful)
-                    GetCharOwner()->StartStatesForTask(2);
+                    GetCharOwner()->StartStatesForTask(BASETASK_Flee);
                 else
-                    OnTaskFailed(2);
+                    OnTaskFailed(BASETASK_Flee);
             }
         } else if (IsTaskTimedOut()) {
-            OnTaskFinished(2, TFALSE);
+            OnTaskFinished(BASETASK_Flee, TFALSE);
         } else {
             UpdateNavigatorGoal(a_fDeltaTime, TTRUE, TFALSE);
         }
         break;
-    case 6:
-    case 11:
-    case 15:
-    case 16:
-    case 17: {
+    case BASETASK_Recoil:
+    case BASETASK_Attack:
+    case BASETASK_Fidget:
+    case BASETASK_Block:
+    case BASETASK_Death: {
         // Until the owner's states are done with it.
         TBOOL bDone = GetCharOwner()->m_eCurrentTask != a_eTask;
         if (bDone)
             OnTaskFinished(a_eTask, TFALSE);
         break;
     }
-    case 4:
+    case BASETASK_GotoGoal:
         if (IsTaskTimedOut()) {
             OnTaskFailed(m_pScheduleManager->GetCurrentTask());
         } else if (m_pGroundGoalJob != TNULL) {
             if (m_pGroundGoalJob->IsReady()) {
                 CancelPathBuildJob();
                 if (!m_pNavigator->IsMoving())
-                    OnTaskFinished(4, TFALSE);
-                GetCharOwner()->StartStatesForTask(4);
+                    OnTaskFinished(BASETASK_GotoGoal, TFALSE);
+                GetCharOwner()->StartStatesForTask(BASETASK_GotoGoal);
             }
         } else {
             UpdateNavigatorGoal(a_fDeltaTime, TTRUE, TFALSE);
         }
         break;
-    case 3:
+    case BASETASK_MoveToGoal:
         UpdateNavigatorGoal(a_fDeltaTime, TTRUE, TFALSE);
         break;
-    case 9:
+    case BASETASK_FaceEnemy:
         // Faces the selected enemy until it's turned.
         if (m_pBehaviour->GetSelectedEnemy() == TNULL)
             OnTaskFailed(a_eTask);
         else if (IsTaskTimedOut() || !GetCharOwner()->m_iTurnFlags)
             OnTaskFinished(a_eTask, TFALSE);
         break;
-    case 5:
-    case 10:
+    case BASETASK_Stop:
+    case BASETASK_ChooseAttack:
         OnTaskFinished(a_eTask, TFALSE);
         break;
-    case 14:
+    case BASETASK_WaitForGround:
         if (GetCharOwner()->GetMotor()->IsOnGround(g_fOnGroundTime))
-            OnTaskFinished(14, TFALSE);
+            OnTaskFinished(BASETASK_WaitForGround, TFALSE);
         break;
     }
 }
@@ -276,7 +276,7 @@ void AAISchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
     if (!m_bScheduleActive)
         return;
 
-    if (a_eTask == 1 || a_eTask == 8)
+    if (a_eTask == BASETASK_GotoLeader || a_eTask == BASETASK_GotoAttack)
         m_pNavigator->ClearGoal(TTRUE);
     CancelPathBuildJob();
 

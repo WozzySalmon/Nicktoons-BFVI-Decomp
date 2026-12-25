@@ -47,7 +47,7 @@ TClass APointLight::ms_oClass("APointLight", &ALight::ms_oClass, APointLight::Cr
 
 APointLight::APointLight()
 {
-    ((AEntityFlags *)m_pFlags)->m_uFlags |= 0x4000;
+    ((AEntityFlags *)m_pFlags)->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 APointLight::~APointLight() {}

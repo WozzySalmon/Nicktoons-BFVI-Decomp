@@ -37,7 +37,7 @@ TClass APropDestination::ms_oClass("APropDestination", &AInvisibleEntity::ms_oCl
 APropDestination::APropDestination()
     : m_bReached(TFALSE)
 {
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 APropDestination::~APropDestination() {}
@@ -51,7 +51,7 @@ void APropDestination::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
 {
     if (m_bReached == TTRUE)
         return;
-    if ((a_rPacket.m_iMessage == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iMessage == 1) {
+    if ((a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         MovePlayersTo_(&GetPosition());
         if (TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->IsA(&AGameCamera::ms_oClass))
             ((AGameCamera *)TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;

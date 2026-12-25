@@ -57,7 +57,7 @@ void ACharEntity::Create()
     pMotor->m_fSpeed = GetRunSpeed();
     m_fEntityRadius = rHalfSize.Magnitude();
     GetCollisionObject()->SetHalfSize(rHalfSize);
-    if (IsFlagged(0x100)) {
+    if (IsFlagged(AEntityFlags::FLAG_AlwaysUpdate)) {
         AGndMotorManager *pManager = AGndMotorManager::ms_pSingleton;
         pManager->Add(GetMotor());
     }
@@ -135,7 +135,7 @@ void ACharEntity::UpdateComponents(TFLOAT a_fDeltaTime)
 
 void ACharEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 0x21)
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Hint)
         m_pHint = (AAIHint *)a_pCaller;
     if (!m_bHuman && m_pBehaviour)
         m_pBehaviour->HandleEntityIO(a_pCaller, a_rcPacket);
@@ -221,33 +221,33 @@ void ACharEntity::StartStatesForTask(TINT a_eTask)
 {
     m_eCurrentTask = a_eTask;
     switch (a_eTask) {
-    case 7:
-    case 9:
-    case 12:
-    case 13:
-    case 14:
+    case BASETASK_RecoilWait:
+    case BASETASK_FaceEnemy:
+    case BASETASK_AttackWait:
+    case BASETASK_Idle:
+    case BASETASK_WaitForGround:
         InitIdleState();
         break;
-    case 15:
+    case BASETASK_Fidget:
         InitFidgetState();
         break;
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 8:
+    case BASETASK_GotoLeader:
+    case BASETASK_Flee:
+    case BASETASK_MoveToGoal:
+    case BASETASK_GotoGoal:
+    case BASETASK_GotoAttack:
         InitMoveState();
         break;
-    case 16:
+    case BASETASK_Block:
         InitBlockState();
         break;
-    case 11:
+    case BASETASK_Attack:
         InitAttackState();
         break;
-    case 6:
+    case BASETASK_Recoil:
         InitRecoilState();
         break;
-    case 17:
+    case BASETASK_Death:
         InitDeathState();
         break;
     }
@@ -262,27 +262,27 @@ void ACharEntity::UpdateStatesForTask(TFLOAT a_fDeltaTime)
 TBOOL ACharEntity::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 {
     switch (m_eCurrentTask) {
-    case 7:
-    case 9:
-    case 12:
-    case 13:
-    case 14:
+    case BASETASK_RecoilWait:
+    case BASETASK_FaceEnemy:
+    case BASETASK_AttackWait:
+    case BASETASK_Idle:
+    case BASETASK_WaitForGround:
         return UpdateIdleState(a_fDeltaTime);
-    case 15:
+    case BASETASK_Fidget:
         return UpdateFidgetState(a_fDeltaTime);
-    case 17:
+    case BASETASK_Death:
         return UpdateDeathState(a_fDeltaTime);
-    case 6:
+    case BASETASK_Recoil:
         return UpdateRecoilState(a_fDeltaTime);
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 8:
+    case BASETASK_GotoLeader:
+    case BASETASK_Flee:
+    case BASETASK_MoveToGoal:
+    case BASETASK_GotoGoal:
+    case BASETASK_GotoAttack:
         return UpdateMoveState(a_fDeltaTime);
-    case 16:
+    case BASETASK_Block:
         return UpdateBlockState(a_fDeltaTime);
-    case 11:
+    case BASETASK_Attack:
         return UpdateAttackState(a_fDeltaTime);
     case TASK_Invalid:
         return TTRUE;
@@ -452,11 +452,11 @@ TBOOL ACharEntity::HasStateFinished()
 
 void ACharEntity::OnLODChanging(TINT a_iLOD)
 {
-    if (!IsFlagged(0x100)) {
-        if (a_iLOD == 0x800) {
+    if (!IsFlagged(AEntityFlags::FLAG_AlwaysUpdate)) {
+        if (a_iLOD == AEntityFlags::LOD_High) {
             AGndMotorManager *pManager = AGndMotorManager::ms_pSingleton;
             pManager->Add(GetMotor());
-        } else if ((GetFlags() & 0xE00) == 0x800) {
+        } else if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High) {
             AGndMotorManager *pManager = AGndMotorManager::ms_pSingleton;
             pManager->Remove(GetMotor());
         }

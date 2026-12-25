@@ -42,7 +42,7 @@ TClass APropMusic::ms_oClass("APropMusic", &AInvisibleEntity::ms_oClass, APropMu
 APropMusic::APropMusic()
     : m_iMusicID(-1), m_bTriggered(TFALSE)
 {
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 APropMusic::~APropMusic() {}
@@ -62,7 +62,7 @@ void APropMusic::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a
 {
     if (m_bTriggered == TTRUE && m_bTriggerOnce == TTRUE)
         return;
-    if ((a_rPacket.m_iMessage == 3 && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iMessage == 1) {
+    if ((a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched && GetPlayerNumber(a_pEntity) == TTRUE) || a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         AMusicManager *pMusic = AMusicManager::ms_pSingleton;
         if (!pMusic->IsTrackPlaying(m_iMusicID))
             pMusic->QueuePlay(m_iMusicID, 1.0f, 30.0f);

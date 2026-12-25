@@ -8,6 +8,7 @@
 #include "game/AOozeSandGruntBehaviour.h"
 #include "game/AModelProjectile.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 TDEFINE_CLASS(AOozeSandGrunt, ASandGruntMissile, 0x10000, 16);
 
@@ -30,7 +31,7 @@ void AOozeSandGrunt::CreateSchedule() { m_pSchedule = new AOozeSandGruntSchedule
 void AOozeSandGrunt::SetupProjectile()
 {
     m_pProjectile->m_iDamage = GetData()->m_iAttackDamage;
-    m_pProjectile->m_iAttackType = 38;
+    m_pProjectile->m_iAttackType = AAttackMessage::ATTACK_OozeSandGrunt;
     m_pProjectile->m_iRecoil = GetData()->m_iAttackRecoil;
     m_pProjectile->m_fRadius = 1.0f;
 }

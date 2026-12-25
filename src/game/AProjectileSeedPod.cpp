@@ -37,9 +37,9 @@ void AProjectileSeedPod::OnHitWorld(AProjectileHit *a_pHit)
         if (pOwner == pEntity || pEntity->GetCollisionObject() == TNULL)
             continue;
         // A player's pod bursts on enemies, an enemy's on players.
-        if ((m_pOwner->GetFlags() & 0x10) && !pEntity->IsFlagged(0x20) && !pEntity->IsFlagged(0x40))
+        if ((m_pOwner->GetFlags() & AEntityFlags::FLAG_Player) && !pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) && !pEntity->IsFlagged(AEntityFlags::FLAG_Boss))
             continue;
-        if (m_pOwner->IsFlagged(0x20) && !(pEntity->GetFlags() & 0x10))
+        if (m_pOwner->IsFlagged(AEntityFlags::FLAG_Enemy) && !(pEntity->GetFlags() & AEntityFlags::FLAG_Player))
             continue;
         TVector4 vDirection = pEntity->m_oMatrix.GetTranslation() - a_pHit->m_vPosition;
         TFLOAT fDistance = vDirection.Magnitude() - pEntity->m_fEntityRadius;
@@ -47,7 +47,7 @@ void AProjectileSeedPod::OnHitWorld(AProjectileHit *a_pHit)
             continue;
         vDirection.NormaliseXZ();
         ASimpleAttackMessage oHit(GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, m_fBurstRadius);
-        AEntityIOPacket oPacket(32, &oHit);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_TrapAttack, &oHit);
         pEntity->HandleEntityIO(m_pOwner, oPacket);
     }
     Deactivate(1);
@@ -58,7 +58,7 @@ void AProjectileSeedPod::OnHitPlayer(AProjectileHit *a_pHit)
     TVector4 vDirection = a_pHit->m_pEntity->m_oMatrix.GetTranslation() - GetPosition();
     vDirection.NormaliseXZ();
     ASimpleAttackMessage oHit(GetPosition(), m_iDamage, m_iRecoil, vDirection, m_fBurstRadius);
-    AEntityIOPacket oPacket(32, &oHit);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_TrapAttack, &oHit);
     a_pHit->m_pEntity->HandleEntityIO(m_pOwner, oPacket);
     Deactivate(1);
 }

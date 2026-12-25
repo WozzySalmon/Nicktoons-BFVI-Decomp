@@ -8,6 +8,7 @@
 #include "toshi/TMemory.h"
 #include "game/AModelFactory.h"
 #include "toshi/TModelSceneObject.h"
+#include "game/AAttackMessage.h"
 
 
 TDEFINE_CLASS(ASandGruntMelee, ASandGrunt, 0x10000, 16);
@@ -70,7 +71,7 @@ void ASandGruntMelee::Tick(TFLOAT a_fDeltaTime)
 
 void ASandGruntMelee::UpdateFists()
 {
-    if ((GetFlags() & 0xE00) == 0x800) {
+    if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High) {
         TMatrix44 oMatrix;
         GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iLeftFistNode, &oMatrix);
         m_pLeftFist->SetMatrix(oMatrix);
@@ -114,7 +115,7 @@ TBOOL ASandGruntMelee::UpdateAttackState(TFLOAT a_fDeltaTime)
 
 void ASandGruntMelee::HitMelee()
 {
-    CheckMeleeCollision(0.0f, 6, 18, GetData()->m_fAttackMinDot, GetData()->m_fAttackRangeMax, GetHalfSize().y * 2.0f,
+    CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_SandGruntMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRangeMax, GetHalfSize().y * 2.0f,
                         0.0f, GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
 }
 

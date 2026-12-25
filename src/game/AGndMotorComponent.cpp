@@ -380,8 +380,8 @@ void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
 
     // Tells the entities, and the path finding what is in its way.
     AEntityTouch oTouch(vNewPosition);
-    AEntityIOPacket oTouchedPacket(3, &oTouch);
-    AEntityIOPacket oTouchPacket(4, &oTouch);
+    AEntityIOPacket oTouchedPacket(AEntityIOPacket::MESSAGE_Touched, &oTouch);
+    AEntityIOPacket oTouchPacket(AEntityIOPacket::MESSAGE_Touch, &oTouch);
     TBOOL bPathfinding = GetEntity()->GetPathfinding()->IsEnabled();
     APathfindingComponent::Obstruction &rObstruction = GetEntity()->GetPathfinding()->GetObstruction();
     for (TINT i = 0; i < m_oTouched.Size(); i++) {
@@ -828,7 +828,7 @@ void AGndMotorComponent::TryUnStick(TINT &a_riAttempt)
 // The meaning of the flags isn't known.
 static inline TBOOL IsNotStandable(const ABaseEntity *a_pEntity)
 {
-    return (a_pEntity->GetFlags() & 0x8) || (a_pEntity->GetFlags() & 0x10) || a_pEntity->IsFlagged(0x20) || !a_pEntity->IsFlagged(0x4);
+    return (a_pEntity->GetFlags() & AEntityFlags::FLAG_AI) || (a_pEntity->GetFlags() & AEntityFlags::FLAG_Player) || a_pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) || !a_pEntity->IsFlagged(AEntityFlags::FLAG_Visible);
 }
 
 TBOOL AGndMotorComponent::IsStandableCollisionObject(ACollisionObject *a_pObject, const TVector4 &a_rcNormal)

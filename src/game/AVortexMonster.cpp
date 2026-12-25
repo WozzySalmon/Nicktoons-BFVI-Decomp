@@ -72,8 +72,8 @@ AVortexMonster::AVortexMonster()
         }
     }
     SetState(STATE_StartThrow);
-    m_pFlags->m_uFlags |= 0x40;
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
     m_afUnusedDD4[0] = 2.0f;
     m_afUnusedDD4[1] = 4.0f;
     m_afUnusedDD4[2] = 6.0f;
@@ -241,7 +241,7 @@ TINT AVortexMonster::GetPoint(TINT a_iPoint)
 
 void AVortexMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 7) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PropAttack) {
         if (GetState() == STATE_Vomit || GetState() == STATE_Flinch)
             return;
         const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
@@ -259,10 +259,10 @@ void AVortexMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         } else {
             ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.05f, 0.5f);
         }
-    } else if (a_rcPacket.m_iMessage == 1) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         if (!m_bActive) {
-            m_pFlags->m_uFlags |= 0x100;
-            m_pFlags->m_uFlags &= ~0x4000;
+            m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
             // By reference: the manager's pointer is then read after the store.
             TBOOL &rActive = m_bActive;
             rActive = TTRUE;
@@ -329,8 +329,8 @@ void AVortexMonster::UpdateDeath()
             SetHash(0);
             TriggerAllTargets(this);
             m_oHealthBar.Hide();
-            m_pFlags->m_uFlags &= ~0x100;
-            m_pFlags->m_uFlags |= 0x4000;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
+            m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
         }
     } else if (m_iFloor == 2 && m_iHealth <= 0) {
         SetState(STATE_Death);
@@ -676,7 +676,7 @@ void AVortexMonster::ThrowBalls()
             pBall->SetPosition(vStart);
             pBall->SetVelocity(vVelocity);
             pBall->SetAcceleration(TVector4(0.0f, fGravity, 0.0f));
-            pBall->SetAttackType(0);
+            pBall->SetAttackType(AAttackMessage::ATTACK_Other);
             pBall->m_iDamage = GetData()->m_iBallDamage;
             pBall->m_iRecoil = GetData()->m_iBallRecoil;
             pBall->Activate(this);
@@ -803,8 +803,8 @@ void AVortexMonster::HitFists()
         }
         TVector4 vDirection = pEntity->GetPosition() - GetPosition();
         vDirection.NormaliseXZ();
-        AAttackMessage oMessage(0, pEntity->GetPosition(), GetData()->m_iFistDamage, GetData()->m_iFistRecoil, vDirection, 0);
-        AEntityIOPacket oPacket(7, &oMessage);
+        AAttackMessage oMessage(AAttackMessage::ATTACK_Other, pEntity->GetPosition(), GetData()->m_iFistDamage, GetData()->m_iFistRecoil, vDirection, 0);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack, &oMessage);
         pEntity->HandleEntityIO(this, oPacket);
     }
     ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.1f, 1.0f);
@@ -875,8 +875,8 @@ void AVortexMonster::HitVomit()
             }
             TVector4 vPush = pEntity->GetPosition() - GetPosition();
             vPush.NormaliseXZ();
-            AAttackMessage oMessage(0, pEntity->GetPosition(), GetData()->m_iVomitDamage, GetData()->m_iVomitRecoil, vPush, 0);
-            AEntityIOPacket oPacket(7, &oMessage);
+            AAttackMessage oMessage(AAttackMessage::ATTACK_Other, pEntity->GetPosition(), GetData()->m_iVomitDamage, GetData()->m_iVomitRecoil, vPush, 0);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack, &oMessage);
             pEntity->HandleEntityIO(this, oPacket);
         }
     }

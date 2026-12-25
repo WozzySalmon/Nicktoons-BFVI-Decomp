@@ -51,19 +51,19 @@ TBOOL ACrustyArmouredSchedule::StartTask(TINT a_eTask)
         GetEnemy()->StartStatesForTask(a_eTask);
         break;
     }
-    case 8:
+    case BASETASK_GotoAttack:
         if (m_pEnemyBehaviour->GetCurrentAttackType() == 2) {
-            OnTaskFinished(8, TFALSE);
+            OnTaskFinished(BASETASK_GotoAttack, TFALSE);
             return TTRUE;
         }
-        return AEnemySchedule::StartTask(8);
-    case 9:
+        return AEnemySchedule::StartTask(BASETASK_GotoAttack);
+    case BASETASK_FaceEnemy:
         if (m_pEnemyBehaviour->GetCurrentAttackType() == 2) {
-            OnTaskFinished(9, TFALSE);
+            OnTaskFinished(BASETASK_FaceEnemy, TFALSE);
             return TTRUE;
         }
         OverrideTaskTime(GetData()->m_fFaceEnemyTime);
-        return AEnemySchedule::StartTask(9);
+        return AEnemySchedule::StartTask(BASETASK_FaceEnemy);
     default:
         return AEnemySchedule::StartTask(a_eTask);
     }
@@ -111,9 +111,9 @@ void ACrustyArmouredSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         break;
     }
-    case 35:
+    case ENEMYTASK_Hidden:
         if (((ACrustyArmoured *)m_pOwner)->m_bHiding == 0)
-            OnTaskFinished(35, TFALSE);
+            OnTaskFinished(ENEMYTASK_Hidden, TFALSE);
         break;
     default:
         AEnemySchedule::UpdateTask(a_eTask, a_fDeltaTime);

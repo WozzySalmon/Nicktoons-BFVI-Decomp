@@ -72,7 +72,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcFrom, cons
         for (TUINT32 i = 0; i < uiCount; i++) {
             if ((a_iFlags & 8) && (pResults[i].m_pEntity->GetFlags() & 8))
                 continue;
-            if ((a_iFlags & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
+            if ((a_iFlags & 0x20) && (pResults[i].m_pEntity->GetFlags() & AEntityFlags::FLAG_Player))
                 continue;
             pObject = pResults[i].m_pEntity->GetCollisionObject();
             if (a_pIgnore == pObject || pObject == TNULL)
@@ -111,7 +111,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
             ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
             if ((a_iFlags & 8) && (pEntity->GetFlags() & 8))
                 continue;
-            if ((a_iFlags & 0x20) && (pEntity->GetFlags() & 0x10))
+            if ((a_iFlags & 0x20) && (pEntity->GetFlags() & AEntityFlags::FLAG_Player))
                 continue;
             ACollisionObject *pObject = pEntity->GetCollisionObject();
             if (a_pIgnore == pObject || pObject == TNULL)
@@ -215,7 +215,7 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rcStart, cons
         for (TUINT32 i = 0; i < uiCount; i++) {
             if ((a_iFlags & 8) && (pResults[i].m_pEntity->GetFlags() & 8))
                 continue;
-            if ((a_iFlags & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
+            if ((a_iFlags & 0x20) && (pResults[i].m_pEntity->GetFlags() & AEntityFlags::FLAG_Player))
                 continue;
             ACollisionObject *pObject = pResults[i].m_pEntity->GetCollisionObject();
             if (a_pIgnore == pObject || pObject == TNULL)
@@ -330,7 +330,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rcSt
         for (TUINT32 i = 0; i < uiCount; i++) {
             if ((a_iFlags & 8) && (pResults[i].m_pEntity->GetFlags() & 8))
                 continue;
-            if ((a_iFlags & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
+            if ((a_iFlags & 0x20) && (pResults[i].m_pEntity->GetFlags() & AEntityFlags::FLAG_Player))
                 continue;
             ACollisionObject *pObject = pResults[i].m_pEntity->GetCollisionObject();
             if (a_pIgnore == pObject || pObject == TNULL)
@@ -508,7 +508,7 @@ void ACollisionManager2::CollectHits(ACollisionHitPool *a_pHits, const ACollisio
         for (TUINT32 i = 0; i < uiCount; i++) {
             if ((a_pQuery->m_iFlags & 8) && (pResults[i].m_pEntity->GetFlags() & 8))
                 continue;
-            if ((a_pQuery->m_iFlags & 0x20) && (pResults[i].m_pEntity->GetFlags() & 0x10))
+            if ((a_pQuery->m_iFlags & 0x20) && (pResults[i].m_pEntity->GetFlags() & AEntityFlags::FLAG_Player))
                 continue;
             pObject = pResults[i].m_pEntity->GetCollisionObject();
             if (a_pQuery->m_pIgnored == pObject || pObject == TNULL)

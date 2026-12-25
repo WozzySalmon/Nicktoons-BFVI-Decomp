@@ -56,7 +56,7 @@ void APropWater::ProcessParams(AEntityParams *a_pProps)
     TFLOAT fElevation;
     a_pProps->GetFloat(&fElevation, "Elevation");
     m_fElevation = fElevation * 0.017453294f;
-    m_pFlags->m_uFlags |= 0x200000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Water;
 }
 
 void APropWater::PostCreate()
@@ -73,14 +73,14 @@ void APropWater::Tick(TFLOAT a_fDeltaTime)
 void APropWater::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     AInvisibleEntity *pEntity = (AInvisibleEntity *)a_pEntity;
-    if (a_rPacket.m_iMessage == 2) {
+    if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Use) {
         if (pEntity->IsA(&ABob::ms_oClass) && m_bOn == TTRUE) {
             ATurretBobStart oData;
             oData.m_fPitch = m_fElevation;
             oData.m_pTurret = g_pTurretBob;
-            pEntity->HandleEntityIO((ABaseEntity *)(TObject *)this, AEntityIOPacket(28, &oData));
+            pEntity->HandleEntityIO((ABaseEntity *)(TObject *)this, AEntityIOPacket(AEntityIOPacket::MESSAGE_StartTurret, &oData));
         }
-    } else if (a_rPacket.m_iMessage == 1) {
+    } else if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         m_bOn ^= 1;
     }
 }

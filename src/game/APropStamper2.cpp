@@ -26,7 +26,7 @@ APropStamper2::APropStamper2()
       m_fDistance(2.0f), m_vMove(TVector3::VEC_ZERO), m_bCauseDamage(TTRUE), m_bSoundEnabled(TFALSE), m_bStampDown(TTRUE),
       m_bUseCollision(TTRUE), m_bTwoWayKnock(TFALSE), m_iSound(-1), m_iSoundIn(-1), m_iSoundOut(-1)
 {
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
 }
 
 APropStamper2::~APropStamper2() {}
@@ -117,7 +117,7 @@ void APropStamper2::Tick(TFLOAT a_fDeltaTime)
                 TVector4::Lerp3(vPosition, vPosition, m_vStart, m_fTimer / m_fStampTime);
                 SetPosition(vPosition);
             }
-            if ((GetFlags() & 0xE00) == 0x800) {
+            if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High) {
                 m_vMove = GetPosition() - vOldPosition;
                 HitEntities();
             }
@@ -128,7 +128,7 @@ void APropStamper2::Tick(TFLOAT a_fDeltaTime)
                 m_iState = STATE_Return;
                 m_fTimer = m_fReturnTime;
             }
-            if ((GetFlags() & 0xE00) == 0x800)
+            if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High)
                 HitEntities();
             break;
         case STATE_Return:
@@ -143,7 +143,7 @@ void APropStamper2::Tick(TFLOAT a_fDeltaTime)
                 TVector4 vPosition = m_vStart;
                 TVector4::Lerp3(vPosition, vPosition, m_vEnd, m_fTimer / m_fReturnTime);
                 SetPosition(vPosition);
-                if (m_bTwoWayKnock && (GetFlags() & 0xE00) == 0x800) {
+                if (m_bTwoWayKnock && (GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High) {
                     m_vMove = vPosition - vOldPosition;
                     HitEntities();
                 }
@@ -158,7 +158,7 @@ void APropStamper2::Tick(TFLOAT a_fDeltaTime)
 
 void APropStamper2::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage != 1)
+    if (a_rcPacket.m_iMessage != AEntityIOPacket::MESSAGE_Trigger)
         return;
     switch (m_iState) {
         case STATE_Stopped:
@@ -190,7 +190,7 @@ void APropStamper2::HitEntities()
         TFLOAT fEntityRadius = pEntity->GetHalfSize().Magnitude();
         if (vDistance.MagnitudeSq() - fEntityRadius > fRadius * fRadius)
             continue;
-        if (!(pEntity->m_pFlags->m_uFlags & 0x10) && !pEntity->IsFlagged(0x20))
+        if (!(pEntity->m_pFlags->m_uFlags & AEntityFlags::FLAG_Player) && !pEntity->IsFlagged(AEntityFlags::FLAG_Enemy))
             continue;
         TMatrix44 oMatrix = GetCollisionObject()->m_oMatrix;
         TVector4 vHalfSize = GetHalfSize();
@@ -219,8 +219,8 @@ void APropStamper2::HitEntities()
                 vDirection = m_vMove;
                 vDirection.NormaliseXZ();
             }
-            AAttackMessage oMessage(0, pEntity->GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
-            AEntityIOPacket oPacket(7, &oMessage);
+            AAttackMessage oMessage(AAttackMessage::ATTACK_Other, pEntity->GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack, &oMessage);
             pEntity->HandleEntityIO(this, oPacket);
 
             // Pushes it out of the way.
@@ -259,7 +259,7 @@ void APropStamper2::HitEntities()
 
 void APropStamper2::OnLODChanging(TINT a_iLOD)
 {
-    if (a_iLOD == 0x200)
+    if (a_iLOD == AEntityFlags::LOD_Low)
         SetSoundEnabled(TFALSE);
     else
         SetSoundEnabled(TTRUE);

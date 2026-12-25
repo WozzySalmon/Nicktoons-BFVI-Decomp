@@ -228,7 +228,7 @@ AEnemy *AEnemyManager::FindTimedOutEnemy(TINT a_iType)
         AEnemyListNode *pNode = it;
         AEnemy *pEnemy = pNode->m_pEnemy;
         if (pEnemy->HasLODFlag(AEnemy::LODFLAG_InactiveTimedOut) && pEnemy->m_pTrigger) {
-            AEntityIOPacket oPacket(22, TNULL);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyTimedOut, TNULL);
             pEnemy->m_pTrigger->HandleEntityIO(pEnemy, oPacket);
             pFound = pEnemy;
             pNode->Remove();

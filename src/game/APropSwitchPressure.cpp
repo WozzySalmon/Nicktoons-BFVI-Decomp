@@ -72,7 +72,7 @@ void APropSwitchPressure::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetBoolValue(&m_bStateDependent, "StateDependent");
     a_pProperties->GetBoolValue(&m_bSlam, "Slam");
     if (m_bSlam)
-        m_pFlags->m_uFlags |= 0x40;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
     m_iPressAnim = CreateManualAnimation("anim_press");
     m_iReleaseAnim = CreateManualAnimation("anim_release");
 }
@@ -113,7 +113,7 @@ void APropSwitchPressure::Unk7F127CE0() {}
 
 void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 5) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack) {
         // An attack; 14 is a slam.
         if (*(TINT *)a_rcPacket.m_pData == 14 && m_eState == STATE_Idle) {
             m_fPressTimer = 0.2f;
@@ -124,7 +124,7 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
                 m_eState = STATE_Pressing;
             }
         }
-    } else if (a_rcPacket.m_iMessage == 3) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched) {
         if (!m_bSlam) {
             m_fPressTimer = 0.2f;
             if (m_eState == STATE_Idle) {
@@ -136,7 +136,7 @@ void APropSwitchPressure::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIO
                 }
             }
         }
-    } else if (a_rcPacket.m_iMessage == 8 || a_rcPacket.m_iMessage == 9) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventStarted || a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventDone) {
         if (m_eState == STATE_Idle) {
             m_fPressTimer = 0.2f;
             AddManualAnimation(m_iPressAnim, 0.0f, 0.15f, 1.0f, 1.0f);
@@ -153,13 +153,13 @@ void APropSwitchPressure::TriggerAllTargets(ABaseEntity *a_pEntity)
     List::Iterator it = m_oList.Begin();
     for (TINT i = 0; i < (TINT)m_oList.Size(); i++) {
         if (!m_bStateDependent) {
-            it->m_pEntity->HandleEntityIO(a_pEntity, AEntityIOPacket::ms_oPacket1);
+            it->m_pEntity->HandleEntityIO(a_pEntity, AEntityIOPacket::ms_oTrigger);
         } else if (it->m_pEntity->IsA(&APropDoor::ms_oClass)) {
             ABaseEntity *pDoor = it->m_pEntity;
             if (m_eState == STATE_Pressed)
-                pDoor->HandleEntityIO(a_pEntity, AEntityIOPacket::ms_oPacket12);
+                pDoor->HandleEntityIO(a_pEntity, AEntityIOPacket::ms_oOpen);
             else if (m_eState == STATE_Idle)
-                pDoor->HandleEntityIO(a_pEntity, AEntityIOPacket::ms_oPacket13);
+                pDoor->HandleEntityIO(a_pEntity, AEntityIOPacket::ms_oClose);
         }
         it++;
     }

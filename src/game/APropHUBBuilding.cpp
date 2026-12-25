@@ -151,7 +151,7 @@ void APropHUBBuilding::PostCreate()
 
 void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if (a_rPacket.m_iMessage != 2)
+    if (a_rPacket.m_iMessage != AEntityIOPacket::MESSAGE_Use)
         return;
 
     AGameStateController::ms_pSingleton->GetCurrentState();

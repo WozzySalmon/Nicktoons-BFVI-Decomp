@@ -344,7 +344,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, AAIPath *a_pPath, c
     m_pCurrentWaypoint = a_pWaypoint;
 
     if (a_pWaypoint != TNULL) {
-        if (AStaticCVars::cvOptimisePath.GetBool() && (((AEntityFlags *)GetEntity()->m_pFlags)->m_uFlags & 0xE00) == 0x800) {
+        if (AStaticCVars::cvOptimisePath.GetBool() && (((AEntityFlags *)GetEntity()->m_pFlags)->m_uFlags & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High) {
             TBOOL bOptimise = !(AAIWaypointIsFlagSet(a_pWaypoint, AAIWaypoint::FLAG_NoOptimise));
 
             if (bOptimise) {

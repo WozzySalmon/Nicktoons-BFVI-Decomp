@@ -57,7 +57,7 @@ void ATurretBob::OnLeaveState(TINT a_iState)
         break;
     case STATE_End:
     case STATE_Thrown:
-        m_pPlayer->HandleEntityIO(this, AEntityIOPacket(30, TNULL));
+        m_pPlayer->HandleEntityIO(this, AEntityIOPacket(AEntityIOPacket::MESSAGE_EndTurret, TNULL));
         break;
     case STATE_Hidden:
         SetVisible(TTRUE);
@@ -68,7 +68,7 @@ void ATurretBob::OnLeaveState(TINT a_iState)
 void ATurretBob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     switch (a_rcPacket.m_iMessage) {
-    case 28: {
+    case AEntityIOPacket::MESSAGE_StartTurret: {
         m_pPlayer = (ACharEntity *)a_pCaller;
         ATurretBobStart *pStart = (ATurretBobStart *)a_rcPacket.m_pData;
         m_fPitch = pStart->m_fPitch;
@@ -77,10 +77,10 @@ void ATurretBob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
         m_bIgnoreLeave = TTRUE;
         break;
     }
-    case 30:
+    case AEntityIOPacket::MESSAGE_EndTurret:
         SetState(STATE_Hidden);
         break;
-    case 29:
+    case AEntityIOPacket::MESSAGE_ThrowTurret:
         SetState(STATE_Thrown);
         break;
     }

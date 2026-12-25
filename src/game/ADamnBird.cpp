@@ -7,6 +7,7 @@
 #include "game/ARandom.h"
 #include "game/AGndMotorComponent.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 extern const TFLOAT g_fOnGroundTime;
 
@@ -67,7 +68,7 @@ void ADamnBird::OnEnterState(TINT a_iState)
         m_pEgg->SetState(ADamnBirdEgg::STATE_None);
         break;
     case STATE_Peck:
-        CheckMeleeCollision(0.0f, 6, 17, GetData()->m_fPeckMinDot, GetData()->m_fAttackRangeMax, GetHalfSize().y * 2.0f,
+        CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_DamnBirdPeck, GetData()->m_fPeckMinDot, GetData()->m_fAttackRangeMax, GetHalfSize().y * 2.0f,
                             0.0f, GetData()->m_iAttackRecoil, GetData()->m_iPeckRecoil);
         break;
     default:

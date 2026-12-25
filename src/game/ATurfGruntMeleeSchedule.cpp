@@ -12,7 +12,7 @@ ATurfGruntMeleeSchedule::~ATurfGruntMeleeSchedule() {}
 
 void ATurfGruntMeleeSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
-    if (a_eTask == 28)
+    if (a_eTask == ENEMYTASK_Appear)
         ((ATurfGrunt *)m_pOwner)->m_bHidden = TFALSE;
     AEnemySchedule::OnTaskFinished(a_eTask, a_bNoAdvance);
 }

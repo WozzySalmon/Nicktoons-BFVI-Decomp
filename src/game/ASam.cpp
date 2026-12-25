@@ -19,6 +19,7 @@
 #include "game/APlayerManager.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
+#include "game/AAttackMessage.h"
 
 extern const TFLOAT g_fMinSpeed;
 extern const TFLOAT g_fNearGround;
@@ -163,7 +164,7 @@ void ASam::OnEnterState(TINT a_iState)
     }
     case STATE_Attack1Hit:
     case STATE_Attack2Hit:
-        Attack(GetData()->m_fAttackAngle, 5, 8, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+        Attack(GetData()->m_fAttackAngle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_SamMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
                GetData()->m_iDamage, GetData()->m_iRecoil);
         break;
     case STATE_Attack3: {
@@ -173,7 +174,7 @@ void ASam::OnEnterState(TINT a_iState)
         break;
     }
     case STATE_Attack3Hit:
-        Attack(GetData()->m_fAttack3Angle, 5, 8, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+        Attack(GetData()->m_fAttack3Angle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_SamMelee, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
                GetData()->m_iDamage3, GetData()->m_iRecoil3);
         break;
     case STATE_Shoot:
@@ -199,7 +200,7 @@ void ASam::OnEnterState(TINT a_iState)
             vAcceleration *= GetData()->m_fPeelerDeceleration;
             vAcceleration.y = GetData()->m_fPeelerGravity;
             pPeeler->SetAcceleration(vAcceleration);
-            pPeeler->SetAttackType(9);
+            pPeeler->SetAttackType(AAttackMessage::ATTACK_SamPeeler);
             pPeeler->m_iDamage = GetData()->m_iPeelerDamage;
             pPeeler->m_iRecoil = GetData()->m_iPeelerRecoil;
             pPeeler->m_fLifetime = GetData()->m_fPeelerLifetime;
@@ -363,7 +364,7 @@ TBOOL ASam::UpdateBlockState(TFLOAT a_fDeltaTime) { return HasStateFinished(); }
 
 void ASam::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 21 && ((TINT *)a_rcPacket.m_pData)[0] == 19) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Collect && ((TINT *)a_rcPacket.m_pData)[0] == 19) {
         TFLOAT fTime = ((TINT *)a_rcPacket.m_pData)[1];
         m_pEntry->StartInvulnerability(fTime);
         m_pEntry->StartDamageBoost(fTime, ((APickupSamPowerSuit *)a_pCaller)->GetFactor());

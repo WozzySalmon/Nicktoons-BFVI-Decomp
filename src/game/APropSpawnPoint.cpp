@@ -37,7 +37,7 @@ TClass APropSpawnPoint::ms_oClass("APropSpawnPoint", &AInvisibleEntity::ms_oClas
 APropSpawnPoint::APropSpawnPoint()
     : m_bActive(TFALSE)
 {
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 APropSpawnPoint::~APropSpawnPoint() {}

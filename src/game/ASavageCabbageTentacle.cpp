@@ -44,7 +44,7 @@ ASavageCabbageTentacle::ASavageCabbageTentacle(ASavageCabbage *a_pOwner)
     : m_pOwner(a_pOwner), m_pModel(TNULL), m_oFX(a_pOwner), m_pLargeTip(TNULL), m_pCollision(TNULL), m_bLargeTip(TFALSE), m_iHits(0),
       m_oLargeTipFX(a_pOwner), m_pSmallCollision(TNULL), m_pTarget(TNULL), m_vLastTarget(0.0f, 0.0f, 0.0f, 1.0f), m_fStepTime(0.0f)
 {
-    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
     TVector4 vHalfSize(10.0f, 5.0f, 10.0f, 1.0f);
     SetBBox(vHalfSize);
     SetVisible(TTRUE);
@@ -150,7 +150,7 @@ void ASavageCabbageTentacle::CreateTentacle(TINT a_iNumSmallTips)
 
 void ASavageCabbageTentacle::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 5 && m_iEntityState != STATE_Dead) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack && m_iEntityState != STATE_Dead) {
         const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
         m_iHits += pMessage->m_iDamage;
         if (m_iHits >= m_pOwner->m_oTentacle.m_iHitPoints) {
@@ -220,11 +220,11 @@ void ASavageCabbageTentacle::SetVisible(TBOOL a_bVisible)
 
 void ASavageCabbageTentacle::PreRenderUpdate()
 {
-    if ((GetFlags() & 0xE00) != 0x800) {
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
         m_pModel->m_pModelInstance->SetVisible(TFALSE);
     } else {
         AModelInstance *pInstance = m_pModel->m_pModelInstance;
-        pInstance->SetVisible(IsFlagged(4));
+        pInstance->SetVisible(IsFlagged(AEntityFlags::FLAG_Visible));
     }
 }
 
@@ -623,14 +623,14 @@ void ASavageCabbageTentacle::CheckSmallTipHits(TINT a_iTip)
                                                                            TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
-        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
+        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & AEntityFlags::FLAG_Player) || pEntity->IsFlagged(AEntityFlags::FLAG_Enemy)) &&
             m_pSmallCollision->CollideAABB(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
             TVector4 vDirection = pEntity->GetPosition() - vPosition;
             vDirection.y = 0.0f;
             vDirection.NormaliseXZ();
             const ASavageCabbage::TentacleSettings &rcSettings = m_pOwner->m_oTentacle;
-            AAttackMessage oMessage(0, pEntity->GetPosition(), rcSettings.m_iSmallDamage, rcSettings.m_iSmallKnockback, vDirection, 0);
-            AEntityIOPacket oPacket(6, &oMessage);
+            AAttackMessage oMessage(AAttackMessage::ATTACK_Other, pEntity->GetPosition(), rcSettings.m_iSmallDamage, rcSettings.m_iSmallKnockback, vDirection, 0);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &oMessage);
             pEntity->HandleEntityIO(this, oPacket);
         }
     }
@@ -649,14 +649,14 @@ void ASavageCabbageTentacle::CheckLargeTipHits()
                                                                            TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
-        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
+        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & AEntityFlags::FLAG_Player) || pEntity->IsFlagged(AEntityFlags::FLAG_Enemy)) &&
             m_pCollision->CollideAABB(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
             TVector4 vDirection = pEntity->GetPosition() - vPosition;
             vDirection.y = 0.0f;
             vDirection.NormaliseXZ();
             const ASavageCabbage::TentacleSettings &rcSettings = m_pOwner->m_oTentacle;
-            AAttackMessage oMessage(0, pEntity->GetPosition(), rcSettings.m_iLargeDamage, rcSettings.m_iLargeKnockback, vDirection, 0);
-            AEntityIOPacket oPacket(6, &oMessage);
+            AAttackMessage oMessage(AAttackMessage::ATTACK_Other, pEntity->GetPosition(), rcSettings.m_iLargeDamage, rcSettings.m_iLargeKnockback, vDirection, 0);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &oMessage);
             pEntity->HandleEntityIO(this, oPacket);
         }
     }
@@ -674,7 +674,7 @@ TBOOL ASavageCabbageTentacle::IsLargeTipTouched()
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vPosition, rcHalfSize.Magnitude(), &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
-        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
+        if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & AEntityFlags::FLAG_Player) || pEntity->IsFlagged(AEntityFlags::FLAG_Enemy)) &&
             m_pCollision->CollideAABB(pEntity->GetBasePosition(), pEntity->GetHalfSize() - TVector4(0.1f, 0.1f, 0.1f, 1.0f),
                                       pEntity->GetCollisionMask(), TNULL) == TTRUE)
             return TTRUE;

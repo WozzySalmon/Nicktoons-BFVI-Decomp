@@ -48,7 +48,7 @@ TClass APropFX::ms_oClass("APropFX", &AInvisibleEntity::ms_oClass, APropFX::Crea
 APropFX::APropFX()
     : m_uiState(0), m_iSoundID(-1)
 {
-    m_pFlags->m_uFlags |= 0x10000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_FX;
 }
 
 APropFX::~APropFX()
@@ -85,7 +85,7 @@ void APropFX::Tick(TFLOAT a_fDeltaTime)
     AInvisibleEntity::Tick(a_fDeltaTime);
     m_oEffect.Update(a_fDeltaTime);
 
-    TUINT32 uiFlags = m_pFlags->m_uFlags & 0xE00;
+    TUINT32 uiFlags = m_pFlags->m_uFlags & AEntityFlags::LOD_Mask;
     if (uiFlags == 0x400 || uiFlags == 0x800) {
         if (m_uiState & STATE_ON) {
             if (m_oEffect.IsFinished()) {
@@ -115,16 +115,16 @@ void APropFX::OnLODChanging(TINT a_iLOD)
 void APropFX::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     switch (a_rPacket.m_iMessage) {
-    case 1:
+    case AEntityIOPacket::MESSAGE_Trigger:
         if (!(m_uiState & STATE_ON))
             m_uiState |= STATE_ON;
         else
             m_uiState &= ~STATE_ON;
         break;
-    case 11:
+    case AEntityIOPacket::MESSAGE_TurnOff:
         m_uiState &= ~STATE_ON;
         break;
-    case 16:
+    case AEntityIOPacket::MESSAGE_TurnOn:
         m_uiState |= STATE_ON;
         break;
     }

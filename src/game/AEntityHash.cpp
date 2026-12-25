@@ -82,7 +82,7 @@ AEntityHashRef *AEntityHash::Add(ABaseEntity *a_pEntity, TINT a_iUnused)
     TINT iMinZ = RoundDown(fMinZ * m_fInvCellZ);
     TINT iMaxZ = RoundDown(fMaxZ * m_fInvCellZ) + 1;
     AEntityHashRef *pFirst = TNULL;
-    TBOOL bOther = a_pEntity->IsFlagged(0x20000);
+    TBOOL bOther = a_pEntity->IsFlagged(AEntityFlags::FLAG_Pickup);
     for (TINT z = iMinZ; z < iMaxZ; z++) {
         for (TINT x = iMinX; x < iMaxX; x++) {
             AEntityHashBucket *pCell = GetCell(x, z);
@@ -241,7 +241,7 @@ static TFLOAT UnkStripped()
 
 TBOOL AHasModelFilter::Accept(ABaseEntity *a_pEntity)
 {
-    if (a_pEntity->IsFlagged(0x40000))
+    if (a_pEntity->IsFlagged(AEntityFlags::FLAG_HasModel))
         return TTRUE;
     return TFALSE;
 }

@@ -39,7 +39,7 @@ void AUsePrompt::Hide()
 
 void AUsePrompt::Update(TFLOAT a_fDeltaTime)
 {
-    if (!m_pOwner || (m_pOwner->GetFlags() & 0xE00) != 0x800) {
+    if (!m_pOwner || (m_pOwner->GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
         m_oElement.Hide();
         return;
     }

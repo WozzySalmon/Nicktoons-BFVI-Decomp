@@ -23,10 +23,10 @@ void ASandGruntMissileSchedule::InitialiseStatic()
 TBOOL ASandGruntMissileSchedule::StartTask(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 2: {
+    case BASETASK_Flee: {
         TVector4 vPoint = m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL);
         if (TVector4::DistanceSq(vPoint, GetEntity()->GetPosition()) >= GetEnemy()->GetFleeRange() * GetEnemy()->GetFleeRange()) {
-            OnTaskFinished(2, TFALSE);
+            OnTaskFinished(BASETASK_Flee, TFALSE);
             break;
         }
         if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, TNULL, GetEnemy()->GetFleeRange(), TTRUE, TTRUE, TTRUE, TTRUE,
@@ -47,7 +47,7 @@ TBOOL ASandGruntMissileSchedule::StartTask(TINT a_eTask)
 void ASandGruntMissileSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
     switch (a_eTask) {
-    case 2:
+    case BASETASK_Flee:
         if (TVector4::VEC_ZERO.IsEqual(((ASandGrunt *)m_pOwner)->m_vTeleport) != TTRUE)
             ASandGruntSchedule::UpdateTask(TASK_Teleport, a_fDeltaTime);
         break;

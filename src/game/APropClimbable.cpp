@@ -19,7 +19,7 @@ TClass APropClimbable::ms_oClass("APropClimbable", &AInvisibleEntity::ms_oClass,
 
 APropClimbable::APropClimbable() {
     m_iType = 0;
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 APropClimbable::~APropClimbable() {}

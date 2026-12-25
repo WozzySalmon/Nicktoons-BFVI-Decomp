@@ -52,7 +52,7 @@ static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 inline TBOOL APropExplosionFilter::Accept(ABaseEntity *a_pEntity)
 {
     if (m_pOwner != a_pEntity &&
-        ((a_pEntity->GetFlags() & 0x10) || a_pEntity->IsFlagged(0x20) || a_pEntity->IsA(&APropInteractable::ms_oClass)))
+        ((a_pEntity->GetFlags() & AEntityFlags::FLAG_Player) || a_pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) || a_pEntity->IsA(&APropInteractable::ms_oClass)))
         return TTRUE;
     return TFALSE;
 }
@@ -71,7 +71,7 @@ APropInteractable::APropInteractable()
       m_pShaker(TNULL), m_oUnused3A0(&g_oGlobalAllocator, 0, 2), m_bDone(TFALSE), m_bUnlocked(TFALSE), m_iImpactSound(-1),
       m_iExplosionSound(-1), m_pShadow(TNULL), m_pIcon(TNULL)
 {
-    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
     m_pMat = new ABounceMatComponent(this);
 }
 
@@ -216,13 +216,13 @@ void APropInteractable::PlayIdleAnimation()
 
 void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 9 || (a_rcPacket.m_iMessage == 8 && !m_bUnlocked)) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventDone || (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventStarted && !m_bUnlocked)) {
         OnTouch(a_pCaller, a_rcPacket);
         OnAttack(a_pCaller, a_rcPacket);
         OnInteract(a_pCaller, a_rcPacket);
         OnTriggered(a_pCaller, a_rcPacket);
         m_bDone = TTRUE;
-    } else if (a_rcPacket.m_iMessage == 10) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Reset) {
         m_bUnlocked = TFALSE;
         if (m_oFlags.IsSet(FLAG_DestroyOnTouch) || m_oFlags.IsSet(FLAG_DestroyOnInteract) || m_oFlags.IsSet(FLAG_DestroyOnTriggered) ||
             !m_oFlags.IsSet(FLAG_Indestructible) || m_oFlags.IsSet(FLAG_FadeOutOnAnimationEnd)) {
@@ -248,22 +248,22 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
         SendReset(this);
     } else if (!m_bDone && HasUnlockEvent()) {
         switch (a_rcPacket.m_iMessage) {
-            case 3:
+            case AEntityIOPacket::MESSAGE_Touched:
                 if (m_oFlags.IsSet(FLAG_DestroyOnTouch) || m_oFlags.IsSet(FLAG_AnimateOnTouch) || m_oFlags.IsSet(FLAG_TriggerOnTouch) ||
                     m_oFlags.IsSet(FLAG_SpawnPickupsOnTouch) || m_oFlags.IsSet(FLAG_DamageOnTouch))
                     DoLevelEvent();
                 break;
-            case 5:
-            case 7:
+            case AEntityIOPacket::MESSAGE_PlayerAttack:
+            case AEntityIOPacket::MESSAGE_PropAttack:
                 if (m_oFlags.IsSet(FLAG_AnimateOnAttack) || m_oFlags.IsSet(FLAG_TriggerOnAttack) || m_oFlags.IsSet(FLAG_SpawnPickupsOnAttack))
                     OnAttack(a_pCaller, a_rcPacket);
                 break;
-            case 2:
+            case AEntityIOPacket::MESSAGE_Use:
                 if (m_oFlags.IsSet(FLAG_DestroyOnInteract) || m_oFlags.IsSet(FLAG_AnimateOnInteract) || m_oFlags.IsSet(FLAG_TriggerOnInteract) ||
                     m_oFlags.IsSet(FLAG_SpawnPickupsOnInteract))
                     DoLevelEvent();
                 break;
-            case 1:
+            case AEntityIOPacket::MESSAGE_Trigger:
                 if (m_oFlags.IsSet(FLAG_DestroyOnTriggered) || m_oFlags.IsSet(FLAG_AnimateOnTriggered) ||
                     m_oFlags.IsSet(FLAG_SpawnPickupsOnTriggered))
                     DoLevelEvent();
@@ -275,17 +275,17 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
     } else if (!m_oFlags.IsSet(FLAG_Timeout)) {
         TBOOL bReacted = TFALSE;
         switch (a_rcPacket.m_iMessage) {
-            case 3:
+            case AEntityIOPacket::MESSAGE_Touched:
                 bReacted = OnTouch(a_pCaller, a_rcPacket);
                 break;
-            case 5:
-            case 7:
+            case AEntityIOPacket::MESSAGE_PlayerAttack:
+            case AEntityIOPacket::MESSAGE_PropAttack:
                 bReacted = OnAttack(a_pCaller, a_rcPacket);
                 break;
-            case 2:
+            case AEntityIOPacket::MESSAGE_Use:
                 bReacted = OnInteract(a_pCaller, a_rcPacket);
                 break;
-            case 1:
+            case AEntityIOPacket::MESSAGE_Trigger:
                 bReacted = OnTriggered(a_pCaller, a_rcPacket);
                 break;
         }
@@ -325,7 +325,7 @@ TBOOL APropInteractable::OnTouch(ABaseEntity *a_pCaller, const AEntityIOPacket &
         DamageEntity(a_pCaller);
         bReacted = TTRUE;
     }
-    if (a_rcPacket.m_iMessage != 8 && a_rcPacket.m_iMessage != 9 &&
+    if (a_rcPacket.m_iMessage != AEntityIOPacket::MESSAGE_EventStarted && a_rcPacket.m_iMessage != AEntityIOPacket::MESSAGE_EventDone &&
         TStringManager::String8CompareNoCase(((TouchData *)a_rcPacket.m_pData)->m_szSurface, "mat", -1) == 0) {
         m_pMat->AddEntity(a_pCaller);
         bReacted = TTRUE;
@@ -341,7 +341,7 @@ TBOOL APropInteractable::IsHitBy(const AEntityIOPacket &a_rcPacket)
     if (m_oFlags.IsSet(FLAG_BigBash))
         return pMessage->m_iDamageBoost == 1;
     if (m_oFlags.IsSet(FLAG_JumpSlam))
-        return pMessage->m_eType == 14;
+        return pMessage->m_eType == AAttackMessage::ATTACK_Pound;
     return TTRUE;
 }
 
@@ -390,7 +390,7 @@ TBOOL APropInteractable::OnAttack(ABaseEntity *a_pCaller, const AEntityIOPacket 
         bReacted = TTRUE;
     }
     if (!m_oFlags.IsSet(FLAG_Indestructible)) {
-        if (a_rcPacket.m_iMessage == 8 || a_rcPacket.m_iMessage == 9) {
+        if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventStarted || a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventDone) {
             m_iHitPoints = 0;
             StartDestruction(a_pCaller);
         } else if (IsHitBy(a_rcPacket)) {
@@ -474,7 +474,7 @@ void APropInteractable::OnDestroyed()
     if (m_oFlags.IsSet(FLAG_RespawnOnDestroy)) {
         m_iState = STATE_WaitForRespawn;
         m_fTimer = m_fRespawnDelay;
-        m_pFlags->m_uFlags |= 0x100;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
     } else {
         m_iState = STATE_Idle;
     }
@@ -496,8 +496,8 @@ void APropInteractable::DamageEntity(ABaseEntity *a_pEntity)
 {
     TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
     vDirection.Normalise();
-    AAttackMessage oMessage(0, GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
-    AEntityIOPacket oPacket(7, &oMessage);
+    AAttackMessage oMessage(AAttackMessage::ATTACK_Other, GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack, &oMessage);
     a_pEntity->HandleEntityIO(this, oPacket);
 }
 
@@ -553,8 +553,8 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             if (m_fTimer < 0.0f) {
                 m_iState = STATE_Destroying;
                 if (m_oFlags.IsSet(FLAG_CodedAnimation)) {
-                    AAttackMessage oMessage(0, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_POSX, 0);
-                    AEntityIOPacket oPacket(1, &oMessage);
+                    AAttackMessage oMessage(AAttackMessage::ATTACK_Other, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_POSX, 0);
+                    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Trigger, &oMessage);
                     m_pShaker->HandleEntityIO(m_pCaller, oPacket);
                 } else {
                     AddManualAnimation(m_iDestroyAnim, 0.0f, 0.15f, 1.0f, 1.0f);
@@ -613,9 +613,9 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
     m_pMat->Tick(a_fDeltaTime);
     m_oExplosionFX.Update(a_fDeltaTime);
     m_oImpactFX.Update(a_fDeltaTime);
-    if (m_pShadow && IsFlagged(0x4) && !m_oImpactFX.IsFinished())
-        m_pShadow->Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
-    ShowIcon(m_oFlags.IsSet(FLAG_Pickupable) && m_iState == STATE_Idle && (GetFlags() & 0xE00) == 0x800 && IsFlagged(0x4));
+    if (m_pShadow && IsFlagged(AEntityFlags::FLAG_Visible) && !m_oImpactFX.IsFinished())
+        m_pShadow->Update(GetPosition(), GetCollisionObject(), IsFlagged(AEntityFlags::FLAG_Moved));
+    ShowIcon(m_oFlags.IsSet(FLAG_Pickupable) && m_iState == STATE_Idle && (GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High && IsFlagged(AEntityFlags::FLAG_Visible));
 }
 
 void APropInteractable::SetVisible(TBOOL a_bVisible)
@@ -645,7 +645,7 @@ void APropInteractable::UpdateRespawn(TFLOAT a_fDeltaTime)
                 GetModelComponent()->m_pModelInstance->m_pSceneObject->SetOpacity(0.0f);
                 m_iState = STATE_FadeIn;
                 m_fTimer = m_fFadeInTime;
-                m_pFlags->m_uFlags &= ~0x100;
+                m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
                 GetCollisionObject()->m_iGroups = -0xB1;
             }
         }
@@ -698,7 +698,7 @@ void APropInteractable::SpawnPickups(ABaseEntity *a_pCaller)
     if (m_iPickupCount <= 0 || m_iPickupType == 23 || !a_pCaller)
         return;
     // Only for a player who is played by a human.
-    if ((a_pCaller->GetFlags() & 0x10) && !((ACharEntity *)a_pCaller)->m_bHuman)
+    if ((a_pCaller->GetFlags() & AEntityFlags::FLAG_Player) && !((ACharEntity *)a_pCaller)->m_bHuman)
         return;
     TVector4 vDirection = a_pCaller->GetPosition() - GetPosition();
     vDirection.NormaliseXZ();
@@ -758,7 +758,7 @@ TBOOL APropInteractable::CanBeAttacked()
 
 void APropInteractable::PlayRumble(ABaseEntity *a_pPlayer, TINT a_iEffect)
 {
-    if (!a_pPlayer || !(a_pPlayer->GetFlags() & 0x10))
+    if (!a_pPlayer || !(a_pPlayer->GetFlags() & AEntityFlags::FLAG_Player))
         return;
     APlayer *pEntry = ((APlayerEntity *)a_pPlayer)->m_pEntry;
     if (!pEntry)

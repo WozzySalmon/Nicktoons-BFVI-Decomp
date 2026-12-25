@@ -18,6 +18,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TModelAnimInterface.h"
 #include "game/AModelFactory.h"
+#include "game/AAttackMessage.h"
 
 extern const TFLOAT g_fHalfPi;
 
@@ -117,7 +118,7 @@ void ACrustyArmoured::Tick(TFLOAT a_fDeltaTime)
             SetPosition(m_pShell->GetPosition());
         } else {
             TVector4 vPosition;
-            if ((GetFlags() & 0xE00) == 0x800) {
+            if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High) {
                 TMatrix44 oMatrix;
                 GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iShellNode, &oMatrix);
                 oMatrix.RotateY(-g_fHalfPi);
@@ -195,7 +196,7 @@ void ACrustyArmoured::OnEnterState(TINT a_iState)
         m_iCollisionMask = 2;
         m_pCollision->m_iGroups = ~0xB0;
         GetMotor()->m_bEnabled = 1;
-        CheckMeleeCollision(0.0f, 6, 23, -1.0f, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f,
+        CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_CrustyArmouredMelee, -1.0f, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f,
                             GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
         break;
     case STATE_JumpLand:
@@ -248,7 +249,7 @@ void ACrustyArmoured::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
     if (m_bHiding || m_eCurrentTask == ACrustyArmouredSchedule::TASK_PickUpShell)
         return;
     AEnemy::HandleEntityIO(a_pCaller, a_rcPacket);
-    if (a_rcPacket.m_iMessage == 5 || a_rcPacket.m_iMessage == 7) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack || a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PropAttack) {
         if (m_pShell && m_iShellHealth <= 0) {
             // It loses its shell, which flies away from the one who hit it.
             m_bLostShell = TTRUE;
@@ -345,7 +346,7 @@ void ACrustyArmoured::ThrowBoomerang()
     m_pBoomerang = (AProjectileCrustyBoomerang *)AProjectileManager::GetSingleton()->CreateProjectile(3);
     if (m_pBoomerang) {
         m_pBoomerang->m_fRadius = 1.0f;
-        m_pBoomerang->m_iAttackType = 24;
+        m_pBoomerang->m_iAttackType = AAttackMessage::ATTACK_CrustyBoomerang;
         m_pBoomerang->m_iDamage = GetData()->m_iBoomerangDamage;
         m_pBoomerang->m_iRecoil = GetData()->m_iBoomerangRecoil;
         m_pBoomerang->SetOwner(this);
@@ -381,7 +382,7 @@ TBOOL ACrustyArmoured::StartJump(const TVector4 &a_rcTarget, TBOOL a_bNoMotor)
 
 TBOOL ACrustyArmoured::Unk112(ABaseEntity *a_pEntity)
 {
-    if (a_pEntity->GetFlags() & 0x10) {
+    if (a_pEntity->GetFlags() & AEntityFlags::FLAG_Player) {
         TBOOL bResult = TFALSE;
         if (((APlayerEntity *)a_pEntity)->DoesAIBlock() || ((APlayerEntity *)a_pEntity)->DoesAIFightBack())
             bResult = TTRUE;
@@ -393,10 +394,10 @@ TBOOL ACrustyArmoured::Unk112(ABaseEntity *a_pEntity)
 void ACrustyArmoured::CheckAttackCollision()
 {
     if (GetBehaviour()->GetCurrentAttackType() == 0)
-        CheckMeleeCollision(0.0f, 6, 23, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f,
+        CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_CrustyArmouredMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f,
                             0.0f, GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
     else
-        CheckMeleeCollision(0.0f, 6, 23, GetData()->m_fChargeMinDot, GetData()->m_fChargeRadius, GetHalfSize().y * 2.0f,
+        CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_CrustyArmouredMelee, GetData()->m_fChargeMinDot, GetData()->m_fChargeRadius, GetHalfSize().y * 2.0f,
                             0.0f, GetData()->m_iChargeDamage, GetData()->m_iChargeRecoil);
 }
 
@@ -460,7 +461,7 @@ void ACrustyArmoured::FindShell()
     TFLOAT fRange = GetData()->m_fShellRange;
     TFLOAT fClosest = fRange * fRange;
     for (TINT i = 0; i < ms_iNumShells; i++) {
-        if (ms_ppShells[i]->IsFlagged(4) && ms_ppShells[i]->GetState() == APropCrustyShell::STATE_Idle && !ms_ppShells[i]->IsHit() &&
+        if (ms_ppShells[i]->IsFlagged(AEntityFlags::FLAG_Visible) && ms_ppShells[i]->GetState() == APropCrustyShell::STATE_Idle && !ms_ppShells[i]->IsHit() &&
             !ms_ppShells[i]->IsExploding()) {
             TFLOAT fDistance = TVector4::DistanceSq(GetPosition(), ms_ppShells[i]->GetPosition());
             if (fDistance < fClosest) {

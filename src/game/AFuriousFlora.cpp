@@ -8,6 +8,7 @@
 #include "game/AProjectileManager.h"
 #include "game/AProjectileSeedPod.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 TDEFINE_CLASS(AFuriousFlora, AEnemy, 0x10000, 16);
 
@@ -155,7 +156,7 @@ void AFuriousFlora::OnRecoil(TINT a_iRecoil)
 
 void AFuriousFlora::OnLODChanging(TINT a_iLOD)
 {
-    if ((GetFlags() & 0xE00) != a_iLOD && a_iLOD == 0x200)
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != a_iLOD && a_iLOD == AEntityFlags::LOD_Low)
         RemoveProjectile();
     AEnemy::OnLODChanging(a_iLOD);
 }
@@ -174,7 +175,7 @@ void AFuriousFlora::Tick(TFLOAT a_fDeltaTime)
 
 void AFuriousFlora::HitMelee()
 {
-    CheckMeleeCollision(0.0f, 6, 36, GetData()->m_fAttackMinDot, GetData()->m_fAttackRange0Max, GetHalfSize().y, 0.0f,
+    CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_FuriousFloraMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRange0Max, GetHalfSize().y, 0.0f,
                         GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
 }
 
@@ -207,7 +208,7 @@ void AFuriousFlora::ThrowProjectile()
         m_pProjectile->m_uiProjectileFlags |= 2;
         m_pProjectile->m_fBurstRadius = GetSeedPodRadius();
         m_pProjectile->m_iDamage = GetData()->m_iProjectileDamage;
-        m_pProjectile->m_iAttackType = 37;
+        m_pProjectile->m_iAttackType = AAttackMessage::ATTACK_SeedPod;
         m_pProjectile->m_iRecoil = GetData()->m_iProjectileRecoil;
         m_pProjectile->m_fBurstRadius = GetData()->m_fSeedPodRadius;
         m_pProjectile->m_fRadius = GetData()->m_fProjectileRadius;

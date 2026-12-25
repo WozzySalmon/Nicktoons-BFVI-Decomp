@@ -102,10 +102,10 @@ void ASandMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
 {
     if (m_iInvulnerable || GetState() == STATE_TeleportIn || GetState() == STATE_TeleportOut)
         return;
-    if (a_rcPacket.m_iMessage == 5 || a_rcPacket.m_iMessage == 7) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack || a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PropAttack) {
         if (!IsStunned()) {
             AAttackMessage *pHit = (AAttackMessage *)a_rcPacket.m_pData;
-            if (m_iNumHits > GetData()->m_iMaxHits || m_bBlocking || pHit->m_eType == 14) {
+            if (m_iNumHits > GetData()->m_iMaxHits || m_bBlocking || pHit->m_eType == AAttackMessage::ATTACK_Pound) {
                 if (!pHit->m_vDirection.IsNormalised(0.05f)) {
                     pHit->m_vDirection = GetPosition() - pHit->m_vPosition;
                     pHit->m_vDirection.NormaliseXZ();
@@ -147,7 +147,7 @@ TBOOL ASandMonster::IsInvulnerable()
 TBOOL ASandMonster::CanHit(ABaseEntity *a_pEntity)
 {
     TBOOL bResult = TFALSE;
-    if (a_pEntity->IsFlagged(0x20) || (a_pEntity->GetFlags() & 0x10) || (a_pEntity->GetFlags() & 0x8))
+    if (a_pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) || (a_pEntity->GetFlags() & AEntityFlags::FLAG_Player) || (a_pEntity->GetFlags() & AEntityFlags::FLAG_AI))
         bResult = TTRUE;
     return bResult;
 }
@@ -299,7 +299,7 @@ TBOOL ASandMonster::UpdateIdleState(TFLOAT a_fDeltaTime)
 void ASandMonster::StartStatesForTask(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 6:
+    case BASETASK_Recoil:
         m_pBreath->Stop();
         if (IsStunned())
             m_fStunTimer = GetData()->m_fStunTime;
@@ -311,7 +311,7 @@ void ASandMonster::StartStatesForTask(TINT a_eTask)
         SetState(STATE_Block);
         break;
     }
-    if (a_eTask != 6)
+    if (a_eTask != BASETASK_Recoil)
         m_iNumHits = 0;
     ASandGrunt::StartStatesForTask(a_eTask);
 }
@@ -439,7 +439,7 @@ void ASandMonster::InitJump()
     if (pTarget) {
         GetBehaviour()->SetSelectedEnemy(pTarget);
     } else {
-        if (!GetBehaviour()->GetSelectedEnemy() || !(GetBehaviour()->GetSelectedEnemy()->GetFlags() & 0x10)) {
+        if (!GetBehaviour()->GetSelectedEnemy() || !(GetBehaviour()->GetSelectedEnemy()->GetFlags() & AEntityFlags::FLAG_Player)) {
             m_bAttackFailed = TTRUE;
             return;
         }
@@ -469,11 +469,11 @@ void ASandMonster::HitGround(const TVector4 &a_rcPosition)
 {
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(a_rcPosition, GetData()->m_fJumpRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
-    AEntityIOPacket oPacket(6, TNULL);
-    AAttackMessage oHit(20, a_rcPosition, GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, TVector4::VEC_ZERO, 0);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, TNULL);
+    AAttackMessage oHit(AAttackMessage::ATTACK_SandMonsterJump, a_rcPosition, GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, TVector4::VEC_ZERO, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
-        if ((pEntity->GetFlags() & 0x8) || (pEntity->GetFlags() & 0x10)) {
+        if ((pEntity->GetFlags() & AEntityFlags::FLAG_AI) || (pEntity->GetFlags() & AEntityFlags::FLAG_Player)) {
             oHit.m_vDirection = a_rcPosition - pEntity->GetPosition();
             oPacket.m_pData = &oHit;
             pEntity->HandleEntityIO(this, oPacket);

@@ -17,7 +17,7 @@ TDEFINE_CLASS(APropHunting, AProp, 0x10000, 16);
 APropHunting::APropHunting()
     : m_bNoBoar(TFALSE), m_fMinTime(-1.0f), m_fMaxTime(-1.0f), m_fTimer(-1.0f), m_iAnimIdle(-1), m_iAnimDestroy(-1), m_bCodedAnimation(TFALSE)
 {
-    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
     m_pShaker = new AShakerComponent(this);
 }
 
@@ -124,7 +124,7 @@ void APropHunting::OnEnterState(TINT a_iState)
         break;
     case STATE_Rustle:
         if (m_bCodedAnimation)
-            m_pShaker->HandleEntityIO(TNULL, AEntityIOPacket::ms_oPacket1);
+            m_pShaker->HandleEntityIO(TNULL, AEntityIOPacket::ms_oTrigger);
         else
             AddManualAnimation(m_iAnimDestroy, 0.0f, 0.15f, 1.0f, 1.0f);
         break;

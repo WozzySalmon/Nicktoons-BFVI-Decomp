@@ -57,7 +57,7 @@ static TVector4 s_avAttackPositions[AGreatCarapace::NUM_ATTACK_POSITIONS] = {
 
 inline void AGreatCarapace::Bind(APlayerEntity *a_pPlayer)
 {
-    AEntityIOPacket oPacket(6, &m_oBindMessage);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &m_oBindMessage);
     a_pPlayer->HandleEntityIO(this, oPacket);
     Bound *pBound = GetFreeBound();
     if (pBound) {
@@ -72,11 +72,11 @@ AGreatCarapace::AGreatCarapace()
     : m_iPosition(POSITION_Close), m_bActive(TFALSE), m_iNumBreaks(0), m_iPartHits(0), m_iNumAttacks(0), m_iPlayer(-1),
       m_iAttackPosition(-1), m_bHasHit(TFALSE), m_pCollision(TNULL), m_pHead(TNULL), m_pCarapace(TNULL), m_pLeftShoulder(TNULL),
       m_pRightShoulder(TNULL), m_bEvent6Done(TFALSE), m_iFlinches(0), m_fFlinchTime(0.0f), m_iNextState(-1), m_fSandTime(0.0f),
-      m_oBindMessage(0x15, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0),
-      m_oReleaseMessage(0x16, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0),
+      m_oBindMessage(AAttackMessage::ATTACK_Catch, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0),
+      m_oReleaseMessage(AAttackMessage::ATTACK_Release, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0),
       m_cvShowRanges("carapace_show_ranges", false), m_cvShowSandBlast("carapace_show_sandblast", false)
 {
-    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
     m_aSandPileFX[0].Initialize("FXC_SandPileBuildUpLarge");
     m_aSandDebrisFX[0].Initialize("Dbr_Small_Sand");
     m_aSandPileFX[1].Initialize("FXC_SandPileBuildUpLarge");
@@ -407,12 +407,12 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
                     TVector4 vDirection = m_apCatapults[1]->GetPosition() - s_avAttackPositions[m_iAttackPosition];
                     vDirection.y = 0.0f;
                     vDirection.NormaliseXZ();
-                    AAttackMessage oMessage(0, s_avAttackPositions[m_iAttackPosition], m_iDamage, m_iRecoil, vDirection, 0);
-                    AEntityIOPacket oPacket(6, &oMessage);
+                    AAttackMessage oMessage(AAttackMessage::ATTACK_Other, s_avAttackPositions[m_iAttackPosition], m_iDamage, m_iRecoil, vDirection, 0);
+                    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &oMessage);
                     pPlayer->HandleEntityIO(this, oPacket);
                 }
-                AAttackMessage oMessage(0, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0);
-                AEntityIOPacket oPacket(6, &oMessage);
+                AAttackMessage oMessage(AAttackMessage::ATTACK_Other, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &oMessage);
                 m_apCatapults[1]->HandleEntityIO(this, oPacket);
                 if (!m_aSandPileFX[1].IsFinished()) {
                     m_aSandPileFX[1].StopInstant();
@@ -430,7 +430,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
                 ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.1f, 1.0f);
-                AEntityIOPacket oPacket(1, TNULL);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Trigger, TNULL);
                 GetEntityTarget(1)->HandleEntityIO(this, oPacket);
             }
             if (HasPoseFinished()) {
@@ -443,7 +443,7 @@ void AGreatCarapace::UpdateState(TFLOAT a_fDeltaTime)
             if (!m_bHasHit && HasStateTimedOut()) {
                 m_bHasHit = TTRUE;
                 ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, 0.1f, 1.0f);
-                AEntityIOPacket oPacket(1, TNULL);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Trigger, TNULL);
                 GetEntityTarget(0)->HandleEntityIO(this, oPacket);
             }
             if (HasPoseFinished()) {
@@ -646,7 +646,7 @@ void AGreatCarapace::HitAttackPosition()
         if (!pEntity->GetCollisionObject())
             continue;
         TBOOL bInCatapult = TFALSE;
-        if (pEntity->GetFlags() & 0x10) {
+        if (pEntity->GetFlags() & AEntityFlags::FLAG_Player) {
             for (TINT j = 0; j < NUM_CATAPULTS; j++) {
                 if (pEntity == m_apCatapults[j]->m_pUser) {
                     m_apCatapults[j]->Release();
@@ -654,7 +654,7 @@ void AGreatCarapace::HitAttackPosition()
                 }
             }
         }
-        if (!(pEntity->m_pFlags->m_uFlags & 0x10) && !pEntity->IsFlagged(0x20))
+        if (!(pEntity->m_pFlags->m_uFlags & AEntityFlags::FLAG_Player) && !pEntity->IsFlagged(AEntityFlags::FLAG_Enemy))
             continue;
         TVector4 vDirection;
         if (bInCatapult)
@@ -663,8 +663,8 @@ void AGreatCarapace::HitAttackPosition()
             vDirection = pEntity->GetPosition() - s_avAttackPositions[m_iAttackPosition];
         vDirection.y = 0.0f;
         vDirection.NormaliseXZ();
-        AAttackMessage oMessage(0, s_avAttackPositions[m_iAttackPosition], m_iDamage, m_iRecoil, vDirection, 0);
-        AEntityIOPacket oPacket(6, &oMessage);
+        AAttackMessage oMessage(AAttackMessage::ATTACK_Other, s_avAttackPositions[m_iAttackPosition], m_iDamage, m_iRecoil, vDirection, 0);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &oMessage);
         pEntity->HandleEntityIO(this, oPacket);
     }
 }
@@ -811,7 +811,7 @@ void AGreatCarapace::Reset()
     m_pCarapace->Reset();
     m_pLeftShoulder->Reset();
     m_pRightShoulder->Reset();
-    AEntityIOPacket oPacket(10, TNULL);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Reset, TNULL);
     GetEntityTarget(0)->HandleEntityIO(this, oPacket);
     GetEntityTarget(1)->HandleEntityIO(this, oPacket);
     m_apCatapults[0]->HandleEntityIO(this, oPacket);
@@ -879,7 +879,7 @@ void AGreatCarapace::UpdateBound(TFLOAT a_fDeltaTime)
 
 void AGreatCarapace::Release(Bound *a_pBound)
 {
-    AEntityIOPacket oPacket(6, &m_oReleaseMessage);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &m_oReleaseMessage);
     a_pBound->m_pPlayer->HandleEntityIO(this, oPacket);
 }
 
@@ -914,7 +914,7 @@ void AGreatCarapace::HitSandBlast()
     TFLOAT fBottom = fTop - 10.0f;
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
-        if (this == pEntity || !(pEntity->GetFlags() & 0x10))
+        if (this == pEntity || !(pEntity->GetFlags() & AEntityFlags::FLAG_Player))
             continue;
         TINT iNumMeshes;
         if (pEntity->GetCollisionObject()->m_pModelInstance)
@@ -951,8 +951,8 @@ void AGreatCarapace::HitSandBlast()
                         TVector4 vPush = pEntity->GetPosition() - GetPosition();
                         vPush.y = 0.0f;
                         vPush.NormaliseXZ();
-                        AAttackMessage oMessage(0, GetPosition(), m_iDamage, m_iRecoil, vPush, 0);
-                        AEntityIOPacket oPacket(6, &oMessage);
+                        AAttackMessage oMessage(AAttackMessage::ATTACK_Other, GetPosition(), m_iDamage, m_iRecoil, vPush, 0);
+                        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &oMessage);
                         pEntity->HandleEntityIO(this, oPacket);
                     }
                 }

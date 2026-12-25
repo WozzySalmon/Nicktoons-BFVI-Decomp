@@ -94,14 +94,14 @@ void AProjectileSavageCabbage::OnHitWorld(AProjectileHit *a_pHit)
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     ASavageCabbage *pOwner = (ASavageCabbage *)m_pOwner;
-    AEntityIOPacket oPacket(32, TNULL);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_TrapAttack, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         const ASavageCabbage::Spit &rcSpit = pOwner->m_oSpit;
         ASimpleAttackMessage oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
         oPacket.m_pData = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
-        if ((pPlayer->GetFlags() & 0x10) && pPlayer->m_pEntry)
+        if ((pPlayer->GetFlags() & AEntityFlags::FLAG_Player) && pPlayer->m_pEntry)
             pOwner->Catch(pPlayer);
     }
 }
@@ -112,14 +112,14 @@ void AProjectileSavageCabbage::OnHitPlayer(AProjectileHit *a_pHit)
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), m_fBlastRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     ASavageCabbage *pOwner = (ASavageCabbage *)m_pOwner;
-    AEntityIOPacket oPacket(32, TNULL);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_TrapAttack, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
         const ASavageCabbage::Spit &rcSpit = pOwner->m_oSpit;
         ASimpleAttackMessage oHit(GetPosition(), 0, rcSpit.m_iRecoil, TVector4::VEC_ZERO, rcSpit.m_fBindTime);
         oPacket.m_pData = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
-        if ((pPlayer->GetFlags() & 0x10) && pPlayer->m_pEntry)
+        if ((pPlayer->GetFlags() & AEntityFlags::FLAG_Player) && pPlayer->m_pEntry)
             pOwner->Catch(pPlayer);
     }
 }

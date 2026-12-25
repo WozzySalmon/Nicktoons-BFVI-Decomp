@@ -138,12 +138,12 @@ void APropTriggerConstantEnemy::OnLanded(const TVector4 &a_rcPosition)
 void APropTriggerConstantEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     APropTriggerEnemyGroup::HandleEntityIO(a_pCaller, a_rcPacket);
-    if (a_rcPacket.m_iMessage == 11) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_TurnOff) {
         m_eState = TRIGGERSTATE_Finished;
         TriggerAllTargets(this);
-        m_pFlags->m_uFlags &= ~0x100;
-        m_pFlags->m_uFlags |= 0x4000;
-    } else if (a_rcPacket.m_iMessage == 10) {
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Reset) {
         m_iNumAlive = 0;
         if (m_pGenerator)
             m_pGenerator->HandleEntityIO(this, a_rcPacket);

@@ -13,6 +13,7 @@
 #include "game/ACostumeManager.h"
 #include "game/AGndMotorComponent.h"
 #include "game/APlayerManager.h"
+#include "game/AAttackMessage.h"
 
 extern const TFLOAT g_fMinSpeed;
 extern const TFLOAT g_fNearGround;
@@ -165,7 +166,7 @@ void ASandy::OnEnterState(TINT a_iState)
     }
     case STATE_Attack1Hit:
     case STATE_Attack2Hit:
-        Attack(GetData()->m_fAttackAngle, 5, 10, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+        Attack(GetData()->m_fAttackAngle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_SandyMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
                GetData()->m_iDamage, GetData()->m_iRecoil);
         ShowGloves(TTRUE);
         UpdateGloves();
@@ -178,7 +179,7 @@ void ASandy::OnEnterState(TINT a_iState)
         break;
     }
     case STATE_Attack3Hit:
-        Attack(GetData()->m_fAttack3Angle, 5, 10, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+        Attack(GetData()->m_fAttack3Angle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_SandyMelee, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
                GetData()->m_iDamage3, GetData()->m_iRecoil3);
         ShowGloves(TTRUE);
         UpdateGloves();
@@ -213,7 +214,7 @@ void ASandy::OnEnterState(TINT a_iState)
             vAcceleration *= GetData()->m_fStarDeceleration;
             vAcceleration.y = GetData()->m_fStarGravity;
             pStar->SetAcceleration(vAcceleration);
-            pStar->SetAttackType(11);
+            pStar->SetAttackType(AAttackMessage::ATTACK_SandyStar);
             pStar->m_iDamage = GetData()->m_iStarDamage;
             pStar->m_iRecoil = GetData()->m_iStarRecoil;
             pStar->m_fLifetime = GetData()->m_fStarLifetime;

@@ -13,7 +13,7 @@ TScheduleEntry *AFuriousFloraSchedule::TranslateSchedule(TINT a_eSchedule) { ret
 
 void AFuriousFloraSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
-    if (GetEnemy()->m_iEntityState == 1 && a_eTask == 13)
+    if (GetEnemy()->m_iEntityState == 1 && a_eTask == BASETASK_Idle)
         return;
     AEnemySchedule::UpdateTask(a_eTask, a_fDeltaTime);
 }

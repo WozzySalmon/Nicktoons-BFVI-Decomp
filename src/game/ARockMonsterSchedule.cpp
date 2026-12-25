@@ -16,10 +16,10 @@ ARockMonsterSchedule::~ARockMonsterSchedule() {}
 TBOOL ARockMonsterSchedule::StartTask(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 9:
+    case BASETASK_FaceEnemy:
         OverrideTaskTime(GetData()->m_fFaceEnemyTime);
         break;
-    case 2: {
+    case BASETASK_Flee: {
         TVector4 vPoint;
         if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, TNULL, GetEnemy()->GetFleeRange(), TTRUE, TTRUE, TFALSE, TTRUE,
                                                 TVector4::VEC_ZERO) != 0)
@@ -43,10 +43,10 @@ TBOOL ARockMonsterSchedule::StartTask(TINT a_eTask)
         pOwner->StartStatesForTask(a_eTask);
         return TTRUE;
     }
-    case 28: {
+    case ENEMYTASK_Appear: {
         TVector4 vTarget = GetEnemy()->GetPathPoint();
         if (TVector4::VEC_ZERO == vTarget)
-            return AEnemySchedule::StartTask(28);
+            return AEnemySchedule::StartTask(ENEMYTASK_Appear);
         m_vVelocity = vTarget - GetEntity()->GetPosition();
         m_vVelocity.Normalise();
         GetEnemy()->GetMotor()->SetFacing(m_vVelocity);
@@ -60,15 +60,15 @@ TBOOL ARockMonsterSchedule::StartTask(TINT a_eTask)
 void ARockMonsterSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
     switch (a_eTask) {
-    case 28: {
+    case ENEMYTASK_Appear: {
         TVector4 vTarget = GetEnemy()->GetPathPoint();
         if (TVector4::VEC_ZERO == vTarget) {
-            AEnemySchedule::UpdateTask(28, a_fDeltaTime);
+            AEnemySchedule::UpdateTask(ENEMYTASK_Appear, a_fDeltaTime);
             break;
         }
         if (GetEnemy()->IsAtLastPathPoint()) {
-            if (GetEnemy()->HasFinishedTask(28)) {
-                OnTaskFinished(28, TFALSE);
+            if (GetEnemy()->HasFinishedTask(ENEMYTASK_Appear)) {
+                OnTaskFinished(ENEMYTASK_Appear, TFALSE);
                 break;
             }
             if (TVector4::VEC_ZERO.IsEqual(m_vVelocity) != TTRUE &&
@@ -91,9 +91,9 @@ void ARockMonsterSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         pOwner->SetPosition(pOwner->GetPosition() + m_vVelocity * a_fDeltaTime);
         break;
     }
-    case 2:
-        if (GetEnemy()->HasFinishedTask(2))
-            OnTaskFinished(2, TFALSE);
+    case BASETASK_Flee:
+        if (GetEnemy()->HasFinishedTask(BASETASK_Flee))
+            OnTaskFinished(BASETASK_Flee, TFALSE);
         break;
     default:
         AEnemySchedule::UpdateTask(a_eTask, a_fDeltaTime);
@@ -104,10 +104,10 @@ void ARockMonsterSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 void ARockMonsterSchedule::OnTaskFailed(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 2:
+    case BASETASK_Flee:
         GetEnemy()->ResetCollisionFlags();
         break;
-    case 11:
+    case BASETASK_Attack:
         if (m_pEnemyBehaviour->GetCurrentAttackType() == 2)
             m_pEnemyBehaviour->UpdateFrustration(TFALSE);
         break;
@@ -118,10 +118,10 @@ void ARockMonsterSchedule::OnTaskFailed(TINT a_eTask)
 void ARockMonsterSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
     switch (a_eTask) {
-    case 2:
+    case BASETASK_Flee:
         GetEnemy()->ResetCollisionFlags();
         break;
-    case 11:
+    case BASETASK_Attack:
         if (m_pEnemyBehaviour->GetCurrentAttackType() == 2)
             m_pEnemyBehaviour->UpdateFrustration(TTRUE);
         break;

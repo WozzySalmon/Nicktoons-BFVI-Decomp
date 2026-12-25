@@ -78,8 +78,8 @@ void APropDecoration::PostCreate()
 void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     switch (a_rcPacket.m_iMessage) {
-    case 2:
-        if (!m_bFound && (a_pCaller->GetFlags() & 0x10) && !AGameEventManager::ms_pSingleton->IsInBaseCamp() && ((ACharEntity *)a_pCaller)->m_bHuman) {
+    case AEntityIOPacket::MESSAGE_Use:
+        if (!m_bFound && (a_pCaller->GetFlags() & AEntityFlags::FLAG_Player) && !AGameEventManager::ms_pSingleton->IsInBaseCamp() && ((ACharEntity *)a_pCaller)->m_bHuman) {
             TParticleEffectManager *pManager = TParticleSystem::s_pSingleton->GetEffectManager();
             if (ms_iEffect >= 0) {
                 TParticleEffectInstance *pEffect = pManager->StartEffect(pManager->GetEffect(ms_iEffect));
@@ -94,7 +94,7 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
             SetVisible(TFALSE);
             SetHash(0);
             AEntityIOPacket oPacket;
-            oPacket.m_iMessage = 34;
+            oPacket.m_iMessage = AEntityIOPacket::MESSAGE_FoundDecoration;
             oPacket.m_pData = TNULL;
             a_pCaller->HandleEntityIO(this, oPacket);
             SetTargetable(TFALSE);
@@ -103,10 +103,10 @@ void APropDecoration::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPack
             AGameEventManager::ms_pSingleton->SaveAndAutosave();
         }
         break;
-    case 9:
+    case AEntityIOPacket::MESSAGE_EventDone:
         SetFound(TTRUE);
         break;
-    case 10:
+    case AEntityIOPacket::MESSAGE_Reset:
         SetFound(TFALSE);
         break;
     }
@@ -138,10 +138,10 @@ void APropDecoration::SetFound(TBOOL a_bFound)
 
 void APropDecoration::OnLODChanging(TINT a_iLOD)
 {
-    if (IsFlagged(0x4) && !m_bFound) {
-        if (a_iLOD == 0x800)
+    if (IsFlagged(AEntityFlags::FLAG_Visible) && !m_bFound) {
+        if (a_iLOD == AEntityFlags::LOD_High)
             SetTargetable(TTRUE);
-        else if ((GetFlags() & 0xE00) == 0x800)
+        else if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High)
             SetTargetable(TFALSE);
     }
 }

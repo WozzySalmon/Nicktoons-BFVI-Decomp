@@ -72,23 +72,23 @@ void APropDeathZone::PostCreate()
         GetCollisionObject()->m_iGroups = 0;
         SetVisible(TFALSE);
         SetHash(0);
-        m_pFlags->m_uFlags |= 0x4000;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
     }
 }
 
 void APropDeathZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 3) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched) {
         if (!IsZoneFlag(FLAG_Active))
             return;
-        if (!(a_pCaller->GetFlags() & 0x10)) {
-            a_pCaller->HandleEntityIO(this, AEntityIOPacket::ms_oPacket14);
+        if (!(a_pCaller->GetFlags() & AEntityFlags::FLAG_Player)) {
+            a_pCaller->HandleEntityIO(this, AEntityIOPacket::ms_oKill);
             return;
         }
         APlayerEntity *pPlayer = (APlayerEntity *)a_pCaller;
         if (pPlayer->m_bInDeathZone == 1)
             return;
-        pPlayer->HandleEntityIO(this, AEntityIOPacket::ms_oPacket14);
+        pPlayer->HandleEntityIO(this, AEntityIOPacket::ms_oKill);
         if (IsZoneFlag(FLAG_HasRespawnPoint))
             pPlayer->m_vRespawnPoint = m_vRespawnPoint;
         T2DList<Victim>::Iterator it = m_oVictims.Begin();
@@ -115,11 +115,11 @@ void APropDeathZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
         pVictim->m_fForgetTime = ((Data *)GetTypeData())->m_fForgetTime;
         pPlayer->SetInDeathZone(TTRUE);
         m_oVictims.PushBack(pVictim);
-        m_pFlags->m_uFlags |= 0x100;
-        m_pFlags->m_uFlags &= ~0x4000;
-    } else if (a_rcPacket.m_iMessage == 1) {
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         SetActive(!IsZoneFlag(FLAG_Active));
-    } else if (a_rcPacket.m_iMessage == 10) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Reset) {
         if (!m_oVictims.IsEmpty()) {
             T2DList<Victim>::Iterator it = m_oVictims.Begin();
             while (it != m_oVictims.End()) {
@@ -146,8 +146,8 @@ void APropDeathZone::Tick(TFLOAT a_fDeltaTime)
                 UpdateRespawned(pVictim, a_fDeltaTime);
         }
     } else {
-        m_pFlags->m_uFlags &= ~0x100;
-        m_pFlags->m_uFlags |= 0x4000;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
     }
 }
 

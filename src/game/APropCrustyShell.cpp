@@ -26,7 +26,7 @@ APropCrustyShell::APropCrustyShell()
 {
     SetVisible(TFALSE);
     SetHash(0);
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
     m_iCollisionMask = 0;
 }
 
@@ -108,12 +108,12 @@ void APropCrustyShell::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPac
     if (GetState() < 0)
         return;
     switch (a_rcPacket.m_iMessage) {
-    case 2:
+    case AEntityIOPacket::MESSAGE_Use:
         if (GetState() != STATE_Uncovered && GetState() != STATE_Worn && GetState() != STATE_Thrown && GetState() != STATE_Hiding)
             OnHit(a_pCaller, a_rcPacket);
         break;
-    case 14:
-    case 24:
+    case AEntityIOPacket::MESSAGE_Kill:
+    case AEntityIOPacket::MESSAGE_Throw:
         m_pPickupable->HandleEntityIO(a_pCaller, a_rcPacket);
         break;
     }
@@ -221,8 +221,8 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
             if (pEntity->IsA(&APlayerEntity::ms_oClass)) {
                 TVector4 vDirection = pEntity->GetPosition() - GetPosition();
                 vDirection.Normalise();
-                AAttackMessage oHit(0, pEntity->GetPosition(), m_iExplosionDamage, m_iExplosionRecoil, vDirection, 0);
-                AEntityIOPacket oPacket(7, &oHit);
+                AAttackMessage oHit(AAttackMessage::ATTACK_Other, pEntity->GetPosition(), m_iExplosionDamage, m_iExplosionRecoil, vDirection, 0);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack, &oHit);
                 pEntity->HandleEntityIO(this, oPacket);
             }
         }

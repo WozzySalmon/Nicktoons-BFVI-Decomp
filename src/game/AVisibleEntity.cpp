@@ -11,7 +11,7 @@ AVisibleEntity::AVisibleEntity()
     : m_pModelComponent(TNULL), m_pPoseController(TNULL), m_pStateComponent(TNULL), m_oFXBreakpoints(this), m_bVisibilityChanged(TTRUE)
 {
     AVisibleEntity::SetVisible(TTRUE);
-    m_pFlags->m_uFlags |= 0x40000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_HasModel;
 }
 
 // Left out by the original linker; only its constant is left.
@@ -66,7 +66,7 @@ void AVisibleEntity::Tick(TFLOAT a_fDeltaTime)
         if (m_bVisibilityChanged) {
             m_bVisibilityChanged = TFALSE;
             AModelInstance *pModel = m_pModelComponent->m_pModelInstance;
-            pModel->SetVisible(IsFlagged(0x4));
+            pModel->SetVisible(IsFlagged(AEntityFlags::FLAG_Visible));
         }
         m_pModelComponent->Tick(a_fDeltaTime);
     }
@@ -78,7 +78,7 @@ void AVisibleEntity::Tick(TFLOAT a_fDeltaTime)
 
 void AVisibleEntity::PreRenderUpdate()
 {
-    if (IsFlagged(0x8000))
+    if (IsFlagged(AEntityFlags::FLAG_Moved))
         m_pModelComponent->SetTransform(m_oMatrix);
 }
 
@@ -88,8 +88,8 @@ void AVisibleEntity::OnLODChanging(TINT a_iLOD)
         m_pModelComponent->m_pModelInstance->SetVisible(TFALSE);
     } else {
         AModelInstance *pModel = m_pModelComponent->m_pModelInstance;
-        pModel->SetVisible(IsFlagged(0x4));
-        if (IsFlagged(0x4))
+        pModel->SetVisible(IsFlagged(AEntityFlags::FLAG_Visible));
+        if (IsFlagged(AEntityFlags::FLAG_Visible))
             m_pModelComponent->SetTransform(m_oMatrix);
     }
 }
@@ -97,9 +97,9 @@ void AVisibleEntity::OnLODChanging(TINT a_iLOD)
 void AVisibleEntity::SetVisible(TBOOL a_bVisible)
 {
     if (a_bVisible)
-        m_pFlags->m_uFlags |= 0x4;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Visible;
     else
-        m_pFlags->m_uFlags &= ~0x4;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Visible;
     if (m_pModelComponent) {
         m_pModelComponent->m_pModelInstance->SetVisible(a_bVisible);
         if (a_bVisible)

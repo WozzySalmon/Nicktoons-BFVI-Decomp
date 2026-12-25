@@ -17,7 +17,7 @@ TDEFINE_CLASS(AAIHint, AInvisibleEntity, 0x0, 16);
 AAIHint::AAIHint()
     : m_uiFlags(0), m_pPath(TNULL)
 {
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 AAIHint::~AAIHint() {}
@@ -91,8 +91,8 @@ void AAIHint::ClearHash()
 
 void AAIHint::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if (a_rPacket.m_iMessage == 3) {
-        AEntityIOPacket oPacket(33, TNULL);
+    if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched) {
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Hint, TNULL);
         ((AInvisibleEntity *)a_pEntity)->HandleEntityIO((ABaseEntity *)(TObject *)this, oPacket);
     }
 }

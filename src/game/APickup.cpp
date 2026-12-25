@@ -91,7 +91,7 @@ void APickup::Show()
     m_fSpeed = 0.0f;
     m_pPlayer = TNULL;
     m_pIgnoredEntity = TNULL;
-    m_pFlags->m_uFlags &= ~0x4000;
+    m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
     m_uiRotationIndex = ms_iNextRotationIndex++;
     if (ms_iNextRotationIndex > 3)
         ms_iNextRotationIndex = 0;
@@ -101,7 +101,7 @@ void APickup::Hide()
 {
     m_uiPickupState = PICKUPSTATE_Collected;
     if (m_fRespawnTime <= 0.0f)
-        m_pFlags->m_uFlags |= 0x4000;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 void APickup::ProcessParams(AEntityParams *a_pParams)
@@ -115,7 +115,7 @@ void APickup::ProcessParams(AEntityParams *a_pParams)
 void APickup::PostCreate()
 {
     ATriggerUtil::PostCreate();
-    m_pFlags->m_uFlags |= 0x20000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Pickup;
     SetBBox(TVector4(0.35f, 0.35f, 0.35f, 1.0f));
     m_vSpawnPosition = GetPosition();
 }
@@ -164,7 +164,7 @@ void APickup::Tick(TFLOAT a_fDeltaTime)
             break;
         }
     }
-    if ((GetFlags() & 0xE00) == 0x800 && IsFlagged(0x4))
+    if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High && IsFlagged(AEntityFlags::FLAG_Visible))
         Render();
     ABaseEntity::Tick(a_fDeltaTime);
 }
@@ -178,20 +178,20 @@ void APickup::OnLODChanging(TINT a_iLOD)
     }
     if (m_uiPickupState == PICKUPSTATE_Dropping || m_uiPickupState == PICKUPSTATE_Respawning) {
         if (a_iLOD & 0x200)
-            m_pFlags->m_uFlags |= 0x4000;
+            m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
         else
-            m_pFlags->m_uFlags &= ~0x4000;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
     } else if (m_uiPickupState != PICKUPSTATE_Collected) {
         if (a_iLOD & 0x800)
-            m_pFlags->m_uFlags &= ~0x4000;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         else
-            m_pFlags->m_uFlags |= 0x4000;
+            m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
     }
 }
 
 void APickup::Render()
 {
-    m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+    m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(AEntityFlags::FLAG_Moved));
     if (m_iModel != -1)
         AInstanceRenderer::GetSingleton()->Add(m_iModel, APickupManager::ms_pSingleton->GetRotation(m_uiRotationIndex), &GetPosition(), m_fAlpha, 0xFFFFFFFF);
 }
@@ -213,7 +213,7 @@ void APickup::UpdateMagnet(TFLOAT a_fDeltaTime)
             m_fDelay -= a_fDeltaTime;
         else {
             m_fSearchTimer -= a_fDeltaTime;
-            if ((GetFlags() & 0xE00) == 0x800 && m_fSearchTimer <= 0.0f) {
+            if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High && m_fSearchTimer <= 0.0f) {
                 m_fSearchTimer = 0.1f;
                 m_pPlayer = FindPlayer(ms_fRangeSq);
                 if (m_pPlayer)
@@ -336,7 +336,7 @@ void APickup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
 {
     if ((m_uiPickupFlags & PICKUPFLAG_Disabled) || m_uiPickupState == PICKUPSTATE_Respawning)
         return;
-    if (a_rcPacket.m_iMessage == 8 || a_rcPacket.m_iMessage == 9) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventStarted || a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventDone) {
         APlayerEntity *apPlayers[4];
         APlayerManager::ms_pSingleton->GetPlayerEntities(apPlayers);
         Collect(apPlayers[0]);
@@ -347,7 +347,7 @@ void APickup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rc
 void APickup::Collect(ABaseEntity *a_pCollector)
 {
     CollectData oData;
-    AEntityIOPacket oPacket(21, TNULL);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Collect, TNULL);
     oData.Set(m_uiPickupType, GetAmount());
     oPacket.m_pData = &oData;
     a_pCollector->HandleEntityIO(this, oPacket);

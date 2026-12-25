@@ -17,7 +17,7 @@ TClass APropCheckpoint::ms_oClass("APropCheckpoint", &AInvisibleEntity::ms_oClas
 APropCheckpoint::APropCheckpoint()
 {
     m_iReached = 0;
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 APropCheckpoint::~APropCheckpoint() {}
@@ -32,22 +32,22 @@ void APropCheckpoint::PostCreate() {}
 void APropCheckpoint::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     TObject *pObject = (TObject *)a_pEntity;
-    if (a_rPacket.m_iMessage == 3 && pObject->IsA(&APlayerEntity::ms_oClass) &&
+    if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched && pObject->IsA(&APlayerEntity::ms_oClass) &&
         static_cast<APlayerEntity *>(pObject)->m_bHuman != 0)
     {
         if (m_iReached == 0)
             m_iReached = DoLevelEvent();
     }
-    else if (a_rPacket.m_iMessage == 1)
+    else if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger)
     {
         if (m_iReached == 0)
             m_iReached = DoLevelEvent();
     }
-    else if (a_rPacket.m_iMessage == 8 || a_rPacket.m_iMessage == 9)
+    else if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventStarted || a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventDone)
     {
         m_iReached = 1;
     }
-    else if (a_rPacket.m_iMessage == 10)
+    else if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Reset)
     {
         m_iReached = 0;
     }

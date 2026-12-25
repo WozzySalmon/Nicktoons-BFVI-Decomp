@@ -165,8 +165,8 @@ APlayerEntity::APlayerEntity()
       m_iShellNode(-1), m_vTilt(TVector2::VEC_ZERO), m_fBobTime(0.0f), m_fLostTime(0.0f), m_fTeleportDelay(0.0f), m_fTrapTime(0.0f),
       m_bMoved(TFALSE), m_fBounceSpeed(0.0f), m_vLastStick(TVector2::VEC_ZERO), m_vStartPosition(TVector4::VEC_ZERO)
 {
-    AddFlags(0x10);
-    AddFlags(0x100);
+    AddFlags(AEntityFlags::FLAG_Player);
+    AddFlags(AEntityFlags::FLAG_AlwaysUpdate);
     m_fFidgetTime = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(ms_pData->m_fMinFidgetTime, ms_pData->m_fMaxFidgetTime);
     m_oTrapFX.Initialize("FXC_FuriousFlora_Trap");
     m_oSmallLeavesFX.Initialize("Dbr_Small_Leaf");
@@ -279,9 +279,9 @@ void APlayerEntity::SetPlayer(APlayer *a_pEntry, TBOOL a_bEndSuit)
         m_uiButtons |= BUTTON_Swap;
     }
     if (!a_pEntry)
-        m_pFlags->m_uFlags |= 0x8;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_AI;
     else
-        m_pFlags->m_uFlags &= ~0x8;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AI;
 }
 
 void APlayerEntity::SetForced(TINT a_eForced)
@@ -310,17 +310,17 @@ static inline void Negate(TVector4 &a_rOut, const TVector4 &a_rcVec)
 void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     switch (a_rcPacket.m_iMessage) {
-    case 5:
+    case AEntityIOPacket::MESSAGE_PlayerAttack:
         if (m_bHuman && IsCatapultState(m_iEntityState))
             break;
-    case 6:
-    case 7: {
+    case AEntityIOPacket::MESSAGE_EnemyAttack:
+    case AEntityIOPacket::MESSAGE_PropAttack: {
         if (!m_bHuman && DoesAIBlock())
             break;
         AAttackMessage *pMessage = (AAttackMessage *)a_rcPacket.m_pData;
         if (CanBeHit(pMessage->m_eType) != TTRUE)
             break;
-        if (a_rcPacket.m_iMessage == 6 && IsInCatapult())
+        if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EnemyAttack && IsInCatapult())
             ((APropCatapult *)m_pUsable)->Release();
         if (!pMessage->m_vDirection.IsNormalised(0.05f)) {
             pMessage->m_vDirection = GetPosition() - pMessage->m_vPosition;
@@ -337,11 +337,11 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             else
                 m_uiPlayerFlags &= ~FLAG_CanDoubleJump;
         }
-        if (pMessage->m_eType == 0x15) {
+        if (pMessage->m_eType == AAttackMessage::ATTACK_Catch) {
             SetTrapped(TTRUE);
-        } else if (pMessage->m_eType == 0x16) {
+        } else if (pMessage->m_eType == AAttackMessage::ATTACK_Release) {
             SetTrapped(TFALSE);
-        } else if (pMessage->m_eType == 0x25 && GetMotor()->IsOnGround(g_fOnGroundTime)) {
+        } else if (pMessage->m_eType == AAttackMessage::ATTACK_SeedPod && GetMotor()->IsOnGround(g_fOnGroundTime)) {
             m_fTrapTime = pMessage->m_vDirection.x;
             SetTrapped(TTRUE);
         } else {
@@ -350,17 +350,17 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 ApplyRecoil(iRecoil, pMessage->m_vDirection);
         }
         TINT iDamage = 2;
-        if (pMessage->m_eType != 0xF)
+        if (pMessage->m_eType != AAttackMessage::ATTACK_ThrownShell)
             iDamage = pMessage->m_iDamage;
-        if (m_bHuman == TTRUE && a_rcPacket.m_iMessage != 5)
+        if (m_bHuman == TTRUE && a_rcPacket.m_iMessage != AEntityIOPacket::MESSAGE_PlayerAttack)
             m_pEntry->TakeDamage(iDamage);
         break;
     }
-    case 0x20: {
+    case AEntityIOPacket::MESSAGE_TrapAttack: {
         if (!m_bHuman && DoesAIBlock())
             break;
         ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rcPacket.m_pData;
-        if (CanBeHit(0x25) != TTRUE)
+        if (CanBeHit(AAttackMessage::ATTACK_SeedPod) != TTRUE)
             break;
         if (!pHit->m_vDirection.IsNormalised(0.05f)) {
             pHit->m_vDirection = GetPosition() - pHit->m_vPosition;
@@ -368,7 +368,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         }
         if (m_pShell) {
             APickupableComponent::ThrowData oData(TFALSE, TVector4::VEC_ZERO);
-            AEntityIOPacket oPacket(24, &oData);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Throw, &oData);
             m_pShell->HandleEntityIO(this, oPacket);
             m_pShell = TNULL;
         }
@@ -394,7 +394,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             m_pEntry->TakeDamage(pHit->m_iDamage);
         break;
     }
-    case 0xF:
+    case AEntityIOPacket::MESSAGE_Bounce:
         m_uiPlayerFlags |= FLAG_Bounced;
         if (CanBounce()) {
             if (GetMotor()->m_fCurrentSpeed > g_fMinSpeed)
@@ -403,13 +403,13 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 SetState(GetStates()->m_iBounce);
         }
         break;
-    case 0x11:
+    case AEntityIOPacket::MESSAGE_WalkZone:
         m_uiZoneFlags |= ZONEFLAG_Walk;
         break;
-    case 0x12:
+    case AEntityIOPacket::MESSAGE_NoJumpZone:
         m_uiZoneFlags |= ZONEFLAG_NoJump;
         break;
-    case 0x14:
+    case AEntityIOPacket::MESSAGE_Catapult:
         switch (*(TINT *)a_rcPacket.m_pData) {
         case 0:
             SetState(GetStates()->m_iCatapultFire);
@@ -430,32 +430,32 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         }
         }
         break;
-    case 0x13:
+    case AEntityIOPacket::MESSAGE_PullLever:
         if (m_bHuman) {
             SetForced(0);
             ((APlayerBehaviour *)GetBehaviour())->SetHintPlace(((const TVector4 *)a_rcPacket.m_pData)[0], ((const TVector4 *)a_rcPacket.m_pData)[1]);
         }
         break;
-    case 0xE: {
+    case AEntityIOPacket::MESSAGE_Kill: {
         m_uiPlayerFlags |= FLAG_NoRespawnPoint;
         APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         if (pPlayers->GetPlayerAt(pPlayers->m_iMainPlayer)->m_pPlayer == this && pPlayers->m_oPlayers.Size() == 2)
             pPlayers->SwapPlayers();
         break;
     }
-    case 0x1B:
+    case AEntityIOPacket::MESSAGE_Quicksand:
         m_uiPlayerFlags |= FLAG_InQuicksand;
         break;
-    case 0x1F:
+    case AEntityIOPacket::MESSAGE_Unbalance:
         m_uiPlayerFlags |= FLAG_Balancing;
         break;
-    case 0x1A:
+    case AEntityIOPacket::MESSAGE_Wind:
         if (*(TINT *)a_rcPacket.m_pData)
             m_uiPlayerFlags |= FLAG_InBobbingWind;
         else
             m_uiPlayerFlags |= FLAG_InWind;
         break;
-    case 0x15: {
+    case AEntityIOPacket::MESSAGE_Collect: {
         const TINT *piPickup = (const TINT *)a_rcPacket.m_pData;
         TINT iType = piPickup[0];
         switch (iType) {
@@ -488,7 +488,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         APickupManager::ms_pSingleton->AddPickups(iType, APlayerManager::ms_pSingleton->GetPlayerIndex(this), iCount);
         break;
     }
-    case 0x17: {
+    case AEntityIOPacket::MESSAGE_PickedUp: {
         m_pShell = a_pCaller;
         m_iShellNode = a_pCaller->GetModelComponent()->m_pModelInstance->GetNode("ch_shelllocator");
         SetState(GetStates()->m_iShellPickUp);
@@ -497,15 +497,15 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         GetMotor()->SetFacing(vDirection);
         break;
     }
-    case 0x19: {
+    case AEntityIOPacket::MESSAGE_Drop: {
         APickupableComponent::ThrowData oData(TFALSE, TVector4::VEC_ZERO);
-        AEntityIOPacket oPacket(25, &oData);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Drop, &oData);
         m_pShell->HandleEntityIO(this, oPacket);
         m_pShell = TNULL;
         SetState(GetStates()->m_iShellDrop);
         break;
     }
-    case 0x22:
+    case AEntityIOPacket::MESSAGE_FoundDecoration:
         if (m_bHuman == TTRUE && CanUse() == TTRUE) {
             SetForced(3);
             TVector4 vDirection = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation() - GetPosition();
@@ -562,7 +562,7 @@ void APlayerEntity::OnEnterState(TINT a_iState)
         GetMotor()->m_fTerminalVelocity = ms_pData->m_fPoundMaxFallSpeed;
         GetMotor()->SetCustomGravity(ms_pData->m_fPoundGravity);
     } else if (a_iState == pStates->m_iPoundLand) {
-        Attack(0.0f, 5, 14, -1.0f, ms_pData->m_fPoundRange, 0.2f, 0, ms_pData->m_iPoundRecoil);
+        Attack(0.0f, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_Pound, -1.0f, ms_pData->m_fPoundRange, 0.2f, 0, ms_pData->m_iPoundRecoil);
         ACameraManager::ms_pSingleton->GetCurrentCamera()->AddShake(2, ms_pData->m_fPoundShake, ms_pData->m_fPoundShakeTime);
         Vibrate(8);
     } else if (IsFloatState(a_iState) == TTRUE) {
@@ -582,7 +582,7 @@ void APlayerEntity::OnEnterState(TINT a_iState)
     }
     if (m_pShell && !IsAnyShellState(GetStates(), a_iState)) {
         APickupableComponent::ThrowData oData(TFALSE, TVector4::VEC_ZERO);
-        AEntityIOPacket oPacket(24, &oData);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Throw, &oData);
         m_pShell->HandleEntityIO(this, oPacket);
         m_pShell = TNULL;
     }
@@ -615,7 +615,7 @@ void APlayerEntity::OnLeaveState(TINT a_iState)
     } else if (IsFloatState(a_iState) == TTRUE) {
         GetMotor()->m_uiFlags &= ~4;
         GetMotor()->m_uiFlags &= ~2;
-        m_pFlags->m_uFlags |= 0x8000;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Moved;
     } else if (a_iState == pStates->m_iBounce || a_iState == pStates->m_iBounceFall || a_iState == pStates->m_iRunBounce ||
                a_iState == pStates->m_iRunBounceFall) {
         m_fBounceSpeed = 0.0f;
@@ -656,7 +656,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
 
     TVector4 vOldPosition = GetPosition();
     ACharEntity::Tick(a_fDeltaTime);
-    if (GetMotor()->m_iState == 2 && ((ABaseEntity *)GetMotor()->m_pGroundObject)->IsFlagged(0x100000))
+    if (GetMotor()->m_iState == 2 && ((ABaseEntity *)GetMotor()->m_pGroundObject)->IsFlagged(AEntityFlags::FLAG_BounceMat))
         m_uiPlayerFlags |= FLAG_Bounced;
     else if (GetMotor()->m_pGroundObject || GetMotor()->m_iState == 1)
         m_uiPlayerFlags &= ~FLAG_Bounced;
@@ -674,8 +674,8 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
 
 void APlayerEntity::UpdateShadow()
 {
-    if (IsFlagged(0x4))
-        m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+    if (IsFlagged(AEntityFlags::FLAG_Visible))
+        m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(AEntityFlags::FLAG_Moved));
 }
 
 void APlayerEntity::PreRenderUpdate()
@@ -709,17 +709,17 @@ void APlayerEntity::UpdateCatapult(TFLOAT a_fDeltaTime)
         if (IsAttackPressed(this) == TTRUE) {
             m_uiButtons |= BUTTON_Attack;
             APropCatapult::UseData oUse(0);
-            AEntityIOPacket oPacket(20, &oUse);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
             m_pUsable->HandleEntityIO(this, oPacket);
         } else if (IsSpecialPressed(this) == TTRUE) {
             m_uiButtons |= BUTTON_Special;
             APropCatapult::UseData oUse(0);
-            AEntityIOPacket oPacket(20, &oUse);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
             m_pUsable->HandleEntityIO(this, oPacket);
         } else if (IsJumpPressed(this) == TTRUE) {
             m_uiButtons |= BUTTON_Jump;
             APropCatapult::UseData oUse(0);
-            AEntityIOPacket oPacket(20, &oUse);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
             m_pUsable->HandleEntityIO(this, oPacket);
         }
         AInputManager2::ms_pSingleton->GetStick(&vStick, m_pEntry->GetController());
@@ -1207,7 +1207,7 @@ void APlayerEntity::UpdateUse(TFLOAT a_fDeltaTime)
         m_uiButtons |= BUTTON_Use;
         FindUsable();
         if (m_pUsable)
-            m_pUsable->HandleEntityIO(this, AEntityIOPacket(2, TNULL));
+            m_pUsable->HandleEntityIO(this, AEntityIOPacket(AEntityIOPacket::MESSAGE_Use, TNULL));
     }
 }
 
@@ -1301,9 +1301,9 @@ TBOOL APlayerEntity::CanJump()
     if (m_iEntityState == pStates->m_iBounce || m_iEntityState == pStates->m_iBounceFall || m_iEntityState == pStates->m_iRunBounce ||
         m_iEntityState == pStates->m_iRunBounceFall)
         return TTRUE;
-    if (GetMotor()->m_iState == 2 && ((((ABaseEntity *)GetMotor()->m_pGroundObject)->GetFlags() & 0x8) ||
-                                      (((ABaseEntity *)GetMotor()->m_pGroundObject)->GetFlags() & 0x10) ||
-                                      ((ABaseEntity *)GetMotor()->m_pGroundObject)->IsFlagged(0x20)))
+    if (GetMotor()->m_iState == 2 && ((((ABaseEntity *)GetMotor()->m_pGroundObject)->GetFlags() & AEntityFlags::FLAG_AI) ||
+                                      (((ABaseEntity *)GetMotor()->m_pGroundObject)->GetFlags() & AEntityFlags::FLAG_Player) ||
+                                      ((ABaseEntity *)GetMotor()->m_pGroundObject)->IsFlagged(AEntityFlags::FLAG_Enemy)))
         return TFALSE;
     if (IsMoveState(m_iEntityState) == TTRUE || m_iEntityState == pStates->m_iJumpLand || m_iEntityState == pStates->m_iRunJumpLand ||
         m_iEntityState == pStates->m_iDoubleJumpLand || m_iEntityState == pStates->m_iRunDoubleJumpLand || m_iEntityState == pStates->m_iFall ||
@@ -1495,7 +1495,7 @@ TVector4 APlayerEntity::GetAimDirection()
 TBOOL APlayerEntity::CanHit(ABaseEntity *a_pEntity)
 {
     TBOOL bResult = TFALSE;
-    if (a_pEntity->IsFlagged(0x20) || a_pEntity->IsFlagged(0x40) || (a_pEntity->GetFlags() & 0x10))
+    if (a_pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) || a_pEntity->IsFlagged(AEntityFlags::FLAG_Boss) || (a_pEntity->GetFlags() & AEntityFlags::FLAG_Player))
         bResult = TTRUE;
     return bResult;
 }
@@ -1513,7 +1513,7 @@ void APlayerEntity::FindUsable()
         ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         TVector4 vTo = pEntity->GetPosition() - GetPosition();
         TFLOAT fDistance = vTo.NormaliseMag();
-        if (pEntity->IsFlagged(0x200000)) {
+        if (pEntity->IsFlagged(AEntityFlags::FLAG_Water)) {
             if (!TCollision::AABBvsOBB(GetBasePosition(), GetHalfSize(), pEntity->GetBasePosition(), pEntity->GetTransform(), pEntity->GetHalfSize()))
                 continue;
             fDistance = 0.0f;
@@ -1751,30 +1751,30 @@ APlayerEntity *APlayerEntity::FindOtherCharacter()
 void APlayerEntity::StartStatesForTask(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 18:
+    case APlayerSchedule::TASK_Cower:
         InitCowerState();
         break;
-    case 20:
+    case APlayerSchedule::TASK_InteractLever:
         InitUseState();
         break;
-    case 24:
+    case APlayerSchedule::TASK_Hint:
         InitHintState();
         break;
-    case 26:
+    case APlayerSchedule::TASK_Celebrate:
         InitCelebrateState();
         break;
-    case 25:
+    case APlayerSchedule::TASK_CelebrateWait:
         InitIdleState();
         break;
-    case 19:
-    case 23:
+    case APlayerSchedule::TASK_WalkToHint:
+    case APlayerSchedule::TASK_GoToHint:
         InitMoveState();
         break;
-    case 21:
-    case 27:
+    case APlayerSchedule::TASK_GoToRun:
+    case APlayerSchedule::TASK_AvoidPlayer:
         SetState(GetStates()->m_iRun);
         break;
-    case 22:
+    case APlayerSchedule::TASK_GoToWalk:
         SetState(GetStates()->m_iWalk);
         break;
     }
@@ -1829,21 +1829,21 @@ TBOOL APlayerEntity::IsPlayedOrFloating()
 TBOOL APlayerEntity::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 {
     switch (m_eCurrentTask) {
-    case 18:
+    case APlayerSchedule::TASK_Cower:
         return UpdateCowerState();
-    case 20:
+    case APlayerSchedule::TASK_InteractLever:
         return UpdateUseState();
-    case 26:
+    case APlayerSchedule::TASK_Celebrate:
         return UpdateCelebrateState();
-    case 25:
+    case APlayerSchedule::TASK_CelebrateWait:
         return UpdateIdleState(a_fDeltaTime);
-    case 19:
-    case 21:
-    case 22:
-    case 23:
-    case 27:
+    case APlayerSchedule::TASK_WalkToHint:
+    case APlayerSchedule::TASK_GoToRun:
+    case APlayerSchedule::TASK_GoToWalk:
+    case APlayerSchedule::TASK_GoToHint:
+    case APlayerSchedule::TASK_AvoidPlayer:
         return UpdateMoveState(a_fDeltaTime);
-    case 24:
+    case APlayerSchedule::TASK_Hint:
         return UpdateHintState(a_fDeltaTime);
     default:
         return ACharEntity::UpdateCurrentStateTask(a_fDeltaTime);
@@ -2003,11 +2003,11 @@ void APlayerEntity::UpdatePound(TFLOAT a_fDeltaTime)
             if (GetMotor()->m_iState == 2 && CanHit((ABaseEntity *)GetMotor()->m_pGroundObject)) {
                 TVector4 vDirection = ((ABaseEntity *)GetMotor()->m_pGroundObject)->GetPosition() - GetPosition();
                 vDirection.NormaliseXZ();
-                AAttackMessage oMessage(14, GetPosition(), ms_pData->m_iPoundDamage, ms_pData->m_iPoundRecoil, vDirection, 0);
-                AEntityIOPacket oPacket(5, &oMessage);
+                AAttackMessage oMessage(AAttackMessage::ATTACK_Pound, GetPosition(), ms_pData->m_iPoundDamage, ms_pData->m_iPoundRecoil, vDirection, 0);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PlayerAttack, &oMessage);
                 ((ABaseEntity *)GetMotor()->m_pGroundObject)->HandleEntityIO(this, oPacket);
-                if (((ABaseEntity *)GetMotor()->m_pGroundObject)->IsFlagged(0x20) ||
-                    (((ABaseEntity *)GetMotor()->m_pGroundObject)->GetFlags() & 0x10)) {
+                if (((ABaseEntity *)GetMotor()->m_pGroundObject)->IsFlagged(AEntityFlags::FLAG_Enemy) ||
+                    (((ABaseEntity *)GetMotor()->m_pGroundObject)->GetFlags() & AEntityFlags::FLAG_Player)) {
                     // It bounces off.
                     vDirection.Negate3(vDirection);
                     TVector4 vVelocity = vDirection;
@@ -2030,7 +2030,7 @@ void APlayerEntity::InitUseState()
     TINT iState = GetStates()->m_iUse;
     SetState(iState);
     m_fStateLength = GetPoseController()->GetPoseLength(iState);
-    m_pUsable->HandleEntityIO(this, AEntityIOPacket::ms_oPacket1);
+    m_pUsable->HandleEntityIO(this, AEntityIOPacket::ms_oTrigger);
 }
 
 void APlayerEntity::InitHintState()
@@ -2102,7 +2102,7 @@ TBOOL APlayerEntity::HasBlownUpEnemy(TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a
     TFLOAT fTop = fBottom - a_fHeight;
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
-        if (this == pEntity || !pEntity->IsFlagged(0x20) || !pEntity->GetCollisionObject())
+        if (this == pEntity || !pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) || !pEntity->GetCollisionObject())
             continue;
         if (!pEntity->GetCollisionObject()->IsInGroup(GetCollisionObject()->m_iGroups))
             continue;
@@ -2136,10 +2136,10 @@ void APlayerEntity::SetInDeathZone(TBOOL a_bInDeathZone)
             SetState(GetMoveState());
         GetPoseController()->m_bNoBlend = TTRUE;
         GetPoseController()->Tick(0.0166f);
-        if (!IsFlagged(0x800))
-            OnLODChanging(0x800);
-        m_pFlags->m_uFlags &= ~0xE00;
-        m_pFlags->m_uFlags |= 0x1800;
+        if (!IsFlagged(AEntityFlags::LOD_High))
+            OnLODChanging(AEntityFlags::LOD_High);
+        m_pFlags->m_uFlags &= ~AEntityFlags::LOD_Mask;
+        m_pFlags->m_uFlags |= AEntityFlags::LOD_High | AEntityFlags::FLAG_LODDone;
         m_iCollisionMask = m_bHuman ? 0x100 : 1;
     } else {
         TVector4 vVelocity = GetMotor()->GetVelocity();
@@ -2147,7 +2147,7 @@ void APlayerEntity::SetInDeathZone(TBOOL a_bInDeathZone)
         GetMotor()->SetVelocity(vVelocity);
         m_iCollisionMask = 0;
         if (m_pShell) {
-            m_pShell->HandleEntityIO(this, AEntityIOPacket::ms_oPacket14);
+            m_pShell->HandleEntityIO(this, AEntityIOPacket::ms_oKill);
             m_pShell = TNULL;
         }
         SetState(GetStates()->m_iIdle);
@@ -2195,7 +2195,7 @@ void APlayerEntity::UpdateShell(TFLOAT a_fDeltaTime)
     } else if (iState == pStates->m_iShellThrow) {
         if (HasStateTimedOut() == TTRUE) {
             APickupableComponent::ThrowData oData(TTRUE, GetAimDirection());
-            AEntityIOPacket oPacket(24, &oData);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Throw, &oData);
             m_pShell->HandleEntityIO(this, oPacket);
             m_pShell = TNULL;
             SetState(pStates->m_iShellDrop);
@@ -2221,7 +2221,7 @@ void APlayerEntity::UpdateShell(TFLOAT a_fDeltaTime)
 
 void APlayerEntity::UpdateLost(TFLOAT a_fDeltaTime)
 {
-    if ((GetFlags() & 0xE00) == 0x800) {
+    if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High) {
         m_fLostTime = 0.0f;
         return;
     }
@@ -2459,7 +2459,7 @@ inline TBOOL AUsableFilter::Accept(ABaseEntity *a_pEntity) { return a_pEntity->I
 inline TBOOL APlayerFilter::Accept(ABaseEntity *a_pEntity)
 {
     TBOOL bResult = TFALSE;
-    if (a_pEntity != m_pSelf && (a_pEntity->GetFlags() & 0x10))
+    if (a_pEntity != m_pSelf && (a_pEntity->GetFlags() & AEntityFlags::FLAG_Player))
         bResult = TTRUE;
     return bResult;
 }

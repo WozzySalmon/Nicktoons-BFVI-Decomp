@@ -337,7 +337,7 @@ void APlayerManager::Update(TFLOAT a_fDeltaTime)
                     pCharacter->SetPlayer(pPlayer, TFALSE);
                     pInput->AddInGameController(*pController);
                     m_oPlayers.PushBack(pPlayer);
-                    if (m_oPlayers.Size() > 1 && (pCharacter->GetFlags() & 0xE00) != 0x800)
+                    if (m_oPlayers.Size() > 1 && (pCharacter->GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High)
                         pCharacter->TeleportTo(m_oPlayers.At(m_iMainPlayer)->m_pPlayer, 0);
                 }
             }

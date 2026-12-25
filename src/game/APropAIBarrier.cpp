@@ -30,7 +30,7 @@ TClass APropAIBarrier::ms_oClass("APropAIBarrier", &AInvisibleEntity::ms_oClass,
 
 APropAIBarrier::APropAIBarrier()
 {
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 APropAIBarrier::~APropAIBarrier() {}

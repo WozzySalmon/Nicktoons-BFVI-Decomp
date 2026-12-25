@@ -9,6 +9,7 @@
 #include "game/AProjectileManager.h"
 #include "game/AGndMotorComponent.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 TDEFINE_CLASS(AOozeTurfGrunt, ATurfGruntMelee, 0x10000, 16);
 
@@ -30,7 +31,7 @@ void AOozeTurfGrunt::CreateSchedule() { m_pSchedule = new AOozeTurfGruntSchedule
 
 void AOozeTurfGrunt::Attack()
 {
-    CheckMeleeCollision(0.0f, 6, 39, GetData()->m_fMeleeMinDot, GetData()->m_fMeleeRange, GetHalfSize().y * 2.0f, 0.0f,
+    CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_OozeTurfGrunt, GetData()->m_fMeleeMinDot, GetData()->m_fMeleeRange, GetHalfSize().y * 2.0f, 0.0f,
                         GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
     AProjectileGroundEruption *pProjectile =
         (AProjectileGroundEruption *)AProjectileManager::GetSingleton()->CreateProjectile(PROJECTILETYPE_OozeGroundEruption);
@@ -65,7 +66,7 @@ void AOozeTurfGrunt::Attack()
         pProjectile->m_fTimeLeft = fTime + 0.02f;
         pProjectile->SetVelocity(vVelocity);
         pProjectile->SetAcceleration(TVector4::VEC_ZERO);
-        pProjectile->m_iAttackType = 39;
+        pProjectile->m_iAttackType = AAttackMessage::ATTACK_OozeTurfGrunt;
         pProjectile->m_iDamage = GetData()->m_iAttackDamage;
         pProjectile->m_iRecoil = GetData()->m_iAttackRecoil;
     }

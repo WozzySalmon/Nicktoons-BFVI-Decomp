@@ -16,7 +16,7 @@ T2DList<APropFXSurface::Visitor> APropFXSurface::ms_oFreeVisitors;
 APropFXSurface::APropFXSurface()
     : m_iSoundID(-1)
 {
-    m_pFlags->m_uFlags |= 0x10000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_FX;
     for (TINT i = 0; i < NUM_SLOTS; i++)
         m_aSlots[i].m_bUsed = TFALSE;
 }
@@ -56,14 +56,14 @@ void APropFXSurface::ProcessParams(AEntityParams *a_pProperties)
 
 void APropFXSurface::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if ((GetFlags() & 0xE00) != 0x800 || a_rcPacket.m_iMessage != 3 || ms_oFreeVisitors.IsEmpty())
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High || a_rcPacket.m_iMessage != AEntityIOPacket::MESSAGE_Touched || ms_oFreeVisitors.IsEmpty())
         return;
     if (!a_pCaller->IsA(&ACharEntity::ms_oClass))
         return;
     if (!TCollision::AABBvsOBB(a_pCaller->GetBasePosition(), a_pCaller->GetHalfSize(), GetCollisionObject()->GetCenter(), GetCollisionObject()->m_oMatrix,
                      GetCollisionObject()->GetHalfSize()))
         return;
-    if (a_pCaller->IsFlagged(4)) {
+    if (a_pCaller->IsFlagged(AEntityFlags::FLAG_Visible)) {
         T2DList<Visitor>::Iterator it = m_oVisitors.Begin();
         T2DList<Visitor>::Iterator itEnd = m_oVisitors.End();
         for (; it != itEnd; ++it) {
@@ -77,7 +77,7 @@ void APropFXSurface::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
                 break;
         }
         if (i < NUM_SLOTS) {
-            if (a_rcPacket.m_iMessage == 3) {
+            if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched) {
                 if (m_aSlots[i].m_aEffects[EFFECT_Enter].HasEffect() == TTRUE) {
                     TMatrix44 oMatrix;
                     GetEffectMatrix(a_pCaller, oMatrix);
@@ -90,7 +90,7 @@ void APropFXSurface::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
                 pVisitor->m_pSlot = &m_aSlots[i];
                 m_oVisitors.PushBack(pVisitor);
             }
-            m_pFlags->m_uFlags |= 0x100;
+            m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
         }
     }
 }
@@ -113,7 +113,7 @@ void APropFXSurface::Tick(TFLOAT a_fDeltaTime)
             Visitor *pVisitor = it;
             ++it;
             TMatrix44 oMatrix;
-            if (!(pVisitor->m_pEntity->GetFlags() & 0x2) || !pVisitor->m_pEntity->IsFlagged(4) ||
+            if (!(pVisitor->m_pEntity->GetFlags() & AEntityFlags::FLAG_Hashed) || !pVisitor->m_pEntity->IsFlagged(AEntityFlags::FLAG_Visible) ||
                 !TCollision::AABBvsOBB(pVisitor->m_pEntity->GetBasePosition(), pVisitor->m_pEntity->GetHalfSize(), GetCollisionObject()->GetCenter(),
                              GetCollisionObject()->m_oMatrix, GetCollisionObject()->GetHalfSize())) {
                 if (pVisitor->m_pSlot->m_aEffects[EFFECT_Exit].HasEffect() == TTRUE) {
@@ -144,7 +144,7 @@ void APropFXSurface::Tick(TFLOAT a_fDeltaTime)
             }
         }
     } else if (!bBusy) {
-        m_pFlags->m_uFlags &= ~0x100;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
     }
 }
 

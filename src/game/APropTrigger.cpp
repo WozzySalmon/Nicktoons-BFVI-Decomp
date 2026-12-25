@@ -21,7 +21,7 @@ TClass APropTrigger::ms_oClass("APropTrigger", &AInvisibleEntity::ms_oClass, APr
 APropTrigger::APropTrigger()
     : m_bDelayed(TFALSE), m_bTriggered(TFALSE), m_bTriggerOnce(TFALSE), m_fDelay(0.0f), m_fTimer(0.0f), m_oClasses(&g_oGlobalAllocator, 4, 4)
 {
-    m_iMessage = 1;
+    m_iMessage = AEntityIOPacket::MESSAGE_Trigger;
     m_pTriggeredBy = TNULL;
     m_iNumWaypoints = 0;
     m_iDelayedMessage = 0;
@@ -51,13 +51,13 @@ void APropTrigger::SetMessageID(TINT a_iMessageID)
 {
     switch (a_iMessageID) {
     case 0:
-        m_iMessage = 1;
+        m_iMessage = AEntityIOPacket::MESSAGE_Trigger;
         break;
     case 1:
-        m_iMessage = 11;
+        m_iMessage = AEntityIOPacket::MESSAGE_TurnOff;
         break;
     case 2:
-        m_iMessage = 16;
+        m_iMessage = AEntityIOPacket::MESSAGE_TurnOn;
         break;
     }
 }
@@ -112,7 +112,7 @@ void APropTrigger::Tick(TFLOAT a_fDelta)
                 Trigger();
             }
             m_bDelayed = TFALSE;
-            m_pFlags->m_uFlags &= ~0x100;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
         }
     }
 }
@@ -122,7 +122,7 @@ void APropTrigger::StartDelay(TFLOAT a_fDelay)
 {
     m_fTimer = m_fDelay;
     m_bDelayed = TTRUE;
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
 }
 
 void APropTrigger::StartDelay(TINT a_iMessage, TFLOAT a_fDelay)
@@ -133,7 +133,7 @@ void APropTrigger::StartDelay(TINT a_iMessage, TFLOAT a_fDelay)
 
 void APropTrigger::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 3 || a_rcPacket.m_iMessage == 1) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched || a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         if ((!m_bTriggered || !m_bTriggerOnce) && CanObjectTrigger(a_pCaller)) {
             if (HasUnlockEvent()) {
                 DoLevelEvent();
@@ -146,22 +146,22 @@ void APropTrigger::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
                 m_bTriggered = TTRUE;
             }
         }
-    } else if (a_rcPacket.m_iMessage == 8 || a_rcPacket.m_iMessage == 9) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventStarted || a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventDone) {
         if (m_fDelay <= 0.0f) {
             m_pTriggeredBy = a_pCaller;
-            if (a_rcPacket.m_iMessage == 9)
+            if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventDone)
                 Trigger(9);
             else
                 Trigger();
             m_bTriggered = TTRUE;
         } else {
-            if (a_rcPacket.m_iMessage == 9)
+            if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventDone)
                 StartDelay(9, m_fDelay);
             else
                 StartDelay(m_fDelay);
             m_bTriggered = TTRUE;
         }
-    } else if (a_rcPacket.m_iMessage == 10) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Reset) {
         Untrigger();
         m_bTriggered = TFALSE;
     }
@@ -172,9 +172,9 @@ TBOOL APropTrigger::CanObjectTrigger(TObject *a_pObject)
     TBOOL bResult = TFALSE;
     if (a_pObject->IsA(&ACharEntity::ms_oClass)) {
         ACharEntity *pEntity = (ACharEntity *)a_pObject;
-        if ((pEntity->GetFlags() & 0x10) && !pEntity->m_bHuman)
+        if ((pEntity->GetFlags() & AEntityFlags::FLAG_Player) && !pEntity->m_bHuman)
             return TFALSE;
-        if (pEntity->IsFlagged(0x20))
+        if (pEntity->IsFlagged(AEntityFlags::FLAG_Enemy))
             return TFALSE;
     }
     if (m_oClasses.IsEmpty()) {

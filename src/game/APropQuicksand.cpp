@@ -67,15 +67,15 @@ TINT APropQuicksand::TryTrap(AInvisibleEntity *a_pEntity, TFLOAT a_fScale)
 
 void APropQuicksand::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if (a_rPacket.m_iMessage != 3)
+    if (a_rPacket.m_iMessage != AEntityIOPacket::MESSAGE_Touched)
         return;
 
     AInvisibleEntity *pEntity = (AInvisibleEntity *)a_pEntity;
-    if ((pEntity->m_pFlags->m_uFlags & 0x10) != 0) {
+    if ((pEntity->m_pFlags->m_uFlags & AEntityFlags::FLAG_Player) != 0) {
         ABaseEntity *pThis = (ABaseEntity *)(AInvisibleEntity *)this;
-        pEntity->HandleEntityIO(pThis, AEntityIOPacket(0x11, TNULL));
-        pEntity->HandleEntityIO(pThis, AEntityIOPacket(0x12, TNULL));
-        pEntity->HandleEntityIO(pThis, AEntityIOPacket(0x1b, TNULL));
+        pEntity->HandleEntityIO(pThis, AEntityIOPacket(AEntityIOPacket::MESSAGE_WalkZone, TNULL));
+        pEntity->HandleEntityIO(pThis, AEntityIOPacket(AEntityIOPacket::MESSAGE_NoJumpZone, TNULL));
+        pEntity->HandleEntityIO(pThis, AEntityIOPacket(AEntityIOPacket::MESSAGE_Quicksand, TNULL));
         return;
     }
     if (m_bSolid != 0)

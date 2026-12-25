@@ -72,8 +72,8 @@ void AEntityIcon::UpdateShape()
 
 void AEntityIcon::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_pOwner->IsFlagged(4)) {
-        if ((m_pOwner->GetFlags() & 0xE00) == 0x800) {
+    if (m_pOwner->IsFlagged(AEntityFlags::FLAG_Visible)) {
+        if ((m_pOwner->GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High) {
             if (IsVisible()) {
                 SetVisible(TFALSE);
                 m_oPicture.Hide();

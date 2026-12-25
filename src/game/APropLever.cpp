@@ -84,7 +84,7 @@ void APropLever::Tick(TFLOAT a_fDeltaTime)
         m_bPulling = TFALSE;
         AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
     }
-    SetTargetable((GetFlags() & 0xE00) == 0x800 && !m_bPulling && (!m_bTriggerOnce || !m_iPulls));
+    SetTargetable((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High && !m_bPulling && (!m_bTriggerOnce || !m_iPulls));
 }
 
 void APropLever::Pull()
@@ -97,7 +97,7 @@ void APropLever::Pull()
 void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket)
 {
     switch (a_rPacket.m_iMessage) {
-    case 1:
+    case AEntityIOPacket::MESSAGE_Trigger:
         if (!m_bPulling) {
             m_iPulls++;
             if (!m_bPulledByEvent && HasUnlockEvent())
@@ -106,26 +106,26 @@ void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
                 Pull();
         }
         break;
-    case 2:
+    case AEntityIOPacket::MESSAGE_Use:
         if (!m_bPulling && (!m_bTriggerOnce || !m_iPulls)) {
             PullPlace oPlace;
             oPlace.m_avPositionAndForward[1] = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
             oPlace.m_avPositionAndForward[0] = GetPosition() - oPlace.m_avPositionAndForward[1] * ((Data *)GetTypeData())->m_fDistance;
             AEntityIOPacket oPacket;
-            oPacket.m_iMessage = 0x13;
+            oPacket.m_iMessage = AEntityIOPacket::MESSAGE_PullLever;
             oPacket.m_pData = &oPlace;
             a_pCaller->HandleEntityIO(this, oPacket);
         }
         break;
-    case 9:
+    case AEntityIOPacket::MESSAGE_EventDone:
         if (m_bPulledByEvent)
             break;
         // fall through
-    case 8:
+    case AEntityIOPacket::MESSAGE_EventStarted:
         Pull();
         m_bPulledByEvent = TTRUE;
         break;
-    case 10:
+    case AEntityIOPacket::MESSAGE_Reset:
         if (m_bPulling == TTRUE) {
             m_bPulling = TFALSE;
             AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);

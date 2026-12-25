@@ -75,7 +75,7 @@ TBOOL AEntityLoader::Update(TFLOAT a_fDeltaTime)
         do {
             ABaseEntity *pEntity = m_itEntity;
             m_itEntity->PostCreate();
-            if (m_itEntity->GetFlags() & 0x2)
+            if (m_itEntity->GetFlags() & AEntityFlags::FLAG_Hashed)
                 AEntityHash::ms_pSingleton->Add(pEntity, 0);
             AEntityFactory::ms_pSingleton->m_oOctree.Insert(pEntity);
             oTimer.Update();

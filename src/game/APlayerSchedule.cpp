@@ -42,7 +42,7 @@ const TScheduleTask APlayerSchedule::ms_aInteractLever[] = { { TASK_WalkToHint, 
 const TScheduleTask APlayerSchedule::ms_aAIHint[] = { { TASK_GoToHint, -1.0f }, { TASK_Hint, -1.0f } };
 const TScheduleTask APlayerSchedule::ms_aGoToRun[] = { { TASK_GoToRun, 1.5f } };
 const TScheduleTask APlayerSchedule::ms_aGoToWalk[] = { { TASK_GoToWalk, 1.5f } };
-const TScheduleTask APlayerSchedule::ms_aCelebrate[] = { { 5, 0.0f }, { TASK_CelebrateWait, 0.3f }, { TASK_Celebrate, -1.0f } };
+const TScheduleTask APlayerSchedule::ms_aCelebrate[] = { { BASETASK_Stop, 0.0f }, { TASK_CelebrateWait, 0.3f }, { TASK_Celebrate, -1.0f } };
 const TScheduleTask APlayerSchedule::ms_aAvoidPlayer[] = { { TASK_AvoidPlayer, 1.5f } };
 
 void APlayerSchedule::InitialiseStatic()
@@ -60,9 +60,9 @@ void APlayerSchedule::InitialiseStatic()
 TBOOL APlayerSchedule::StartTask(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 1: {
+    case BASETASK_GotoLeader: {
         m_pLeader = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
-        GetPlayer()->StartStatesForTask(13);
+        GetPlayer()->StartStatesForTask(BASETASK_Idle);
         m_bNextPath = TFALSE;
         m_bFollowNextPath = TFALSE;
         m_pNavigator->InvalidatePaths();
@@ -72,10 +72,10 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
         CancelPathBuildJob();
         return TFALSE;
     }
-    case 2:
+    case BASETASK_Flee:
         if (m_pPlayerBehaviour->m_pAttacker)
             ((AEnemy *)m_pPlayerBehaviour->m_pAttacker)->ForgetEnemy(GetPlayer());
-        return AAISchedule::StartTask(2);
+        return AAISchedule::StartTask(BASETASK_Flee);
     case TASK_WalkToHint:
     case TASK_GoToHint: {
         TVector4 vPosition;
@@ -101,11 +101,11 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
     case TASK_Celebrate:
         GetPlayer()->StartStatesForTask(a_eTask);
         break;
-    case 16: {
+    case BASETASK_Block: {
         AGndMotorComponent *pMotor = GetPlayer()->GetMotor();
         TVector4 vVelocity = GetPlayer()->GetRecoilVelocity();
         pMotor->Launch(vVelocity, GetPlayer()->GetRecoilTime(), 0.0f, TFALSE);
-        AAISchedule::StartTask(16);
+        AAISchedule::StartTask(BASETASK_Block);
         break;
     }
     case TASK_AvoidPlayer: {
@@ -124,14 +124,14 @@ TBOOL APlayerSchedule::StartTask(TINT a_eTask)
 void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
     switch (a_eTask) {
-    case 13:
+    case BASETASK_Idle:
         m_pAvoidEntity = TNULL;
         m_vAvoidDirection = TVector4::VEC_ZERO;
         if (FindPlayerToAvoid(m_vAvoidDirection, m_pAvoidEntity)) {
-            OnTaskFinished(13, TTRUE);
+            OnTaskFinished(BASETASK_Idle, TTRUE);
             StartSchedule(PLAYERSCHEDULE_AvoidPlayer);
         } else {
-            AAISchedule::UpdateTask(13, a_fDeltaTime);
+            AAISchedule::UpdateTask(BASETASK_Idle, a_fDeltaTime);
         }
         break;
     case TASK_Cower:
@@ -159,19 +159,19 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         break;
     }
-    case 1: {
+    case BASETASK_GotoLeader: {
         if (m_pGroundGoalJob) {
             if (m_pGroundGoalJob->IsReady()) {
                 TBOOL bSuccessful = m_pGroundGoalJob->IsSuccessful();
                 m_pPlayerBehaviour->m_iGroundGoalResult = m_pGroundGoalJob->m_eResult;
                 CancelPathBuildJob();
                 if (!bSuccessful) {
-                    OnTaskFailed(1);
+                    OnTaskFailed(BASETASK_GotoLeader);
                     break;
                 }
                 m_fGotoAttackTimer = 2.5f;
                 if (!m_bNextPath)
-                    GetPlayer()->StartStatesForTask(1);
+                    GetPlayer()->StartStatesForTask(BASETASK_GotoLeader);
                 else
                     m_bFollowNextPath = TTRUE;
             } else if (!m_bNextPath) {
@@ -199,7 +199,7 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
                     if (!StartPathBuildJob(vStart, vGoal, bNearEnd))
                         OnTaskFailed(a_eTask);
                     if (!bNearEnd)
-                        GetPlayer()->StartStatesForTask(13);
+                        GetPlayer()->StartStatesForTask(BASETASK_Idle);
                     else
                         m_bNextPath = TTRUE;
                 }
@@ -247,7 +247,7 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 
 void APlayerSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
-    if (a_eTask == 1)
+    if (a_eTask == BASETASK_GotoLeader)
         GetPlayer()->GetMotor()->m_fSpeed = APlayerEntity::ms_pData->m_fRunSpeed;
     CancelPathBuildJob();
     AAISchedule::OnTaskFinished(a_eTask, a_bNoAdvance);
@@ -256,13 +256,13 @@ void APlayerSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 void APlayerSchedule::OnTaskFailed(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 1:
+    case BASETASK_GotoLeader:
         GetPlayer()->GetMotor()->m_fSpeed = APlayerEntity::ms_pData->m_fRunSpeed;
         break;
-    case 8:
+    case BASETASK_GotoAttack:
         if (m_pPlayerBehaviour->GetSelectedEnemy() &&
             m_pPlayerBehaviour->IsInAttackRange(m_pPlayerBehaviour->GetSelectedEnemy()->GetPosition(), 0)) {
-            OnTaskFinished(8, TFALSE);
+            OnTaskFinished(BASETASK_GotoAttack, TFALSE);
             return;
         }
         break;

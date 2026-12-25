@@ -9,6 +9,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AProjectileManager.h"
 #include "game/ACollisionObject.h"
+#include "game/AAttackMessage.h"
 
 extern const TFLOAT g_fPi;
 
@@ -72,7 +73,7 @@ void AWanda::OnEnterState(TINT a_iState)
             vAcceleration.Multiply(GetFairyData()->m_fStarDeceleration);
             vAcceleration.y = GetFairyData()->m_fStarGravity;
             pStar->SetAcceleration(vAcceleration);
-            pStar->m_iAttackType = 13;
+            pStar->m_iAttackType = AAttackMessage::ATTACK_WandaStar;
             pStar->m_iDamage = GetFairyData()->m_iStarDamage;
             pStar->m_iRecoil = GetFairyData()->m_iStarRecoil;
             pStar->m_fLifetime = GetFairyData()->m_fStarLifetime;
@@ -85,7 +86,7 @@ void AWanda::OnEnterState(TINT a_iState)
 void AWanda::Tick(TFLOAT a_fDeltaTime)
 {
     if (GetState() == STATE_Attack) {
-        if ((GetFlags() & 0xE00) != 0x800) {
+        if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
             // It isn't animated from this far.
             m_fNoAttackTime = GetStateComponent()->GetStateLength(STATE_Attack) - GetTimeInState();
             SetState(STATE_Follow);

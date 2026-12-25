@@ -70,7 +70,7 @@ void APickupBonusLevelTime::ProcessParams(AEntityParams *a_pProperties)
 void APickupBonusLevelTime::Tick(TFLOAT a_fDeltaTime)
 {
     APickupSolid::Tick(a_fDeltaTime);
-    if ((((AEntityFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlagged(0x4)) {
+    if ((((AEntityFlags *)m_pFlags)->m_uFlags & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High && IsFlagged(AEntityFlags::FLAG_Visible)) {
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
         if (m_oEffect.IsFinished())
@@ -124,7 +124,7 @@ void APickupBonusLevelTime::OnCollected()
 void APickupBonusLevelTime::OnLODChanging(TINT a_iLOD)
 {
     APickup::OnLODChanging(a_iLOD);
-    if (a_iLOD == 0x200 || a_iLOD == 0x400) {
+    if (a_iLOD == AEntityFlags::LOD_Low || a_iLOD == AEntityFlags::LOD_Medium) {
         if (!m_oEffect.IsFinished())
             m_oEffect.StopInstant();
     }

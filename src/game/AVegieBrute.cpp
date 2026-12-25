@@ -8,6 +8,7 @@
 #include "game/AVegieBrute.h"
 #include "game/AVegieBruteBehaviour.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 TDEFINE_CLASS(AVegieBrute, AFuriousFlora, 0x10000, 16);
 
@@ -99,13 +100,13 @@ TBOOL AVegieBrute::UpdateBlockState(TFLOAT a_fDeltaTime)
 
 void AVegieBrute::HitCounter()
 {
-    CheckMeleeCollision(0.0f, 6, 42, GetData()->m_fCounterMinDot, GetData()->m_fCounterRange, GetHalfSize().y, 0.0f,
+    CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_VegieBruteCounter, GetData()->m_fCounterMinDot, GetData()->m_fCounterRange, GetHalfSize().y, 0.0f,
                         GetData()->m_iCounterDamage, GetData()->m_iCounterRecoil);
 }
 
 void AVegieBrute::HitMelee()
 {
-    CheckMeleeCollision(0.0f, 6, 40, GetData()->m_fAttackMinDot, GetData()->m_fAttackRange0Max, GetHalfSize().y, 0.0f,
+    CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_VegieBruteMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRange0Max, GetHalfSize().y, 0.0f,
                         GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
 }
 
@@ -131,7 +132,7 @@ void AVegieBrute::ThrowProjectile()
     m_pProjectile->m_uiProjectileFlags |= 2;
     m_pProjectile->m_fBurstRadius = GetSeedPodRadius();
     m_pProjectile->m_iDamage = GetData()->m_iProjectileDamage;
-    m_pProjectile->m_iAttackType = 41;
+    m_pProjectile->m_iAttackType = AAttackMessage::ATTACK_VegieBruteSeedPod;
     m_pProjectile->m_iRecoil = GetData()->m_iProjectileRecoil;
     m_pProjectile->m_fBurstRadius = GetData()->m_fSeedPodRadius;
     m_pProjectile->m_fRadius = GetData()->m_fProjectileRadius;

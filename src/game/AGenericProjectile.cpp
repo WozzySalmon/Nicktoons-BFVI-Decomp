@@ -31,9 +31,9 @@ void AProjectileCollision::CheckMove(const TVector4 &a_rcFrom, const TVector4 &a
     AProjectileHit oResult;
     if (Collide(a_rcFrom, a_rcTo, oResult)) {
         if (oResult.m_pEntity) {
-            if (oResult.m_pEntity->GetFlags() & 0x10)
+            if (oResult.m_pEntity->GetFlags() & AEntityFlags::FLAG_Player)
                 m_pOwner->OnHitPlayer(&oResult);
-            else if (oResult.m_pEntity->IsFlagged(0x20) == TTRUE)
+            else if (oResult.m_pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) == TTRUE)
                 m_pOwner->OnHitEnemy(&oResult);
             else
                 m_pOwner->OnHitEntity(&oResult);
@@ -191,7 +191,7 @@ void AGenericProjectile::Deactivate(TBOOL a_bExplode)
     m_iDamage = 0;
     m_iRecoil = 0;
     m_fRadius = 0.0f;
-    m_iAttackType = 0;
+    m_iAttackType = AAttackMessage::ATTACK_Other;
     m_uiProjectileFlags &= ~FLAG_DamageBoost;
 }
 
@@ -211,9 +211,9 @@ void AGenericProjectile::Damage(ABaseEntity *a_pEntity)
 
 TINT AGenericProjectile::GetHitPacket()
 {
-    if (m_pOwner->GetFlags() & 0x10)
+    if (m_pOwner->GetFlags() & AEntityFlags::FLAG_Player)
         return 5;
-    return m_pOwner->IsFlagged(0x20) ? 6 : 7;
+    return m_pOwner->IsFlagged(AEntityFlags::FLAG_Enemy) ? 6 : 7;
 }
 
 void AGenericProjectile::StartParticleEffect()
@@ -246,9 +246,9 @@ void AGenericProjectile::DamageAround(const TVector4 &a_rcPosition)
             continue;
         if (!pEntity->GetCollisionObject()->IsInGroup(m_pOwner->GetCollisionMask()))
             continue;
-        if ((m_pOwner->GetFlags() & 0x10) && !pEntity->IsFlagged(0x20) && !pEntity->IsFlagged(0x40))
+        if ((m_pOwner->GetFlags() & AEntityFlags::FLAG_Player) && !pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) && !pEntity->IsFlagged(AEntityFlags::FLAG_Boss))
             continue;
-        if (m_pOwner->IsFlagged(0x20) && !(pEntity->GetFlags() & 0x10))
+        if (m_pOwner->IsFlagged(AEntityFlags::FLAG_Enemy) && !(pEntity->GetFlags() & AEntityFlags::FLAG_Player))
             continue;
         TVector4 vDirection = pEntity->GetPosition() - a_rcPosition;
         TFLOAT fDistance = vDirection.Magnitude() - pEntity->m_fEntityRadius;
@@ -257,10 +257,10 @@ void AGenericProjectile::DamageAround(const TVector4 &a_rcPosition)
         vDirection.NormaliseXZ();
         AAttackMessage oHit(m_iAttackType, GetPosition() + vDirection * fDistance, m_iDamage, m_iRecoil, vDirection, 0);
         TINT iPacket;
-        if (m_pOwner->GetFlags() & 0x10)
+        if (m_pOwner->GetFlags() & AEntityFlags::FLAG_Player)
             iPacket = 5;
         else
-            iPacket = m_pOwner->IsFlagged(0x20) ? 6 : 7;
+            iPacket = m_pOwner->IsFlagged(AEntityFlags::FLAG_Enemy) ? 6 : 7;
         AEntityIOPacket oPacket(iPacket, &oHit);
         pEntity->HandleEntityIO(m_pOwner, oPacket);
     }

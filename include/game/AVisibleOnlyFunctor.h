@@ -19,7 +19,7 @@ public:
 inline TBOOL AVisibleOnlyFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
     ABaseEntity *pEntity = (ABaseEntity *)a_pObject->m_pOwner;
-    if ((a_pObject->m_iType == 1 || a_pObject->m_iType == 2) && !pEntity->IsFlagged(4))
+    if ((a_pObject->m_iType == 1 || a_pObject->m_iType == 2) && !pEntity->IsFlagged(AEntityFlags::FLAG_Visible))
         return TTRUE;
     return TFALSE;
 }

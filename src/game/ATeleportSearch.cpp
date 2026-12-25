@@ -170,7 +170,7 @@ TINT TryStartTeleport(ABaseEntity *a_pEntity)
                                               a_pEntity->GetCollisionObject(), &oFunctor, 2, -0xB1, 0x27);
     if (oFunctor.m_bBlocked)
         return 0;
-    if ((a_pEntity->GetFlags() & 0xE00) == 0x800)
+    if ((a_pEntity->GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High)
         return 0;
 
     APlayerBehaviour *pBehaviour = (APlayerBehaviour *)((ACharEntity *)a_pEntity)->GetBehaviour();

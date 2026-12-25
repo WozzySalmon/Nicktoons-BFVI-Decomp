@@ -12,6 +12,7 @@
 #include "game/AEntityFactory.h"
 #include "game/APlayerManager.h"
 #include "toshi/TModelAnimInterface.h"
+#include "game/AAttackMessage.h"
 
 extern const TFLOAT g_fMinSpeed;
 
@@ -28,7 +29,7 @@ void ATimmy::Create()
 {
     APlayerEntity::Create();
     APlayerManager::ms_pSingleton->AddCharacter(this);
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
 }
 
 void ATimmy::PostCreate()
@@ -159,7 +160,7 @@ void ATimmy::OnEnterState(TINT a_iState)
     }
     case STATE_Attack1Hit:
     case STATE_Attack2Hit:
-        Attack(GetData()->m_fAttackAngle, 5, 12, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+        Attack(GetData()->m_fAttackAngle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_TimmyMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
                GetData()->m_iDamage, GetData()->m_iRecoil);
         break;
     case STATE_Attack3: {
@@ -168,7 +169,7 @@ void ATimmy::OnEnterState(TINT a_iState)
         break;
     }
     case STATE_Attack3Hit:
-        Attack(GetData()->m_fAttack3Angle, 5, 12, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+        Attack(GetData()->m_fAttack3Angle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_TimmyMelee, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
                GetData()->m_iDamage3, GetData()->m_iRecoil3);
         break;
     }

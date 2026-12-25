@@ -56,16 +56,16 @@ void APropDoor::Unk7F1203C4() {}
 
 void APropDoor::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if (a_rPacket.m_iMessage == 1) {
+    if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         if (m_eState == State_Closed)
             Open();
         else if (m_eState == State_Open)
             Close();
-    } else if (a_rPacket.m_iMessage == 12 && m_eState == State_Closed) {
+    } else if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Open && m_eState == State_Closed) {
         Open();
-    } else if (a_rPacket.m_iMessage == 13 && m_eState == State_Open) {
+    } else if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Close && m_eState == State_Open) {
         Close();
-    } else if (a_rPacket.m_iMessage == 10) {
+    } else if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Reset) {
         if (m_eState == State_Closed) {
             KillManualAllAnimations();
             AddManualAnimation(m_iAnimClose, 0.0f, 0.15f, 1.0f, 0.0f);

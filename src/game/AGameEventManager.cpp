@@ -400,7 +400,7 @@ void AGameEventManager::SetFinished(LevelFlags &a_rFlags)
 void AGameEventManager::OnEventStarted(Event *a_pEvent)
 {
     if (a_pEvent->m_pEntity && a_pEvent->m_iAction != ACTION_EndLevel) {
-        AEntityIOPacket oPacket(8, TNULL);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EventStarted, TNULL);
         a_pEvent->m_pEntity->HandleEntityIO(TNULL, oPacket);
     }
 }
@@ -409,7 +409,7 @@ void AGameEventManager::SetEventDone(Event *a_pEvent)
 {
     a_pEvent->m_bDone = TTRUE;
     if (a_pEvent->m_pEntity) {
-        AEntityIOPacket oPacket(9, TNULL);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EventDone, TNULL);
         a_pEvent->m_pEntity->HandleEntityIO(TNULL, oPacket);
     }
 }
@@ -418,7 +418,7 @@ void AGameEventManager::SetEventNotDone(Event *a_pEvent)
 {
     a_pEvent->m_bDone = TFALSE;
     if (a_pEvent->m_pEntity) {
-        AEntityIOPacket oPacket(10, TNULL);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Reset, TNULL);
         a_pEvent->m_pEntity->HandleEntityIO(TNULL, oPacket);
     }
 }

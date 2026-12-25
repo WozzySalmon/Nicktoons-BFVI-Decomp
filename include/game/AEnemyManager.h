@@ -50,8 +50,8 @@ public:
     struct EnemySortResults {
         TINT operator()(const AEnemyUpdateNode &a_rcVal1, const AEnemyUpdateNode &a_rcVal2) const
         {
-            TUINT uiLOD1 = a_rcVal1.m_pEnemy->GetFlags() & 0xE00;
-            TUINT uiLOD2 = a_rcVal2.m_pEnemy->GetFlags() & 0xE00;
+            TUINT uiLOD1 = a_rcVal1.m_pEnemy->GetFlags() & AEntityFlags::LOD_Mask;
+            TUINT uiLOD2 = a_rcVal2.m_pEnemy->GetFlags() & AEntityFlags::LOD_Mask;
             if (uiLOD1 > uiLOD2)
                 return -1;
             if (uiLOD1 < uiLOD2)

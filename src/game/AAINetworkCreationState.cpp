@@ -485,7 +485,7 @@ void AAINetworkCreationState::OnToggleEntityVisButton(Button *a_pButton, Callbac
             HiddenEntity oHidden;
             oHidden.m_pEntity = pEntity;
             oHidden.m_bHashed = (pEntity->GetFlags() >> 1) & 1;
-            oHidden.m_bVisible = pEntity->IsFlagged(4);
+            oHidden.m_bVisible = pEntity->IsFlagged(AEntityFlags::FLAG_Visible);
             (*a_pData)->m_oHiddenEntities.PushBack(oHidden);
             pEntity->SetHash(TFALSE);
             pEntity->SetVisible(TFALSE);

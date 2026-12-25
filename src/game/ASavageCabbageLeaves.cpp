@@ -137,13 +137,13 @@ void ASavageCabbageLeaves::SetVisible(TBOOL a_bVisible)
 
 void ASavageCabbageLeaves::PreRenderUpdate()
 {
-    if (IsFlagged(0x8000))
+    if (IsFlagged(AEntityFlags::FLAG_Moved))
         m_pModel->SetTransform(m_oMatrix);
-    if ((GetFlags() & 0xE00) != 0x800) {
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
         m_pModel->m_pModelInstance->SetVisible(TFALSE);
     } else {
         AModelInstance *pInstance = m_pModel->m_pModelInstance;
-        pInstance->SetVisible(IsFlagged(4));
+        pInstance->SetVisible(IsFlagged(AEntityFlags::FLAG_Visible));
     }
 }
 

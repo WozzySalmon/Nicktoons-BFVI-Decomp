@@ -32,8 +32,8 @@ APropGenerator::APropGenerator()
       m_fMissileVelocity(5.0f), m_fMissileMass(1.0f), m_pTrigger(TNULL), m_iDemolitionIndex(-2), m_szLevelCompleteDependency(TNULL),
       m_szLevelEndDependency(TNULL)
 {
-    m_pFlags->m_uFlags |= 0x40;
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
     m_pShaker = new AShakerComponent(this);
 }
 
@@ -82,13 +82,13 @@ void APropGenerator::PostCreate()
         GetCollisionObject()->m_iGroups = 0;
         SetVisible(TFALSE);
         SetHash(0);
-        m_pFlags->m_uFlags |= 0x4000;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
     }
 }
 
 void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 5) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack) {
         if (GetState() == STATE_Idle || GetState() == STATE_Firing) {
             if (!m_bInvulnerable) {
                 m_iHitPoints -= ((AAttackMessage *)a_rcPacket.m_pData)->m_iDamage;
@@ -107,8 +107,8 @@ void APropGenerator::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
                 SetState(STATE_Hit);
             }
         }
-    } else if (a_rcPacket.m_iMessage == 10) {
-        m_pFlags->m_uFlags &= ~0x4000;
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Reset) {
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         m_iHitPoints = m_iMaxHitPoints;
         SetState(STATE_Idle);
         SetVisible(TTRUE);
@@ -134,7 +134,7 @@ void APropGenerator::Fire(const TVector4 &a_rcTarget)
         pOoze->m_vPosition = vPosition;
         pOoze->SetVelocity(vVelocity);
         pOoze->SetAcceleration(TVector4(0.0f, fGravity, 0.0f, 1.0f));
-        pOoze->m_iAttackType = 0;
+        pOoze->m_iAttackType = AAttackMessage::ATTACK_Other;
         pOoze->m_iDamage = 0;
         pOoze->m_iRecoil = 0;
         pOoze->Activate(this);
@@ -163,7 +163,7 @@ void APropGenerator::Tick(TFLOAT a_fDeltaTime)
                 SetState(STATE_Dead);
                 m_fRespawnTimer = m_fRespawnDelay;
             } else {
-                m_pFlags->m_uFlags |= 0x4000;
+                m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
             }
         }
         break;

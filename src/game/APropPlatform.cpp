@@ -74,7 +74,7 @@ void APlatformManager::Update()
         T2SList<Entry>::Iterator itEntry = it->m_oPlatforms.Begin();
         T2SList<Entry>::Iterator itEntryEnd = it->m_oPlatforms.End();
         for (; itEntry != itEntryEnd; itEntry++) {
-            if (!itEntry->m_pPlatform->IsFlagged(0x200)) {
+            if (!itEntry->m_pPlatform->IsFlagged(AEntityFlags::LOD_Low)) {
                 bNear = TTRUE;
                 break;
             }
@@ -82,9 +82,9 @@ void APlatformManager::Update()
         for (itEntry = it->m_oPlatforms.Begin(); itEntry != itEntryEnd; itEntry++) {
             APropPlatform *pPlatform = itEntry->m_pPlatform;
             if (bNear)
-                pPlatform->m_pFlags->m_uFlags |= 0x100;
+                pPlatform->m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
             else
-                pPlatform->m_pFlags->m_uFlags &= ~0x100;
+                pPlatform->m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
         }
     }
 }
@@ -101,8 +101,8 @@ APropPlatform::APropPlatform()
     m_pMat = new ABounceMatComponent(this);
     for (TINT i = 0; i < 2; i++)
         m_aiNext[i] = -1;
-    m_pFlags->m_uFlags |= 0x40;
-    m_pFlags->m_uFlags |= 0x80000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Platform;
 }
 
 APropPlatform::~APropPlatform()
@@ -192,7 +192,7 @@ void APropPlatform::UpdateSpeedScale(TINT a_iPoint1, TINT a_iPoint2)
 
 void APropPlatform::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 5 && !HasPlatformFlag(PLATFORMFLAG_Unbreakable)) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack && !HasPlatformFlag(PLATFORMFLAG_Unbreakable)) {
         m_iHitPoints -= ((AAttackMessage *)a_rcPacket.m_pData)->m_iDamage;
         if (m_iHitPoints <= 0) {
             if (m_fDamageRadius > 0.0f)
@@ -201,8 +201,8 @@ void APropPlatform::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             SetVisible(TFALSE);
             SetHash(0);
         }
-    } else if (a_rcPacket.m_iMessage == 3) {
-        if (a_pCaller->GetFlags() & 0x10) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched) {
+        if (a_pCaller->GetFlags() & AEntityFlags::FLAG_Player) {
             AEntityTouch *pTouch = (AEntityTouch *)a_rcPacket.m_pData;
             // y points down: it stands on the platform.
             if (-pTouch->m_vNormal.y > g_fGroundCos) {
@@ -211,7 +211,7 @@ void APropPlatform::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 if (m_iAnimTouch >= 0 && !GetPlayingManualAnimation() && m_fTouchTimer <= 0.0f)
                     m_pAnimation = AddManualAnimation(m_iAnimTouch, 0.0f, 0.15f, 1.0f, 1.0f);
                 if (HasPlatformFlag(PLATFORMFLAG_UnbalancePlayers))
-                    a_pCaller->HandleEntityIO(this, AEntityIOPacket(31, TNULL));
+                    a_pCaller->HandleEntityIO(this, AEntityIOPacket(AEntityIOPacket::MESSAGE_Unbalance, TNULL));
                 if (m_fDistance > g_fEpsilon)
                     m_oOscillator.Start(m_fAccelDown, m_fAccelUp, m_fDistance, m_fDampening);
                 m_fTouchTimer = 0.05f;
@@ -219,7 +219,7 @@ void APropPlatform::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             if (HasPlatformFlag(PLATFORMFLAG_DamageOnTouch))
                 Damage(a_pCaller);
         }
-    } else if (a_rcPacket.m_iMessage == 1) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         if (m_ePlatformState == PLATFORMSTATE_Waiting && HasPlatformFlag(PLATFORMFLAG_Stopped)) {
             m_ePlatformState = PLATFORMSTATE_Moving;
             SetPlatformFlag(PLATFORMFLAG_Stopped, TFALSE);
@@ -231,8 +231,8 @@ void APropPlatform::Damage(ABaseEntity *a_pEntity)
 {
     TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
     vDirection.NormaliseXZ();
-    AAttackMessage oHit(0, GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
-    AEntityIOPacket oPacket(7, &oHit);
+    AAttackMessage oHit(AAttackMessage::ATTACK_Other, GetPosition(), m_iDamage, m_iRecoil, vDirection, 0);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack, &oHit);
     a_pEntity->HandleEntityIO(this, oPacket);
 }
 
@@ -282,7 +282,7 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
     AProp::Tick(a_fDeltaTime);
     if (m_fTouchTimer > 0.0f)
         m_fTouchTimer -= a_fDeltaTime;
-    TUINT uiLOD = GetFlags() & 0xE00;
+    TUINT uiLOD = GetFlags() & AEntityFlags::LOD_Mask;
     TBOOL bNear = uiLOD == 0x800;
     if (bNear) {
         if (!m_pAnimation && m_iAnimIdle >= 0)

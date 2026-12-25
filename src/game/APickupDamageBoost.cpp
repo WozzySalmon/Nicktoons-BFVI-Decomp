@@ -45,7 +45,7 @@ APickupDamageBoost::~APickupDamageBoost()
 void APickupDamageBoost::Tick(TFLOAT a_fDeltaTime)
 {
     APickupSolid::Tick(a_fDeltaTime);
-    if ((((AEntityFlags *)m_pFlags)->m_uFlags & 0xE00) == 0x800 && IsFlagged(0x4)) {
+    if ((((AEntityFlags *)m_pFlags)->m_uFlags & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High && IsFlagged(AEntityFlags::FLAG_Visible)) {
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         oMatrix.SetTranslation3(m_oMatrix.GetTranslation().AsVector3());
         if (m_oEffect.IsFinished())
@@ -92,7 +92,7 @@ void APickupDamageBoost::SetVisible(TBOOL a_bValue)
 
 void APickupDamageBoost::OnLODChanging(TINT a_iLOD)
 {
-    if (a_iLOD != 0x800) {
+    if (a_iLOD != AEntityFlags::LOD_High) {
         if (!m_oEffect.IsFinished())
             m_oEffect.StopInstant();
     }

@@ -108,7 +108,7 @@ void ALocationIcon::Tick(TFLOAT a_fDeltaTime)
             SetVisible(TFALSE);
         } else {
             SetVisible(m_bCanBeSeen);
-            if ((m_pOwner->GetFlags() & 0xE00) != 0x800) {
+            if ((m_pOwner->GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
                 m_fScale = 1.0f;
                 UpdateShown(a_fDeltaTime);
             } else {

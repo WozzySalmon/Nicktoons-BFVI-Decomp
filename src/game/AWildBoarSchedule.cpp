@@ -23,13 +23,13 @@ AWildBoarSchedule::~AWildBoarSchedule() {}
 TBOOL AWildBoarSchedule::StartTask(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 2:
+    case BASETASK_Flee:
         if (!m_pGroundGoalJob) {
             TVector4 vPoint = m_pEnemyBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL);
             TFLOAT fDistanceSq = TVector4::DistanceSq(vPoint, GetEntity()->GetPosition());
             TFLOAT fFleeRange = GetEnemy()->GetFleeRange();
             if (fDistanceSq >= fFleeRange * fFleeRange) {
-                OnTaskFinished(2, TFALSE);
+                OnTaskFinished(BASETASK_Flee, TFALSE);
             } else {
                 TBOOL bFound = GetFleePoint(vPoint);
                 if (bFound)
@@ -39,11 +39,11 @@ TBOOL AWildBoarSchedule::StartTask(TINT a_eTask)
             }
         }
         break;
-    case 4: {
+    case BASETASK_GotoGoal: {
         TVector4 vPoint = GetEnemy()->GetPathPoint();
         if (TVector4::VEC_ZERO.IsEqual(vPoint))
             return TFALSE;
-        GetEnemy()->StartStatesForTask(4);
+        GetEnemy()->StartStatesForTask(BASETASK_GotoGoal);
         break;
     }
     default:
@@ -55,7 +55,7 @@ TBOOL AWildBoarSchedule::StartTask(TINT a_eTask)
 void AWildBoarSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 {
     switch (a_eTask) {
-    case 28:
+    case ENEMYTASK_Appear:
         if (m_pGroundGoalJob) {
             if (m_pGroundGoalJob->IsReady()) {
                 if (m_pGroundGoalJob->IsSuccessful())
@@ -71,17 +71,17 @@ void AWildBoarSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         }
         AEnemySchedule::UpdateTask(a_eTask, a_fDeltaTime);
         break;
-    case 2:
+    case BASETASK_Flee:
         if (m_pGroundGoalJob) {
             if (m_pGroundGoalJob->IsReady()) {
                 TBOOL bSuccessful = m_pGroundGoalJob->IsSuccessful();
                 CancelPathBuildJob();
                 if (bSuccessful) {
                     m_iNumFailedPaths = 0;
-                    GetEnemy()->StartStatesForTask(2);
+                    GetEnemy()->StartStatesForTask(BASETASK_Flee);
                 } else {
                     m_iNumFailedPaths++;
-                    OnTaskFailed(2);
+                    OnTaskFailed(BASETASK_Flee);
                 }
             }
         } else {
@@ -93,25 +93,25 @@ void AWildBoarSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
                                                                                          TNULL, 0, 0);
                     break;
                 }
-                OnTaskFinished(2, TFALSE);
+                OnTaskFinished(BASETASK_Flee, TFALSE);
             }
             UpdateNavigatorGoal(a_fDeltaTime, TTRUE, TFALSE);
         }
         break;
-    case 13:
-        OnTaskFinished(13, TFALSE);
+    case BASETASK_Idle:
+        OnTaskFinished(BASETASK_Idle, TFALSE);
         break;
-    case 4: {
+    case BASETASK_GotoGoal: {
         const TVector4 &vPoint = GetEnemy()->GetPathPoint();
         if (TVector4::VEC_ZERO.IsEqual(vPoint)) {
-            OnTaskFinished(4, TFALSE);
+            OnTaskFinished(BASETASK_GotoGoal, TFALSE);
             break;
         }
         TVector4 vDirection = vPoint - GetEntity()->GetPosition();
         vDirection.Normalise();
         if (TVector4::DistanceSqXZ(GetEntity()->GetPosition(), vPoint) <= 0.1f) {
             if (GetEnemy()->IsAtLastPathPoint())
-                OnTaskFinished(4, TFALSE);
+                OnTaskFinished(BASETASK_GotoGoal, TFALSE);
             else
                 GetEnemy()->NextPathPoint();
             break;
@@ -128,7 +128,7 @@ void AWildBoarSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 
 void AWildBoarSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
-    if (a_eTask == 4) {
+    if (a_eTask == BASETASK_GotoGoal) {
         TVector4 vPoint = GetEnemy()->GetPathPoint();
         if (!TVector4::VEC_ZERO.IsEqual(vPoint) && GetEnemy()->IsAtLastPathPoint())
             GetEnemy()->ReleaseToWrapper();

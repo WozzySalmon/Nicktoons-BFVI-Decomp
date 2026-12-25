@@ -126,7 +126,7 @@ void AAIClimb::Reset()
 TBOOL AAIClimb::SnapToWall(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOAT a_fDistance)
 {
     AClimbOwner *pOwner = (AClimbOwner *)a_pOwner;
-    if ((pOwner->GetFlags() & 0x10) && pOwner->m_iCanClimb) {
+    if ((pOwner->GetFlags() & AEntityFlags::FLAG_Player) && pOwner->m_iCanClimb) {
         // Back from the goal, against the wall.
         TVector4 vDirection = pOwner->m_vWallNormal;
         TVector4 vStart = a_rvGoal;

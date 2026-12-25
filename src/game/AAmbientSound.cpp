@@ -39,7 +39,7 @@ TClass AAmbientSound::ms_oClass("AAmbientSound", &ABaseEntity::ms_oClass, AAmbie
 AAmbientSound::AAmbientSound()
     : m_iSoundID(-1), m_iHandle(-1), m_bOn(TTRUE)
 {
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 AAmbientSound::~AAmbientSound() {}
@@ -67,18 +67,18 @@ void AAmbientSound::Tick(TFLOAT a_fDelta)
     if (TVector4::DistanceSq(pCamera->m_oMatrix.m_mMatrix.GetTranslation(), GetPosition()) > s_fMaxDistanceSq) {
         StopSound(m_iHandle, 0.0f);
         m_iHandle = -1;
-        m_pFlags->m_uFlags |= 0x4000;
-        m_pFlags->m_uFlags &= ~0x100;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
     }
 }
 
 void AAmbientSound::OnLODChanging(TINT a_iLOD)
 {
-    if (m_bOn != 0 && a_iLOD != 0x200 && m_iHandle < 0) {
+    if (m_bOn != 0 && a_iLOD != AEntityFlags::LOD_Low && m_iHandle < 0) {
         m_iHandle = PlaySoundAtPosition(m_iSoundID, GetPosition(), -1, -1.0f);
         if (m_iHandle >= 0) {
-            m_pFlags->m_uFlags &= ~0x4000;
-            m_pFlags->m_uFlags |= 0x100;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
+            m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
         }
     }
 }
@@ -86,29 +86,29 @@ void AAmbientSound::OnLODChanging(TINT a_iLOD)
 void AAmbientSound::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rPacket)
 {
     TINT iEvent = a_rPacket.m_iMessage;
-    if (iEvent == 1) {
+    if (iEvent == AEntityIOPacket::MESSAGE_Trigger) {
         if (m_bOn != 0 && m_iHandle >= 0) {
             StopSound(m_iHandle, 0.0f);
                 m_iHandle = -1;
-                m_pFlags->m_uFlags |= 0x4000;
-                m_pFlags->m_uFlags &= ~0x100;
-        } else if (m_bOn == 0 && (m_pFlags->m_uFlags & 0xE00) != 0x200) {
+                m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
+                m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
+        } else if (m_bOn == 0 && (m_pFlags->m_uFlags & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_Low) {
             m_iHandle = PlaySoundAtPosition(m_iSoundID, GetPosition(), -1, -1.0f);
             if (m_iHandle >= 0) {
-                m_pFlags->m_uFlags &= ~0x4000;
-                m_pFlags->m_uFlags |= 0x100;
+                m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
+                m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
             }
         }
         if (m_bOn != 0)
             m_bOn = TFALSE;
         else if (m_iHandle >= 0)
             m_bOn = TTRUE;
-    } else if (iEvent == 0xB) {
+    } else if (iEvent == AEntityIOPacket::MESSAGE_TurnOff) {
         if (m_bOn != 0 && m_iHandle >= 0) {
             StopSound(m_iHandle, 0.0f);
             m_iHandle = -1;
-            m_pFlags->m_uFlags |= 0x4000;
-            m_pFlags->m_uFlags &= ~0x100;
+            m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
             m_bOn = TFALSE;
         }
     }

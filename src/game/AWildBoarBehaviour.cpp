@@ -16,8 +16,8 @@ AWildBoarBehaviour::~AWildBoarBehaviour() {}
 void AWildBoarBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     switch (a_rPacket.m_iMessage) {
-    case 5:
-    case 7:
+    case AEntityIOPacket::MESSAGE_PlayerAttack:
+    case AEntityIOPacket::MESSAGE_PropAttack:
         JustBeenAttacked(a_pEntity);
         ((ACharEntity *)m_pOwner)->SetRecoil(1, ((AAttackMessage *)a_rPacket.m_pData)->m_vDirection);
         ((ACharEntity *)m_pOwner)->GetSchedule()->StartSchedule(BASESCHEDULE_Recoil);

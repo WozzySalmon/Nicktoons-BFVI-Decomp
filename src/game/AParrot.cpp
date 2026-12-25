@@ -38,7 +38,7 @@ void AParrot::ProcessParams(AEntityParams *a_pProperties)
 
 void AParrot::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 1 && !m_bHit) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger && !m_bHit) {
         m_bHit = TTRUE;
         SetVisible(TTRUE);
         m_iState = STATE_Hit;
@@ -70,7 +70,7 @@ void AParrot::Tick(TFLOAT a_fDeltaTime)
         vPosition.Add(vMove);
         SetPosition(vPosition);
         UpdateFeathers(a_fDeltaTime);
-        if ((GetFlags() & 0xE00) != 0x800) {
+        if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
             // It is far away.
             m_iState = STATE_Wait;
             SetVisible(TFALSE);

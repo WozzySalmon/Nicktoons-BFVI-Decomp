@@ -62,7 +62,7 @@ void APropTriggerEnemyGroup::PostCreate()
     TINT i = 0;
     for (List::Iterator it = m_oList.Begin(); it != m_oList.End(); i++, it++) {
         ABaseEntity *pTarget = it->m_pEntity;
-        if (pTarget->IsFlagged(0x80))
+        if (pTarget->IsFlagged(AEntityFlags::FLAG_EnemyWrapper))
             AddEnemyInfo(i, ((AEnemyWrapper *)pTarget)->m_iEnemyType, pTarget->GetPosition());
     }
     ReserveEnemies();
@@ -147,8 +147,8 @@ void APropTriggerEnemyGroup::SpawnGroupAllDeadUpdate(TFLOAT a_fDeltaTime)
         if (m_iCurrentWave >= m_iNumWaves && !m_bSpawnOnTriggerOnly) {
             m_eState = TRIGGERSTATE_Finished;
             TriggerAllTargets(this);
-            m_pFlags->m_uFlags &= ~0x100;
-            m_pFlags->m_uFlags |= 0x4000;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
+            m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
         }
     }
 }
@@ -248,21 +248,21 @@ inline void APropTriggerEnemyGroup::ReleaseAllEnemies()
 
 void APropTriggerEnemyGroup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 11) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_TurnOff) {
         m_bNoSpawn = TTRUE;
-        m_pFlags->m_uFlags &= ~0x4000;
-    } else if (a_rcPacket.m_iMessage == 22) {
-        m_pFlags->m_uFlags &= ~0x4000;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EnemyTimedOut) {
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         FlagEnemyAsSuicider((AEnemy *)a_pCaller);
-    } else if (a_rcPacket.m_iMessage == 9) {
-        m_pFlags->m_uFlags &= ~0x4000;
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EventDone) {
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         if (m_eState != TRIGGERSTATE_Idle)
             ReleaseAllEnemies();
         m_iCurrentWave = m_iNumWaves;
         SpawnGroupAllDeadUpdate(0.0f);
         return;
-    } else if (a_rcPacket.m_iMessage == 10) {
-        m_pFlags->m_uFlags &= ~0x4000;
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Reset) {
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         if (m_eState != TRIGGERSTATE_Idle)
             ReleaseAllEnemies();
         m_iCurrentWave = 0;
@@ -270,8 +270,8 @@ void APropTriggerEnemyGroup::HandleEntityIO(ABaseEntity *a_pCaller, const AEntit
         m_bTriggered = TFALSE;
         m_eState = TRIGGERSTATE_Idle;
         return;
-    } else if (a_rcPacket.m_iMessage == 3 || a_rcPacket.m_iMessage == 1) {
-        m_pFlags->m_uFlags &= ~0x4000;
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched || a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         if (m_bNoSpawn == TTRUE)
             return;
     }
@@ -282,7 +282,7 @@ void APropTriggerEnemyGroup::Trigger()
 {
     if ((m_iCurrentWave < m_iNumWaves || m_iNumWaves == 0 || m_bSpawnOnTriggerOnly) && m_eState == TRIGGERSTATE_Idle)
         m_eState = TRIGGERSTATE_Spawn;
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
 }
 
 TBOOL APropTriggerEnemyGroup::CanObjectTrigger(TObject *a_pObject)

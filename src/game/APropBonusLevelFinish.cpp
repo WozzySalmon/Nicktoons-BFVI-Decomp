@@ -53,7 +53,7 @@ void APropBonusLevelFinish::PostCreate()
 
 void APropBonusLevelFinish::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if ((a_rPacket.m_iMessage == 3 || a_rPacket.m_iMessage == 1) && m_iDisabled == 0)
+    if ((a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched || a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) && m_iDisabled == 0)
         ABonusGame::ms_pSingleton->EndRound(a_pEntity, a_rPacket.m_iMessage);
 }
 

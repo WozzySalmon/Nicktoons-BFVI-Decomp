@@ -77,7 +77,7 @@ void APropPlayerTeleport::Trigger()
 TBOOL APropPlayerTeleport::CanObjectTrigger(TObject *a_pObject)
 {
     APlayerEntity *pPlayer = (APlayerEntity *)a_pObject;
-    if (pPlayer && (pPlayer->GetFlags() & 0x10) && pPlayer->m_bHuman != 0)
+    if (pPlayer && (pPlayer->GetFlags() & AEntityFlags::FLAG_Player) && pPlayer->m_bHuman != 0)
         return TTRUE;
     return APropTrigger::CanObjectTrigger(a_pObject);
 }

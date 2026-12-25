@@ -20,7 +20,7 @@ void ABounceMatComponent::FindAnimations()
 
 void ABounceMatComponent::AddEntity(ABaseEntity *a_pEntity)
 {
-    if (a_pEntity->GetFlags() & 0x10) {
+    if (a_pEntity->GetFlags() & AEntityFlags::FLAG_Player) {
         // One of each class.
         for (Entities::Iterator it = m_oEntities.Begin(), itEnd = m_oEntities.End(); it != itEnd; ++it) {
             if (*a_pEntity->GetClass() == *it.Value()->GetClass())
@@ -36,7 +36,7 @@ void ABounceMatComponent::AddEntity(ABaseEntity *a_pEntity)
 void ABounceMatComponent::Tick(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < m_oEntities.Size(); i++) {
-        AEntityIOPacket oPacket(15, TNULL);
+        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Bounce, TNULL);
         m_oEntities.At(i)->HandleEntityIO(m_pOwner, oPacket);
     }
     m_oEntities.Clear();

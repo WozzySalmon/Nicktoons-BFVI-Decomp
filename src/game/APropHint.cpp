@@ -38,7 +38,7 @@ inline void APropHint::Hide()
 {
     SetVisible(TFALSE);
     SetHash(0);
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 void APropHint::ProcessParams(AEntityParams *a_pProperties)
@@ -104,26 +104,26 @@ void APropHint::PostCreate()
 
 void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 1 && !m_bStartHidden) {
-        if (m_eState == HINTSTATE_Idle && IsFlagged(4)) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger && !m_bStartHidden) {
+        if (m_eState == HINTSTATE_Idle && IsFlagged(AEntityFlags::FLAG_Visible)) {
             StartHint();
-            m_pFlags->m_uFlags &= ~0x4000;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         }
-    } else if (a_rcPacket.m_iMessage == 2) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Use) {
         if (GetSoundData()->GetCategory(m_iVoice) != 4 && m_iText < 0) {
             // It has nothing to say.
             TriggerAllTargets(this);
         } else if (m_eState != HINTSTATE_Hint) {
             StartHint();
-            m_pFlags->m_uFlags &= ~0x4000;
+            m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         }
-    } else if (a_rcPacket.m_iMessage == 1 && m_bStartHidden == TTRUE && !IsFlagged(4)) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger && m_bStartHidden == TTRUE && !IsFlagged(AEntityFlags::FLAG_Visible)) {
         GetCollisionObject()->m_iGroups = ~0xB0;
         SetVisible(TTRUE);
         SetHash(1);
         m_eState = HINTSTATE_Spawn;
         AddManualAnimation(m_iAnimSpawn, 0.0f, 0.15f, 1.0f, 1.0f);
-        m_pFlags->m_uFlags &= ~0x4000;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
     }
 }
 
@@ -185,13 +185,13 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
         if (IsManualAnimationFinished(m_iAnimDestroy))
             Hide();
     }
-    if (m_bHasNews == TTRUE && (GetFlags() & 0xE00) == 0x800 && ++m_iIconFrames > 120) {
+    if (m_bHasNews == TTRUE && (GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High && ++m_iIconFrames > 120) {
         AEntityIconManager::ms_pSingleton->RemoveIcon(m_pIcon);
         m_pIcon = TNULL;
     }
-    if (IsFlagged(4))
-        m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
-    ShowInteractIcon(m_bCanShowInteractIcon == TTRUE && (GetFlags() & 0xE00) == 0x800 && IsFlagged(4));
+    if (IsFlagged(AEntityFlags::FLAG_Visible))
+        m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(AEntityFlags::FLAG_Moved));
+    ShowInteractIcon(m_bCanShowInteractIcon == TTRUE && (GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High && IsFlagged(AEntityFlags::FLAG_Visible));
     Unk7F134088();
 }
 
@@ -204,8 +204,8 @@ void APropHint::SetVisible(TBOOL a_bVisible)
 void APropHint::OnLODChanging(TINT a_iLOD)
 {
     AProp::OnLODChanging(a_iLOD);
-    if (IsFlagged(4) && m_bHasNews)
-        ShowIcon(a_iLOD != 0x800);
+    if (IsFlagged(AEntityFlags::FLAG_Visible) && m_bHasNews)
+        ShowIcon(a_iLOD != AEntityFlags::LOD_High);
 }
 
 void APropHint::ShowIcon(TBOOL a_bShow)

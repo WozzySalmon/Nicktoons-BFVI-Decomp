@@ -15,6 +15,7 @@
 #include "game/AGndMotorComponent.h"
 #include "game/APlayer.h"
 #include "game/APlayerManager.h"
+#include "game/AAttackMessage.h"
 
 extern const TFLOAT g_fMinSpeed;
 extern const TFLOAT g_fNearGround;
@@ -75,7 +76,7 @@ void ABob::OnEnterState(TINT a_iState)
     }
     case STATE_Attack1Hit:
     case STATE_Attack2Hit:
-        Attack(GetData()->m_fAttackAngle, 5, 3, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+        Attack(GetData()->m_fAttackAngle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_BobMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
                GetData()->m_iDamage, GetData()->m_iRecoil);
         ShowGloves(TTRUE);
         UpdateGloves();
@@ -88,7 +89,7 @@ void ABob::OnEnterState(TINT a_iState)
         break;
     }
     case STATE_Attack3Hit:
-        Attack(GetData()->m_fAttack3Angle, 5, 3, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+        Attack(GetData()->m_fAttack3Angle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_BobMelee, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
                GetData()->m_iDamage3, GetData()->m_iRecoil3);
         ShowGloves(TTRUE);
         UpdateGloves();
@@ -123,7 +124,7 @@ void ABob::OnEnterState(TINT a_iState)
             vAcceleration *= GetData()->m_fBubbleDeceleration;
             vAcceleration.y = GetData()->m_fBubbleGravity;
             pBubble->SetAcceleration(vAcceleration);
-            pBubble->SetAttackType(4);
+            pBubble->SetAttackType(AAttackMessage::ATTACK_BobBubble);
             pBubble->m_iDamage = GetData()->m_iBubbleDamage;
             pBubble->m_iRecoil = GetData()->m_iBubbleRecoil;
             pBubble->m_fLifetime = GetData()->m_fBubbleLifetime;
@@ -172,7 +173,7 @@ void ABob::OnLeaveState(TINT a_iState)
 void ABob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     switch (a_rcPacket.m_iMessage) {
-    case 28: {
+    case AEntityIOPacket::MESSAGE_StartTurret: {
         // He becomes the turret, which gets the packet too.
         ATurretBobStart *pStart = (ATurretBobStart *)a_rcPacket.m_pData;
         pStart->m_oController = m_pEntry->GetController();
@@ -182,7 +183,7 @@ void ABob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPac
         SetState(STATE_Turret);
         return;
     }
-    case 30:
+    case AEntityIOPacket::MESSAGE_EndTurret:
         // The turret is over.
         SetMatrix(a_pCaller->GetTransform());
         GetMotor()->SetFacing(GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
@@ -212,7 +213,7 @@ void ABob::UpdateTurret()
         m_pTurret->SetMatrix(GetTransform());
     } else if (m_iEntityState != STATE_Turret && m_pTurret) {
         // Something else has moved him on.
-        m_pTurret->HandleEntityIO(this, AEntityIOPacket(30, TNULL));
+        m_pTurret->HandleEntityIO(this, AEntityIOPacket(AEntityIOPacket::MESSAGE_EndTurret, TNULL));
         m_pTurret = TNULL;
     }
 }
@@ -451,7 +452,7 @@ void ABob::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
 {
     if (m_iEntityState == STATE_Turret) {
         // The hit throws the turret.
-        m_pTurret->HandleEntityIO(this, AEntityIOPacket(29, TNULL));
+        m_pTurret->HandleEntityIO(this, AEntityIOPacket(AEntityIOPacket::MESSAGE_ThrowTurret, TNULL));
         SetState(STATE_TurretThrown);
         GetMotor()->SetFacing(a_rcDirection * -1.0f);
         TVector4 vVelocity = a_rcDirection;
@@ -580,7 +581,7 @@ TBOOL ABob::UpdateBlockState(TFLOAT a_fDeltaTime) { return HasStateFinished(); }
 TBOOL ABob::CanBeHit(TINT a_iType)
 {
     TBOOL bResult = TFALSE;
-    if (a_iType != 5 && APlayerEntity::CanBeHit(a_iType))
+    if (a_iType != AAttackMessage::ATTACK_BobBubbleStream && APlayerEntity::CanBeHit(a_iType))
         bResult = TTRUE;
     return bResult;
 }

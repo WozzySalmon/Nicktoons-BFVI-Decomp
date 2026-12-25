@@ -16,8 +16,8 @@ AGreatCarapaceHead::AGreatCarapaceHead() : m_pOwner(TNULL), m_pCollision(TNULL)
 {
     TVector4 vHalfSize(0.75f, 1.5f, 0.75f, 1.0f);
     SetBBox(vHalfSize);
-    m_pFlags->m_uFlags |= 0x4;
-    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Visible;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
 }
 
 AGreatCarapaceHead::~AGreatCarapaceHead() { delete m_pCollision; }
@@ -37,9 +37,9 @@ void AGreatCarapaceHead::CreateHead(AGreatCarapace *a_pOwner)
 
 void AGreatCarapaceHead::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 5) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack) {
         const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
-        if (pMessage->m_eType == 0x10)
+        if (pMessage->m_eType == AAttackMessage::ATTACK_Coconuke)
             m_pOwner->OnHeadHit(a_pCaller);
     }
 }

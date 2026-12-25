@@ -92,8 +92,8 @@ void ABubbleStreams::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bAllEnded == TTRUE)
         return;
-    AAttackMessage oHit(5, TVector4::VEC_ZERO, m_iDamage, m_iRecoil, TVector4::VEC_POSZ, 0);
-    AEntityIOPacket oPacket(5, &oHit);
+    AAttackMessage oHit(AAttackMessage::ATTACK_BobBubbleStream, TVector4::VEC_ZERO, m_iDamage, m_iRecoil, TVector4::VEC_POSZ, 0);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PlayerAttack, &oHit);
     m_bAllEnded = TTRUE;
     Stream *pStream = m_pStreams;
     for (TINT i = 0; i < m_iNumStreams; i++, pStream++) {

@@ -11,6 +11,7 @@
 #include "game/AProjectileManager.h"
 #include "game/AGndMotorComponent.h"
 #include "game/APlayerManager.h"
+#include "game/AAttackMessage.h"
 
 extern const TFLOAT g_fMinSpeed;
 extern const TFLOAT g_fNearGround;
@@ -48,7 +49,7 @@ void ADanny::OnEnterState(TINT a_iState)
     }
     case STATE_Attack1Hit:
     case STATE_Attack2Hit:
-        Attack(GetData()->m_fAttackAngle, 5, 1, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+        Attack(GetData()->m_fAttackAngle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_DannyMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
                GetData()->m_iDamage, GetData()->m_iRecoil);
         break;
     case STATE_Attack3: {
@@ -57,7 +58,7 @@ void ADanny::OnEnterState(TINT a_iState)
         break;
     }
     case STATE_Attack3Hit:
-        Attack(GetData()->m_fAttack3Angle, 5, 1, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+        Attack(GetData()->m_fAttack3Angle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_DannyMelee, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
                GetData()->m_iDamage3, GetData()->m_iRecoil3);
         break;
     case STATE_Shoot:
@@ -83,7 +84,7 @@ void ADanny::OnEnterState(TINT a_iState)
             vAcceleration *= GetData()->m_fBoltDeceleration;
             vAcceleration.y = GetData()->m_fBoltGravity;
             pBolt->SetAcceleration(vAcceleration);
-            pBolt->SetAttackType(2);
+            pBolt->SetAttackType(AAttackMessage::ATTACK_DannyBolt);
             pBolt->m_iDamage = GetData()->m_iBoltDamage;
             pBolt->m_iRecoil = GetData()->m_iBoltRecoil;
             pBolt->m_fLifetime = GetData()->m_fBoltLifetime;

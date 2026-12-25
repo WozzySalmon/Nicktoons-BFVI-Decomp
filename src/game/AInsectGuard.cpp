@@ -4,6 +4,7 @@
 #include "game/AInsectGuard.h"
 #include "game/AInsectGuardBehaviour.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 TDEFINE_CLASS(AInsectGuard, AEnemy, 0x10000, 16);
 
@@ -19,7 +20,7 @@ void AInsectGuard::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_AttackEnd:
-        CheckMeleeCollision(0.0f, 6, 33, GetData()->m_fAttackMinDot, GetData()->m_fAttackRangeMax,
+        CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_InsectGuard, GetData()->m_fAttackMinDot, GetData()->m_fAttackRangeMax,
                             GetHalfSize().y * 2.0f, 0.0f, GetData()->m_iAttackRecoil, GetData()->m_iMeleeRecoil);
         SetShadowHidden(TTRUE);
         break;

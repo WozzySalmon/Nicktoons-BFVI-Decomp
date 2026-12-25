@@ -75,7 +75,7 @@ TBOOL AUsePromptManager::Functor::HitIgnorableObject(ACollisionObject *a_pObject
 {
     if (!a_pObject || !a_pObject->GetOwner() || !a_pObject->GetOwner()->IsA(&ABaseEntity::ms_oClass))
         return TFALSE;
-    return !((ABaseEntity *)a_pObject->GetOwner())->IsFlagged(4);
+    return !((ABaseEntity *)a_pObject->GetOwner())->IsFlagged(AEntityFlags::FLAG_Visible);
 }
 
 // Left out by the linker; its constant is still there.

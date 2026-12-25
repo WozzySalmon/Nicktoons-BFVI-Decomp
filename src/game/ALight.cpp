@@ -72,7 +72,7 @@ void ALight::FindEntities()
         pModel->SetUseOwnAmbient(TFALSE);
         pManager->FreeNode(pNode);
     }
-    TUINT32 uiArea = ((AEntityFlags *)m_pFlags)->m_uFlags & 0xE00;
+    TUINT32 uiArea = ((AEntityFlags *)m_pFlags)->m_uFlags & AEntityFlags::LOD_Mask;
     if (uiArea == 0x800 || uiArea == 0x400) {
         TUINT32 uiCount;
         AHasModelFilter oFilter;

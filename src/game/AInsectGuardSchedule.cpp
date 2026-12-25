@@ -11,7 +11,7 @@ AInsectGuardSchedule::AInsectGuardSchedule(ABaseEntity *a_pEntity)
 
 AInsectGuardSchedule::~AInsectGuardSchedule() {}
 
-const TScheduleTask AInsectGuardSchedule::ms_aWarnEnemy[] = { { 5, 0.0f }, { 9, 0.0f }, { TASK_WarnEnemy, -1.0f } };
+const TScheduleTask AInsectGuardSchedule::ms_aWarnEnemy[] = { { BASETASK_Stop, 0.0f }, { BASETASK_FaceEnemy, 0.0f }, { TASK_WarnEnemy, -1.0f } };
 
 void AInsectGuardSchedule::InitialiseStatic()
 {

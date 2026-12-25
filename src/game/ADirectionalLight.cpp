@@ -27,7 +27,7 @@ void ADirectionalLight::DeinitialiseClass() {}
 
 ADirectionalLight::ADirectionalLight() {
     g_iNumDirectionalLights++;
-    AddFlags(0x4000);
+    AddFlags(AEntityFlags::FLAG_Asleep);
 }
 
 ADirectionalLight::~ADirectionalLight() {

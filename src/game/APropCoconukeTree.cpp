@@ -53,7 +53,7 @@ TClass APropCoconukeTree::ms_oClass("APropCoconukeTree", &AProp::ms_oClass, APro
 APropCoconukeTree::APropCoconukeTree()
     : m_iAnimInteract(-1), m_fAttackTimeout(0.0f), m_fTimeLeft(0.0f), m_pCoconuke(TNULL)
 {
-    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
 }
 
 APropCoconukeTree::~APropCoconukeTree() {}
@@ -83,7 +83,7 @@ void APropCoconukeTree::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPa
 {
     if (m_fTimeLeft > 0.0f)
         return;
-    if (a_rPacket.m_iMessage == 5 || a_rPacket.m_iMessage == 7 || a_rPacket.m_iMessage == 1)
+    if (a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack || a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_PropAttack || a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger)
         DropCoconuke();
 }
 

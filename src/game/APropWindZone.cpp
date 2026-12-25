@@ -120,30 +120,30 @@ void APropWindZone::Tick(TFLOAT a_fDeltaTime)
 
 void APropWindZone::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 1) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger) {
         SetWindOn(m_bWindOn ^ 1);
-    } else if (a_rcPacket.m_iMessage == 3) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Touched) {
         if (m_bWindOn && m_bBlowing) {
-            if (a_pCaller->GetFlags() & 0x10) {
+            if (a_pCaller->GetFlags() & AEntityFlags::FLAG_Player) {
                 Wind oWind;
                 Wind *pWind = &oWind;
                 TVector4 vForward;
                 vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
                 TVector4 vPlayer = a_pCaller->GetPosition() - GetBasePosition();
                 oWind.m_bAtEnd = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD).DotProduct3(vPlayer) > GetHalfSize().z - 1.0f;
-                AEntityIOPacket oPacket(26, pWind);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Wind, pWind);
                 a_pCaller->HandleEntityIO(this, oPacket);
-            } else if (a_pCaller->IsFlagged(0x20)) {
+            } else if (a_pCaller->IsFlagged(AEntityFlags::FLAG_Enemy)) {
                 const TVector4 &rcPosition = *(const TVector4 *)a_rcPacket.m_pData;
                 TVector4 vDirection;
                 vDirection = a_pCaller->GetPosition() - GetPosition();
                 vDirection.NormaliseXZ();
-                AAttackMessage oHit(0, rcPosition, 0, 3, vDirection, 0);
-                AEntityIOPacket oPacket(7, &oHit);
+                AAttackMessage oHit(AAttackMessage::ATTACK_Other, rcPosition, 0, 3, vDirection, 0);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack, &oHit);
                 a_pCaller->HandleEntityIO(this, oPacket);
             }
         }
-    } else if (a_rcPacket.m_iMessage == 11) {
+    } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_TurnOff) {
         SetWindOn(TFALSE);
     }
 }
@@ -162,7 +162,7 @@ void APropWindZone::SetWindOn(TBOOL a_bOn)
 
 TVector4 APropWindZone::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity)
 {
-    if ((a_pEntity->GetFlags() & 0x10) && m_bWindOn == TTRUE && m_bBlowing == TTRUE) {
+    if ((a_pEntity->GetFlags() & AEntityFlags::FLAG_Player) && m_bWindOn == TTRUE && m_bBlowing == TTRUE) {
         Victim *pVictim = TNULL;
         T2DList<Victim>::Iterator it = m_oVictims.Begin();
         T2DList<Victim>::Iterator itEnd = m_oVictims.End();

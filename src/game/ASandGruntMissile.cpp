@@ -10,6 +10,7 @@
 #include "game/ASandGruntMissileBehaviour.h"
 #include "game/AModelProjectile.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 TDEFINE_CLASS(ASandGruntMissile, ASandGrunt, 0x10000, 16);
 
@@ -60,7 +61,7 @@ void ASandGruntMissile::UpdateProjectile()
 {
     if (m_pProjectile) {
         TVector4 vPosition;
-        if ((GetFlags() & 0xE00) == 0x800) {
+        if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High) {
             TMatrix44 oMatrix;
             GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iHandNode, &oMatrix);
             vPosition = oMatrix.GetTranslation();
@@ -74,7 +75,7 @@ void ASandGruntMissile::UpdateProjectile()
 
 void ASandGruntMissile::OnLODChanging(TINT a_iLOD)
 {
-    if ((GetFlags() & 0xE00) != a_iLOD && a_iLOD == 0x200)
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != a_iLOD && a_iLOD == AEntityFlags::LOD_Low)
         RemoveProjectile();
     AEnemy::OnLODChanging(a_iLOD);
 }
@@ -221,7 +222,7 @@ void ASandGruntMissile::ThrowProjectile()
 void ASandGruntMissile::SetupProjectile()
 {
     m_pProjectile->m_iDamage = GetData()->m_iAttackDamage;
-    m_pProjectile->m_iAttackType = 19;
+    m_pProjectile->m_iAttackType = AAttackMessage::ATTACK_SandGruntMissile;
     m_pProjectile->m_iRecoil = GetData()->m_iAttackRecoil;
     m_pProjectile->m_fRadius = 1.0f;
 }

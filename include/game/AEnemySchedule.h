@@ -25,6 +25,20 @@ public:
         NUM_SCHEDULES = 10
     };
 
+    // The steps of an enemy's schedules, after the base's and the players'.
+    enum ENEMYTASK {
+        ENEMYTASK_Appear = 28,
+        ENEMYTASK_CheckEnemy, // fails without a selected enemy
+        ENEMYTASK_Unused,
+        ENEMYTASK_Taunt,      // until it can attack
+        ENEMYTASK_StareAtEnemy,
+        ENEMYTASK_GotoScout,
+        ENEMYTASK_Stunned,
+        ENEMYTASK_Hidden,
+        ENEMYTASK_Fall,
+        ENEMYTASK_ChargeWayPoints
+    };
+
     AEnemySchedule(ABaseEntity *a_pEntity);
     virtual ~AEnemySchedule();
     virtual TUINT32 IsEnabled() const; // OpenToshi's IsEnabled

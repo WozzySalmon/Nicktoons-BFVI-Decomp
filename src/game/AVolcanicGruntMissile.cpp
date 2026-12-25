@@ -8,6 +8,7 @@
 #include "game/AVolcanicGruntMissileBehaviour.h"
 #include "game/AModelProjectile.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 TDEFINE_CLASS(AVolcanicGruntMissile, ASandGruntMissile, 0x10000, 16);
 
@@ -37,7 +38,7 @@ void AVolcanicGruntMissile::CreateSchedule() { m_pSchedule = new AVolcanicGruntM
 void AVolcanicGruntMissile::SetupProjectile()
 {
     m_pProjectile->m_iDamage = GetData()->m_iAttackDamage;
-    m_pProjectile->m_iAttackType = 35;
+    m_pProjectile->m_iAttackType = AAttackMessage::ATTACK_VolcanicGruntMissile;
     m_pProjectile->m_iRecoil = GetData()->m_iAttackRecoil;
     m_pProjectile->m_fRadius = 1.0f;
 }

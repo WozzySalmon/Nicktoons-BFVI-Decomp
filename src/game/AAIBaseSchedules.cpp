@@ -4,6 +4,7 @@
 #include "toshi/TScheduleTask.h"
 #include "toshi/TScheduleEntry.h"
 #include "toshi/TScheduleTable.h"
+#include "game/AAISchedule.h"
 
 class AAIBaseSchedules : public TObject {
     TDECLARE_CLASS();
@@ -28,16 +29,16 @@ TObject *AAIBaseSchedules::CreateTObjectInPlace(void *a_pPtr) { return (TObject 
 extern TScheduleTable<10> g_oBaseSchedules;
 
 // Each schedule's tasks: the task's number and its time (-1: no limit).
-const TScheduleTask AAIBaseSchedules::ms_aIdle[] = { { 13, 0.3f } };
-const TScheduleTask AAIBaseSchedules::ms_aFidget[] = { { 15, -1.0f } };
-const TScheduleTask AAIBaseSchedules::ms_aPatrol[] = { { 0, 0.0f }, { 4, 2.0f }, { 13, 2.3f } };
-const TScheduleTask AAIBaseSchedules::ms_aRecoil[] = { { 5, 0.0f }, { 6, -1.0f }, { 7, 0.5f } };
-const TScheduleTask AAIBaseSchedules::ms_aAttack[] = { { 10, 0.0f }, { 8, -1.0f }, { 9, 0.05f }, { 11, -1.0f }, { 12, -1.0f } };
-const TScheduleTask AAIBaseSchedules::ms_aBlock[] = { { 5, 0.0f }, { 16, -1.0f } };
-const TScheduleTask AAIBaseSchedules::ms_aGotoLeader[] = { { 1, -1.0f } };
-const TScheduleTask AAIBaseSchedules::ms_aGotoGoal[] = { { 4, 2.5f } };
-const TScheduleTask AAIBaseSchedules::ms_aFlee[] = { { 2, 3.0f }, { 12, 0.5f } };
-const TScheduleTask AAIBaseSchedules::ms_aDeath[] = { { 5, 0.0f }, { 17, -1.0f } };
+const TScheduleTask AAIBaseSchedules::ms_aIdle[] = { { BASETASK_Idle, 0.3f } };
+const TScheduleTask AAIBaseSchedules::ms_aFidget[] = { { BASETASK_Fidget, -1.0f } };
+const TScheduleTask AAIBaseSchedules::ms_aPatrol[] = { { BASETASK_FindPatrolGoal, 0.0f }, { BASETASK_GotoGoal, 2.0f }, { BASETASK_Idle, 2.3f } };
+const TScheduleTask AAIBaseSchedules::ms_aRecoil[] = { { BASETASK_Stop, 0.0f }, { BASETASK_Recoil, -1.0f }, { BASETASK_RecoilWait, 0.5f } };
+const TScheduleTask AAIBaseSchedules::ms_aAttack[] = { { BASETASK_ChooseAttack, 0.0f }, { BASETASK_GotoAttack, -1.0f }, { BASETASK_FaceEnemy, 0.05f }, { BASETASK_Attack, -1.0f }, { BASETASK_AttackWait, -1.0f } };
+const TScheduleTask AAIBaseSchedules::ms_aBlock[] = { { BASETASK_Stop, 0.0f }, { BASETASK_Block, -1.0f } };
+const TScheduleTask AAIBaseSchedules::ms_aGotoLeader[] = { { BASETASK_GotoLeader, -1.0f } };
+const TScheduleTask AAIBaseSchedules::ms_aGotoGoal[] = { { BASETASK_GotoGoal, 2.5f } };
+const TScheduleTask AAIBaseSchedules::ms_aFlee[] = { { BASETASK_Flee, 3.0f }, { BASETASK_AttackWait, 0.5f } };
+const TScheduleTask AAIBaseSchedules::ms_aDeath[] = { { BASETASK_Stop, 0.0f }, { BASETASK_Death, -1.0f } };
 
 void AAIBaseSchedules::InitialiseClass()
 {

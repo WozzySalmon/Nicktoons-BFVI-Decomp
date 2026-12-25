@@ -7,6 +7,7 @@
 #include "game/ATurfGruntMelee.h"
 #include "game/ATurfGruntMeleeBehaviour.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 TDEFINE_CLASS(ATurfGruntMelee, AEnemy, 0x10000, 16);
 
@@ -96,7 +97,7 @@ TBOOL ATurfGruntMelee::UpdateAttackState(TFLOAT a_fDeltaTime)
 
 void ATurfGruntMelee::Attack()
 {
-    CheckMeleeCollision(0.0f, 6, 26, GetData()->m_fMeleeMinDot, GetData()->m_fMeleeRange, GetHalfSize().y * 2.0f, 0.0f,
+    CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_TurfGruntMelee, GetData()->m_fMeleeMinDot, GetData()->m_fMeleeRange, GetHalfSize().y * 2.0f, 0.0f,
                         GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
 }
 

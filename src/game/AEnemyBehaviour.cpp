@@ -121,7 +121,7 @@ void AEnemyBehaviour::UpdateEnemyList(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(pNode->m_pEnemy->GetPosition(), GetEntity()->GetPosition());
         if (fDistance < fRange) {
             if (CanSeeEnemy(pNode->m_pEnemy) ||
-                ((pNode->m_pEnemy->GetFlags() & 0x10) && ((APlayerEntity *)pNode->m_pEnemy)->IsInCatapult()))
+                ((pNode->m_pEnemy->GetFlags() & AEntityFlags::FLAG_Player) && ((APlayerEntity *)pNode->m_pEnemy)->IsInCatapult()))
                 bInSight = TTRUE;
         }
 
@@ -174,7 +174,7 @@ void AEnemyBehaviour::UpdateEnvironment()
         fRange *= fRange;
         APlayerManager::ms_pSingleton->GetCharacters(apPlayers);
         for (TINT i = 0; i < 4; i++) {
-            if (apPlayers[i] != TNULL && apPlayers[i]->IsFlagged(4) &&
+            if (apPlayers[i] != TNULL && apPlayers[i]->IsFlagged(AEntityFlags::FLAG_Visible) &&
                 TVector4::DistanceSq(GetEntity()->GetPosition(), apPlayers[i]->GetPosition()) <= fRange &&
                 IsEnemy(apPlayers[i]) && !IsKnownEnemy(apPlayers[i]) &&
                 (CanSeeEnemy(apPlayers[i]) || apPlayers[i]->IsInCatapult()))
@@ -248,19 +248,19 @@ void AEnemyBehaviour::OnEnemyInSight(Enemy *a_pEnemy)
 void AEnemyBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     switch (a_rPacket.m_iMessage) {
-    case 0xE: {
+    case AEntityIOPacket::MESSAGE_Kill: {
         TVector4 vDirection = TVector4::VEC_ZERO;
         GetEnemyOwner()->SetRecoil(0, vDirection);
         BeenHit(a_pEntity, a_rPacket);
         break;
     }
-    case 6:
+    case AEntityIOPacket::MESSAGE_EnemyAttack:
         if (!GetEnemyOwner()->IsInvulnerable() && !GetEnemyOwner()->IsRecoilState(GetEntity()->m_iEntityState) &&
             IsHitByMonsterJump(a_pEntity, a_rPacket))
             BeenHit(a_pEntity, a_rPacket);
         break;
-    case 5:
-    case 7:
+    case AEntityIOPacket::MESSAGE_PlayerAttack:
+    case AEntityIOPacket::MESSAGE_PropAttack:
         if (!GetEnemyOwner()->IsInvulnerable())
             BeenHit(a_pEntity, a_rPacket);
         break;
@@ -285,7 +285,7 @@ TBOOL AEnemyBehaviour::IsHitByMonsterJump(ABaseEntity *a_pEntity, const AEntityI
     if (a_pEntity == GetEntity())
         return TFALSE;
     TINT eType = ((AAttackMessage *)a_rPacket.m_pData)->m_eType;
-    if (eType == 0x14 || eType == 0x1F)
+    if (eType == AAttackMessage::ATTACK_SandMonsterJump || eType == AAttackMessage::ATTACK_RockMonsterJump)
         return TTRUE;
     return TFALSE;
 }
@@ -299,7 +299,7 @@ void AEnemyBehaviour::OnDeath()
 
 void AEnemyBehaviour::JustBeenAttacked(ABaseEntity *a_pAttacker)
 {
-    if (a_pAttacker->IsA(&ACharEntity::ms_oClass) && !a_pAttacker->IsFlagged(0x20)) {
+    if (a_pAttacker->IsA(&ACharEntity::ms_oClass) && !a_pAttacker->IsFlagged(AEntityFlags::FLAG_Enemy)) {
         if (!IsKnownEnemy(a_pAttacker))
             AddToEnemyList(a_pAttacker);
         SetSelectedEnemy(a_pAttacker);
@@ -732,7 +732,7 @@ TBOOL AEnemyBehaviour::IsEnemy(ABaseEntity *a_pEntity)
 {
     if (a_pEntity == TNULL || !a_pEntity->IsA(&ACharEntity::ms_oClass))
         return TFALSE;
-    return a_pEntity->IsFlagged(0x20) ^ 1;
+    return a_pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) ^ 1;
 }
 
 TVector4 AEnemyBehaviour::GetEnemyPredictedPosition(ACharEntity *a_pEnemy, TFLOAT a_fTime, const TVector4 *a_pFrom)
@@ -867,7 +867,7 @@ TBOOL AEnemyBehaviour::GetGroundPoint(ABaseEntity *a_pEnemy, TVector4 &a_rvPoint
 
 TBOOL AEnemyBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, TFLOAT a_fGroundDistance)
 {
-    if ((a_pEntity->GetFlags() & 0x10) && ((APlayerEntity *)a_pEntity)->IsInCatapult()) {
+    if ((a_pEntity->GetFlags() & AEntityFlags::FLAG_Player) && ((APlayerEntity *)a_pEntity)->IsInCatapult()) {
         const TVector4 &rcPosition = a_pEntity->GetPosition();
         *a_pPoint = rcPosition;
         if (ACollisionManager2::GetSingleton()->CollideRaySolidFast(rcPosition, TVector4::VEC_POSY, a_fGroundDistance,
@@ -1007,7 +1007,7 @@ inline TBOOL AEnemyLOSCollisionFunctor::HitIgnorableObject(ACollisionObject *a_p
 {
     if (a_pObject != TNULL && a_pObject->m_pOwner != TNULL && a_pObject->m_pOwner->IsA(&ABaseEntity::ms_oClass)) {
         ABaseEntity *pEntity = (ABaseEntity *)a_pObject->m_pOwner;
-        return !(!pEntity->IsFlagged(0x20) && !(pEntity->GetFlags() & 0x10) && pEntity->IsFlagged(4));
+        return !(!pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) && !(pEntity->GetFlags() & AEntityFlags::FLAG_Player) && pEntity->IsFlagged(AEntityFlags::FLAG_Visible));
     }
     return TFALSE;
 }

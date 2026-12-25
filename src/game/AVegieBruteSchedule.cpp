@@ -11,7 +11,7 @@ AVegieBruteSchedule::AVegieBruteSchedule(ABaseEntity *a_pEntity)
 
 AVegieBruteSchedule::~AVegieBruteSchedule() {}
 
-const TScheduleTask AVegieBruteSchedule::ms_aBlockCounter[] = { { 5, 0.0f }, { 16, -1.0f }, { TASK_BlockCounter, -1.0f }, { 12, -1.0f } };
+const TScheduleTask AVegieBruteSchedule::ms_aBlockCounter[] = { { BASETASK_Stop, 0.0f }, { BASETASK_Block, -1.0f }, { TASK_BlockCounter, -1.0f }, { BASETASK_AttackWait, -1.0f } };
 
 void AVegieBruteSchedule::InitialiseStatic()
 {

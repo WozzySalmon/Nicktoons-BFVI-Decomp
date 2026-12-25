@@ -12,6 +12,7 @@
 #include "game/APlayerManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/AAttackMessage.h"
 
 // A random speed for something that is dropped (game/RandomVelocity.cpp).
 TVector4 RandomVelocity(TINT a_iMinDivisor, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMaxDivisor) __asm__("RandomVelocity__Fiffi");
@@ -75,7 +76,7 @@ TFLOAT AWildBoar::GetRecoilFactor() { return 0.0f; }
 
 void AWildBoar::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 5 || a_rcPacket.m_iMessage == 7) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack || a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PropAttack) {
         if (m_fHitTimer > 0.0f)
             return;
         m_fHitTimer = 2.5f;
@@ -88,7 +89,7 @@ void AWildBoar::Tick(TFLOAT a_fDeltaTime)
     AEnemy::Tick(a_fDeltaTime);
     if (m_fHitTimer > 0.0f)
         m_fHitTimer -= a_fDeltaTime;
-    if ((GetFlags() & 0xE00) != 0x800 && m_iEntityState != STATE_Appear) {
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High && m_iEntityState != STATE_Appear) {
         if (m_fHiddenTime < GetData()->m_fMaxHiddenTime)
             m_fHiddenTime += a_fDeltaTime;
         else
@@ -97,7 +98,7 @@ void AWildBoar::Tick(TFLOAT a_fDeltaTime)
     }
     m_fHiddenTime = 0.0f;
     if (m_iEntityState == STATE_Run) {
-        CheckMeleeCollision(0.0f, 6, 29, GetData()->m_fHitMinDot, GetData()->m_fHitRadius, GetHalfSize().y * 2.0f, 0.0f,
+        CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_WildBoar, GetData()->m_fHitMinDot, GetData()->m_fHitRadius, GetHalfSize().y * 2.0f, 0.0f,
                             GetData()->m_iDamage, GetData()->m_iRecoil);
         if (IsAtLastPathPoint()) {
             // It fades out on the way to the end.

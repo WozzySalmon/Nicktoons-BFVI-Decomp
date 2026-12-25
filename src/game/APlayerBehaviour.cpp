@@ -24,7 +24,7 @@ TFLOAT GetTeleportSearchRange(const TVector4 &a_rcPosition);
 // Is it on the screen, playing? (bits 9 to 11 of the flags)
 static inline TBOOL IsPlaying(ABaseEntity *a_pEntity)
 {
-    return (a_pEntity->GetFlags() & 0xE00) == 0x800;
+    return (a_pEntity->GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High;
 }
 
 APlayerBehaviour::APlayerBehaviour(ABaseEntity *a_pEntity)
@@ -130,19 +130,19 @@ TFLOAT APlayerBehaviour::GetTeleportViewDistance()
 void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     switch (a_rPacket.m_iMessage) {
-    case 5:
-    case 6:
-    case 7: {
+    case AEntityIOPacket::MESSAGE_PlayerAttack:
+    case AEntityIOPacket::MESSAGE_EnemyAttack:
+    case AEntityIOPacket::MESSAGE_PropAttack: {
         AAttackMessage *pHit = (AAttackMessage *)a_rPacket.m_pData;
         if (!GetPlayer()->CanBeHit(pHit->m_eType))
             break;
-        if (pHit->m_eType == 0x15) {
+        if (pHit->m_eType == AAttackMessage::ATTACK_Catch) {
             GetPlayer()->SetTrapped(1);
-        } else if (pHit->m_eType == 0x16) {
+        } else if (pHit->m_eType == AAttackMessage::ATTACK_Release) {
             GetPlayer()->SetTrapped(0);
         } else {
             GetPlayer()->SetTrapped(0);
-            if (GetPlayer()->DoesAIBlock() && a_rPacket.m_iMessage == 6 && CanFight(a_pEntity)) {
+            if (GetPlayer()->DoesAIBlock() && a_rPacket.m_iMessage == AEntityIOPacket::MESSAGE_EnemyAttack && CanFight(a_pEntity)) {
                 FaceEntity(a_pEntity, TTRUE);
                 if (!pHit->m_vDirection.IsNormalised(0.05f)) {
                     pHit->m_vDirection = GetEntity()->GetPosition() - pHit->m_vPosition;
@@ -152,7 +152,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
                 m_pSchedule->StartSchedule(BASESCHEDULE_Block);
             } else {
                 JustBeenAttacked(a_pEntity);
-                if (pHit->m_eType == 0x25 && GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime))
+                if (pHit->m_eType == AAttackMessage::ATTACK_SeedPod && GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime))
                     break;
                 GetPlayer()->SetRecoil(pHit->m_iRecoil, pHit->m_vDirection);
                 m_pSchedule->StartSchedule(BASESCHEDULE_Recoil);
@@ -160,7 +160,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
         }
         break;
     }
-    case 0x20: {
+    case AEntityIOPacket::MESSAGE_TrapAttack: {
         ASimpleAttackMessage *pHit = (ASimpleAttackMessage *)a_rPacket.m_pData;
         if (GetPlayer()->GetMotor()->IsOnGround(g_fOnGroundTime)) {
             GetPlayer()->SetTrapped(1, pHit->m_fTrapTime);
@@ -179,7 +179,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
         }
         break;
     }
-    case 0x22:
+    case AEntityIOPacket::MESSAGE_FoundDecoration:
         if (IsPlaying(GetEntity()))
             m_pSchedule->StartSchedule(0x15);
         break;
@@ -196,7 +196,7 @@ void APlayerBehaviour::BeenAttackedTimedout()
 void APlayerBehaviour::JustBeenAttacked(ABaseEntity *a_pAttacker)
 {
     AAIBehaviour::JustBeenAttacked(a_pAttacker);
-    if (a_pAttacker->IsFlagged(0x20)) {
+    if (a_pAttacker->IsFlagged(AEntityFlags::FLAG_Enemy)) {
         if (CanFight(a_pAttacker))
             m_eAttacker = ATTACKER_Other;
         else
@@ -332,7 +332,7 @@ TBOOL APlayerBehaviour::TryForcedSchedule()
 
 TBOOL APlayerBehaviour::IsEnemy(ABaseEntity *a_pEntity)
 {
-    return a_pEntity->IsFlagged(0x20);
+    return a_pEntity->IsFlagged(AEntityFlags::FLAG_Enemy);
 }
 
 APlayerEntity *APlayerBehaviour::GetPlayer()

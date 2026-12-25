@@ -69,7 +69,7 @@ void ABaseEntity::Tick(TFLOAT a_fDeltaTime)
 
 void ABaseEntity::Create()
 {
-    m_pFlags->m_uFlags |= 0x1;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Created;
 }
 
 void ABaseEntity::Destroy()
@@ -80,13 +80,13 @@ void ABaseEntity::SetHash(TBOOL a_bOn)
 {
     if (!a_bOn)
         AEntityHash::ms_pSingleton->Remove(this);
-    else if (!IsFlagged(0x2))
+    else if (!IsFlagged(AEntityFlags::FLAG_Hashed))
         AEntityHash::ms_pSingleton->Add(this, 0);
 
     if (a_bOn)
-        m_pFlags->m_uFlags |= 0x2;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Hashed;
     else
-        m_pFlags->m_uFlags &= ~0x2;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Hashed;
 }
 
 TBOOL ABaseEntity::HasStateTimedOut()

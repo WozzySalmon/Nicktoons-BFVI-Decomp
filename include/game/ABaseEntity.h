@@ -133,10 +133,10 @@ inline void *ABaseEntity::GetTypeData() const { return m_pTypeData->m_pMain; }
 inline TINT ABaseEntity::GetCollisionMask() const { return m_iCollisionMask; }
 inline void ABaseEntity::SetLOD(TINT a_iLOD)
 {
-    if ((GetFlags() & 0xE00) != a_iLOD)
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != a_iLOD)
         OnLODChanging(a_iLOD);
-    m_pFlags->m_uFlags &= ~0xE00;
-    m_pFlags->m_uFlags |= a_iLOD | 0x1000;
+    m_pFlags->m_uFlags &= ~AEntityFlags::LOD_Mask;
+    m_pFlags->m_uFlags |= a_iLOD | AEntityFlags::FLAG_LODDone;
 }
 
 inline void ABaseEntity::SetID(TINT a_iID)
@@ -158,15 +158,15 @@ inline TFLOAT ABaseEntity::GetAnimationSpeed() { return 1.0f; }
 inline void ABaseEntity::SetVisible(TBOOL a_bValue)
 {
     if (a_bValue)
-        m_pFlags->m_uFlags |= 0x4;
+        m_pFlags->m_uFlags |= AEntityFlags::FLAG_Visible;
     else
-        m_pFlags->m_uFlags &= ~0x4;
+        m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Visible;
 }
 
 inline void ABaseEntity::SetPosition(const TVector4 &a_rcPosition)
 {
     (TVector4 &)m_oMatrix.m_f41 = a_rcPosition;
-    m_pFlags->m_uFlags |= 0x8000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Moved;
 }
 
 inline void ABaseEntity::SetFacing(const TVector4 &a_rcFacing)
@@ -177,7 +177,7 @@ inline void ABaseEntity::SetFacing(const TVector4 &a_rcFacing)
 inline void ABaseEntity::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
     m_oMatrix = a_rcMatrix;
-    m_pFlags->m_uFlags |= 0x8000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Moved;
 }
 
 inline AEntityModelComponent *ABaseEntity::GetModelComponent() { return TNULL; }

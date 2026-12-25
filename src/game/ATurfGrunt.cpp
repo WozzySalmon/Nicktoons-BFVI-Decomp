@@ -4,6 +4,7 @@
 #include "game/AAISchedule.h"
 #include "game/ATurfGrunt.h"
 #include "game/ACollisionObject.h"
+#include "game/AEnemySchedule.h"
 
 TDEFINE_CLASS_NORUNTIME(ATurfGrunt, AEnemy, 0x10000, 1);
 
@@ -42,7 +43,7 @@ TBOOL ATurfGrunt::IsInvulnerable()
 
 void ATurfGrunt::StartStatesForTask(TINT a_eTask)
 {
-    if (a_eTask == 35)
+    if (a_eTask == AEnemySchedule::ENEMYTASK_Hidden)
         InitHiddenState();
     AEnemy::StartStatesForTask(a_eTask);
 }
@@ -50,7 +51,7 @@ void ATurfGrunt::StartStatesForTask(TINT a_eTask)
 TBOOL ATurfGrunt::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 {
     switch (m_eCurrentTask) {
-    case 35:
+    case AEnemySchedule::ENEMYTASK_Hidden:
         return UpdateHiddenState(a_fDeltaTime);
     default:
         return AEnemy::UpdateCurrentStateTask(a_fDeltaTime);

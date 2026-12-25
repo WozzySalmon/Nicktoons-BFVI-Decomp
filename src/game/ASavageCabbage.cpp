@@ -69,7 +69,7 @@ ASavageCabbage::ASavageCabbage()
       m_cvChewTime("chew_time", 1.0f), m_cvChewXZSpeed("chew_xzspeed", 15.0f), m_cvChewYSpeed("chew_yspeed", 10.0f),
       m_cvChewDecel("chew_decel", 7.5f), m_cvVomitRange("vomit_range", g_fHalfPi * 0.5f), m_bVomitTwoPlayers(TFALSE)
 {
-    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
     m_bConstructed = TTRUE;
     m_apSwallowed[0] = TNULL;
     m_apSwallowed[1] = TNULL;
@@ -471,8 +471,8 @@ void ASavageCabbage::OnEnterState(TINT a_iState)
                     TVector4 vToPlayer = apPlayers[i]->GetPosition() - GetPosition();
                     TFLOAT fDistance = vToPlayer.MagnitudeXZ();
                     if (fDistance >= 6.5f && fDistance < 8.5f) {
-                        AAttackMessage oMessage(0, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
-                        AEntityIOPacket oPacket(6, &oMessage);
+                        AAttackMessage oMessage(AAttackMessage::ATTACK_Other, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
+                        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &oMessage);
                         apPlayers[i]->HandleEntityIO(this, oPacket);
                     } else if (fDistance < 6.5f) {
                         if (!m_apSwallowed[0]) {
@@ -840,9 +840,9 @@ inline void ASavageCabbage::HitAllAround(TFLOAT a_fRadius)
 {
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), a_fRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
-    AAttackMessage oMessage(0, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
+    AAttackMessage oMessage(AAttackMessage::ATTACK_Other, GetPosition(), 0, 5, TVector4::VEC_ZERO, 0);
     AEntityIOPacket oPacket;
-    oPacket.m_iMessage = 6;
+    oPacket.m_iMessage = AEntityIOPacket::MESSAGE_EnemyAttack;
     oPacket.m_pData = &oMessage;
     for (TUINT32 i = 0; i < uiCount; i++)
         pResults[i].m_pEntity->HandleEntityIO(this, oPacket);
@@ -1051,7 +1051,7 @@ void ASavageCabbage::UpdateHead3(TFLOAT a_fDeltaTime)
 
 void ASavageCabbage::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage != 5 || m_iEntityState == STATE_NextHead)
+    if (a_rcPacket.m_iMessage != AEntityIOPacket::MESSAGE_PlayerAttack || m_iEntityState == STATE_NextHead)
         return;
     TBOOL bCanBeHit = GetNumDeadTentacles() == NUM_TENTACLES;
     if (bCanBeHit != TTRUE || m_fNoHitTime > 0.0f)
@@ -1124,13 +1124,13 @@ TVector4 ASavageCabbage::GetBasePosition()
 
 void ASavageCabbage::PreRenderUpdate()
 {
-    if (IsFlagged(0x8000))
+    if (IsFlagged(AEntityFlags::FLAG_Moved))
         m_pRoots->SetTransform(m_oMatrix);
-    if ((GetFlags() & 0xE00) != 0x800) {
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
         m_pRoots->m_pModelInstance->SetVisible(TFALSE);
     } else {
         AModelInstance *pInstance = m_pRoots->m_pModelInstance;
-        pInstance->SetVisible(IsFlagged(4));
+        pInstance->SetVisible(IsFlagged(AEntityFlags::FLAG_Visible));
     }
 }
 
@@ -1231,7 +1231,7 @@ void ASavageCabbage::CheckVomitHits()
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = pResults[i].m_pEntity;
         if (this == pEntity || !pEntity->GetCollisionObject() || !pEntity->GetCollisionObject()->IsInGroup(GetCollisionObject()->m_iGroups) ||
-            !(pEntity->GetFlags() & 0x10))
+            !(pEntity->GetFlags() & AEntityFlags::FLAG_Player))
             continue;
         TINT iNumMeshes;
         if (pEntity->GetCollisionObject()->m_pModelInstance)
@@ -1260,8 +1260,8 @@ void ASavageCabbage::CheckVomitHits()
                 continue;
             vToEntity.NormaliseXZ();
             if (vDirection.x * vToEntity.x + vDirection.z * vToEntity.z >= m_cvVomitArc.GetFloat()) {
-                AAttackMessage oMessage(0, vPosition + vToEntity * fDistance, m_cvVomitDamage.GetInt(), m_cvVomitKnockback.GetInt(), vToEntity, 0);
-                AEntityIOPacket oPacket(6, &oMessage);
+                AAttackMessage oMessage(AAttackMessage::ATTACK_Other, vPosition + vToEntity * fDistance, m_cvVomitDamage.GetInt(), m_cvVomitKnockback.GetInt(), vToEntity, 0);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &oMessage);
                 pEntity->HandleEntityIO(this, oPacket);
                 break;
             }

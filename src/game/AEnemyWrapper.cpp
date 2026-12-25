@@ -17,9 +17,9 @@ TClass AEnemyWrapper::ms_oClass("AEnemyWrapper", &ABaseEntity::ms_oClass, AEnemy
 AEnemyWrapper::AEnemyWrapper()
     : m_iEnemyType(-1), m_bStartHidden(TFALSE), m_iLink(-1), m_pPath(TNULL), m_iPathPoint(-1)
 {
-    m_pFlags->m_uFlags |= 0x80;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_EnemyWrapper;
     SetHash(0);
-    m_pFlags->m_uFlags |= 0x4000;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Asleep;
 }
 
 AEnemyWrapper::~AEnemyWrapper() {}

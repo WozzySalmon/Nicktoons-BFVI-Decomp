@@ -30,13 +30,13 @@ TBOOL ASandGruntSchedule::StartTask(TINT a_eTask)
     case TASK_Teleport:
         GetEnemy()->StartStatesForTask(TASK_Teleport);
         return TTRUE;
-    case 8: {
+    case BASETASK_GotoAttack: {
         AEnemyBehaviour *pBehaviour = m_pEnemyBehaviour;
         if (!pBehaviour->GetSelectedEnemy())
             return TFALSE;
         TVector4 vPoint = pBehaviour->GetEnemyPredictedPosition(TNULL, 0.5f, TNULL);
         if (pBehaviour->WithinAttackRange(vPoint, -1)) {
-            OnTaskFinished(8, TFALSE);
+            OnTaskFinished(BASETASK_GotoAttack, TFALSE);
             return TTRUE;
         }
         if (m_pEnemyBehaviour->GetSurroundPoint(vPoint, TNULL, -1.0f, TTRUE, TTRUE, TTRUE, TTRUE, TVector4::VEC_ZERO) == 0) {
@@ -71,11 +71,11 @@ void ASandGruntSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
                 OnTaskFailed(TASK_Teleport);
         }
         break;
-    case 8:
+    case BASETASK_GotoAttack:
         if (TVector4::VEC_ZERO.IsEqual(((ASandGrunt *)m_pOwner)->m_vTeleport) != TTRUE)
             UpdateTask(TASK_Teleport, a_fDeltaTime);
         else
-            AEnemySchedule::UpdateTask(8, a_fDeltaTime);
+            AEnemySchedule::UpdateTask(BASETASK_GotoAttack, a_fDeltaTime);
         break;
     default:
         AEnemySchedule::UpdateTask(a_eTask, a_fDeltaTime);
@@ -85,11 +85,11 @@ void ASandGruntSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 
 void ASandGruntSchedule::HandleFailedPathBuildJob(TINT a_eTask, const TVector4 &a_rcGoal)
 {
-    if (a_eTask == 8 && ((ASandGrunt *)m_pOwner)->CanTeleport()) {
+    if (a_eTask == BASETASK_GotoAttack && ((ASandGrunt *)m_pOwner)->CanTeleport()) {
         if (((ASandGrunt *)m_pOwner)->SetTeleport(a_rcGoal))
             StartTask(TASK_Teleport);
         else
-            OnTaskFailed(8);
+            OnTaskFailed(BASETASK_GotoAttack);
     } else {
         AEnemySchedule::HandleFailedPathBuildJob(a_eTask, a_rcGoal);
     }
@@ -97,7 +97,7 @@ void ASandGruntSchedule::HandleFailedPathBuildJob(TINT a_eTask, const TVector4 &
 
 void ASandGruntSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
 {
-    if (a_eTask == 28)
+    if (a_eTask == ENEMYTASK_Appear)
         ((ASandGrunt *)m_pOwner)->m_bHidden = TFALSE;
     AEnemySchedule::OnTaskFinished(a_eTask, a_bNoAdvance);
 }

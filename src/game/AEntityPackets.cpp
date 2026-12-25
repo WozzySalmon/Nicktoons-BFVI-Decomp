@@ -3,11 +3,11 @@
 #include <new>
 #include "game/AEntityIOPacket.h"
 
-AEntityIOPacket AEntityIOPacket::ms_oPacket1(1, TNULL);
-AEntityIOPacket AEntityIOPacket::ms_oPacket2(2, TNULL);
-AEntityIOPacket AEntityIOPacket::ms_oPacket3(3, TNULL);
-AEntityIOPacket AEntityIOPacket::ms_oPacket7(7, TNULL);
-AEntityIOPacket AEntityIOPacket::ms_oPacket11(11, TNULL);
-AEntityIOPacket AEntityIOPacket::ms_oPacket12(12, TNULL);
-AEntityIOPacket AEntityIOPacket::ms_oPacket13(13, TNULL);
-AEntityIOPacket AEntityIOPacket::ms_oPacket14(14, TNULL);
+AEntityIOPacket AEntityIOPacket::ms_oTrigger(1, TNULL);
+AEntityIOPacket AEntityIOPacket::ms_oUse(2, TNULL);
+AEntityIOPacket AEntityIOPacket::ms_oTouched(3, TNULL);
+AEntityIOPacket AEntityIOPacket::ms_oPropAttack(7, TNULL);
+AEntityIOPacket AEntityIOPacket::ms_oTurnOff(11, TNULL);
+AEntityIOPacket AEntityIOPacket::ms_oOpen(12, TNULL);
+AEntityIOPacket AEntityIOPacket::ms_oClose(13, TNULL);
+AEntityIOPacket AEntityIOPacket::ms_oKill(14, TNULL);

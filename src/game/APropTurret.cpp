@@ -21,6 +21,7 @@
 #include "game/ACollisionObject.h"
 #include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
+#include "game/AAttackMessage.h"
 
 extern const TFLOAT g_fPi;
 
@@ -33,7 +34,7 @@ public:
     {
         if (a_pObject && a_pObject->m_pOwner && a_pObject->m_pOwner->IsA(&ABaseEntity::ms_oClass)) {
             ABaseEntity *pEntity = (ABaseEntity *)a_pObject->m_pOwner;
-            return pEntity->IsFlagged(0x20) || !pEntity->IsFlagged(0x4);
+            return pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) || !pEntity->IsFlagged(AEntityFlags::FLAG_Visible);
         }
         return TFALSE;
     }
@@ -50,7 +51,7 @@ APropTurret::APropTurret()
       m_iRecoil(0), m_iBurstShots(1), m_iBurstCount(0), m_fBurstTiming(0.5f), m_fBurstTime(0.0f), m_fIdleTime(0.0f),
       m_bStaysWhenDestroyed(TFALSE), m_bStopped(TFALSE), m_fDeathFlyDelay(-1.0f), m_fDeathYVelocity(-1.0f), m_oShadow(0, 1.0f)
 {
-    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
 }
 
 APropTurret::~APropTurret() { delete m_pBase; }
@@ -122,15 +123,15 @@ static TSTRIPPED TFLOAT APropTurret_Stripped1() { return 1.0f; }
 
 void APropTurret::Tick(TFLOAT a_fDeltaTime)
 {
-    if ((GetFlags() & 0xE00) != 0x800 || m_bStopped == TTRUE || m_iState == STATE_Hidden)
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High || m_bStopped == TTRUE || m_iState == STATE_Hidden)
         return;
     AProp::Tick(a_fDeltaTime);
     m_fNoAttackTime -= a_fDeltaTime;
     UpdateAnimation(a_fDeltaTime);
     Turn(a_fDeltaTime);
     UpdateState(a_fDeltaTime);
-    if (IsFlagged(0x4))
-        m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+    if (IsFlagged(AEntityFlags::FLAG_Visible))
+        m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(AEntityFlags::FLAG_Moved));
 }
 
 void APropTurret::UpdateState(TFLOAT a_fDeltaTime)
@@ -286,7 +287,7 @@ void APropTurret::Shoot(const TVector4 &a_rcPosition)
         pMissile->SetPosition(a_rcPosition);
         pMissile->SetVelocity(vVelocity);
         pMissile->SetAcceleration(TVector4(0.0f, fGravity, 0.0f));
-        pMissile->SetAttackType(43);
+        pMissile->SetAttackType(AAttackMessage::ATTACK_TurretMissile);
         pMissile->m_iDamage = m_iDamage;
         pMissile->m_iRecoil = m_iRecoil;
         pMissile->Activate(this);
@@ -296,7 +297,7 @@ void APropTurret::Shoot(const TVector4 &a_rcPosition)
 
 void APropTurret::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 5)
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack)
         SetState(STATE_Destroyed);
 }
 

@@ -83,7 +83,7 @@ void AModelFXBreakpointComponent::Tick(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < m_pData->m_iNumFX; i++)
         m_pCompositions[i].Update(a_fDeltaTime);
     UpdateBoneAttachedFX();
-    if ((m_pOwner->GetFlags() & 0xE00) != 0x800 || !IsEnabled())
+    if ((m_pOwner->GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High || !IsEnabled())
         return;
 
     TModelAnimInterface *pAnimInterface = m_pModel->m_pModelInstance->m_pAnimInterface;

@@ -26,6 +26,7 @@
 #include "game/ACameraManager.h"
 #include "game/AUsePromptManager.h"
 #include "game/T2GUI.h"
+#include "game/AAttackMessage.h"
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
@@ -202,7 +203,7 @@ void APropCatapult::Tick(TFLOAT a_fDeltaTime)
         m_fNoUseTime -= a_fDeltaTime;
     m_oExplosionFX.Update(a_fDeltaTime);
     UpdateCrosshair(a_fDeltaTime);
-    ShowIcon(GetState() == STATE_Free && (GetFlags() & 0xE00) == 0x800 && IsFlagged(0x4));
+    ShowIcon(GetState() == STATE_Free && (GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High && IsFlagged(AEntityFlags::FLAG_Visible));
 }
 
 void APropCatapult::SetPosition(const TVector4 &a_rcPosition)
@@ -299,11 +300,11 @@ void APropCatapult::UpdateAmmo(TFLOAT a_fDeltaTime)
 void APropCatapult::PreRenderUpdate()
 {
     AProp::PreRenderUpdate();
-    if (!IsFlagged(0x4)) {
+    if (!IsFlagged(AEntityFlags::FLAG_Visible)) {
         m_pBaseModel->SetVisible(TFALSE);
         for (TINT i = 0; i < NUM_AMMO; i++)
             m_apModels[i]->SetVisible(TFALSE);
-    } else if ((GetFlags() & 0xE00) != 0x800) {
+    } else if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
         m_pBaseModel->SetVisible(TFALSE);
     } else {
         m_pBaseModel->SetVisible(TTRUE);
@@ -312,30 +313,30 @@ void APropCatapult::PreRenderUpdate()
 
 void APropCatapult::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (m_bDestroyable && a_rcPacket.m_iMessage == 6) {
+    if (m_bDestroyable && a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_EnemyAttack) {
         Explode();
         return;
     }
-    if (a_rcPacket.m_iMessage == 10) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Reset) {
         SetVisible(TTRUE);
         SetHash(1);
         m_bHasAmmo = TTRUE;
         return;
     }
-    if (!(a_pCaller->GetFlags() & 0x10))
+    if (!(a_pCaller->GetFlags() & AEntityFlags::FLAG_Player))
         return;
-    if (a_rcPacket.m_iMessage == 2 && m_pUser) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Use && m_pUser) {
         Release();
         return;
     }
     switch (GetState()) {
         case STATE_Free:
-            if (a_rcPacket.m_iMessage == 2 && m_bHasAmmo == TTRUE && m_fNoUseTime <= 0.0f) {
+            if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Use && m_bHasAmmo == TTRUE && m_fNoUseTime <= 0.0f) {
                 SetState(STATE_Loaded);
                 m_pUser = a_pCaller;
                 m_vUserStart = a_pCaller->GetPosition();
                 UseData oUse(5);
-                AEntityIOPacket oPacket(20, &oUse);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
                 m_pUser->HandleEntityIO(this, oPacket);
                 MoveUser();
                 m_pAmmoModel->SetVisible(TTRUE);
@@ -350,10 +351,10 @@ void APropCatapult::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             }
             break;
         case STATE_Loaded:
-            if (a_pCaller == m_pUser && a_rcPacket.m_iMessage == 20 && ((UseData *)a_rcPacket.m_pData)->m_eType == 0) {
+            if (a_pCaller == m_pUser && a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Catapult && ((UseData *)a_rcPacket.m_pData)->m_eType == 0) {
                 SetState(STATE_Fire);
                 UseData oUse(0);
-                AEntityIOPacket oPacket(20, &oUse);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
                 m_pUser->HandleEntityIO(this, oPacket);
                 Fire();
                 m_pAmmoModel->SetVisible(TFALSE);
@@ -377,7 +378,7 @@ void APropCatapult::Fire()
         pNuke->SetAcceleration(TVector4(0.0f, m_fGravity, 0.0f));
         pNuke->m_uiProjectileFlags |= AGenericProjectile::FLAG_Collides | AGenericProjectile::FLAG_HasLifetime;
         pNuke->StartParticleEffect();
-        pNuke->m_iAttackType = 16;
+        pNuke->m_iAttackType = AAttackMessage::ATTACK_Coconuke;
     }
 }
 
@@ -387,7 +388,7 @@ void APropCatapult::Release()
     m_pUser->SetMatrix(m_oStartMatrix);
     m_pUser->SetPosition(m_vUserStart);
     UseData oUse(6);
-    AEntityIOPacket oPacket(20, &oUse);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
     m_pUser->HandleEntityIO(this, oPacket);
     m_oCrosshair.SetVisible(TFALSE);
     if (m_iCrosshair == 1)

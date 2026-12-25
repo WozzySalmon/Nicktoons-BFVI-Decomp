@@ -9,6 +9,8 @@
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AEnemyManager.h"
+#include "game/AEnemySchedule.h"
+#include "game/ASandGruntBehaviour.h"
 
 TDEFINE_CLASS_NORUNTIME(ASandGrunt, AEnemy, 0x10000, 1);
 
@@ -61,10 +63,10 @@ TBOOL ASandGrunt::IsInvulnerable()
 void ASandGrunt::StartStatesForTask(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 35:
+    case AEnemySchedule::ENEMYTASK_Hidden:
         InitHiddenState();
         break;
-    case 38:
+    case ASandGruntSchedule::TASK_Teleport:
         InitTeleportState();
         break;
     }
@@ -74,9 +76,9 @@ void ASandGrunt::StartStatesForTask(TINT a_eTask)
 TBOOL ASandGrunt::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 {
     switch (m_eCurrentTask) {
-    case 35:
+    case AEnemySchedule::ENEMYTASK_Hidden:
         return UpdateHiddenState(a_fDeltaTime);
-    case 38:
+    case ASandGruntSchedule::TASK_Teleport:
         return UpdateTeleportState(a_fDeltaTime);
     default:
         return AEnemy::UpdateCurrentStateTask(a_fDeltaTime);

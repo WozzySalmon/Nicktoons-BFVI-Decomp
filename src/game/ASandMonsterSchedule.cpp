@@ -30,9 +30,9 @@ TBOOL ASandMonsterSchedule::StartTask(TINT a_eTask)
     case TASK_BlockMelee:
         GetEnemy()->StartStatesForTask(a_eTask);
         break;
-    case 9:
+    case BASETASK_FaceEnemy:
         OverrideTaskTime(GetData()->m_fFaceEnemyTime);
-        return ASandGruntSchedule::StartTask(9);
+        return ASandGruntSchedule::StartTask(BASETASK_FaceEnemy);
     default:
         return ASandGruntSchedule::StartTask(a_eTask);
     }

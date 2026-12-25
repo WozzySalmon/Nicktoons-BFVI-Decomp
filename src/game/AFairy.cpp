@@ -36,7 +36,7 @@ AFairy::AFairy(TFLOAT a_fAngle) : m_fAngle(a_fAngle)
     m_vVelocity = TVector4::VEC_ZERO;
     m_vTumbleAxis = TVector4::VEC_ZERO;
     m_qRotation = TQuaternion::IDENTITY;
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
 }
 
 AFairy::~AFairy() {}

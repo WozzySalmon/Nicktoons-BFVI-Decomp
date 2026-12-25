@@ -8,6 +8,7 @@
 #include "game/AProjectileCoconutNuke.h"
 #include "game/AModelInstance.h"
 #include "game/APropCatapult.h"
+#include "game/AAttackMessage.h"
 
 TDEFINE_CLASS(AProjectileCoconutNuke, AGenericProjectile, 0x10000, 16);
 
@@ -27,7 +28,7 @@ AProjectileCoconutNuke::~AProjectileCoconutNuke()
 
 void AProjectileCoconutNuke::Fire(ABaseEntity *a_pOwner, TFLOAT a_fRadius)
 {
-    m_iAttackType = 0;
+    m_iAttackType = AAttackMessage::ATTACK_Other;
     m_iDamage = 4;
     m_iRecoil = 5;
     m_uiProjectileFlags |= 0xC;

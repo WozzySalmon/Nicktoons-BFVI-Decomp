@@ -38,9 +38,9 @@ void AProjectileSavageCabbageOoze::OnHitWorld(AProjectileHit *a_pHit)
     Deactivate(1);
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(m_vPosition, m_fBlastRadius, &uiCount, TNULL, 1, 500, 0, 1);
-    AEntityIOPacket oPacket(6, TNULL);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        AAttackMessage oHit(0, m_vPosition, ((ASavageCabbage *)m_pOwner)->m_oSpit.m_iDamage, ((ASavageCabbage *)m_pOwner)->m_oSpit.m_iRecoil, TVector4::VEC_ZERO, 0);
+        AAttackMessage oHit(AAttackMessage::ATTACK_Other, m_vPosition, ((ASavageCabbage *)m_pOwner)->m_oSpit.m_iDamage, ((ASavageCabbage *)m_pOwner)->m_oSpit.m_iRecoil, TVector4::VEC_ZERO, 0);
         oPacket.m_pData = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
     }
@@ -51,9 +51,9 @@ void AProjectileSavageCabbageOoze::OnHitPlayer(AProjectileHit *a_pHit)
     Deactivate(1);
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(m_vPosition, m_fBlastRadius, &uiCount, TNULL, 1, 500, 0, 1);
-    AEntityIOPacket oPacket(6, TNULL);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, TNULL);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        AAttackMessage oHit(0, m_vPosition, ((ASavageCabbage *)m_pOwner)->m_oSpit.m_iDamage, ((ASavageCabbage *)m_pOwner)->m_oSpit.m_iRecoil, TVector4::VEC_ZERO, 0);
+        AAttackMessage oHit(AAttackMessage::ATTACK_Other, m_vPosition, ((ASavageCabbage *)m_pOwner)->m_oSpit.m_iDamage, ((ASavageCabbage *)m_pOwner)->m_oSpit.m_iRecoil, TVector4::VEC_ZERO, 0);
         oPacket.m_pData = &oHit;
         pResults[i].m_pEntity->HandleEntityIO(m_pOwner, oPacket);
     }

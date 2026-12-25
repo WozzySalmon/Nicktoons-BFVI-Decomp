@@ -27,7 +27,7 @@ AGreatCarapaceBack::AGreatCarapaceBack()
     TVector4 vHalfSize(1.75f, 1.5f, 2.5f, 1.0f);
     SetBBox(vHalfSize);
     SetVisible(TTRUE);
-    m_pFlags->m_uFlags |= 0x40;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Boss;
     m_oRestMatrix = TMatrix44::IDENTITY;
 }
 
@@ -74,9 +74,9 @@ void AGreatCarapaceBack::CreatePart(AGreatCarapace *a_pOwner, TINT a_iPart, cons
 
 void AGreatCarapaceBack::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == 5) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack) {
         const AAttackMessage *pMessage = (const AAttackMessage *)a_rcPacket.m_pData;
-        if (pMessage->m_eType == 0x10)
+        if (pMessage->m_eType == AAttackMessage::ATTACK_Coconuke)
             m_pOwner->OnPartHit(a_pCaller, m_iPart);
     }
 }
@@ -137,13 +137,13 @@ void AGreatCarapaceBack::SetVisible(TBOOL a_bVisible)
 
 void AGreatCarapaceBack::PreRenderUpdate()
 {
-    if (IsFlagged(0x8000))
+    if (IsFlagged(AEntityFlags::FLAG_Moved))
         m_pModel->SetTransform(m_oMatrix);
-    if ((GetFlags() & 0xE00) != 0x800) {
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
         m_pModel->m_pModelInstance->SetVisible(TFALSE);
     } else {
         AModelInstance *pInstance = m_pModel->m_pModelInstance;
-        pInstance->SetVisible(IsFlagged(4));
+        pInstance->SetVisible(IsFlagged(AEntityFlags::FLAG_Visible));
     }
 }
 
@@ -161,7 +161,7 @@ void AGreatCarapaceBack::Tick(TFLOAT a_fDeltaTime)
 
 void AGreatCarapaceBack::StartShaking()
 {
-    if (!IsFlagged(4))
+    if (!IsFlagged(AEntityFlags::FLAG_Visible))
         return;
     TFLOAT fBest = 0.0f;
     TVector4 vDirection(ARandom::GetSingleton()->m_oRandom.GetFloat() * 2.0f - 1.0f, 0.0f,

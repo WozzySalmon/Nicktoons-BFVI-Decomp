@@ -46,7 +46,7 @@ void AEntityOctree::Init(T2DList<ABaseEntity> &a_rEntities)
         T2DList<ABaseEntity>::Iterator it = a_rEntities.Begin();
         T2DList<ABaseEntity>::Iterator itEnd = a_rEntities.End();
         for (; it != itEnd; ++it) {
-            if (it->IsFlagged(0x2000))
+            if (it->IsFlagged(AEntityFlags::FLAG_NotInOctree))
                 continue;
             vPosition = it->GetBasePosition();
             if (vPosition.x - it->GetHalfSize().x < fMinX)
@@ -87,13 +87,13 @@ void AEntityOctree::Init(T2DList<ABaseEntity> &a_rEntities)
 
 void AEntityOctree::Insert(ABaseEntity *a_pEntity)
 {
-    if (!a_pEntity->IsFlagged(0x2000))
+    if (!a_pEntity->IsFlagged(AEntityFlags::FLAG_NotInOctree))
         Insert(a_pEntity, &m_oRoot);
 }
 
 void AEntityOctree::Remove(ABaseEntity *a_pEntity)
 {
-    if (a_pEntity->IsFlagged(0x2000))
+    if (a_pEntity->IsFlagged(AEntityFlags::FLAG_NotInOctree))
         return;
     Cube *pCube = a_pEntity->m_pOctreeCube;
     RemoveItem(a_pEntity, pCube);
@@ -123,7 +123,7 @@ void AEntityOctree::Cull()
 
 void AEntityOctree::Update(ABaseEntity *a_pEntity)
 {
-    if (a_pEntity->IsFlagged(0x2000))
+    if (a_pEntity->IsFlagged(AEntityFlags::FLAG_NotInOctree))
         return;
     Cube *pCube = a_pEntity->m_pOctreeCube;
     if (Contains(a_pEntity, pCube) == TTRUE) {
@@ -236,7 +236,7 @@ void AEntityOctree::Cull(Cube *a_pCube, TINT a_iClipFlags, const TPlane *a_pPlan
             ABaseEntity *pEntity = it->m_pEntity;
             TSphere oSphere(pEntity->GetBasePosition().AsVector3(), pEntity->m_fEntityRadius);
             if (a_iClipFlags == 0 || TRenderContext::CullSphereToFrustumSimple(oSphere, a_pPlanes, a_iClipFlags) == TTRUE) {
-                pEntity->SetLOD(0x800);
+                pEntity->SetLOD(AEntityFlags::LOD_High);
             }
         }
     }

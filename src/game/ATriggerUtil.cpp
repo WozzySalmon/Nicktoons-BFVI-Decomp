@@ -106,7 +106,7 @@ void ATriggerUtil::SendReset(ABaseEntity *a_pEntity)
     while (it != itEnd) {
         if (it->m_pEntity) {
             AEntityIOPacket oPacket;
-            oPacket.m_iMessage = 10;
+            oPacket.m_iMessage = AEntityIOPacket::MESSAGE_Reset;
             oPacket.m_pData = TNULL;
             it->m_pEntity->HandleEntityIO(a_pEntity, oPacket);
         }

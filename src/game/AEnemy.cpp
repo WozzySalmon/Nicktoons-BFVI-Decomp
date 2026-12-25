@@ -24,6 +24,7 @@
 #include "toshi/TParticleSystem.h"
 #include "toshi/TModelSceneObject.h"
 #include "game/APlayer.h"
+#include "game/AEnemySchedule.h"
 
 extern const TFLOAT g_fMaxFloat;
 extern const TFLOAT g_fEpsilon;
@@ -39,10 +40,10 @@ AEnemy::AEnemy()
       m_fClosestEnemyDist(g_fMaxFloat), m_iPickupType(0), m_iNumPickups(1), m_fActiveTime(0.0f), m_pTrigger(TNULL), m_pPath(TNULL),
       m_iPathStart(-1), m_iPathPoint(-1), m_bPathLoops(TFALSE), m_oShadow(TFALSE, 1.0f)
 {
-    m_pFlags->m_uFlags |= 0x20;
-    m_pFlags->m_uFlags |= 0x8;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_Enemy;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AI;
     m_uiLODFlags |= LODFLAG_CanTimeOut;
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
 }
 
 AEnemy::~AEnemy() {}
@@ -94,18 +95,18 @@ void AEnemy::Tick(TFLOAT a_fDeltaTime)
 {
     if (HasEnemyFlag(ENEMYFLAG_Active)) {
         UpdateActiveTime(a_fDeltaTime);
-        switch (GetFlags() & 0xE00) {
-        case 0x200:
+        switch (GetFlags() & AEntityFlags::LOD_Mask) {
+        case AEntityFlags::LOD_Low:
             UpdateLowLOD(a_fDeltaTime);
             return;
-        case 0x400:
+        case AEntityFlags::LOD_Medium:
             UpdateMediumLOD(a_fDeltaTime);
             break;
         }
         ACharEntity::Tick(a_fDeltaTime);
         UpdateFacing(a_fDeltaTime);
-        if (IsFlagged(0x4))
-            m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(0x8000));
+        if (IsFlagged(AEntityFlags::FLAG_Visible))
+            m_oShadow.Update(GetPosition(), GetCollisionObject(), IsFlagged(AEntityFlags::FLAG_Moved));
         UpdateFallTime(a_fDeltaTime);
     }
 }
@@ -133,12 +134,12 @@ void AEnemy::UpdateMediumLOD(TFLOAT a_fDeltaTime)
 
 void AEnemy::OnLODChanging(TINT a_iLOD)
 {
-    if ((GetFlags() & 0xE00) != a_iLOD) {
+    if ((GetFlags() & AEntityFlags::LOD_Mask) != a_iLOD) {
         switch (a_iLOD) {
-        case 0x800:
-            AEnemyManager::ms_pSingleton->OnLODChanging(this, 0x800);
+        case AEntityFlags::LOD_High:
+            AEnemyManager::ms_pSingleton->OnLODChanging(this, AEntityFlags::LOD_High);
             break;
-        case 0x200:
+        case AEntityFlags::LOD_Low:
             GetBehaviour()->SetSelectedEnemy(TNULL);
             break;
         }
@@ -149,7 +150,7 @@ void AEnemy::OnLODChanging(TINT a_iLOD)
 void AEnemy::UpdateActiveTime(TFLOAT a_fDeltaTime)
 {
     if (HasLODFlag(LODFLAG_CanTimeOut) == TTRUE) {
-        if ((GetFlags() & 0xE00) != 0x800) {
+        if ((GetFlags() & AEntityFlags::LOD_Mask) != AEntityFlags::LOD_High) {
             if (!HasLODFlag(LODFLAG_InactiveTimedOut)) {
                 m_fActiveTime += a_fDeltaTime;
                 if (m_fActiveTime >= AEnemyManager::ms_pSingleton->m_pData->m_fMaxInactiveTime) {
@@ -337,23 +338,23 @@ void AEnemy::ResetCollisionFlags() { GetPathfinding()->m_iCollisionFlags = 0; }
 void AEnemy::StartStatesForTask(TINT a_eTask)
 {
     switch (a_eTask) {
-    case 12:
+    case BASETASK_AttackWait:
         InitWaitState();
         break;
-    case 33:
-    case 37:
+    case AEnemySchedule::ENEMYTASK_GotoScout:
+    case AEnemySchedule::ENEMYTASK_ChargeWayPoints:
         InitMoveState();
         break;
-    case 31:
+    case AEnemySchedule::ENEMYTASK_Taunt:
         InitChooseAttackState();
         break;
-    case 28:
+    case AEnemySchedule::ENEMYTASK_Appear:
         InitAppearState();
         break;
-    case 34:
+    case AEnemySchedule::ENEMYTASK_Stunned:
         InitStunState();
         break;
-    case 36:
+    case AEnemySchedule::ENEMYTASK_Fall:
         InitFallState();
         break;
     }
@@ -363,20 +364,20 @@ void AEnemy::StartStatesForTask(TINT a_eTask)
 TBOOL AEnemy::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 {
     switch (m_eCurrentTask) {
-    case 12:
+    case BASETASK_AttackWait:
         return UpdateWaitState(a_fDeltaTime);
-    case 33:
-    case 37:
+    case AEnemySchedule::ENEMYTASK_GotoScout:
+    case AEnemySchedule::ENEMYTASK_ChargeWayPoints:
         return UpdateMoveState(a_fDeltaTime);
-    case 31:
+    case AEnemySchedule::ENEMYTASK_Taunt:
         return UpdateChooseAttackState(a_fDeltaTime);
-    case 28:
+    case AEnemySchedule::ENEMYTASK_Appear:
         return UpdateAppearState(a_fDeltaTime);
-    case 35:
+    case AEnemySchedule::ENEMYTASK_Hidden:
         return TFALSE;
-    case 34:
+    case AEnemySchedule::ENEMYTASK_Stunned:
         return UpdateStunState(a_fDeltaTime);
-    case 36:
+    case AEnemySchedule::ENEMYTASK_Fall:
         return UpdateFallState(a_fDeltaTime);
     default:
         return ACharEntity::UpdateCurrentStateTask(a_fDeltaTime);
@@ -388,10 +389,10 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
     if (IsDead())
         return;
     switch (a_rcPacket.m_iMessage) {
-    case 14:
+    case AEntityIOPacket::MESSAGE_Kill:
         m_iHealth = 0;
         break;
-    case 7: {
+    case AEntityIOPacket::MESSAGE_PropAttack: {
         if (IsInvulnerable())
             return;
         if (GetSchedule()->GetActiveSchedule() == BASESCHEDULE_Recoil)
@@ -404,7 +405,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
         TakeDamage(pAttack->m_iDamage * AStaticCVars::cvEnemyTakeDamageMultiplier.GetInt());
         break;
     }
-    case 5: {
+    case AEntityIOPacket::MESSAGE_PlayerAttack: {
         if (IsInvulnerable())
             return;
         AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pData;
@@ -415,7 +416,7 @@ void AEnemy::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcP
         if (((ACharEntity *)a_pCaller)->m_bHuman)
             TakeDamage(pAttack->m_iDamage * AStaticCVars::cvEnemyTakeDamageMultiplier.GetInt());
         APlayer *pEntry = TNULL;
-        if (a_rcPacket.m_iMessage == 5 && ((ACharEntity *)a_pCaller)->m_bHuman == TTRUE) {
+        if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_PlayerAttack && ((ACharEntity *)a_pCaller)->m_bHuman == TTRUE) {
             pEntry = ((APlayerEntity *)a_pCaller)->m_pEntry;
             pEntry->AddHitEnergy();
         }
@@ -446,7 +447,7 @@ void AEnemy::OnDeath(const AEntityIOPacket &a_rcPacket)
     }
 }
 
-TBOOL AEnemy::CanHit(ABaseEntity *a_pEntity) { return !a_pEntity->IsFlagged(0x20); }
+TBOOL AEnemy::CanHit(ABaseEntity *a_pEntity) { return !a_pEntity->IsFlagged(AEntityFlags::FLAG_Enemy); }
 
 TBOOL AEnemy::IsRecoilState(TINT a_iState)
 {

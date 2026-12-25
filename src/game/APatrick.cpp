@@ -66,7 +66,7 @@ void APatrick::OnEnterState(TINT a_iState)
     }
     case STATE_Attack1Hit:
     case STATE_Attack2Hit:
-        Attack(GetData()->m_fAttackAngle, 5, 6, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
+        Attack(GetData()->m_fAttackAngle, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_PatrickMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetData()->m_fAttackHeight,
                GetData()->m_iDamage, GetData()->m_iRecoil);
         break;
     case STATE_Attack3: {
@@ -75,7 +75,7 @@ void APatrick::OnEnterState(TINT a_iState)
         break;
     }
     case STATE_Attack3Hit:
-        Attack(0.0f, 5, 6, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
+        Attack(0.0f, AEntityIOPacket::MESSAGE_PlayerAttack, AAttackMessage::ATTACK_PatrickMelee, GetData()->m_fAttack3MinDot, GetData()->m_fAttack3Radius, GetData()->m_fAttack3Height,
                GetData()->m_iDamage3, GetData()->m_iRecoil3);
         break;
     case STATE_Slide:
@@ -315,8 +315,8 @@ void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
                     } else {
                         bHit = TTRUE;
                         TVector4 vFacing = GetMotor()->m_vFacing;
-                        AAttackMessage oMessage(7, GetPosition(), GetData()->m_iSlideDamage, GetData()->m_iSlideRecoil, vFacing, 1);
-                        AEntityIOPacket oPacket(5, &oMessage);
+                        AAttackMessage oMessage(AAttackMessage::ATTACK_PatrickSlide, GetPosition(), GetData()->m_iSlideDamage, GetData()->m_iSlideRecoil, vFacing, 1);
+                        AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PlayerAttack, &oMessage);
                         pEntity->HandleEntityIO(this, oPacket);
                     }
                 }

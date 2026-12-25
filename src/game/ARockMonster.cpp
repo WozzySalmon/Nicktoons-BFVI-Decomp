@@ -50,7 +50,7 @@ void ARockMonster::OnEnterState(TINT a_iState)
         ResetBadJumps();
         break;
     case STATE_SwingHit:
-        CheckMeleeCollision(0.0f, 6, 30, -1.0f, GetData()->m_fSwingRadius, 0.2f, 0.0f, GetData()->m_iAttackDamage,
+        CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_RockMonsterSwing, -1.0f, GetData()->m_fSwingRadius, 0.2f, 0.0f, GetData()->m_iAttackDamage,
                             GetData()->m_iAttackRecoil);
         break;
     case STATE_JumpUp:
@@ -97,19 +97,19 @@ void ARockMonster::OnLeaveState(TINT a_iState)
 void ARockMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     switch (a_rcPacket.m_iMessage) {
-    case 3:
-    case 4:
+    case AEntityIOPacket::MESSAGE_Touched:
+    case AEntityIOPacket::MESSAGE_Touch:
         // Something it touches while it is in the air is hit.
         switch (m_iEntityState) {
         case STATE_JumpUp:
         case STATE_JumpFly:
         case STATE_Appear:
-            if (a_pCaller && ((a_pCaller->GetFlags() & 0x8) || (a_pCaller->GetFlags() & 0x10))) {
+            if (a_pCaller && ((a_pCaller->GetFlags() & AEntityFlags::FLAG_AI) || (a_pCaller->GetFlags() & AEntityFlags::FLAG_Player))) {
                 TVector4 vDirection = a_pCaller->GetPosition() - GetPosition();
                 vDirection.NormaliseXZ();
-                AAttackMessage oHit(31, GetPosition(), GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, vDirection, 0);
+                AAttackMessage oHit(AAttackMessage::ATTACK_RockMonsterJump, GetPosition(), GetData()->m_iJumpDamage, GetData()->m_iJumpRecoil, vDirection, 0);
                 AdjustAttackMessage(a_pCaller, &oHit);
-                AEntityIOPacket oPacket(6, &oHit);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &oHit);
                 a_pCaller->HandleEntityIO(this, oPacket);
             }
             break;
@@ -122,14 +122,14 @@ void ARockMonster::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket 
 void ARockMonster::StartStatesForTask(TINT a_eTask)
 {
     AEnemy::StartStatesForTask(a_eTask);
-    if (a_eTask == 2)
+    if (a_eTask == BASETASK_Flee)
         InitJumpBackState();
 }
 
 TBOOL ARockMonster::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 {
     switch (m_eCurrentTask) {
-    case 2:
+    case BASETASK_Flee:
         return UpdateJumpBackState(a_fDeltaTime);
     default:
         return AEnemy::UpdateCurrentStateTask(a_fDeltaTime);
@@ -299,14 +299,14 @@ TFLOAT ARockMonster::GetQuicksandScale() { return GetData()->m_fQuicksandScale; 
 
 void ARockMonster::Kill()
 {
-    AEntityIOPacket oPacket(14, TNULL);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Kill, TNULL);
     OnDeath(oPacket);
 }
 
 TBOOL ARockMonster::Unk112(ABaseEntity *a_pEntity)
 {
     TBOOL bResult = TFALSE;
-    if (!(a_pEntity->GetFlags() & 0x10) && a_pEntity->IsA(&AVisibleEntity::ms_oClass))
+    if (!(a_pEntity->GetFlags() & AEntityFlags::FLAG_Player) && a_pEntity->IsA(&AVisibleEntity::ms_oClass))
         bResult = TTRUE;
     return bResult;
 }
@@ -327,7 +327,7 @@ void ARockMonster::ResetBadJumps()
 void ARockMonster::AdjustAttackMessage(ABaseEntity *a_pTarget, void *a_pMessage)
 {
     AAttackMessage *pHit = (AAttackMessage *)a_pMessage;
-    if (pHit->m_eType == 31) {
+    if (pHit->m_eType == AAttackMessage::ATTACK_RockMonsterJump) {
         // Away to the side of its jump that the target is on.
         const TVector4 &rvRight = m_oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
         TVector4 vPosition = GetPosition();
@@ -373,7 +373,7 @@ TBOOL ARockMonster::IsInvulnerable()
 TBOOL ARockMonster::CanHit(ABaseEntity *a_pEntity)
 {
     TBOOL bResult = TFALSE;
-    if (a_pEntity->IsFlagged(0x20) || (a_pEntity->GetFlags() & 0x10) || (a_pEntity->GetFlags() & 0x8))
+    if (a_pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) || (a_pEntity->GetFlags() & AEntityFlags::FLAG_Player) || (a_pEntity->GetFlags() & AEntityFlags::FLAG_AI))
         bResult = TTRUE;
     return bResult;
 }

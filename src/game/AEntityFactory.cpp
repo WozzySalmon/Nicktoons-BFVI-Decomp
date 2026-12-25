@@ -109,17 +109,17 @@ void AEntityFactory::Tick(TFLOAT a_fDelta, TUINT a_uiFlags)
         if (!rFlags.m_iUsed)
             continue;
         ABaseEntity *pEntity = rFlags.m_pOwner;
-        if ((a_uiFlags & 1) && !(rFlags.m_uFlags & 0x20000))
+        if ((a_uiFlags & 1) && !(rFlags.m_uFlags & AEntityFlags::FLAG_Pickup))
             continue;
-        if (!(rFlags.m_uFlags & 0x1000)) {
-            if (!(rFlags.m_uFlags & 0x200))
-                pEntity->OnLODChanging(0x200);
-            rFlags.m_uFlags = (rFlags.m_uFlags & ~0xE00) | 0x1200;
+        if (!(rFlags.m_uFlags & AEntityFlags::FLAG_LODDone)) {
+            if (!(rFlags.m_uFlags & AEntityFlags::LOD_Low))
+                pEntity->OnLODChanging(AEntityFlags::LOD_Low);
+            rFlags.m_uFlags = (rFlags.m_uFlags & ~AEntityFlags::LOD_Mask) | AEntityFlags::LOD_Low | AEntityFlags::FLAG_LODDone;
         }
-        if (rFlags.m_uFlags & 0xD00) {
-            if (!(rFlags.m_uFlags & 0x4000))
+        if (rFlags.m_uFlags & (AEntityFlags::FLAG_AlwaysUpdate | AEntityFlags::LOD_Medium | AEntityFlags::LOD_High)) {
+            if (!(rFlags.m_uFlags & AEntityFlags::FLAG_Asleep))
                 pEntity->Tick(a_fDelta);
-            if (pEntity->IsFlagged(0x2) && pEntity->IsFlagged(0x8000))
+            if (pEntity->IsFlagged(AEntityFlags::FLAG_Hashed) && pEntity->IsFlagged(AEntityFlags::FLAG_Moved))
                 pGrid->Add(pEntity, 0);
         }
     }
@@ -132,11 +132,11 @@ void AEntityFactory::PreRenderUpdate()
     AEntityFlags *pFlags = m_pFlags;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
         if (pFlags[i].m_iUsed) {
-            if (pFlags[i].m_uFlags & 0x800)
+            if (pFlags[i].m_uFlags & AEntityFlags::LOD_High)
                 pFlags[i].m_pOwner->PreRenderUpdate();
-            if (pFlags[i].m_uFlags & 0x8000)
+            if (pFlags[i].m_uFlags & AEntityFlags::FLAG_Moved)
                 m_oOctree.Update(pFlags[i].m_pOwner);
-            pFlags[i].m_uFlags &= ~0x9000;
+            pFlags[i].m_uFlags &= ~(AEntityFlags::FLAG_LODDone | AEntityFlags::FLAG_Moved);
         }
     }
 }
@@ -173,7 +173,7 @@ void AEntityFactory::SendReset()
 {
     T2DList<ABaseEntity>::Iterator it = m_oEntities.Begin();
     T2DList<ABaseEntity>::Iterator itEnd = m_oEntities.End();
-    AEntityIOPacket oPacket(10, TNULL);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Reset, TNULL);
     for (; it != itEnd; ++it)
         it->HandleEntityIO(TNULL, oPacket);
 }
@@ -225,13 +225,13 @@ void AEntityFactory::UpdateEntitiesLOD()
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
-        if (pEntity->IsFlagged(0x1000))
+        if (pEntity->IsFlagged(AEntityFlags::FLAG_LODDone))
             continue;
         TVector4 vPosition = pEntity->GetBasePosition();
         if (TVector4::DistanceSq(vCentre, vPosition) > 1024.0f)
-            pEntity->SetLOD(0x200);
-        else if (!pEntity->IsFlagged(0x1000))
-            pEntity->SetLOD(0x400);
+            pEntity->SetLOD(AEntityFlags::LOD_Low);
+        else if (!pEntity->IsFlagged(AEntityFlags::FLAG_LODDone))
+            pEntity->SetLOD(AEntityFlags::LOD_Medium);
     }
 }
 

@@ -12,33 +12,33 @@
 
 extern const TFLOAT g_fOnGroundTime;
 
-// Which of some numbers these are is unknown.
+// Projectiles.
 TBOOL IsBlockedByShell(TINT a_iAttackType)
 {
     switch (a_iAttackType) {
-    case 2:
-    case 4:
-    case 5:
-    case 9:
-    case 11:
-    case 13:
-    case 19:
-    case 24:
-    case 25:
-    case 28:
-    case 32:
-    case 35:
-    case 37:
-    case 41:
-    case 43:
+    case AAttackMessage::ATTACK_DannyBolt:
+    case AAttackMessage::ATTACK_BobBubble:
+    case AAttackMessage::ATTACK_BobBubbleStream:
+    case AAttackMessage::ATTACK_SamPeeler:
+    case AAttackMessage::ATTACK_SandyStar:
+    case AAttackMessage::ATTACK_WandaStar:
+    case AAttackMessage::ATTACK_SandGruntMissile:
+    case AAttackMessage::ATTACK_CrustyBoomerang:
+    case AAttackMessage::ATTACK_UnusedProjectile0:
+    case AAttackMessage::ATTACK_UnusedProjectile1:
+    case AAttackMessage::ATTACK_UnusedProjectile2:
+    case AAttackMessage::ATTACK_VolcanicGruntMissile:
+    case AAttackMessage::ATTACK_SeedPod:
+    case AAttackMessage::ATTACK_VegieBruteSeedPod:
+    case AAttackMessage::ATTACK_TurretMissile:
         return TTRUE;
     }
     return TFALSE;
 }
 
 ASandBreath::ASandBreath(ASandMonster *a_pOwner)
-    : m_pOwner(a_pOwner), m_eState(STATE_None), m_oCatch(21, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0),
-      m_oRelease(22, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0)
+    : m_pOwner(a_pOwner), m_eState(STATE_None), m_oCatch(AAttackMessage::ATTACK_Catch, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0),
+      m_oRelease(AAttackMessage::ATTACK_Release, TVector4::VEC_ZERO, 0, 0, TVector4::VEC_ZERO, 0)
 {
     for (TINT i = 0; i < MAX_VICTIMS; i++) {
         m_aVictims[i].m_oPile.Initialize("FXC_SandPileBuildUp");
@@ -123,7 +123,7 @@ void ASandBreath::CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius)
         if (apPlayers[i] && TVector4::DistanceSqXZ(apPlayers[i]->GetPosition(), a_rcPosition) < fRadiusSq && !IsVictim(apPlayers[i]) &&
             !apPlayers[i]->IsJumpState(apPlayers[i]->GetState()) && apPlayers[i]->GetMotor()->IsOnGround(g_fOnGroundTime) &&
             apPlayers[i]->GetMotor()->m_iState == 1) {
-            AEntityIOPacket oPacket(6, &m_oCatch);
+            AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &m_oCatch);
             apPlayers[i]->HandleEntityIO(m_pOwner, oPacket);
             Victim *pVictim = GetFreeVictim();
             if (pVictim) {
@@ -213,7 +213,7 @@ void ASandBreath::UpdateVictims(TFLOAT a_fDeltaTime)
 
 void ASandBreath::Release(Victim &a_rVictim)
 {
-    AEntityIOPacket oPacket(6, &m_oRelease);
+    AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_EnemyAttack, &m_oRelease);
     a_rVictim.m_pPlayer->HandleEntityIO(m_pOwner, oPacket);
 }
 

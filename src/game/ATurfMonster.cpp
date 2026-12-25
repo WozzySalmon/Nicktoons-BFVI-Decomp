@@ -42,7 +42,7 @@ void ATurfMonster::PostCreate()
 void ATurfMonster::Tick(TFLOAT a_fDeltaTime)
 {
     APropPlatform::Tick(a_fDeltaTime);
-    if ((GetFlags() & 0xE00) == 0x800)
+    if ((GetFlags() & AEntityFlags::LOD_Mask) == AEntityFlags::LOD_High)
         HitEntities();
 }
 
@@ -52,16 +52,16 @@ void ATurfMonster::HitEntities()
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), GetData()->m_fHitRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
-        if ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20) || pEntity->IsFlagged(0x10000)) {
+        if ((pEntity->GetFlags() & AEntityFlags::FLAG_Player) || pEntity->IsFlagged(AEntityFlags::FLAG_Enemy) || pEntity->IsFlagged(AEntityFlags::FLAG_FX)) {
             // y points down.
             if (pEntity->GetPosition().y - GetPosition().y > -1.5f) {
                 AAttackMessage oHit;
-                oHit.m_eType = 27;
+                oHit.m_eType = AAttackMessage::ATTACK_TurfMonster;
                 oHit.m_iDamage = GetData()->m_iDamage;
                 oHit.m_iRecoil = GetData()->m_iRecoil;
                 oHit.m_vPosition = GetPosition();
                 oHit.m_vDirection = GetPosition() - pEntity->GetPosition();
-                AEntityIOPacket oPacket(7);
+                AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_PropAttack);
                 oPacket.m_pData = &oHit;
                 pEntity->HandleEntityIO(this, oPacket);
             }

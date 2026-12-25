@@ -123,7 +123,7 @@ void APropWalkTo::Trigger()
         }
     }
     m_bActive = TTRUE;
-    m_pFlags->m_uFlags |= 0x100;
+    m_pFlags->m_uFlags |= AEntityFlags::FLAG_AlwaysUpdate;
 }
 
 TBOOL APropWalkTo::CanObjectTrigger(TObject *a_pObject)
@@ -162,7 +162,7 @@ void APropWalkTo::FindPlayers()
 void APropWalkTo::Finish()
 {
     m_bActive = TFALSE;
-    m_pFlags->m_uFlags &= ~0x100;
+    m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
     if (g_apCameraManager[0]->m_iCurrentCamera != ACameraManager::CAMERA_Scripted)
         AInputManager2::ms_pSingleton->SetContext(2);
 }

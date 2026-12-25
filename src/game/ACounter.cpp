@@ -59,10 +59,10 @@ void ACounter::ProcessParams(AEntityParams *a_pProperties)
 void ACounter::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     switch (a_rcPacket.m_iMessage) {
-    case 16:
+    case AEntityIOPacket::MESSAGE_TurnOn:
         m_bActive = TTRUE;
         break;
-    case 1:
+    case AEntityIOPacket::MESSAGE_Trigger:
         if (m_bActive == TTRUE) {
             for (TINT i = 0; i < m_oSeen.Size(); i++) {
                 if (m_oSeen.At(i) == a_pCaller->m_iEntityID)
