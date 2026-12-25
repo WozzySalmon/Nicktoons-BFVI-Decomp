@@ -17,8 +17,7 @@ ABubbleStreams::ABubbleStreams(ABaseEntity *a_pOwner, TFLOAT a_fSpeed, TFLOAT a_
 {
     m_pStreams = new Stream[NUM_STREAMS];
     for (TINT i = 0; i < m_iNumStreams; i++) {
-        m_pStreams[i].m_fFront = 0.0f;
-        m_pStreams[i].m_fBack = 3.0f;
+        ClearStream(i);
     }
 }
 
@@ -38,7 +37,7 @@ TINT ABubbleStreams::GetFreeStream()
 
 void ABubbleStreams::Squirt(const TVector4 &a_rcFrom, const TVector4 &a_rcDirection)
 {
-    if (m_iCurrent == NO_STREAM || TVector4::DotProduct3(m_pStreams[m_iCurrent].m_vDirection, a_rcDirection) < 0.99f)
+    if (m_iCurrent == NO_STREAM || m_pStreams[m_iCurrent].HasTurned(a_rcDirection))
         StartStream(a_rcFrom, a_rcDirection);
 }
 
@@ -51,23 +50,23 @@ void ABubbleStreams::StartStream(const TVector4 &a_rcFrom, const TVector4 &a_rcD
         m_pStreams[iStream].m_vDirection = a_rcDirection;
         m_pStreams[iStream].m_vStart = a_rcFrom;
         m_pStreams[iStream].m_fFront = 0.0f;
-        m_pStreams[iStream].m_fBack = 0.0f;
-        FindHit(&m_pStreams[iStream]);
+        StartHitTests(iStream);
     }
 }
 
 void ABubbleStreams::FindHit(Stream *a_pStream)
 {
-    a_pStream->m_fTimer = 0.25f;
+    TFLOAT fStepTime = GetStepTime();
+    a_pStream->m_fTimer = fStepTime;
     TVector4 vVelocity = a_pStream->m_vDirection * m_fSpeed;
     TVector4 vGravity = TVector4::VEC_POSY * m_fGravity;
     TFLOAT fTime = a_pStream->m_fBack;
     TVector4 vPosition = a_pStream->m_vStart + (vVelocity * fTime + vGravity * 0.5f * fTime * fTime);
-    // FRAMEGAP: 32 bytes before the loop's vectors that nothing uses. With two
-    // unused vectors here only r23 and r24 are swapped; they are right when about 7
-    // more instructions, which are gone later, follow the loop
-    // (docs/units/game/ABubbleStreams.md).
-    for (fTime += 0.25f; fTime <= a_pStream->m_fFront + 0.25f; fTime += 0.25f) {
+    // DEADLOCAL: two 16-byte slots of the original's frame, before vNext, that no
+    // instruction touches. The types and names are guesses.
+    TVector4 vUnused1;
+    TVector4 vUnused2;
+    for (fTime += fStepTime; fTime <= a_pStream->m_fFront + fStepTime; fTime += fStepTime) {
         TVector4 vNext = a_pStream->m_vStart + (vVelocity * fTime + vGravity * 0.5f * fTime * fTime);
         TVector4 vDirection = vNext - vPosition;
         TFLOAT fDistance = vDirection.NormaliseMag();
@@ -78,7 +77,7 @@ void ABubbleStreams::FindHit(Stream *a_pStream)
         if (!pHit) {
             vPosition = vNext;
         } else {
-            a_pStream->m_fHitTime = fTime - (1.0f - fDistance / TVector4::Distance(vNext, vPosition)) * 0.25f;
+            a_pStream->m_fHitTime = GetHitTime(fTime, fStepTime, fDistance, TVector4::Distance(vNext, vPosition));
             a_pStream->m_pHit = pHit->GetEntity();
             return;
         }
@@ -103,7 +102,7 @@ void ABubbleStreams::Update(TFLOAT a_fDeltaTime)
             pStream->m_fFront += a_fDeltaTime;
             pStream->m_fBack += a_fDeltaTime;
             if (i == m_iCurrent)
-                pStream->m_fBack = 0.0f;
+                pStream->KeepBackAtNozzle();
             if (pStream->m_fFront >= pStream->m_fHitTime) {
                 pStream->m_fFront = pStream->m_fHitTime;
                 if (pStream->m_pHit) {
@@ -118,10 +117,8 @@ void ABubbleStreams::Update(TFLOAT a_fDeltaTime)
                     pStream->m_pHit->HandleEntityIO(lbl_8013558C->FindCharacter(0), oPacket);
                 }
             }
-            if (pStream->m_fFront > 3.0f)
-                pStream->m_fFront = 3.0f;
-            pStream->m_fTimer -= a_fDeltaTime;
-            if (pStream->m_fTimer < 0.0f)
+            pStream->LimitFront();
+            if (pStream->UpdateTimer(a_fDeltaTime))
                 FindHit(pStream);
         }
     }

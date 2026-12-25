@@ -17,3 +17,8 @@ Neon).
 Not the answer: about 8,000 forms of helpers, macros, volatile and const variants, the
 colour worked out elsewhere, coordinates in variables, a never-true test between any two
 of the writes (46 or more differ).
+Astra: 72 constructors of a const colour, 126 ways to return or read it as one struct and
+240 forms of the FIFO and channel writes, none under 6. The three loads of the colour
+bytes are marked as plain scalars (`mem/f`) in the first scheduling pass, but no longer
+in the second (their address was rewritten to `r1`), which is where the first byte gets
+its 24 dependents.

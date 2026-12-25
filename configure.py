@@ -817,7 +817,7 @@ config.libs = [
             Object(Matching, "game/ASam.cpp"),
             Object(Matching, "game/ATucker.cpp"),
             Object(Matching, "game/AWanda.cpp"),
-            Object(NonMatching, "game/ABubbleStreams.cpp"),
+            Object(Matching, "game/ABubbleStreams.cpp"),
             Object(Matching, "game/ASamPeelerSuit.cpp"),
             Object(Matching, "game/APickupableComponent.cpp"),
             Object(Matching, "game/AShakerComponent.cpp"),

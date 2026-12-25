@@ -1400,6 +1400,12 @@ are an inline member function of the nested struct.
   never written out: one helper with a constant more or less before the
   function fixes it (`APlayerEntity::FindFreePosition`). Print the numbers with
   `tools/rtlinspect.py SRC FUNC --pass gcse --grep 'LC[0-9]+'`.
+  The number of instructions at GCSE counts too, and the two work together: in
+  `ABubbleStreams::FindHit` each alone needed an impossible amount (69 more
+  constants, or 7 instructions that vanish later). One local for a constant that is
+  used five times (`TFLOAT fStepTime = 0.25f;`) took 4 instructions away, and then 9
+  more constants were enough: a few inline helpers with a constant each
+  (found by GPT-6.3 Astra). So change one count, then measure the other again.
 
 - **A local's address is formed again at the call (`addi rN,r1,X`) instead of
   coming from a saved register:** the argument goes through an inline function
