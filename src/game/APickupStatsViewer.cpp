@@ -29,6 +29,8 @@ public:
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
+APickupStatsViewer *TSingleton<APickupStatsViewer>::ms_pSingleton = TNULL;
+
 inline TSingleton<APickupStatsViewer>::~TSingleton() { ms_pSingleton = TNULL; }
 
 TFLOAT APickupStatsViewer::UnkStripped() { return -1.0f; }

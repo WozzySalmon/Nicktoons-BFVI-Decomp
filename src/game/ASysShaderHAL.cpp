@@ -48,8 +48,8 @@ public:
 
 void GXSetFog(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ,
                  GXColor a_oColour) __asm__("GXSetFog");
-extern TINT g_iSkipSysMeshes;
-extern TINT g_iSysStateSet;
+TINT g_iSysStateSet = 1;
+TINT g_iSkipSysMeshes = 0;
 
 
 TClass *ASysShaderHAL::GetClass() const { return &ms_oClass; }

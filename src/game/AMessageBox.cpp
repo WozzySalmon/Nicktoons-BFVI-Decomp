@@ -11,6 +11,8 @@
 #include "game/AGUIManager.h"
 #include "game/AMessageBox.h"
 
+AMessageBox *AMessageBox::ms_pSingleton = TNULL;
+
 AMessageBox::AMessageBox()
     : m_fTime(-1.0f), m_eState(STATE_Hidden), m_iNumCosts(0)
 {

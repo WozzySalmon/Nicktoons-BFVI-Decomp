@@ -6,6 +6,8 @@
 #include "game/SoundFunctions.h"
 #include "game/AMusicManager.h"
 
+AMusicManager *AMusicManager::ms_pSingleton = TNULL;
+
 // The music commands.
 
 // Type 1: fades the music out and stops it.

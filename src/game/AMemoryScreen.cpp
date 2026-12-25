@@ -5,6 +5,8 @@
 #include "game/AMemoryScreen.h"
 #include "game/AFontManager.h"
 
+AMemoryScreen *AMemoryScreen::ms_pSingleton = TNULL;
+
 // Removed by the linker: only its numbers are left.
 AMemoryScreen::AMemoryScreen()
     : m_fTime(0.1f), m_bEnabled(TTRUE), m_iPool(0)

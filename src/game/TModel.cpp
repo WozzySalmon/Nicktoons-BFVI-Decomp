@@ -13,8 +13,14 @@
 // SN's C library: sprintf.
 extern "C" int sprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");
 
-extern const TCHAR *g_szLoadingAsset;
-extern TCHAR g_szSymbolName[];
+// The functions that load the old and the new kind of model file (AModelLoader sets them).
+TBOOL (*g_cbModelLoaderTMD)(void *a_pFile, TModel *a_pModel) = TNULL;
+TModel::t_ModelLoaderTRBCallback TModel::ms_cbModelLoaderTRB = TNULL;
+TINT g_iUnusedModel0 = 0;
+TINT g_iUnusedModel1 = 0;
+const TCHAR *g_szLoadingAsset = TNULL;
+
+static TCHAR g_szSymbolName[0x200];
 
 // What the model's TRB file has (the names are OpenBarnyard's).
 struct TTMDSkeletonHeader {

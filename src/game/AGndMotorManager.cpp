@@ -4,6 +4,8 @@
 #include "toshi/TMemory.h"
 #include "game/AGndMotorManager.h"
 
+AGndMotorManager *AGndMotorManager::ms_pSingleton = TNULL;
+
 AGndMotorManager::AGndMotorManager()
 {
 }

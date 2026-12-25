@@ -32,6 +32,8 @@ public:
     // Adds the models of the shadows of this frame.
     static void DrawAll();
 
+    static AShadow *ms_apShadows[MAX_SHADOWS]; // of this frame
+
     void SetVisible(TBOOL a_bOn)
     {
         if (a_bOn)

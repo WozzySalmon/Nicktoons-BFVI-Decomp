@@ -5,6 +5,8 @@
 #include "toshi/TMemory.h"
 #include "game/T2GUI.h"
 
+T2GUI *g_pGUI = TNULL;
+
 T2GUI::T2GUI()
 {
     m_pRenderer = TNULL;

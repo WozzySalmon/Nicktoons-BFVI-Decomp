@@ -28,8 +28,8 @@ struct TCutsceneData {
     Entry *m_pEntries;
 };
 
-extern TCutsceneData *g_pCutsceneData;
-extern TTRB *g_pCutsceneTRB;
+TCutsceneData *g_pCutsceneData = TNULL;
+TTRB *g_pCutsceneTRB = TNULL;
 
 TDEFINE_CLASS(ACutSceneBrowserState, ABaseMenuState, 0x10000, 4);
 

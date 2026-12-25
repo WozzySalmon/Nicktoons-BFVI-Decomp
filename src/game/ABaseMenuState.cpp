@@ -23,7 +23,8 @@ TClass ABaseMenuState::ms_oClass("ABaseMenuState", &AGameState::ms_oClass, ABase
                        ABaseMenuState::InitialiseClass, ABaseMenuState::DeinitialiseClass, 0x10000,
                        sizeof(ABaseMenuState), 4);
 
-TINT g_iMenuMusic = 24;     // the menus' music
+extern const TINT g_iDefaultMenuMusic = 24;
+TINT g_iMenuMusic = g_iDefaultMenuMusic; // the menus' music
 TBOOL g_bNoMenuPicture = TTRUE; // whether no picture is behind the menu
 
 AFullScreenPicture g_oMenuPicture; // the picture behind the menu

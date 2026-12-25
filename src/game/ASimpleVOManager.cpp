@@ -13,6 +13,8 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TThread.h"
 
+ASimpleVOManager *ASimpleVOManager::ms_pSingleton = TNULL;
+
 TINT MakeMask(TINT a_iIndex);
 
 // FMOD's functions (their names are unknown).

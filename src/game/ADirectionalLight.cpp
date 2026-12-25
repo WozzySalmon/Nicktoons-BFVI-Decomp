@@ -5,7 +5,7 @@
 #include "game/ALight.h"
 #include "game/AEntityFlags.h"
 
-extern TINT32 g_iNumDirectionalLights;
+TINT32 g_iNumDirectionalLights = 0;
 
 class ADirectionalLight : public ALight {
     TDECLARE_CLASS();

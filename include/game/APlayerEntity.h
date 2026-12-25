@@ -336,6 +336,10 @@ public:
     // What all characters share.
     static APlayerSettings *ms_pData;
     static TTRB *ms_pPlayerTRB;
+    // How it turns, from the settings: while it attacks, else, and in the wind.
+    static TurnSettings ms_oAttackTurnSettings;
+    static TurnSettings ms_oTurnSettings;
+    static TurnSettings ms_oFloatTurnSettings;
 
     TFLOAT m_fStateLength;       // 0x170: of the fidget or of using something
     TUINT m_uiButtons;           // 0x174

@@ -25,6 +25,8 @@
 
 extern T2GlobalAllocator g_oGlobalAllocator;
 
+template <> AAINetwork *TSingleton<AAINetwork>::ms_pSingleton = TNULL;
+
 // The highest cost IsNodeReachable goes on from.
 static TFLOAT s_fMaxReachCost = 10000.0f;
 

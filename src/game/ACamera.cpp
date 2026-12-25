@@ -7,6 +7,12 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
+#include "game/ACameraManager.h"
+
+ACameraManager *TSingleton<ACameraManager>::ms_pSingleton = TNULL;
+
+extern const TFLOAT g_fViewportMaxZ = 1.0f;
+extern const TFLOAT g_fViewportMinZ = 0.2f;
 
 extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue); // acosf
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf

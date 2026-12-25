@@ -6,6 +6,8 @@
 #include "game/AEntityIconManager.h"
 #include "toshi/TMemory.h"
 
+AEntityIconManager *AEntityIconManager::ms_pSingleton = TNULL;
+
 
 static const TCHAR *s_aszIcons[] = { "LocationIcon", "OldHermitCrab", "LittleCrab", "Tucker", "InsectQueen" };
 

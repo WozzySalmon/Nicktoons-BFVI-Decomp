@@ -16,8 +16,7 @@
 extern TBOOL (*g_cbModelLoaderTMD)(void *a_pFile, TModel *a_pModel);
 extern TTextureFactoryHAL *g_pTextureFactory;
 
-// The "Materials" symbol of the file being loaded.
-extern AModelFileMaterials g_oFileMaterials;
+AModelFileMaterials AModelLoader::ms_oFileMaterials;
 
 TClass *AModelLoader::GetClass() const { return &ms_oClass; }
 
@@ -63,7 +62,7 @@ AModelLoader::AModelLoader()
     TModel::ms_cbModelLoaderTRB = AModelLoaderLoadTRBCallback;
     for (TINT i = 0; i < 512; i++)
         s_oFreeMaterials.PushBack(&s_aMaterialNodes[i]);
-    g_oFileMaterials.m_iNumEntries = 0;
+    AModelLoader::ms_oFileMaterials.m_iNumEntries = 0;
 }
 
 AModelLoader::~AModelLoader()
@@ -137,7 +136,7 @@ static TTextureResourceHAL *GetInvalidTexture()
 static AModelFileMaterial *FindFileMaterial(const TString8 &a_rcName)
 {
     AModelFileMaterial *pFound = TNULL;
-    for (TINT i = 0; i < g_oFileMaterials.m_iNumEntries; i++) {
+    for (TINT i = 0; i < AModelLoader::ms_oFileMaterials.m_iNumEntries; i++) {
         AModelFileMaterial *pMaterial = &s_aFileMaterials[i];
         if (TStringManager::String8CompareNoCase(pMaterial->m_szName, a_rcName) == 0) {
             pFound = pMaterial;

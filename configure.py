@@ -519,6 +519,7 @@ config.libs = [
             Object(Matching, "game/AAINode.cpp"),
             Object(Matching, "game/AAINodeHash.cpp"),
             Object(Matching, "game/AAIPath.cpp"),
+            Object(Matching, "game/AAIConstants.cpp"),
             Object(Matching, "game/AAIWaypoint.cpp"),
             Object(Matching, "game/AModelProjectile.cpp"),
             Object(Matching, "game/AProjectileManager.cpp"),

@@ -8,6 +8,8 @@
 #include "game/T2GUI.h"
 #include "game/T2GUIElement.h"
 
+TINT g_iRenderMask = -1;
+
 // Set by the static initialiser and not used by any code. Perhaps a white
 // colour constant.
 struct TUnusedColour {

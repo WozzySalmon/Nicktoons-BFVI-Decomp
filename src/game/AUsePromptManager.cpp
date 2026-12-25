@@ -8,6 +8,8 @@
 #include "game/AUsePromptManager.h"
 #include "toshi/TMemory.h"
 
+AUsePromptManager *AUsePromptManager::ms_pSingleton = TNULL;
+
 // The button of each kind of use. (Not static: the original has it before
 // MAX_PICTURES.)
 extern const TINT s_aiButtons[1];

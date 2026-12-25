@@ -13,6 +13,8 @@
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 
+extern const TFLOAT g_fRepeatTime = 0.5f;
+
 typedef T2Vector<AGUIFrame *, 10> Entries;
 typedef T2Vector<T2GUIElement *, 10> Elements;
 

@@ -18,6 +18,12 @@
 #include "toshi/TTRB.h"
 #include "toshi/TVector2.h"
 
+// A character this close to the ground stands on it.
+extern const TFLOAT g_fOnGroundTime = 0.03f;
+
+AGndMotorComponent::Data *AGndMotorComponent::sm_pData = TNULL;
+TTRB *AGndMotorComponent::sm_pTRB = TNULL;
+
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 extern const TFLOAT g_fGroundCos;
 extern const TFLOAT g_fMaxFloat;
@@ -250,7 +256,7 @@ TBOOL AGndMotorComponent::FindGroundContact(TFLOAT a_fTolerance, GroundContactIn
                     a_pContact->m_uiFlags |= GroundContactInfo::FLAG_InsideEdges;
             }
         }
-        if (a_fTolerance < 0.03f)
+        if (a_fTolerance < g_fOnGroundTime)
             m_oTouched.Add(pObject, vNormal, oFunctor.m_szGroup);
         return TTRUE;
     }
@@ -273,13 +279,13 @@ void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
         bFreeMove = m_vAcceleration.MagnitudeSq() < g_fEpsilon;
     else
         bFreeMove = !GetEntity()->GetPathfinding()->GetNavigator()->IsMoving();
-    if (!IsOnGround(0.03f))
+    if (!IsOnGround(g_fOnGroundTime))
         m_vAcceleration.y += GetGravity();
     else if (m_vVelocity.y >= -g_fEpsilon)
         m_vVelocity.y = 0.0f;
     if (m_fLaunchTime > 0.0f) {
         m_fLaunchTime -= a_fDeltaTime;
-        if (!IsOnGround(0.03f))
+        if (!IsOnGround(g_fOnGroundTime))
             m_vVelocity.y += GetGravity() * GetTraction().y * a_fDeltaTime;
         if (m_fLaunchDrag > 0.0f) {
             TVector4 vDrag = m_vVelocity;
@@ -343,7 +349,7 @@ void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
         }
     }
     // It keeps the speed of a lift that it leaves.
-    if (!IsOnGround(0.03f) && vGroundVelocity.MagnitudeSq() <= g_fEpsilon && m_fLaunchTime <= 0.0f) {
+    if (!IsOnGround(g_fOnGroundTime) && vGroundVelocity.MagnitudeSq() <= g_fEpsilon && m_fLaunchTime <= 0.0f) {
         TFLOAT fVelocityY = m_fLastGroundVelocityY + m_vVelocity.y;
         if (fVelocityY > -9.0f)
             m_vVelocity.y = fVelocityY;
@@ -351,7 +357,7 @@ void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
     m_fLastGroundVelocityY = vGroundVelocity.y;
 
     TVector4 vMove = m_vVelocity + vGroundVelocity;
-    if ((m_iState == STATE_OnTerrain && IsOnGround(0.03f)) || GetGravity() <= g_fEpsilon) {
+    if ((m_iState == STATE_OnTerrain && IsOnGround(g_fOnGroundTime)) || GetGravity() <= g_fEpsilon) {
         if (TMath::Abs(vMove.x) < g_fEpsilon && TMath::Abs(vMove.z) < g_fEpsilon && vMove.y >= 0.0f && m_fLaunchTime <= 0.0f &&
             !IsFlagged(FLAG_HasTurn) && !m_bHasReactionForce) {
             m_vVelocity.y = 0.0f;
@@ -393,7 +399,7 @@ void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
                 rObstruction.m_vNormal = rNormal;
             }
             // Pushed off a platform: looks for the ground again.
-            if (!IsOnGround(0.03f) && pOwner->IsA(&APropPlatform::ms_oClass))
+            if (!IsOnGround(g_fOnGroundTime) && pOwner->IsA(&APropPlatform::ms_oClass))
                 UpdateGroundContact(a_fDeltaTime);
         } else if (bPathfinding && rNormal.y > -g_fGroundCos) {
             m_iMoveResult = 0;
@@ -416,7 +422,7 @@ void AGndMotorComponent::Tick(TFLOAT a_fDeltaTime)
 {
     m_oTouched.Clear();
     m_uiFlags &= ~FLAG_AtRest;
-    if ((m_iState == STATE_OnTerrain && IsOnGround(0.03f)) || GetGravity() <= g_fEpsilon) {
+    if ((m_iState == STATE_OnTerrain && IsOnGround(g_fOnGroundTime)) || GetGravity() <= g_fEpsilon) {
         if (TMath::Abs(m_vVelocity.x) < g_fEpsilon && TMath::Abs(m_vVelocity.z) < g_fEpsilon && m_vVelocity.y >= 0.0f &&
             m_fLaunchTime <= 0.0f && !IsFlagged(FLAG_HasTurn)) {
             m_vVelocity.y = 0.0f;
@@ -703,7 +709,7 @@ const TVector4 &AGndMotorComponent::GetTraction()
 {
     if (IsFlagged(FLAG_CustomTraction) == TTRUE)
         return m_vCustomTraction;
-    if (IsOnGround(0.03f) == TTRUE)
+    if (IsOnGround(g_fOnGroundTime) == TTRUE)
         return *sm_pData->m_pvGroundTraction;
     return *sm_pData->m_pvAirTraction;
 }

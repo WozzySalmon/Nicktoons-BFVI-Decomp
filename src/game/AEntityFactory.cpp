@@ -15,6 +15,8 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TTRB.h"
 
+AEntityFactory *AEntityFactory::ms_pSingleton = TNULL;
+
 extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Prepares what an enemy of this kind needs.

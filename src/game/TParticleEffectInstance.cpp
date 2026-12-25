@@ -6,6 +6,9 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 
+TParticleEffectSystem *TParticleEffectInstance::s_pActiveEffectSys = TNULL;
+TParticleEffectInstance *TParticleEffectInstance::s_pActiveEffectInstance = TNULL;
+
 TMatrix44 TParticleEffectInstance::s_mFinalTransform;
 
 TParticleEffectInstance::TParticleEffectInstance()

@@ -26,7 +26,7 @@
 extern T2GUIFont *g_pRekordFont;
 
 // The time since the sound test last made its texts.
-extern TFLOAT g_fSoundTestTime;
+TFLOAT g_fSoundTestTime = 0.0f;
 
 // FMOD's memory now and at most, and what is used of the sound memory.
 extern "C" void FSOUND_GetMemoryStats(TUINT *a_pCurrent, TUINT *a_pMax);

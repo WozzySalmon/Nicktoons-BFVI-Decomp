@@ -7,6 +7,8 @@
 #include "game/ACheatManager.h"
 #include "game/APlayer.h"
 
+ACheatManager *ACheatManager::ms_pSingleton = TNULL;
+
 // The codes on the pad: numbers in m_aiButtons, and what each does.
 struct PadCode {
     TINT m_aiKeys[ACheatManager::MAX_KEYS]; // 0x0

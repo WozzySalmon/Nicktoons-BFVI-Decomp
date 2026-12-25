@@ -26,6 +26,9 @@ TINT CARDUnmount(TINT a_iChannel);
 
 TDEFINE_CLASS_NORUNTIME(SaveLoadSKU, SaveLoad, 0x10000, 1);
 
+// Set by GCCheckCardState when another card than the last one was found.
+TBOOL g_bCardChanged = TFALSE;
+TBOOL g_bUnusedSaveLoadSKU = TFALSE;
 SaveLoadSKU *SaveLoadSKU::ms_pSingleton = TNULL;
 const TCHAR *SaveLoadSKU::ms_szFileName = "NToons06";
 void *SaveLoadSKU::ms_pIcon = TNULL;

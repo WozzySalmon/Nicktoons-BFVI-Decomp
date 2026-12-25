@@ -22,6 +22,8 @@
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
 
+AMenuBackground *TSingleton<AMenuBackground>::ms_pSingleton = TNULL;
+
 class AArtistMenuState : public ABaseMenuState {
 public:
     AArtistMenuState() __asm__("__16AArtistMenuState");

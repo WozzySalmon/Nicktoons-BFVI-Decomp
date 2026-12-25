@@ -2,6 +2,8 @@
 #include <new>
 #include "game/ALight.h"
 
+ALightManager *g_pLightManager = TNULL;
+
 ALightNode::ALightNode() {}
 
 ALightManager::ALightManager()

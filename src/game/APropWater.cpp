@@ -30,7 +30,7 @@ public:
 };
 
 // The turret that SpongeBob turns into.
-extern ABaseEntity *g_pTurretBob;
+ABaseEntity *g_pTurretBob = TNULL;
 
 TClass *APropWater::GetClass() const { return &ms_oClass; }
 TObject *APropWater::CreateTObject() { return (TObject *)new APropWater(); }

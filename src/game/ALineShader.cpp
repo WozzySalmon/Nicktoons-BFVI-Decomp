@@ -2,6 +2,8 @@
 #include <new>
 #include "game/ALineShader.h"
 
+ALineShader *TSingleton<ALineShader>::ms_pSingleton = TNULL;
+
 TDEFINE_CLASS_NORUNTIME(ALineShader, TShader, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(ALineMaterial, TMaterial, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(ALineMesh, TMesh, 0x10000, 1);

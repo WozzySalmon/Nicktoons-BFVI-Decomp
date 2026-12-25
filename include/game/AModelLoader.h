@@ -92,6 +92,8 @@ public:
     // Finds the textures of all materials again.
     static void UpdateTextures();
 
+    static AModelFileMaterials ms_oFileMaterials; // the "Materials" symbol of the file being loaded
+
     TTRB m_oTRB; // 0x8
 };
 

@@ -9,6 +9,9 @@
 #include "game/ABaseEntity.h"
 #include "game/AShakerComponent.h"
 
+TTRB *AShakerComponent::sm_pTRB;
+AShakerComponent::Data *AShakerComponent::sm_pData;
+
 AShakerComponent::AShakerComponent(ABaseEntity *a_pEntity) : AEntityComponent(a_pEntity)
 {
     m_iSwing = -1;

@@ -30,6 +30,8 @@ public:
     void *m_pBuffer;                             // 0x28
 };
 
+AShadowModelManager *TSingleton<AShadowModelManager>::ms_pSingleton = TNULL;
+
 inline TSingleton<AShadowModelManager>::TSingleton()
 {
     ms_pSingleton = static_cast<AShadowModelManager *>(this);

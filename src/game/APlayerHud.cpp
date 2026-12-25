@@ -14,6 +14,8 @@
 #include "game/AMessageBox.h"
 #include "game/APlayerManager.h"
 
+APlayerHud *APlayerHud::ms_pSingleton = TNULL;
+
 
 APlayerHud::APlayerHud()
     : m_pTRB(TNULL), m_pData(TNULL), m_iNumPlayers(-1), m_fJoinTime(0.0f)

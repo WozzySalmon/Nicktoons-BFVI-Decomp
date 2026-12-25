@@ -30,7 +30,7 @@ void GXSetTevAlphaOp(TINT a_iStage, TINT a_iOp, TINT a_iBias, TINT a_iScale, TIN
 void DCFlushRange(void *a_pData, TUINT a_uiSize) __asm__("DCFlushRange");
 void DCInvalidateRange(void *a_pData, TUINT a_uiSize) __asm__("DCInvalidateRange");
 
-extern TTextureFactoryHAL *g_pTextureFactory;
+TTextureFactoryHAL *g_pTextureFactory = TNULL;
 
 TTextureResourceHAL::~TTextureResourceHAL()
 {

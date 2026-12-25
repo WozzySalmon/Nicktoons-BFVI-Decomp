@@ -5,6 +5,8 @@
 #include "game/AAssetStreaming.h"
 #include "toshi/TTRB.h"
 
+AFXCompositionManager *TSingleton<AFXCompositionManager>::ms_pSingleton = TNULL;
+
 
 AFXCompositionManager::AFXCompositionManager()
 {

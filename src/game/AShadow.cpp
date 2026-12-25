@@ -40,7 +40,7 @@ const ShadowType g_aShadowTypes[] = {
 };
 
 // The shadows of this frame, and how many rays were cast in it.
-extern AShadow *g_apShadows[AShadow::MAX_SHADOWS];
+AShadow *AShadow::ms_apShadows[MAX_SHADOWS];
 TINT g_iNumShadows = 0;
 TINT g_iNumShadowRays = 0;
 
@@ -84,7 +84,7 @@ void AShadow::UpdateVisibility(const TVector4 &a_rcPosition, ACollisionObject *a
     if (m_ucFlags & FLAG_VISIBLE) {
         if (m_ucFlags & FLAG_ON_GROUND) {
             if (g_iNumShadows < MAX_SHADOWS)
-                g_apShadows[g_iNumShadows++] = this;
+                ms_apShadows[g_iNumShadows++] = this;
         }
     }
 }
@@ -142,7 +142,7 @@ void AShadow::DrawAll()
         return;
     TMatrix44 *pMatrices = g_amShadowMatrices;
     for (TINT i = 0; i < g_iNumShadows; i++) {
-        AShadow *pShadow = g_apShadows[i];
+        AShadow *pShadow = ms_apShadows[i];
         TMatrix44 &rMatrix = pMatrices[i];
         rMatrix.AsBasisVector4(BASISVECTOR_UP).Set(pShadow->m_fNormalX, pShadow->m_fNormalY, pShadow->m_fNormalZ, 0.0f);
         rMatrix.AsBasisVector4(BASISVECTOR_RIGHT).Set(-1.0f, 0.0f, 0.0f, 0.0f);
@@ -155,7 +155,7 @@ void AShadow::DrawAll()
         rTranslation.w = 1.0f;
     }
     for (TINT i = 0; i < g_iNumShadows; i++) {
-        AShadow *pShadow = g_apShadows[i];
+        AShadow *pShadow = ms_apShadows[i];
         AInstanceRenderer::ms_pSingleton->Add(pShadow->m_iModel, &g_amShadowMatrices[i], &pShadow->m_vPosition, pShadow->m_fOpacity,
                                          g_aShadowTypes[pShadow->m_uiType].m_oColour.m_uiColour);
     }

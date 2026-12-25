@@ -8,6 +8,8 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TTRB.h"
 
+ADebrisSoundData *ADebrisSoundData::ms_pSingleton = TNULL;
+
 
 ADebrisSoundData::ADebrisSoundData()
     : m_pLoadJob(TNULL), m_pTRB(TNULL), m_pData(TNULL)

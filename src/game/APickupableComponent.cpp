@@ -14,6 +14,9 @@
 #include "game/ACollisionObject.h"
 #include "game/AEntityHash.h"
 
+TTRB *APickupableComponent::sm_pTRB;
+APickupableComponent::Data *APickupableComponent::sm_pData;
+
 // The players, and the one who threw it, aren't hit by the throw.
 class HittableCollisionFunctor : public ACollisionFunctor {
 public:

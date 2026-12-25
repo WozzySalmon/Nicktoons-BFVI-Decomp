@@ -18,8 +18,9 @@
 #include "toshi/TSphere.h"
 #include "toshi/TModelSceneObject.h"
 
-extern AModelInstance *g_pDrawLaterModel; // the one to draw later
-extern TINT g_iNumModelsDrawn;            // how many were drawn
+TINT g_iNumModelsDrawn = 0;                // how many were drawn
+TINT g_iUnusedModelInstance = 0;
+AModelInstance *g_pDrawLaterModel = TNULL; // the one to draw later
 
 // Draws the meshes with the instance's light.
 void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData);

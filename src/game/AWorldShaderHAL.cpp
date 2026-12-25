@@ -9,8 +9,9 @@
 #include "game/GXDraw.h"
 #include "game/TTextureResourceHAL.h"
 
-extern TINT g_aiTexMatrices[];
-extern TINT g_aiTexCoords[];
+// GX_TEXMTX0 to GX_TEXMTX7 and GX_TEXCOORD0 to GX_TEXCOORD7.
+TINT g_aiTexMatrices[] = { 30, 33, 36, 39, 42, 45, 48, 51 };
+TINT g_aiTexCoords[] = { 0, 1, 2, 3, 4, 5, 6, 7 };
 
 // The depth flags of the last material.
 static TUINT8 s_uiDepthFlags = 0;

@@ -19,6 +19,9 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
+ACharEntity::EntityData *ACharEntity::ms_pEntityData = TNULL;
+TTRB *ACharEntity::ms_pTRB = TNULL;
+
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fEpsilon;
 

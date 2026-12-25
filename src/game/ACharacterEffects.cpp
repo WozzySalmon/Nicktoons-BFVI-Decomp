@@ -4,6 +4,8 @@
 #include "toshi/TMemory.h"
 #include "game/ACharacterEffects.h"
 
+ACharacterEffects *TSingleton<ACharacterEffects>::ms_pSingleton = TNULL;
+
 ACharacterEffects::ACharacterEffects()
 {
     for (TINT i = 0; i < NUM_NODES; i++)

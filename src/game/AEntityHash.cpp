@@ -12,6 +12,9 @@
 #include "toshi/T2GUIRenderer.h"
 #include "toshi/TFile.h"
 
+AEntityHash *AEntityHash::ms_pSingleton = TNULL;
+TUINT AEntityHash::sm_uiSearch = 1;
+
 AEntityHash::AEntityHash()
     : m_pSystem(TNULL), m_fMaxX(0.0f), m_fMaxZ(0.0f), m_iCellsX(0), m_iCellsZ(0), m_fOffsetX(0.0f), m_fOffsetZ(0.0f)
 {

@@ -63,10 +63,19 @@ extern const TFLOAT g_fMaxFloat;
 void AddLevelLoss();
 TBOOL IsBlockedByShell(TINT a_iType);
 
-// How it turns, from the settings: while it attacks, else, and in the wind.
-extern ACharEntity::TurnSettings s_oAttackTurnSettings;
-extern ACharEntity::TurnSettings s_oTurnSettings;
-extern ACharEntity::TurnSettings s_oFloatTurnSettings;
+ACharEntity::TurnSettings APlayerEntity::ms_oTurnSettings;
+ACharEntity::TurnSettings APlayerEntity::ms_oAttackTurnSettings;
+ACharEntity::TurnSettings APlayerEntity::ms_oFloatTurnSettings;
+
+TTRB *APlayerEntity::ms_pPlayerTRB = TNULL;
+APlayerSettings *APlayerEntity::ms_pData = TNULL;
+
+// Heights above the ground (seconds of falling): close to it, and landed.
+extern const TFLOAT g_fNearGround = 0.3f;
+extern const TFLOAT g_fUnusedPlayer0 = 0.3f;
+extern const TFLOAT g_fUnusedPlayer1 = 0.3f;
+extern const TFLOAT g_fUnusedPlayer2 = 0.03f;
+extern const TFLOAT g_fLanded = 0.04f;
 
 // Doesn't hit what can be climbed.
 class ANotClimbableFunctor : public ACollisionFunctor {
@@ -176,21 +185,21 @@ void APlayerEntity::InitialiseStatic()
         return;
     }
     ms_pData = (APlayerSettings *)ms_pPlayerTRB->GetSymbolAddress("Main");
-    s_oAttackTurnSettings.m_fMinAngle = ms_pData->m_oAttackTurn.m_fMinAngle;
-    s_oAttackTurnSettings.m_fMaxTurnSpeed = ms_pData->m_oAttackTurn.m_fMaxTurnSpeed;
-    s_oAttackTurnSettings.m_fMinTurnSpeed = ms_pData->m_oAttackTurn.m_fMinTurnSpeed;
-    s_oAttackTurnSettings.m_fAcceleration = ms_pData->m_oAttackTurn.m_fAcceleration;
-    s_oAttackTurnSettings.m_fDeceleration = ms_pData->m_oAttackTurn.m_fDeceleration;
-    s_oTurnSettings.m_fMinAngle = ms_pData->m_oTurn.m_fMinAngle;
-    s_oTurnSettings.m_fMaxTurnSpeed = ms_pData->m_oTurn.m_fMaxTurnSpeed;
-    s_oTurnSettings.m_fMinTurnSpeed = ms_pData->m_oTurn.m_fMinTurnSpeed;
-    s_oTurnSettings.m_fAcceleration = ms_pData->m_oTurn.m_fAcceleration;
-    s_oTurnSettings.m_fDeceleration = ms_pData->m_oTurn.m_fDeceleration;
-    s_oFloatTurnSettings.m_fMinAngle = ms_pData->m_oWindTurn.m_fMinAngle;
-    s_oFloatTurnSettings.m_fMaxTurnSpeed = ms_pData->m_oWindTurn.m_fMaxTurnSpeed;
-    s_oFloatTurnSettings.m_fMinTurnSpeed = ms_pData->m_oWindTurn.m_fMinTurnSpeed;
-    s_oFloatTurnSettings.m_fAcceleration = ms_pData->m_oWindTurn.m_fAcceleration;
-    s_oFloatTurnSettings.m_fDeceleration = ms_pData->m_oWindTurn.m_fDeceleration;
+    ms_oAttackTurnSettings.m_fMinAngle = ms_pData->m_oAttackTurn.m_fMinAngle;
+    ms_oAttackTurnSettings.m_fMaxTurnSpeed = ms_pData->m_oAttackTurn.m_fMaxTurnSpeed;
+    ms_oAttackTurnSettings.m_fMinTurnSpeed = ms_pData->m_oAttackTurn.m_fMinTurnSpeed;
+    ms_oAttackTurnSettings.m_fAcceleration = ms_pData->m_oAttackTurn.m_fAcceleration;
+    ms_oAttackTurnSettings.m_fDeceleration = ms_pData->m_oAttackTurn.m_fDeceleration;
+    ms_oTurnSettings.m_fMinAngle = ms_pData->m_oTurn.m_fMinAngle;
+    ms_oTurnSettings.m_fMaxTurnSpeed = ms_pData->m_oTurn.m_fMaxTurnSpeed;
+    ms_oTurnSettings.m_fMinTurnSpeed = ms_pData->m_oTurn.m_fMinTurnSpeed;
+    ms_oTurnSettings.m_fAcceleration = ms_pData->m_oTurn.m_fAcceleration;
+    ms_oTurnSettings.m_fDeceleration = ms_pData->m_oTurn.m_fDeceleration;
+    ms_oFloatTurnSettings.m_fMinAngle = ms_pData->m_oWindTurn.m_fMinAngle;
+    ms_oFloatTurnSettings.m_fMaxTurnSpeed = ms_pData->m_oWindTurn.m_fMaxTurnSpeed;
+    ms_oFloatTurnSettings.m_fMinTurnSpeed = ms_pData->m_oWindTurn.m_fMinTurnSpeed;
+    ms_oFloatTurnSettings.m_fAcceleration = ms_pData->m_oWindTurn.m_fAcceleration;
+    ms_oFloatTurnSettings.m_fDeceleration = ms_pData->m_oWindTurn.m_fDeceleration;
 }
 
 void APlayerEntity::DeinitialiseStatic()
@@ -236,10 +245,10 @@ void APlayerEntity::Create()
 const ACharEntity::TurnSettings *APlayerEntity::GetTurnSettings()
 {
     if (IsAttackState(m_iEntityState) == TTRUE)
-        return &s_oAttackTurnSettings;
+        return &ms_oAttackTurnSettings;
     if (IsFloatState(m_iEntityState))
-        return &s_oFloatTurnSettings;
-    return &s_oTurnSettings;
+        return &ms_oFloatTurnSettings;
+    return &ms_oTurnSettings;
 }
 
 void APlayerEntity::SetPlayer(APlayer *a_pEntry, TBOOL a_bEndSuit)
@@ -1064,9 +1073,9 @@ void APlayerEntity::UpdateJumping(TFLOAT a_fDeltaTime)
     TINT iState = m_iEntityState;
     if (pStates->m_iJump == iState || pStates->m_iRunJump == iState || pStates->m_iDoubleJump == iState || pStates->m_iRunDoubleJump == iState ||
         pStates->m_iBounce == iState || pStates->m_iRunBounce == iState) {
-        TFLOAT fTime = 0.04f / ms_pData->m_fJumpSpeed;
+        TFLOAT fTime = g_fLanded / ms_pData->m_fJumpSpeed;
         if (GetMotor()->GetVelocity().y >= -g_fEpsilon ||
-            (m_fStateTime - a_fDeltaTime > fTime && GetMotor()->IsOnGround(0.04f) == TTRUE)) {
+            (m_fStateTime - a_fDeltaTime > fTime && GetMotor()->IsOnGround(g_fLanded) == TTRUE)) {
             if (pStates->m_iJump == iState)
                 SetState(pStates->m_iJumpFall);
             else if (pStates->m_iRunJump == iState)
@@ -1083,7 +1092,7 @@ void APlayerEntity::UpdateJumping(TFLOAT a_fDeltaTime)
     } else if (pStates->m_iJumpFall == iState || pStates->m_iRunJumpFall == iState || pStates->m_iDoubleJumpFall == iState ||
                pStates->m_iRunDoubleJumpFall == iState || pStates->m_iBounceFall == iState || pStates->m_iRunBounceFall == iState ||
                pStates->m_iFall == iState) {
-        if (GetMotor()->IsOnGround(0.04f) == TTRUE) {
+        if (GetMotor()->IsOnGround(g_fLanded) == TTRUE) {
             if (pStates->m_iJumpFall == iState || pStates->m_iBounceFall == iState)
                 SetState(pStates->m_iJumpLand);
             else if (pStates->m_iRunJumpFall == iState || pStates->m_iRunBounceFall == iState)
@@ -1104,7 +1113,7 @@ void APlayerEntity::UpdateJumping(TFLOAT a_fDeltaTime)
     } else if (pStates->m_iQuicksandJump == iState) {
         if (HasStateTimedOut() == TTRUE)
             SetState(GetMoveState());
-    } else if (!GetMotor()->IsOnGround(0.3f) && IsMoveState(iState) == TTRUE) {
+    } else if (!GetMotor()->IsOnGround(g_fNearGround) && IsMoveState(iState) == TTRUE) {
         m_fFallTime += a_fDeltaTime;
         if (m_fFallTime > 0.1f && GetMotor()->m_fCurrentSpeed > g_fMinSpeed)
             SetState(pStates->m_iFall);
@@ -1179,7 +1188,7 @@ void APlayerEntity::UpdateAttack(TFLOAT a_fDeltaTime)
 TBOOL APlayerEntity::CanGoOnAttacking()
 {
     if (IsTrapped() != TTRUE && (HasPlayerFlag(FLAG_HasHit) || HasPlayerFlag(FLAG_Attacking) || s_cvUnlimitedChaining.GetBool()) &&
-        GetMotor()->IsOnGround(0.3f))
+        GetMotor()->IsOnGround(g_fNearGround))
         return CanChainFromState(m_iEntityState);
     return TFALSE;
 }
@@ -1319,7 +1328,7 @@ TBOOL APlayerEntity::CanDoubleJump()
         return TFALSE;
     const States *pStates = GetStates();
     TINT iState = m_iEntityState;
-    if (!GetMotor()->IsOnGround(0.3f) &&
+    if (!GetMotor()->IsOnGround(g_fNearGround) &&
         (iState == pStates->m_iJump || iState == pStates->m_iJumpFall || iState == pStates->m_iRunJump || iState == pStates->m_iRunJumpFall ||
          iState == pStates->m_iBounce || iState == pStates->m_iRunBounce) &&
         !HasZoneFlag(ZONEFLAG_NoJump))
@@ -1345,7 +1354,7 @@ TBOOL APlayerEntity::IsJumpState(TINT a_iState)
 
 TBOOL APlayerEntity::CanAttack()
 {
-    if (IsTrapped() || !GetMotor()->IsOnGround(0.3f))
+    if (IsTrapped() || !GetMotor()->IsOnGround(g_fNearGround))
         return TFALSE;
     if (IsMoveState(m_iEntityState) == TTRUE)
         return TTRUE;
@@ -1363,7 +1372,7 @@ TBOOL APlayerEntity::CanUseSpecial()
 
 TBOOL APlayerEntity::CanUse()
 {
-    if (!GetMotor()->IsOnGround(0.3f) && !IsCatapultState(m_iEntityState))
+    if (!GetMotor()->IsOnGround(g_fNearGround) && !IsCatapultState(m_iEntityState))
         return TFALSE;
     TINT iState = m_iEntityState;
     if (IsMoveState(iState) == TTRUE)
@@ -1377,7 +1386,7 @@ void APlayerEntity::FindTarget(TFLOAT a_fRange, TFLOAT a_fMinDot, TFLOAT a_fAngl
 {
     m_pTarget = TNULL;
     // Along the ground it stands on.
-    const TVector4 &rcNormal = GetMotor()->IsOnGround(0.3f) ? GetMotor()->m_vGroundNormal : TVector4::VEC_NEGY;
+    const TVector4 &rcNormal = GetMotor()->IsOnGround(g_fNearGround) ? GetMotor()->m_vGroundNormal : TVector4::VEC_NEGY;
     TPlane oGround(rcNormal, GetBasePosition());
     TVector4 vDirection = TVector4::VEC_ZERO;
     if (HasStick(this) == TTRUE) {
@@ -1474,7 +1483,7 @@ TVector4 APlayerEntity::GetAimDirection()
             vDirection.w = 1.0f;
         }
         // Along the ground.
-        TVector4 vNormal = GetMotor()->IsOnGround(0.3f) ? GetMotor()->m_vGroundNormal : TVector4::VEC_NEGY;
+        TVector4 vNormal = GetMotor()->IsOnGround(g_fNearGround) ? GetMotor()->m_vGroundNormal : TVector4::VEC_NEGY;
         TVector4 vSide;
         vSide.CrossProduct(vDirection, vNormal);
         vDirection.CrossProduct(vNormal, vSide);
@@ -1625,10 +1634,10 @@ TBOOL APlayerEntity::UpdateKnock(TFLOAT a_fDeltaTime)
             }
         }
     } else if (iState == pStates->m_iKnockUp) {
-        if (GetMotor()->IsOnGround(0.04f) == TTRUE && GetMotor()->GetVelocity().y >= -0.001f)
+        if (GetMotor()->IsOnGround(g_fLanded) == TTRUE && GetMotor()->GetVelocity().y >= -0.001f)
             SetState(pStates->m_iKnockLand);
     } else if (iState == pStates->m_iBlownUp) {
-        if (GetMotor()->IsOnGround(0.04f) == TTRUE && GetMotor()->GetVelocity().y >= -0.001f)
+        if (GetMotor()->IsOnGround(g_fLanded) == TTRUE && GetMotor()->GetVelocity().y >= -0.001f)
             SetState(pStates->m_iBlownLand);
     } else {
         return TTRUE;
@@ -1990,7 +1999,7 @@ void APlayerEntity::UpdatePound(TFLOAT a_fDeltaTime)
         SetState(pStates->m_iPoundFall);
 
     if (pStates->m_iPoundFall == m_iEntityState) {
-        if (GetMotor()->IsOnGround(0.04f) == TTRUE) {
+        if (GetMotor()->IsOnGround(g_fLanded) == TTRUE) {
             if (GetMotor()->m_iState == 2 && CanHit((ABaseEntity *)GetMotor()->m_pGroundObject)) {
                 TVector4 vDirection = ((ABaseEntity *)GetMotor()->m_pGroundObject)->GetPosition() - GetPosition();
                 vDirection.NormaliseXZ();
@@ -2148,7 +2157,7 @@ void APlayerEntity::SetInDeathZone(TBOOL a_bInDeathZone)
 void APlayerEntity::UpdateFloating(TFLOAT a_fDeltaTime)
 {
     const States *pStates = GetStates();
-    if (!GetMotor()->IsOnGround(0.3f) && (HasPlayerFlag(FLAG_InWind) || HasPlayerFlag(FLAG_InBobbingWind)) == TTRUE && !IsRecoilState(m_iEntityState) &&
+    if (!GetMotor()->IsOnGround(g_fNearGround) && (HasPlayerFlag(FLAG_InWind) || HasPlayerFlag(FLAG_InBobbingWind)) == TTRUE && !IsRecoilState(m_iEntityState) &&
         !IsDeadState(m_iEntityState)) {
         TVector2 vTilt;
         vTilt.x = GetMotor()->GetVelocity().x / ms_pData->m_fRunSpeed * ms_pData->m_fWindTilt;

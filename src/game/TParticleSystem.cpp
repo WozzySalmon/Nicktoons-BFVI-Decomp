@@ -16,6 +16,9 @@
 #include "toshi/TTestParticles.h"
 #include "toshi/TTRB.h"
 
+TParticleSystem *TParticleSystem::s_pCreatingSystem = TNULL;
+TINT g_iUnusedParticleSystem0 = 0;
+TINT g_iUnusedParticleSystem1 = 0;
 TParticleSystem *TParticleSystem::s_pSingleton = TNULL;
 
 // The static members of the five buffer types. TGenericParticles.cpp has the index

@@ -7,6 +7,8 @@
 #include "game/TTextureResourceHAL.h"
 #include "game/GXDraw.h"
 
+ASpriteShader *TSingleton<ASpriteShader>::ms_pSingleton = TNULL;
+
 extern const TVector2 g_avZero[] __asm__("_8TVector2.VEC_ZERO");
 
 // The transform-enabled flag is bit 26 of m_uiFlags.

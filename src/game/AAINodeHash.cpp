@@ -4,6 +4,8 @@
 #include "game/AAINode.h"
 #include "toshi/TMath.h"
 
+AAINodeHash *TSingleton<AAINodeHash>::ms_pSingleton = TNULL;
+
 inline TSingleton<AAINodeHash>::TSingleton()
 {
     ms_pSingleton = static_cast<AAINodeHash *>(this);

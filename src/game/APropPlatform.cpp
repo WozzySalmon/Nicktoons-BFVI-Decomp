@@ -25,6 +25,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 
+APlatformManager *g_pPlatformManager = TNULL;
+
 TVector4 RandomVelocity(TINT a_iMinDivisor, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMaxDivisor) __asm__("RandomVelocity__Fiffi");
 TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 

@@ -15,6 +15,8 @@
 #include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 
+template <> ACollisionManager2 *TSingleton<ACollisionManager2>::ms_pSingleton = TNULL;
+
 // A hit object that isn't solid: the functor hears of it once the nearest
 // solid hit is known.
 struct ANonSolidHit {

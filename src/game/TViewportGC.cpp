@@ -8,9 +8,9 @@
 
 // Set by the GameCube renderer's BeginScene: the next viewport clears the
 // frame through the copy clear colour (game/TRenderGCInterface.cpp).
-extern TINT g_iClearWithCopy;
+TINT g_iClearWithCopy = 1;
 // The depth of the clear quad.
-extern TFLOAT g_fClearDepth;
+TFLOAT g_fClearDepth = 16777214.0f;
 
 // More of Nintendo's GX and matrix libraries; no names are known.
 void GXSetViewport(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight, TFLOAT a_fMinZ, TFLOAT a_fMaxZ)

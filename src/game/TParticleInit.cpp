@@ -9,6 +9,8 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TTRB.h"
 
+TGenericParticles *TParticleInit::sm_pCurParticles = TNULL;
+
 void TParticleInit::Create()
 {
     switch (m_pData->m_eType) {

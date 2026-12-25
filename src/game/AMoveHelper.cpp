@@ -16,7 +16,7 @@ extern const TFLOAT g_fOnGroundTime;
 extern const TFLOAT g_fGroundCos;
 extern const TFLOAT g_fEpsilon;
 // How straight at a step an entity has to go to climb it.
-extern TFLOAT g_fStepClimbDot;
+TFLOAT g_fStepClimbDot = -0.8f;
 
 // Collects the objects that don't stop the entity.
 class AMoveHelperMoveHelperFunctor : public ACollisionFunctor {

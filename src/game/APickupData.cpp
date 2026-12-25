@@ -10,6 +10,8 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 
+APickupData *APickupData::ms_pSingleton = TNULL;
+
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its string is
 // left.

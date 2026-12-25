@@ -4,6 +4,8 @@
 #include "toshi/TMemory.h"
 #include "game/ATRBResourceFactory.h"
 
+ATRBResourceFactory *ATRBResourceFactory::ms_pSingleton = TNULL;
+
 // The compiler wrote these out at the end of the unit instead of inlining them.
 template <>
 TINT ATRBResourceFactory::Files::Count() const;

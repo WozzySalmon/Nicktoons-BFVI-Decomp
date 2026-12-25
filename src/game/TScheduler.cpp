@@ -6,7 +6,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
-extern TBOOL g_bSchedulerUpdated;
+TBOOL g_bSchedulerUpdated = TFALSE;
 
 // TTRUE when the task's parent is a task (not the tree's root).
 static inline TBOOL HasParentTask(TScheduler *a_pScheduler, TTask *a_pParent)

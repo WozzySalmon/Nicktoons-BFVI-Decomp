@@ -55,7 +55,7 @@ TClass APropDecoration::ms_oClass("APropDecoration", &AProp::ms_oClass, APropDec
                        APropDecoration::InitialiseClass, APropDecoration::DeinitialiseClass, 0x10000,
                        sizeof(APropDecoration), 16);
 
-TINT APropDecoration::ms_iEffect;
+TINT APropDecoration::ms_iEffect = -1;
 
 APropDecoration::APropDecoration()
     : m_bFound(TFALSE), m_pTarget(TNULL)

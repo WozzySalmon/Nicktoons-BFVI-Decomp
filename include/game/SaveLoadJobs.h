@@ -18,6 +18,8 @@ public:
 
     TUINT64 m_uiSerial; // 0x1358: the card's serial number
     TINT m_iStep;       // 0x1360: 5 when the reset button was pressed
+
+    static TUINT8 ms_aWorkArea[]; // the memory-card library's
 };
 
 // Looks for the save file and the free space on the card, then starts the

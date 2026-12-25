@@ -7,8 +7,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 
-// The memory-card library's work area.
-extern TUINT8 g_aCardWorkArea[];
+TUINT8 GCCheckCardState::ms_aWorkArea[0xA000] __attribute__((aligned(32)));
 // Set when another card than the last one was found.
 extern TBOOL g_bCardChanged;
 // No card's serial number (defined at the end of the file, so the compiler
@@ -55,7 +54,7 @@ GCSaveLoadState *GCCheckCardState::Run(TFLOAT a_fDeltaTime)
                 m_pSKU->m_iCardResult = -2;
                 m_iStep = 4;
             } else if (!m_pSKU->m_bUnmount) {
-                m_pSKU->m_iCardResult = CARDMountAsync(0, g_aCardWorkArea, SaveLoadSKU::OnCardRemoved, SaveLoadSKU::OnCardMounted);
+                m_pSKU->m_iCardResult = CARDMountAsync(0, ms_aWorkArea, SaveLoadSKU::OnCardRemoved, SaveLoadSKU::OnCardMounted);
                 m_iStep = 1;
             } else {
                 m_pSKU->m_iCardResult = CARDCheckAsync(0, TNULL);

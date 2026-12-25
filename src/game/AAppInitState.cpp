@@ -64,7 +64,7 @@ public:
     TUINT8 m_aUnk[0x8];
 };
 
-extern ATextureLibrary *g_pParticleTextures;
+ATextureLibrary *g_pParticleTextures = TNULL;
 extern AMoviePlayer *g_pMoviePlayer __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 
 void fn_7F0110B0() __asm__("fn_7F0110B0");

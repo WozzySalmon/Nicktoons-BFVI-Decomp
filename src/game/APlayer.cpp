@@ -16,6 +16,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
+extern const TFLOAT g_fMinSpeed = 0.1f;
+
 // The cheats, by CHEAT.
 static AConsoleVar s_aCheats[APlayer::NUM_CHEATS] = {
     AConsoleVar("player_unlimited_health", false),        AConsoleVar("player_unlimited_power", false),

@@ -5,6 +5,8 @@
 #include "game/AEntityData.h"
 #include "toshi/TStringManager.h"
 
+AEntityData *AEntityData::ms_pSingleton = TNULL;
+
 extern "C" TINT strcmp(const TCHAR *a_szA, const TCHAR *a_szB);
 extern "C" TINT sprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");
 

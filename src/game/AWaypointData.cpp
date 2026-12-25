@@ -6,6 +6,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TTRB.h"
 
+AWaypointData *g_pWaypointData = TNULL;
+
 
 
 
