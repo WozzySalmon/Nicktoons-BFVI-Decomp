@@ -19,6 +19,7 @@
 #include "game/AEnemyManager.h"
 #include "game/AGameStateController.h"
 #include "game/AEntityFramework.h"
+#include "game/AEnemyTypes.h"
 
 class T2GUIFont;
 extern T2GUIFont *g_pRekordFont;
@@ -91,8 +92,8 @@ void AEnemyTestState::OnInsertion()
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPanel);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
 
-    AProjectileManager::ms_pSingleton->InitPool(0, 10);
-    AEnemyManager::ms_pSingleton->InitEnemyPool(0, 10);
+    AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_SandGruntBall, 10);
+    AEnemyManager::ms_pSingleton->InitEnemyPool(ENEMYTYPE_SandGruntMelee, 10);
     AEnemyManager::ms_pSingleton->CreateEnemy(0, TVector4(0.0f, -15.0f, 1.0f, 1.0f), TVector4::VEC_POSX, 0, 1, 0, -1, TNULL, -1);
     m_fUnused30 = 0.0f;
 }

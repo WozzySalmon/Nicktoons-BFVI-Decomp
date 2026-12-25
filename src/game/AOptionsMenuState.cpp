@@ -40,12 +40,12 @@ void AOptionsMenuState::OnRemoval()
     switch (m_iChosen) {
     case 0: {
         AAudioSettingsMenuState *pMenu = new AAudioSettingsMenuState();
-        pMenu->Enter(0xF);
+        pMenu->Enter(MENU_AudioSettings);
         break;
     }
     case 1: {
         AControllerHelpMenuState *pMenu = new AControllerHelpMenuState();
-        pMenu->Enter(0x10);
+        pMenu->Enter(MENU_ControllerHelp);
         break;
     }
     default:

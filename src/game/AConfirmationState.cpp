@@ -6,6 +6,7 @@
 #include "game/AMenuBackground.h"
 #include "game/AGUIManager.h"
 #include "game/AMessageBox.h"
+#include "game/AMenuIDs.h"
 
 
 TClass *AConfirmationState::GetClass() const { return &ms_oClass; }
@@ -55,7 +56,7 @@ void AConfirmationState::OnRemoval()
 void AConfirmationState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x3F);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(MENU_Confirm);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();
     if (!m_bInGame)
         PlaceButtonPrompts(0, 7, 0.0f, 0.0f);

@@ -143,7 +143,7 @@ void ACreditsMenuState::OnRemoval()
     ABaseMenuState::OnRemoval();
     if (m_bEndOfGame == TTRUE) {
         AEndOfGameState *pState = new (g_apPoolBlocks[0]) AEndOfGameState();
-        pState->Enter(5);
+        pState->Enter(MENU_EndOfGame);
     }
 }
 

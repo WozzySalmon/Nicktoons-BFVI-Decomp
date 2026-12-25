@@ -31,7 +31,7 @@ TBOOL ALevelInput::Update(TFLOAT a_fDeltaTime)
         if (pPlayer && pPlayer->m_pPlayer->m_bHuman == TTRUE && !APlayerManager::ms_pSingleton->IsAnyPlayerCelebrating()) {
             g_oTheApp.SetPaused(TTRUE);
             AInGamePauseState *pState = new (g_apPoolBlocks[0]) AInGamePauseState();
-            pState->Enter(6);
+            pState->Enter(MENU_Pause);
             AInputManager2::ms_pSingleton->m_oActiveDevice = oPause.m_oController;
             if (TSingleton<AAutosaveManager>::ms_pSingleton->m_eState != AAutosaveManager::STATE_Idle)
                 AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AAutosaveWaitState());

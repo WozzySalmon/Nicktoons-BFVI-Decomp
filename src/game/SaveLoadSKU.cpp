@@ -15,6 +15,8 @@
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
+#include "game/AMenuIDs.h"
+#include "dolphin/card.h"
 
 
 extern "C" {
@@ -38,7 +40,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnused) : m_iMode(MODE
 {
     m_fTextTime = 0.0f;
     m_iFileNo = -1;
-    m_iCardResult = -3;
+    m_iCardResult = CARD_RESULT_NOCARD;
     m_iResult = 0;
     m_bUnmount = TFALSE;
     m_iCardSize = 0;
@@ -242,7 +244,7 @@ void SaveLoadSKU::FillFileHeader()
 void SaveLoadSKU::OnActivate()
 {
     AMenuBackground *pBackground = TSingleton<AMenuBackground>::ms_pSingleton;
-    pBackground->ShowForState(0x3C);
+    pBackground->ShowForState(MENU_SaveLoad);
     pBackground->Show();
     m_oText.Show();
     SaveLoad::OnActivate();

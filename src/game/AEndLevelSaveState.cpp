@@ -31,6 +31,6 @@ void AEndLevelSaveState::OnRemoval()
     if (GetResult() == -7) {
         AAutosaveManager::GetSingleton()->m_iCardChanged = 2;
         AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
-        pMenu->Enter(0x22);
+        pMenu->Enter(MENU_ChangedMemCard);
     }
 }

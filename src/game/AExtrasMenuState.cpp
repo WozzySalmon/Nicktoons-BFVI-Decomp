@@ -42,12 +42,12 @@ void AExtrasMenuState::OnRemoval()
     switch (m_iChosen) {
     case 0: {
         AVideoMenuState *pMenu = new (g_apPoolBlocks[0]) AVideoMenuState();
-        pMenu->Enter(0x12);
+        pMenu->Enter(MENU_Video);
         break;
     }
     case 1: {
         ACheatsMenuState *pMenu = new (g_apPoolBlocks[0]) ACheatsMenuState();
-        pMenu->Enter(0x14);
+        pMenu->Enter(MENU_Cheats);
         break;
     }
     default:

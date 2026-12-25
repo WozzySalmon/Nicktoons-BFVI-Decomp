@@ -11,6 +11,7 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "game/APickupTypeData.h"
+#include "game/APickupTypes.h"
 
 class APickupBonusLevelTime : public APickupSolid {
     TDECLARE_CLASS();
@@ -47,7 +48,7 @@ TClass APickupBonusLevelTime::ms_oClass("APickupBonusLevelTime", &APickupSolid::
                        sizeof(APickupBonusLevelTime), 16);
 
 APickupBonusLevelTime::APickupBonusLevelTime()
-    : APickupSolid(21, 0, 0.0f), m_fTimeChange(0.0f)
+    : APickupSolid(PICKUPTYPE_BonusLevelTime, 0, 0.0f), m_fTimeChange(0.0f)
 {
     m_iSound = 0;
     m_uiPickupFlags |= 0x10;

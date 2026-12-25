@@ -77,27 +77,27 @@ void AMainMenuState::OnRemoval()
     case 0: {
         AAutosaveManager::GetSingleton()->m_iCardChanged = 0;
         APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
-        pMenu->Enter(0x20);
+        pMenu->Enter(MENU_PreNewGame);
         break;
     }
     case 1: {
         APreLoadGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreLoadGameMenuState();
-        pMenu->Enter(0x28);
+        pMenu->Enter(MENU_PreLoadGame);
         break;
     }
     case 2: {
         AOptionsMenuState *pMenu = new (g_apPoolBlocks[0]) AOptionsMenuState();
-        pMenu->Enter(2);
+        pMenu->Enter(MENU_Options);
         break;
     }
     case 3: {
         AExtrasMenuState *pMenu = new (g_apPoolBlocks[0]) AExtrasMenuState();
-        pMenu->Enter(3);
+        pMenu->Enter(MENU_Extras);
         break;
     }
     case 4: {
         ACreditsMenuState *pMenu = new (g_apPoolBlocks[0]) ACreditsMenuState();
-        pMenu->Enter(4);
+        pMenu->Enter(MENU_Credits);
         break;
     }
     }

@@ -10,6 +10,7 @@
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
 #include "game/AGameEventManager.h"
+#include "game/AMenuIDs.h"
 
 
 TClass *AConfirmLoadLevelState::GetClass() const { return &ms_oClass; }
@@ -81,7 +82,7 @@ void AConfirmLoadLevelState::OnRemoval()
 void AConfirmLoadLevelState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x3F);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(MENU_Confirm);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();
 }
 

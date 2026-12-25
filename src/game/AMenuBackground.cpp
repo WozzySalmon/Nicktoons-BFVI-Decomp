@@ -89,132 +89,132 @@ void EnterMenuState(TINT a_iId)
 {
     ABaseMenuState *pState = TNULL;
     switch (a_iId) {
-    case 0x00:
+    case MENU_Main:
         pState = new (g_apPoolBlocks[0]) AMainMenuState();
         break;
-    case 0x02:
+    case MENU_Options:
         pState = new (g_apPoolBlocks[0]) AOptionsMenuState();
         break;
-    case 0x03:
+    case MENU_Extras:
         pState = new (g_apPoolBlocks[0]) AExtrasMenuState();
         break;
-    case 0x04:
+    case MENU_Credits:
         pState = new (g_apPoolBlocks[0]) ACreditsMenuState();
         break;
-    case 0x06:
+    case MENU_Pause:
         pState = new (g_apPoolBlocks[0]) AInGamePauseState();
         break;
-    case 0x01:
-    case 0x08:
+    case MENU_LoadGame:
+    case MENU_PauseLoadGame:
         pState = new (g_apPoolBlocks[0]) ALoadGameMenuState();
         break;
-    case 0x09:
+    case MENU_EnableAutosave:
         pState = new (g_apPoolBlocks[0]) AInGameEnableAutosaveState();
         break;
-    case 0x0a:
+    case MENU_DisableAutosave:
         pState = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         break;
-    case 0x0b:
+    case MENU_CheckAutosave:
         pState = new (g_apPoolBlocks[0]) ACheckAutosaveMenuState();
         break;
-    case 0x0c:
+    case MENU_Quit:
         pState = new (g_apPoolBlocks[0]) AInGameQuitState();
         break;
-    case 0x0d:
+    case MENU_Leave:
         pState = new (g_apPoolBlocks[0]) AInGameLeaveState();
         break;
-    case 0x0e:
+    case MENU_ReturnToBaseCamp:
         pState = new (g_apPoolBlocks[0]) AReturnToBaseCampState();
         break;
-    case 0x07:
-    case 0x0f:
+    case MENU_PauseAudio:
+    case MENU_AudioSettings:
         pState = new (g_apPoolBlocks[0]) AAudioSettingsMenuState();
         break;
-    case 0x10:
+    case MENU_ControllerHelp:
         pState = new (g_apPoolBlocks[0]) AControllerHelpMenuState();
         break;
-    case 0x11:
+    case MENU_Art:
         pState = new (g_apPoolBlocks[0]) AArtMenuState();
         break;
-    case 0x12:
+    case MENU_Video:
         pState = new (g_apPoolBlocks[0]) AVideoMenuState();
         break;
-    case 0x15:
+    case MENU_CheatsEntry:
         pState = new (g_apPoolBlocks[0]) ACheatsEntryMenuState();
         break;
-    case 0x14:
-    case 0x16:
+    case MENU_Cheats:
+    case MENU_PauseCheats:
         pState = new (g_apPoolBlocks[0]) ACheatsMenuState();
         break;
-    case 0x1c:
+    case MENU_Artist:
         pState = new (g_apPoolBlocks[0]) AArtistMenuState();
         break;
-    case 0x1d:
+    case MENU_TestLevelSelect:
         pState = new (g_apPoolBlocks[0]) ATestLevelSelectState();
         break;
-    case 0x17:
-    case 0x2e:
+    case MENU_PauseAct1:
+    case MENU_Act1:
         pState = new (g_apPoolBlocks[0]) AAct1MenuState();
         break;
-    case 0x18:
-    case 0x2f:
+    case MENU_PauseAct2:
+    case MENU_Act2:
         pState = new (g_apPoolBlocks[0]) AAct2MenuState();
         break;
-    case 0x19:
-    case 0x30:
+    case MENU_PauseAct3:
+    case MENU_Act3:
         pState = new (g_apPoolBlocks[0]) AAct3MenuState();
         break;
-    case 0x1a:
-    case 0x31:
+    case MENU_PauseBonus1:
+    case MENU_Bonus1:
         pState = new (g_apPoolBlocks[0]) ABonus1MenuState();
         break;
-    case 0x1b:
-    case 0x32:
+    case MENU_PauseBonus2:
+    case MENU_Bonus2:
         pState = new (g_apPoolBlocks[0]) ABonus2MenuState();
         break;
-    case 0x33:
+    case MENU_Debug:
         pState = new (g_apPoolBlocks[0]) ADebugMenuState();
         break;
-    case 0x1f:
+    case MENU_NewGame:
         pState = new (g_apPoolBlocks[0]) ANewGameMenuState();
         break;
-    case 0x20:
+    case MENU_PreNewGame:
         pState = new (g_apPoolBlocks[0]) APreNewGameMenuState();
         break;
-    case 0x21:
+    case MENU_ConfirmCreateSaveGame:
         pState = new (g_apPoolBlocks[0]) AConfirmCreateSaveGameMenuState();
         break;
-    case 0x22:
+    case MENU_ChangedMemCard:
         pState = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
         break;
-    case 0x23:
+    case MENU_ConfirmSaveGame:
         pState = new (g_apPoolBlocks[0]) AConfirmSaveGameMenuState();
         break;
-    case 0x26:
+    case MENU_NewGameRestart:
         pState = new (g_apPoolBlocks[0]) ANewGameRestartMenuState();
         break;
-    case 0x24:
+    case MENU_CreateSaveGame:
         pState = new (g_apPoolBlocks[0]) ACreateSaveGameMenuState();
         break;
-    case 0x25:
+    case MENU_NewGameSave:
         pState = new (g_apPoolBlocks[0]) ANewGameSaveMenuState();
         break;
-    case 0x27:
+    case MENU_FailedAutosave:
         pState = new (g_apPoolBlocks[0]) AFailedAutosaveMenuState();
         break;
-    case 0x28:
+    case MENU_PreLoadGame:
         pState = new (g_apPoolBlocks[0]) APreLoadGameMenuState();
         break;
-    case 0x2b:
+    case MENU_NoUsedSlots:
         pState = new (g_apPoolBlocks[0]) ANoUsedSlotsMenuState();
         break;
-    case 0x2c:
+    case MENU_ChoosePlayers:
         pState = new (g_apPoolBlocks[0]) AChoosePlayersState();
         break;
-    case 0x2d:
+    case MENU_LoadGameChoosePlayers:
         pState = new (g_apPoolBlocks[0]) AChoosePlayersState();
         break;
-    case 0x35:
+    case MENU_BonusLevelObjective:
         pState = new (g_apPoolBlocks[0]) ABonusLevelObjectiveMenuState();
         break;
     }
@@ -224,179 +224,179 @@ void EnterMenuState(TINT a_iId)
 // Enters the state that a_iId's state goes back to.
 void EnterParentMenuState(TINT a_iId)
 {
-    TINT iParent = -1;
+    TINT iParent = MENU_None;
     switch (a_iId) {
-    case 0:
-        iParent = 0;
+    case MENU_Main:
+        iParent = MENU_Main;
         break;
-    case 1:
-        iParent = 0;
+    case MENU_LoadGame:
+        iParent = MENU_Main;
         break;
-    case 2:
-        iParent = 0;
+    case MENU_Options:
+        iParent = MENU_Main;
         break;
-    case 3:
-        iParent = 0;
+    case MENU_Extras:
+        iParent = MENU_Main;
         break;
-    case 4:
-        iParent = 0;
+    case MENU_Credits:
+        iParent = MENU_Main;
         break;
-    case 6:
-        iParent = -1;
+    case MENU_Pause:
+        iParent = MENU_None;
         break;
-    case 7:
-        iParent = 6;
+    case MENU_PauseAudio:
+        iParent = MENU_Pause;
         break;
-    case 8:
-        iParent = 6;
+    case MENU_PauseLoadGame:
+        iParent = MENU_Pause;
         break;
-    case 9:
-        iParent = 6;
+    case MENU_EnableAutosave:
+        iParent = MENU_Pause;
         break;
-    case 10:
-        iParent = 6;
+    case MENU_DisableAutosave:
+        iParent = MENU_Pause;
         break;
-    case 11:
-        iParent = 6;
+    case MENU_CheckAutosave:
+        iParent = MENU_Pause;
         break;
-    case 12:
-        iParent = 6;
+    case MENU_Quit:
+        iParent = MENU_Pause;
         break;
-    case 13:
-        iParent = 6;
+    case MENU_Leave:
+        iParent = MENU_Pause;
         break;
-    case 14:
-        iParent = 6;
+    case MENU_ReturnToBaseCamp:
+        iParent = MENU_Pause;
         break;
-    case 15:
-        iParent = 2;
+    case MENU_AudioSettings:
+        iParent = MENU_Options;
         break;
-    case 16:
-        iParent = 2;
+    case MENU_ControllerHelp:
+        iParent = MENU_Options;
         break;
-    case 17:
+    case MENU_Art:
         break;
-    case 18:
-        iParent = 3;
+    case MENU_Video:
+        iParent = MENU_Extras;
         break;
-    case 19:
+    case MENU_CutSceneBrowser:
         break;
-    case 20:
-        iParent = 3;
+    case MENU_Cheats:
+        iParent = MENU_Extras;
         break;
-    case 21:
-        iParent = 20;
+    case MENU_CheatsEntry:
+        iParent = MENU_Cheats;
         break;
-    case 22:
-        iParent = 6;
+    case MENU_PauseCheats:
+        iParent = MENU_Pause;
         break;
-    case 23:
-        iParent = 22;
+    case MENU_PauseAct1:
+        iParent = MENU_PauseCheats;
         break;
-    case 24:
-        iParent = 22;
+    case MENU_PauseAct2:
+        iParent = MENU_PauseCheats;
         break;
-    case 25:
-        iParent = 22;
+    case MENU_PauseAct3:
+        iParent = MENU_PauseCheats;
         break;
-    case 26:
-        iParent = 22;
+    case MENU_PauseBonus1:
+        iParent = MENU_PauseCheats;
         break;
-    case 27:
-        iParent = 22;
+    case MENU_PauseBonus2:
+        iParent = MENU_PauseCheats;
         break;
-    case 28:
-        iParent = 51;
+    case MENU_Artist:
+        iParent = MENU_Debug;
         break;
-    case 29:
-        iParent = 51;
+    case MENU_TestLevelSelect:
+        iParent = MENU_Debug;
         break;
-    case 30:
-        iParent = 51;
+    case MENU_Unused30:
+        iParent = MENU_Debug;
         break;
-    case 46:
-        iParent = 28;
+    case MENU_Act1:
+        iParent = MENU_Artist;
         break;
-    case 47:
-        iParent = 28;
+    case MENU_Act2:
+        iParent = MENU_Artist;
         break;
-    case 48:
-        iParent = 28;
+    case MENU_Act3:
+        iParent = MENU_Artist;
         break;
-    case 49:
-        iParent = 28;
+    case MENU_Bonus1:
+        iParent = MENU_Artist;
         break;
-    case 50:
-        iParent = 28;
+    case MENU_Bonus2:
+        iParent = MENU_Artist;
         break;
-    case 31:
-        iParent = 0;
+    case MENU_NewGame:
+        iParent = MENU_Main;
         break;
-    case 32:
-        iParent = 0;
+    case MENU_PreNewGame:
+        iParent = MENU_Main;
         break;
-    case 33:
-        iParent = 0;
+    case MENU_ConfirmCreateSaveGame:
+        iParent = MENU_Main;
         break;
-    case 34:
-        iParent = 0;
+    case MENU_ChangedMemCard:
+        iParent = MENU_Main;
         break;
-    case 35:
-        iParent = 0;
+    case MENU_ConfirmSaveGame:
+        iParent = MENU_Main;
         break;
-    case 36:
-        iParent = 0;
+    case MENU_CreateSaveGame:
+        iParent = MENU_Main;
         break;
-    case 37:
-        iParent = 0;
+    case MENU_NewGameSave:
+        iParent = MENU_Main;
         break;
-    case 38:
-        iParent = 0;
+    case MENU_NewGameRestart:
+        iParent = MENU_Main;
         break;
-    case 39:
-        iParent = 6;
+    case MENU_FailedAutosave:
+        iParent = MENU_Pause;
         break;
-    case 40:
-        iParent = 0;
+    case MENU_PreLoadGame:
+        iParent = MENU_Main;
         break;
-    case 41:
-        iParent = 3;
+    case MENU_Unused41:
+        iParent = MENU_Extras;
         break;
-    case 42:
-        iParent = 3;
+    case MENU_Unused42:
+        iParent = MENU_Extras;
         break;
-    case 43:
-        iParent = 0;
+    case MENU_NoUsedSlots:
+        iParent = MENU_Main;
         break;
-    case 44:
-        iParent = 31;
+    case MENU_ChoosePlayers:
+        iParent = MENU_NewGame;
         break;
-    case 45:
-        iParent = 1;
+    case MENU_LoadGameChoosePlayers:
+        iParent = MENU_LoadGame;
         break;
-    case 51:
-        iParent = 0;
+    case MENU_Debug:
+        iParent = MENU_Main;
         break;
-    case 52:
-        iParent = -1;
+    case MENU_TrophyViewer:
+        iParent = MENU_None;
         break;
-    case 53:
-        iParent = 0;
+    case MENU_BonusLevelObjective:
+        iParent = MENU_Main;
         break;
-    case 54:
-        iParent = 0;
+    case MENU_Unused54:
+        iParent = MENU_Main;
         break;
-    case 55:
-        iParent = 0;
+    case MENU_Unused55:
+        iParent = MENU_Main;
         break;
-    case 56:
-        iParent = 0;
+    case MENU_Unused56:
+        iParent = MENU_Main;
         break;
-    case 57:
-        iParent = 0;
+    case MENU_Unused57:
+        iParent = MENU_Main;
         break;
-    case 58:
-        iParent = 0;
+    case MENU_Unused58:
+        iParent = MENU_Main;
         break;
     }
     EnterMenuState(iParent);
@@ -512,69 +512,69 @@ void AMenuBackground::ShowForState(TINT a_iState)
 {
     TINT iType;
     switch (a_iState) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 11:
-    case 15:
-    case 16:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-    case 22:
-    case 23:
-    case 24:
-    case 25:
-    case 28:
-    case 29:
-    case 30:
-    case 31:
-    case 32:
-    case 33:
-    case 34:
-    case 35:
-    case 36:
-    case 37:
-    case 38:
-    case 39:
-    case 40:
-    case 41:
-    case 42:
-    case 43:
-    case 44:
-    case 45:
-    case 46:
-    case 47:
-    case 48:
-    case 49:
-    case 50:
-    case 51:
-    case 52:
-    case 59:
-    case 60:
-    case 61:
-    case 62:
-    case 64:
+    case MENU_Main:
+    case MENU_LoadGame:
+    case MENU_Options:
+    case MENU_Extras:
+    case MENU_Credits:
+    case MENU_EndOfGame:
+    case MENU_CheckAutosave:
+    case MENU_AudioSettings:
+    case MENU_ControllerHelp:
+    case MENU_Video:
+    case MENU_CutSceneBrowser:
+    case MENU_Cheats:
+    case MENU_CheatsEntry:
+    case MENU_PauseCheats:
+    case MENU_PauseAct1:
+    case MENU_PauseAct2:
+    case MENU_PauseAct3:
+    case MENU_Artist:
+    case MENU_TestLevelSelect:
+    case MENU_Unused30:
+    case MENU_NewGame:
+    case MENU_PreNewGame:
+    case MENU_ConfirmCreateSaveGame:
+    case MENU_ChangedMemCard:
+    case MENU_ConfirmSaveGame:
+    case MENU_CreateSaveGame:
+    case MENU_NewGameSave:
+    case MENU_NewGameRestart:
+    case MENU_FailedAutosave:
+    case MENU_PreLoadGame:
+    case MENU_Unused41:
+    case MENU_Unused42:
+    case MENU_NoUsedSlots:
+    case MENU_ChoosePlayers:
+    case MENU_LoadGameChoosePlayers:
+    case MENU_Act1:
+    case MENU_Act2:
+    case MENU_Act3:
+    case MENU_Bonus1:
+    case MENU_Bonus2:
+    case MENU_Debug:
+    case MENU_TrophyViewer:
+    case MENU_EndLevel:
+    case MENU_SaveLoad:
+    case MENU_Unused61:
+    case MENU_Unused62:
+    case MENU_SplashScreen:
         iType = Type_Vortex1;
         break;
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 12:
-    case 13:
-    case 14:
-    case 53:
-    case 54:
-    case 55:
-    case 63:
-    case 65:
-    case 66:
+    case MENU_Pause:
+    case MENU_PauseAudio:
+    case MENU_PauseLoadGame:
+    case MENU_EnableAutosave:
+    case MENU_DisableAutosave:
+    case MENU_Quit:
+    case MENU_Leave:
+    case MENU_ReturnToBaseCamp:
+    case MENU_BonusLevelObjective:
+    case MENU_Unused54:
+    case MENU_Unused55:
+    case MENU_Confirm:
+    case MENU_Loading:
+    case MENU_AutosaveWait:
         iType = Type_Vortex2;
         break;
     default:

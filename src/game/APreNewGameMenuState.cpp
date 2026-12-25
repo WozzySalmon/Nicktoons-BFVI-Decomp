@@ -102,7 +102,7 @@ void APreNewGameMenuState::OnRemoval()
     case 5: {
         ANewGameMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameMenuState();
         pMenu->SetFile(m_pFile);
-        pMenu->Enter(0x1f);
+        pMenu->Enter(MENU_NewGame);
         break;
     }
     case 3: {
@@ -110,7 +110,7 @@ void APreNewGameMenuState::OnRemoval()
             CopyGameToSlot();
         AConfirmCreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmCreateSaveGameMenuState();
         pMenu->SetFile(m_pFile);
-        pMenu->Enter(0x21);
+        pMenu->Enter(MENU_ConfirmCreateSaveGame);
         break;
     }
     case 4: {
@@ -118,7 +118,7 @@ void APreNewGameMenuState::OnRemoval()
             CopyGameToSlot();
         ACreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) ACreateSaveGameMenuState();
         pMenu->SetFile(m_pFile);
-        pMenu->Enter(0x24);
+        pMenu->Enter(MENU_CreateSaveGame);
         break;
     }
     case 6:

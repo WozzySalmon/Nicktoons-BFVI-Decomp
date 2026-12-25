@@ -184,7 +184,7 @@ void AMovieState::OnRemoval()
     if (m_bCredits == TTRUE) {
         ACreditsMenuState *pState = new (g_apPoolBlocks[0]) ACreditsMenuState();
         pState->m_bEndOfGame = TTRUE;
-        pState->Enter(4);
+        pState->Enter(MENU_Credits);
     } else if (m_bAutosaves == TTRUE) {
         pGame->ShowEndLevelSave();
         g_oTheApp.SetPaused(TFALSE);

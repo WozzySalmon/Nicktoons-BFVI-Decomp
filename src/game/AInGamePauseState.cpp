@@ -124,32 +124,32 @@ void AInGamePauseState::OnRemoval()
     switch (m_iChosen) {
     case ENTRY_BaseCamp: {
         AReturnToBaseCampState *pState = new (g_apPoolBlocks[0]) AReturnToBaseCampState();
-        pState->Enter(14);
+        pState->Enter(MENU_ReturnToBaseCamp);
         break;
     }
     case ENTRY_Audio: {
         AAudioSettingsMenuState *pState = new (g_apPoolBlocks[0]) AAudioSettingsMenuState();
-        pState->Enter(7);
+        pState->Enter(MENU_PauseAudio);
         break;
     }
     case ENTRY_Controls: {
         AControllerHelpMenuState *pState = new (g_apPoolBlocks[0]) AControllerHelpMenuState();
-        pState->Enter(8);
+        pState->Enter(MENU_PauseLoadGame);
         break;
     }
     case ENTRY_Autosave:
         if (!TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled) {
             ACheckAutosaveMenuState *pState = new (g_apPoolBlocks[0]) ACheckAutosaveMenuState();
-            pState->Enter(11);
+            pState->Enter(MENU_CheckAutosave);
             break;
         }
     case ENTRY_Leave:
         if (m_bQuit == TTRUE) {
             AInGameQuitState *pState = new (g_apPoolBlocks[0]) AInGameQuitState();
-            pState->Enter(12);
+            pState->Enter(MENU_Quit);
         } else {
             AInGameLeaveState *pState = new (g_apPoolBlocks[0]) AInGameLeaveState();
-            pState->Enter(13);
+            pState->Enter(MENU_Leave);
         }
         break;
     default:

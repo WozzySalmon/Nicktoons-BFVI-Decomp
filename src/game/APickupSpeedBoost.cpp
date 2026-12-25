@@ -9,6 +9,7 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "game/APickupTypeData.h"
+#include "game/APickupTypes.h"
 
 
 inline TINT APickupSpeedBoost::GetAmount() { return ((APickupTypeData *)GetTypeData())->m_iAmount; }
@@ -33,7 +34,7 @@ TClass APickupSpeedBoost::ms_oClass("APickupSpeedBoost", &APickupSolid::ms_oClas
                        sizeof(APickupSpeedBoost), 16);
 
 APickupSpeedBoost::APickupSpeedBoost()
-    : APickupSolid(16, 5, 0.0f)
+    : APickupSolid(PICKUPTYPE_SpeedBoost, 5, 0.0f)
 {
     m_iSound = 8;
     m_uiPickupFlags |= 0x18;

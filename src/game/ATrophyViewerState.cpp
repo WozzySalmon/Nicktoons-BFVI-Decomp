@@ -21,6 +21,7 @@
 #include "game/AInputManager2.h"
 #include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
+#include "game/AMenuIDs.h"
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
@@ -187,7 +188,7 @@ void ATrophyViewerState::OnInsertion()
 
 void ATrophyViewerState::OnActivate()
 {
-    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x34);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(MENU_TrophyViewer);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();
     m_oInput.ResetJustDown();
     m_aPages[m_iPage].m_pElement->SetVisible(TTRUE);

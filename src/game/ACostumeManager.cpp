@@ -7,6 +7,7 @@
 #include "game/ACostumeManager.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "game/APickupTypes.h"
 
 ACostumeManager *ACostumeManager::ms_pSingleton = TNULL;
 
@@ -16,18 +17,18 @@ ACostumeManager::ACostumeManager()
     m_aEntries[COSTUME_Danny].m_szModel = "danny.trb";
     m_aEntries[COSTUME_Danny].m_szSuitModel = "";
     m_aEntries[COSTUME_Danny].m_szCostume = "danny_bonus.trb";
-    m_aEntries[COSTUME_Danny].m_iPickupType = 10;
+    m_aEntries[COSTUME_Danny].m_iPickupType = PICKUPTYPE_Cogs;
     m_aEntries[COSTUME_Bob].m_szModel = "bob.trb";
     m_aEntries[COSTUME_Bob].m_szTurretModel = "bobsquirt.trb";
     m_aEntries[COSTUME_Bob].m_szTurretCostume = "bobsquirtbonus.trb";
     m_aEntries[COSTUME_Bob].m_szCostume = "bobbonus.trb";
-    m_aEntries[COSTUME_Bob].m_iPickupType = 12;
+    m_aEntries[COSTUME_Bob].m_iPickupType = PICKUPTYPE_Shell;
     m_aEntries[COSTUME_Patrick].m_szModel = "patrick.trb";
     m_aEntries[COSTUME_Patrick].m_szCostume = "patrickbonus.trb";
     m_aEntries[COSTUME_Sandy].m_szModel = "sandy.trb";
     m_aEntries[COSTUME_Sandy].m_szSuitModel = "sandy_diving.trb";
     m_aEntries[COSTUME_Sandy].m_szCostume = "sandybonus.trb";
-    m_aEntries[COSTUME_Sandy].m_iPickupType = 2;
+    m_aEntries[COSTUME_Sandy].m_iPickupType = PICKUPTYPE_ParrotFeather;
     m_aEntries[COSTUME_Timmy].m_szModel = "timmy.trb";
     m_aEntries[COSTUME_Danny].m_szTurretModel = "";
     m_aEntries[COSTUME_Danny].m_szTurretCostume = "";
@@ -37,7 +38,7 @@ ACostumeManager::ACostumeManager()
     m_aEntries[COSTUME_Patrick].m_szSuitModel = "";
     m_aEntries[COSTUME_Patrick].m_szTurretModel = "";
     m_aEntries[COSTUME_Patrick].m_szTurretCostume = "";
-    m_aEntries[COSTUME_Patrick].m_iPickupType = 0;
+    m_aEntries[COSTUME_Patrick].m_iPickupType = PICKUPTYPE_BoarTusks;
     m_aEntries[COSTUME_Patrick].m_bSuit = 0;
     m_aEntries[COSTUME_Sandy].m_szTurretModel = "";
     m_aEntries[COSTUME_Sandy].m_szTurretCostume = "";
@@ -46,14 +47,14 @@ ACostumeManager::ACostumeManager()
     m_aEntries[COSTUME_Timmy].m_szTurretModel = "";
     m_aEntries[COSTUME_Timmy].m_szTurretCostume = "";
     m_aEntries[COSTUME_Timmy].m_szCostume = "timmybonus.trb";
-    m_aEntries[COSTUME_Timmy].m_iPickupType = 4;
+    m_aEntries[COSTUME_Timmy].m_iPickupType = PICKUPTYPE_AlienFruit;
     m_aEntries[COSTUME_Sam].m_szModel = "samantha.trb";
     m_aEntries[COSTUME_Timmy].m_bSuit = 0;
     m_aEntries[COSTUME_Sam].m_szSuitModel = "";
     m_aEntries[COSTUME_Sam].m_szTurretModel = "";
     m_aEntries[COSTUME_Sam].m_szTurretCostume = "";
     m_aEntries[COSTUME_Sam].m_szCostume = "sambonus.trb";
-    m_aEntries[COSTUME_Sam].m_iPickupType = 6;
+    m_aEntries[COSTUME_Sam].m_iPickupType = PICKUPTYPE_Statuette;
     m_aEntries[COSTUME_Sam].m_bSuit = 0;
 }
 

@@ -10,6 +10,7 @@
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
+#include "game/AMenuIDs.h"
 
 
 
@@ -55,7 +56,7 @@ void AAutosaveWaitState::OnActivate()
 {
     m_iOldMask = g_iRenderMask;
     SetRenderMask(0x40);
-    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x42);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(MENU_AutosaveWait);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();
     g_pGUI->GetRootElement()->AddChildTail(&m_oText);
     AGameState::OnActivate();

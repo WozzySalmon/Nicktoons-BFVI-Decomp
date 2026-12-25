@@ -86,7 +86,7 @@ static void LoadCode(void *pDest, int iSize)
     VMSetPageReplacementPolicy(VM_PRP_FIFO);
     DVDReadAsync(&oFile, pBuffer, iReadSize, 0, NULL);
 
-    while ((iStatus = DVDGetFileInfoStatus(&oFile)) != 0) {
+    while ((iStatus = DVDGetFileInfoStatus(&oFile)) != DVD_STATE_END) {
         if (bReset) {
             if (!OSGetResetButtonState()) {
                 OSReport("INITVM: Reset button released\n");
@@ -98,11 +98,11 @@ static void LoadCode(void *pDest, int iSize)
         }
 
         switch (iStatus) {
-        case -1:
-        case 4:
-        case 5:
-        case 6:
-        case 11:
+        case DVD_STATE_FATAL_ERROR:
+        case DVD_STATE_NO_DISK:
+        case DVD_STATE_COVER_OPEN:
+        case DVD_STATE_WRONG_DISK:
+        case DVD_STATE_RETRY:
             ShowDiscError(iStatus);
             break;
         }
@@ -186,7 +186,7 @@ static void ShowDiscError(int iStatus)
     InitDiscErrorText();
 
     do {
-        if (iStatus != -1) {
+        if (iStatus != DVD_STATE_FATAL_ERROR) {
             if (bReset) {
                 if (!OSGetResetButtonState()) {
                     OSReport("INITVM: Reset button released\n");
@@ -199,19 +199,19 @@ static void ShowDiscError(int iStatus)
         }
 
         switch (iStatus) {
-        case -1:
+        case DVD_STATE_FATAL_ERROR:
             szMessage = g_aszDiscMessages[iLanguage][4];
             break;
-        case 4:
+        case DVD_STATE_NO_DISK:
             szMessage = g_aszDiscMessages[iLanguage][1];
             break;
-        case 5:
+        case DVD_STATE_COVER_OPEN:
             szMessage = g_aszDiscMessages[iLanguage][0];
             break;
-        case 6:
+        case DVD_STATE_WRONG_DISK:
             szMessage = g_aszDiscMessages[iLanguage][2];
             break;
-        case 11:
+        case DVD_STATE_RETRY:
             szMessage = g_aszDiscMessages[iLanguage][3];
             break;
         }

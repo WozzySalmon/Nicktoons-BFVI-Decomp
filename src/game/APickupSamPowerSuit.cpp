@@ -7,6 +7,7 @@
 #include "game/APickupData.h"
 #include "game/APlayerManager.h"
 #include "game/APickupTypeData.h"
+#include "game/APickupTypes.h"
 
 
 inline TINT APickupSamPowerSuit::GetAmount() { return ((APickupTypeData *)GetTypeData())->m_iAmount; }
@@ -25,7 +26,7 @@ TClass APickupSamPowerSuit::ms_oClass("APickupSamPowerSuit", &APickupSolid::ms_o
                        sizeof(APickupSamPowerSuit), 16);
 
 APickupSamPowerSuit::APickupSamPowerSuit()
-    : APickupSolid(19, 0, 0.0f)
+    : APickupSolid(PICKUPTYPE_SamPowerSuit, 0, 0.0f)
 {
     m_iSound = 8;
 }

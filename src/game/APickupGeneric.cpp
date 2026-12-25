@@ -5,6 +5,7 @@
 #include "game/APickupSolid.h"
 #include "game/AEntityParams.h"
 #include "game/APickupData.h"
+#include "game/APickupTypes.h"
 
 // The type's data (APickup::GetTypeData).
 struct APickupGenericData {
@@ -46,7 +47,7 @@ TClass APickupGeneric::ms_oClass("APickupGeneric", &APickupSolid::ms_oClass, APi
                        sizeof(APickupGeneric), 16);
 
 APickupGeneric::APickupGeneric()
-    : APickupSolid(23, 0, 0.0f)
+    : APickupSolid(PICKUPTYPE_None, 0, 0.0f)
 {
     m_iSound = 0;
 }

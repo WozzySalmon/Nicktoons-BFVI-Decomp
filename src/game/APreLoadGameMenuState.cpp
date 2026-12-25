@@ -65,12 +65,12 @@ void APreLoadGameMenuState::OnRemoval()
     case 3: {
         ALoadGameMenuState *pMenu = new (g_apPoolBlocks[0]) ALoadGameMenuState();
         pMenu->SetFile(m_pFile);
-        pMenu->Enter(0x1);
+        pMenu->Enter(MENU_LoadGame);
         break;
     }
     case 4: {
         ANoUsedSlotsMenuState *pMenu = new (g_apPoolBlocks[0]) ANoUsedSlotsMenuState();
-        pMenu->Enter(0x2b);
+        pMenu->Enter(MENU_NoUsedSlots);
         FreeSaveFile();
         break;
     }

@@ -6,6 +6,7 @@
 #include "game/AButtonPromptBar.h"
 #include "game/AGUIMenu.h"
 #include "game/T2GUIElement.h"
+#include "game/AMenuIDs.h"
 
 // The base of every menu screen's state (0x15CC bytes).
 class ABaseMenuState : public AGameState {

@@ -48,11 +48,11 @@ void ANewGameMenuState::PickSlot(TINT a_iSlot)
     if (m_pFile->m_pData->GetSlot(a_iSlot).m_iUsed) {
         AConfirmSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmSaveGameMenuState();
         pMenu->SetSlot(m_pFile, a_iSlot, TTRUE);
-        pMenu->Enter(0x23);
+        pMenu->Enter(MENU_ConfirmSaveGame);
     } else {
         AConfirmSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmSaveGameMenuState();
         pMenu->SetSlot(m_pFile, a_iSlot, TFALSE);
-        pMenu->Enter(0x23);
+        pMenu->Enter(MENU_ConfirmSaveGame);
     }
 }
 

@@ -39,7 +39,7 @@ void ANewGameRestartMenuState::OnRemoval()
 {
     if (m_iChosen == 0) {
         APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
-        pMenu->Enter(0x20);
+        pMenu->Enter(MENU_PreNewGame);
     } else {
         if (!AAutosaveManager::GetSingleton()->WasCardChanged())
             GoBack();

@@ -9,6 +9,7 @@
 #include "toshi/TParticleSystem.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
+#include "game/APickupTypes.h"
 
 APickupData *APickupData::ms_pSingleton = TNULL;
 
@@ -114,68 +115,68 @@ APickup *APickupData::GetPickup(TINT a_iType)
 APickup *APickupData::CreatePickup(TINT a_iType, TBOOL a_bUnused)
 {
     switch (a_iType) {
-    case 0:
-    case 1:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13: {
+    case PICKUPTYPE_BoarTusks:
+    case PICKUPTYPE_BoarTusksGolden:
+    case PICKUPTYPE_AlienFruit:
+    case PICKUPTYPE_AlienFruitGolden:
+    case PICKUPTYPE_Statuette:
+    case PICKUPTYPE_StatuetteGolden:
+    case PICKUPTYPE_Crystal:
+    case PICKUPTYPE_CrystalGolden:
+    case PICKUPTYPE_Cogs:
+    case PICKUPTYPE_CogsGolden:
+    case PICKUPTYPE_Shell:
+    case PICKUPTYPE_ShellGolden: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupGeneric");
         pPickup->SetPickupType(a_iType, TTRUE);
         return pPickup;
     }
-    case 2: {
+    case PICKUPTYPE_ParrotFeather: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupParrotFeather");
         pPickup->LoadModel();
         return pPickup;
     }
-    case 3: {
+    case PICKUPTYPE_ParrotFeatherGolden: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupParrotFeatherGolden");
         pPickup->LoadModel();
         return pPickup;
     }
-    case 14: {
+    case PICKUPTYPE_Health: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupHealth");
         pPickup->InitCollision();
         return pPickup;
     }
-    case 15: {
+    case PICKUPTYPE_Ammo: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupAmmo");
         pPickup->InitCollision();
         return pPickup;
     }
-    case 16: {
+    case PICKUPTYPE_SpeedBoost: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupSpeedBoost");
         pPickup->LoadModel();
         return pPickup;
     }
-    case 17: {
+    case PICKUPTYPE_DamageBoost: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupDamageBoost");
         pPickup->InitCollision();
         return pPickup;
     }
-    case 18: {
+    case PICKUPTYPE_Invulnerability: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupInvulnerability");
         pPickup->InitCollision();
         return pPickup;
     }
-    case 19: {
+    case PICKUPTYPE_SamPowerSuit: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupSamPowerSuit");
         pPickup->LoadModel();
         return pPickup;
     }
-    case 20: {
+    case PICKUPTYPE_BonusLevel: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupBonusLevel");
         pPickup->InitCollision();
         return pPickup;
     }
-    case 21: {
+    case PICKUPTYPE_BonusLevelTime: {
         APickup *pPickup = (APickup *)AEntityFactory::ms_pSingleton->CreateEntity("APickupBonusLevelTime");
         pPickup->InitCollision();
         return pPickup;
@@ -204,29 +205,29 @@ void APickupData::UnloadData()
 const TCHAR *APickupData::GetModelName(TUINT8 a_uiType)
 {
     switch (a_uiType) {
-    case 0:
+    case PICKUPTYPE_BoarTusks:
         return m_pData->m_aCurrencies[0].m_aszModels[0];
-    case 1:
+    case PICKUPTYPE_BoarTusksGolden:
         return m_pData->m_aCurrencies[0].m_aszModels[1];
-    case 4:
+    case PICKUPTYPE_AlienFruit:
         return m_pData->m_aCurrencies[1].m_aszModels[0];
-    case 5:
+    case PICKUPTYPE_AlienFruitGolden:
         return m_pData->m_aCurrencies[1].m_aszModels[1];
-    case 6:
+    case PICKUPTYPE_Statuette:
         return m_pData->m_aCurrencies[2].m_aszModels[0];
-    case 7:
+    case PICKUPTYPE_StatuetteGolden:
         return m_pData->m_aCurrencies[2].m_aszModels[1];
-    case 8:
+    case PICKUPTYPE_Crystal:
         return m_pData->m_aCurrencies[3].m_aszModels[0];
-    case 9:
+    case PICKUPTYPE_CrystalGolden:
         return m_pData->m_aCurrencies[3].m_aszModels[1];
-    case 10:
+    case PICKUPTYPE_Cogs:
         return m_pData->m_aCurrencies[4].m_aszModels[0];
-    case 11:
+    case PICKUPTYPE_CogsGolden:
         return m_pData->m_aCurrencies[4].m_aszModels[1];
-    case 12:
+    case PICKUPTYPE_Shell:
         return m_pData->m_aCurrencies[5].m_aszModels[0];
-    case 13:
+    case PICKUPTYPE_ShellGolden:
         return m_pData->m_aCurrencies[5].m_aszModels[1];
     }
     return "";
@@ -235,50 +236,50 @@ const TCHAR *APickupData::GetModelName(TUINT8 a_uiType)
 TINT APickupData::GetPrice(TINT a_iType, TINT a_iPrice)
 {
     switch (a_iType) {
-    case 0:
-    case 1:
+    case PICKUPTYPE_BoarTusks:
+    case PICKUPTYPE_BoarTusksGolden:
         if (a_iPrice == 1)
             return m_pData->m_aCurrencies[0].m_aiPrices[0];
         if (a_iPrice == 2)
             return m_pData->m_aCurrencies[0].m_aiPrices[1];
         return m_pData->m_aCurrencies[0].m_aiPrices[2];
-    case 2:
-    case 3:
+    case PICKUPTYPE_ParrotFeather:
+    case PICKUPTYPE_ParrotFeatherGolden:
         if (a_iPrice == 1)
             return m_pData->m_aiFeatherPrices[0];
         if (a_iPrice == 2)
             return m_pData->m_aiFeatherPrices[1];
         return m_pData->m_aiFeatherPrices[2];
-    case 4:
-    case 5:
+    case PICKUPTYPE_AlienFruit:
+    case PICKUPTYPE_AlienFruitGolden:
         if (a_iPrice == 1)
             return m_pData->m_aCurrencies[1].m_aiPrices[0];
         if (a_iPrice == 2)
             return m_pData->m_aCurrencies[1].m_aiPrices[1];
         return m_pData->m_aCurrencies[1].m_aiPrices[2];
-    case 6:
-    case 7:
+    case PICKUPTYPE_Statuette:
+    case PICKUPTYPE_StatuetteGolden:
         if (a_iPrice == 1)
             return m_pData->m_aCurrencies[2].m_aiPrices[0];
         if (a_iPrice == 2)
             return m_pData->m_aCurrencies[2].m_aiPrices[1];
         return m_pData->m_aCurrencies[2].m_aiPrices[2];
-    case 8:
-    case 9:
+    case PICKUPTYPE_Crystal:
+    case PICKUPTYPE_CrystalGolden:
         if (a_iPrice == 1)
             return m_pData->m_aCurrencies[3].m_aiPrices[0];
         if (a_iPrice == 2)
             return m_pData->m_aCurrencies[3].m_aiPrices[1];
         return m_pData->m_aCurrencies[3].m_aiPrices[2];
-    case 10:
-    case 11:
+    case PICKUPTYPE_Cogs:
+    case PICKUPTYPE_CogsGolden:
         if (a_iPrice == 1)
             return m_pData->m_aCurrencies[4].m_aiPrices[0];
         if (a_iPrice == 2)
             return m_pData->m_aCurrencies[4].m_aiPrices[1];
         return m_pData->m_aCurrencies[4].m_aiPrices[2];
-    case 12:
-    case 13:
+    case PICKUPTYPE_Shell:
+    case PICKUPTYPE_ShellGolden:
         if (a_iPrice == 1)
             return m_pData->m_aCurrencies[5].m_aiPrices[0];
         if (a_iPrice == 2)

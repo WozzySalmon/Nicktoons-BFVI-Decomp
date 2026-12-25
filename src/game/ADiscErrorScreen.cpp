@@ -9,6 +9,7 @@
 #include "game/initvm.h"
 #include "game/TResetMonitor.h"
 #include "toshi/TMemory.h"
+#include "dolphin/dvd.h"
 
 // Nintendo's DVD library: the drive's status, and whether it is ready again.
 extern "C" TINT DVDGetDriveStatus();
@@ -53,11 +54,11 @@ void ADiscErrorScreen::Check()
 TBOOL ADiscErrorScreen::IsError()
 {
     switch (DVDGetDriveStatus()) {
-    case -1:
-    case 4:
-    case 5:
-    case 6:
-    case 11:
+    case DVD_STATE_FATAL_ERROR:
+    case DVD_STATE_NO_DISK:
+    case DVD_STATE_COVER_OPEN:
+    case DVD_STATE_WRONG_DISK:
+    case DVD_STATE_RETRY:
         return TTRUE;
     default:
         return TFALSE;
@@ -76,7 +77,7 @@ void ADiscErrorScreen::Show()
         const TCHAR *szStatus = GetMessage(iStatus);
         if (szStatus)
             szMessage = szStatus;
-        if (iStatus != -1)
+        if (iStatus != DVD_STATE_FATAL_ERROR)
             TResetMonitor::GetSingleton()->ExitOnReset(1);
         FSOUND_Update();
         TGFXBeforeRender();
@@ -95,15 +96,15 @@ void ADiscErrorScreen::ResetLanguage()
 const TCHAR *ADiscErrorScreen::GetMessage(TINT a_iStatus)
 {
     switch (a_iStatus) {
-    case 5:
+    case DVD_STATE_COVER_OPEN:
         return g_aszDiscMessages[m_iLanguage][0];
-    case 4:
+    case DVD_STATE_NO_DISK:
         return g_aszDiscMessages[m_iLanguage][1];
-    case 6:
+    case DVD_STATE_WRONG_DISK:
         return g_aszDiscMessages[m_iLanguage][2];
-    case 11:
+    case DVD_STATE_RETRY:
         return g_aszDiscMessages[m_iLanguage][3];
-    case -1:
+    case DVD_STATE_FATAL_ERROR:
         return g_aszDiscMessages[m_iLanguage][4];
     default:
         return TNULL;

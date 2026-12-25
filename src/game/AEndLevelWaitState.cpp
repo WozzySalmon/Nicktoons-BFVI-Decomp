@@ -10,6 +10,7 @@
 #include "game/AGameEventManager.h"
 #include "game/T2GUI.h"
 #include "game/ATerrainInterface.h"
+#include "game/AMenuIDs.h"
 
 TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iSize) __asm__("String8Copy__14TStringManagerPcPCci");
 
@@ -65,7 +66,7 @@ void AEndLevelWaitState::OnActivate()
     SetRenderMask(0x80);
     g_pGUI->GetRootElement()->AddChildTail(&m_oLoadingText);
     AGameState::OnActivate();
-    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x41);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(MENU_Loading);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();
 }
 

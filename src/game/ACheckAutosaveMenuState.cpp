@@ -98,10 +98,10 @@ void ACheckAutosaveMenuState::OnRemoval()
 {
     if (m_iState == 3) {
         AInGameEnableAutosaveState *pState = new (g_apPoolBlocks[0]) AInGameEnableAutosaveState();
-        pState->Enter(9);
+        pState->Enter(MENU_EnableAutosave);
     } else {
         AInGameDisableAutosaveState *pState = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
-        pState->Enter(10);
+        pState->Enter(MENU_DisableAutosave);
     }
     m_oMenu.Show();
     m_oPrompts.Show();

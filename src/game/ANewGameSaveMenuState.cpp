@@ -84,13 +84,13 @@ void ANewGameSaveMenuState::OnRemoval()
         m_pFile->m_pData->GetSlot(m_iSlot).m_iUsed = m_bWasUsed;
         ANewGameMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameMenuState();
         pMenu->SetFile(m_pFile);
-        pMenu->Enter(0x1f);
+        pMenu->Enter(MENU_NewGame);
         break;
     }
     case 2: {
         delete m_pFile;
         ANewGameRestartMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameRestartMenuState();
-        pMenu->Enter(0x26);
+        pMenu->Enter(MENU_NewGameRestart);
         break;
     }
     default:

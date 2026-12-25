@@ -50,7 +50,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
     case 0: {
         ACreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) ACreateSaveGameMenuState();
         pMenu->SetFile(m_pFile);
-        pMenu->Enter(0x24);
+        pMenu->Enter(MENU_CreateSaveGame);
         break;
     }
     case 1: {
@@ -60,7 +60,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
             AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
             if (AAutosaveManager::GetSingleton()->m_iCardChanged == 2)
                 pMenu->m_iGoBackOnLeave = 0;
-            pMenu->Enter(0xa);
+            pMenu->Enter(MENU_DisableAutosave);
         } else {
             g_oTheApp.SetSlot(0);
             g_oTheApp.m_pCurrentGame->Reset();
@@ -70,7 +70,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
             AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
             AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
             pMenu->m_iGoBackOnLeave = bFlag;
-            pMenu->Enter(0xa);
+            pMenu->Enter(MENU_DisableAutosave);
         }
         break;
     }

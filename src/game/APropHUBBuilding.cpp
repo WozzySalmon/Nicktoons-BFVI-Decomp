@@ -172,13 +172,13 @@ void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     case INTERACTIONTYPE_Art: {
         g_oTheApp.SetPaused(1);
         AArtMenuState *pState = new (g_apPoolBlocks[0]) AArtMenuState();
-        pState->Enter(0x11);
+        pState->Enter(MENU_Art);
         return;
     }
     case INTERACTIONTYPE_CutScenes: {
         g_oTheApp.SetPaused(1);
         ACutSceneBrowserState *pState = new (g_apPoolBlocks[0]) ACutSceneBrowserState();
-        pState->Enter(0x13);
+        pState->Enter(MENU_CutSceneBrowser);
         return;
     }
     case INTERACTIONTYPE_Trophies:

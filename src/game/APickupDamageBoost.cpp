@@ -9,6 +9,7 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "game/APickupTypeData.h"
+#include "game/APickupTypes.h"
 
 
 inline TINT APickupDamageBoost::GetAmount() { return ((APickupTypeData *)GetTypeData())->m_iAmount; }
@@ -28,7 +29,7 @@ TClass APickupDamageBoost::ms_oClass("APickupDamageBoost", &APickupSolid::ms_oCl
                        sizeof(APickupDamageBoost), 16);
 
 APickupDamageBoost::APickupDamageBoost()
-    : APickupSolid(17, 4, 0.0f)
+    : APickupSolid(PICKUPTYPE_DamageBoost, 4, 0.0f)
 {
     m_iSound = 8;
     m_uiPickupFlags |= 0x18;

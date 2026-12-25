@@ -20,6 +20,7 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "game/AAttackMessage.h"
+#include "game/APickupTypes.h"
 
 extern const TFLOAT g_fMinSpeed;
 extern const TFLOAT g_fNearGround;
@@ -364,7 +365,7 @@ TBOOL ASam::UpdateBlockState(TFLOAT a_fDeltaTime) { return HasStateFinished(); }
 
 void ASam::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
-    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Collect && ((TINT *)a_rcPacket.m_pData)[0] == 19) {
+    if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Collect && ((TINT *)a_rcPacket.m_pData)[0] == PICKUPTYPE_SamPowerSuit) {
         TFLOAT fTime = ((TINT *)a_rcPacket.m_pData)[1];
         m_pEntry->StartInvulnerability(fTime);
         m_pEntry->StartDamageBoost(fTime, ((APickupSamPowerSuit *)a_pCaller)->GetFactor());

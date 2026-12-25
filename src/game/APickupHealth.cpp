@@ -9,6 +9,7 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "game/APickupTypeData.h"
+#include "game/APickupTypes.h"
 
 class APickupHealth : public APickupSolid {
     TDECLARE_CLASS();
@@ -40,7 +41,7 @@ TClass APickupHealth::ms_oClass("APickupHealth", &APickupSolid::ms_oClass, APick
                        sizeof(APickupHealth), 16);
 
 APickupHealth::APickupHealth()
-    : APickupSolid(14, 1, 0.0f)
+    : APickupSolid(PICKUPTYPE_Health, 1, 0.0f)
 {
     m_iSound = 10;
     m_uiPickupFlags |= 0x18;

@@ -56,7 +56,7 @@ void AVideoMenuState::OnRemoval()
         TCHAR *szName = m_szMovie;
         AMusicManager::ms_pSingleton->QueuePause(1, 0.0f, 0);
         AVideoMenuState *pMenu = new (g_apPoolBlocks[0]) AVideoMenuState();
-        pMenu->m_iMenuID = 0x12;
+        pMenu->m_iMenuID = MENU_Video;
         TString8 strName(s_aszMovies[m_iChosen]);
         TStringManager::String8Copy(szName, strName.GetBuffer(), sizeof(m_szMovie));
         AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AMovieState(szName, 1, 0, pMenu));

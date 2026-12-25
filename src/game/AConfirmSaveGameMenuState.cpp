@@ -42,11 +42,11 @@ void AConfirmSaveGameMenuState::OnRemoval()
     if (m_iChosen == 0) {
         ANewGameSaveMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameSaveMenuState();
         pMenu->SetSlot(m_pFile, m_iSlot);
-        pMenu->Enter(0x25);
+        pMenu->Enter(MENU_NewGameSave);
     } else {
         ANewGameMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameMenuState();
         pMenu->SetFile(m_pFile);
-        pMenu->Enter(0x1f);
+        pMenu->Enter(MENU_NewGame);
     }
     ABaseMenuState::OnRemoval();
 }

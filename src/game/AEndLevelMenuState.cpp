@@ -29,6 +29,7 @@
 #include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
 #include "game/APlayerManager.h"
+#include "game/AMenuIDs.h"
 
 
 // The players' faces.
@@ -463,7 +464,7 @@ void AEndLevelMenuState::OnRemoval()
         ARenderer::ms_pSingleton->m_bSkipFrame = 1;
     } else if (TSingleton<AMenuBackground>::ms_pSingleton->m_oEndLevel.m_iNext == 0) {
         AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
-        pState->Enter(0);
+        pState->Enter(MENU_Main);
     }
 
     TSingleton<AMenuBackground>::ms_pSingleton->SetEndLevel(0, 2);
@@ -473,7 +474,7 @@ void AEndLevelMenuState::OnRemoval()
 
 void AEndLevelMenuState::OnActivate()
 {
-    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x3B);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(MENU_EndLevel);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oRoot);
 }

@@ -47,15 +47,15 @@ void ADebugMenuState::OnRemoval()
     switch (m_iChosen) {
     case 1:
         HideBackgroundPicture();
-        (new (g_apPoolBlocks[0]) ATestLevelSelectState())->Enter(0x1d);
+        (new (g_apPoolBlocks[0]) ATestLevelSelectState())->Enter(MENU_TestLevelSelect);
         break;
     case 0:
         HideBackgroundPicture();
-        (new (g_apPoolBlocks[0]) AArtistMenuState())->Enter(0x1c);
+        (new (g_apPoolBlocks[0]) AArtistMenuState())->Enter(MENU_Artist);
         break;
     case 2:
         HideBackgroundPicture();
-        (new (g_apPoolBlocks[0]) AMainMenuState())->Enter(0);
+        (new (g_apPoolBlocks[0]) AMainMenuState())->Enter(MENU_Main);
         break;
     default:
         HideBackgroundPicture();

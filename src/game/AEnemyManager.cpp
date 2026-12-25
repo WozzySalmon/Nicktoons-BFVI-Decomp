@@ -20,6 +20,7 @@
 #include "game/AVegieBruteBehaviour.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AEntityFactory.h"
+#include "game/AEnemyTypes.h"
 
 static AConsoleVar s_oEnemyShowUpdates("enemy_show_updates", false);
 
@@ -117,61 +118,61 @@ void AEnemyManager::InitEnemyPool(TINT a_iType, TINT a_iCount)
 {
     const TCHAR *szName;
     switch (a_iType) {
-    case 0:
+    case ENEMYTYPE_SandGruntMelee:
         szName = "ASandGruntMelee";
         break;
-    case 1:
+    case ENEMYTYPE_SandGruntMissile:
         szName = "ASandGruntMissile";
         break;
-    case 2:
+    case ENEMYTYPE_SandMonster:
         szName = "ASandMonster";
         break;
-    case 3:
+    case ENEMYTYPE_TurfGruntMelee:
         szName = "ATurfGruntMelee";
         break;
-    case 5:
+    case ENEMYTYPE_TurfMonster:
         szName = "ATurfMonster";
         break;
-    case 6:
+    case ENEMYTYPE_RockMonster:
         szName = "ARockMonster";
         break;
-    case 7:
+    case ENEMYTYPE_VolcanicGruntMelee:
         szName = "AVolcanicGruntMelee";
         break;
-    case 8:
+    case ENEMYTYPE_VolcanicGruntMissile:
         szName = "AVolcanicGruntMissile";
         break;
-    case 9:
+    case ENEMYTYPE_InsectGuard:
         szName = "AInsectGuard";
         break;
-    case 10:
+    case ENEMYTYPE_FuriousFlora:
         szName = "AFuriousFlora";
         break;
-    case 11:
+    case ENEMYTYPE_CrustyArmoured:
         szName = "ACrustyArmoured";
         break;
-    case 12:
+    case ENEMYTYPE_DamnBird:
         szName = "ADamnBird";
         break;
-    case 13:
+    case ENEMYTYPE_OozeSandGrunt:
         szName = "AOozeSandGrunt";
         break;
-    case 14:
+    case ENEMYTYPE_OozeTurfGrunt:
         szName = "AOozeTurfGrunt";
         break;
-    case 19:
+    case ENEMYTYPE_GreatCarapace:
         szName = "AGreatCarapace";
         break;
-    case 20:
+    case ENEMYTYPE_SavageCabbage:
         szName = "ASavageCabbage";
         break;
-    case 21:
+    case ENEMYTYPE_VortexMonster:
         szName = "AVortexMonster";
         break;
-    case 22:
+    case ENEMYTYPE_WildBoar:
         szName = "AWildBoar";
         break;
-    case 23:
+    case ENEMYTYPE_VegieBrute:
         szName = "AVegieBrute";
         break;
     default:
@@ -179,32 +180,32 @@ void AEnemyManager::InitEnemyPool(TINT a_iType, TINT a_iCount)
     }
 
     switch (a_iType) {
-    case 1:
-        AProjectileManager::ms_pSingleton->InitPool(0, a_iCount);
+    case ENEMYTYPE_SandGruntMissile:
+        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_SandGruntBall, a_iCount);
         break;
-    case 3:
-        AProjectileManager::ms_pSingleton->InitPool(5, a_iCount);
+    case ENEMYTYPE_TurfGruntMelee:
+        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_GroundEruption, a_iCount);
         break;
-    case 11:
-        AProjectileManager::ms_pSingleton->InitPool(3, a_iCount);
+    case ENEMYTYPE_CrustyArmoured:
+        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_CrustyBoomerang, a_iCount);
         ACrustyArmoured::CreateShells(a_iCount);
         break;
-    case 2:
+    case ENEMYTYPE_SandMonster:
         break;
-    case 8:
-        AProjectileManager::ms_pSingleton->InitPool(12, a_iCount);
+    case ENEMYTYPE_VolcanicGruntMissile:
+        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_Unused12, a_iCount);
         break;
-    case 10:
-        AProjectileManager::ms_pSingleton->InitPool(11, a_iCount);
+    case ENEMYTYPE_FuriousFlora:
+        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_SeedPod, a_iCount);
         break;
-    case 13:
-        AProjectileManager::ms_pSingleton->InitPool(18, a_iCount);
+    case ENEMYTYPE_OozeSandGrunt:
+        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_SandGruntBall2, a_iCount);
         break;
-    case 14:
-        AProjectileManager::ms_pSingleton->InitPool(19, a_iCount);
+    case ENEMYTYPE_OozeTurfGrunt:
+        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_OozeGroundEruption, a_iCount);
         break;
-    case 23:
-        AProjectileManager::ms_pSingleton->InitPool(20, a_iCount);
+    case ENEMYTYPE_VegieBrute:
+        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_VegieBruteSeedPod, a_iCount);
         break;
     }
 

@@ -7,6 +7,7 @@
 #include "game/AAutosaveManager.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
+#include "dolphin/card.h"
 
 
 GCFormatCardState::GCFormatCardState(TINT a_iNoIsMinus3, TBOOL a_bMessage)
@@ -79,14 +80,14 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
         break;
     case 3:
         m_pSKU->m_iCardResult = CARDGetResultCode(0);
-        if (m_pSKU->m_iCardResult == -1)
+        if (m_pSKU->m_iCardResult == CARD_RESULT_BUSY)
             break;
         if (IsResetPressed()) {
             m_iStep = 5;
             break;
         }
         switch (m_pSKU->m_iCardResult) {
-        case 0:
+        case CARD_RESULT_READY:
             switch (m_pSKU->m_iMode) {
             case SaveLoadSKU::MODE_NewGameLoad:
             case SaveLoadSKU::MODE_LoadGameLoad:
@@ -106,7 +107,7 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
                 delete this;
                 return TNULL;
             }
-        case -5:
+        case CARD_RESULT_IOERROR:
             m_pSKU->m_iResult = -1;
             if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad || m_pSKU->m_iMode == SaveLoadSKU::MODE_ChangedCardLoad) {
                 delete this;

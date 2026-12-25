@@ -8,6 +8,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "dolphin/card.h"
 
 // The game code and company of the save file: this game's. External, so they
 // are written in .sdata2 and not in the .rodata.
@@ -37,7 +38,7 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
     case 0: {
         CARDStat oStat;
         m_pSKU->m_iCardResult = CARDGetStatus(0, m_pSKU->m_iFileNo, &oStat);
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_iStep = 2;
             break;
         }
@@ -48,7 +49,7 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
             break;
         }
         m_pSKU->m_iCardResult = CARDFastOpen(0, m_pSKU->m_iFileNo, &m_oFile);
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_iStep = 2;
             break;
         }
@@ -58,14 +59,14 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
     }
     case 1:
         m_pSKU->m_iCardResult = CARDGetResultCode(0);
-        if (m_pSKU->m_iCardResult == -1)
+        if (m_pSKU->m_iCardResult == CARD_RESULT_BUSY)
             break;
         if (IsResetPressed()) {
             CARDClose(&m_oFile);
             m_iStep = 3;
             break;
         }
-        if (m_pSKU->m_iCardResult == 0) {
+        if (m_pSKU->m_iCardResult == CARD_RESULT_READY) {
             m_pSKU->m_iCardResult = CARDClose(&m_oFile);
             m_iStep = 2;
         } else {
@@ -75,11 +76,11 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
         break;
     case 2:
         if (!m_bWrongGame) {
-            if (m_pSKU->m_iCardResult == -5) {
+            if (m_pSKU->m_iCardResult == CARD_RESULT_IOERROR) {
                 m_pSKU->m_iResult = -1;
                 delete this;
                 return new GCQuestionState(0x1EE, 0, 0, 0, 0);
-            } else if (m_pSKU->m_iCardResult != 0) {
+            } else if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
                 m_pSKU->m_iResult = -5;
                 delete this;
                 if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad)

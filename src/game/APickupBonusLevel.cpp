@@ -9,6 +9,7 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "game/APickupTypeData.h"
+#include "game/APickupTypes.h"
 
 class APickupBonusLevel : public APickupSolid {
     TDECLARE_CLASS();
@@ -37,7 +38,7 @@ TClass APickupBonusLevel::ms_oClass("APickupBonusLevel", &APickupSolid::ms_oClas
                        sizeof(APickupBonusLevel), 16);
 
 APickupBonusLevel::APickupBonusLevel()
-    : APickupSolid(20, 0, 0.0f)
+    : APickupSolid(PICKUPTYPE_BonusLevel, 0, 0.0f)
 {
     m_iSound = 0;
     m_uiPickupFlags |= 0x10;

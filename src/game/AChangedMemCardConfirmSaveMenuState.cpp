@@ -40,12 +40,12 @@ void AChangedMemCardConfirmSaveMenuState::OnRemoval()
 {
     if (m_iChosen == 0) {
         APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
-        pMenu->Enter(0x20);
+        pMenu->Enter(MENU_PreNewGame);
     } else {
         AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         if (AAutosaveManager::GetSingleton()->m_iCardChanged == 2)
             pMenu->m_iGoBackOnLeave = 0;
-        pMenu->Enter(0xa);
+        pMenu->Enter(MENU_DisableAutosave);
     }
     ABaseMenuState::OnRemoval();
 }

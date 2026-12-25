@@ -68,7 +68,7 @@ void AAutosaveManager::OnSaveFinished(TINT a_iResult)
         m_eState = STATE_Idle;
         GetSingleton()->m_iCardChanged = 1;
         AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
-        pMenu->Enter(0x22);
+        pMenu->Enter(MENU_ChangedMemCard);
         break;
     }
     default:
@@ -123,14 +123,14 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
             g_oTheApp.SetPaused(1);
             GetSingleton()->m_iCardChanged = 1;
             AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
-            pMenu->Enter(0x22);
+            pMenu->Enter(MENU_ChangedMemCard);
             break;
         }
         default: {
             m_eState = STATE_Failed;
             g_oTheApp.SetPaused(1);
             AFailedAutosaveMenuState *pMenu = new (g_apPoolBlocks[0]) AFailedAutosaveMenuState();
-            pMenu->Enter(0x27);
+            pMenu->Enter(MENU_FailedAutosave);
             break;
         }
         }

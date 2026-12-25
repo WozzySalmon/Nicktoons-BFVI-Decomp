@@ -335,7 +335,7 @@ TBOOL AGameEventManager::DoLastEvent()
                 return TTRUE;
             }
             AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
-            pState->Enter(0);
+            pState->Enter(MENU_Main);
         }
     }
     LeaveLevel();

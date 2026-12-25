@@ -6,6 +6,7 @@
 #include "game/ARandom.h"
 #include "game/AEntityParams.h"
 #include "game/AWaypointData.h"
+#include "game/AEnemyTypes.h"
 
 TClass *APropTriggerConstantEnemy::GetClass() const { return &ms_oClass; }
 TObject *APropTriggerConstantEnemy::CreateTObject() { return (TObject *)new APropTriggerConstantEnemy(); }
@@ -38,13 +39,13 @@ inline TINT APropTriggerConstantEnemy::GetEnemyKind()
 {
     TINT iKind = -2;
     for (TINT i = 0; i < m_iNumEnemies; i++) {
-        if (GetEnemyType(i) == 11)
+        if (GetEnemyType(i) == ENEMYTYPE_CrustyArmoured)
             iKind = iKind == -2 || iKind == 0 ? 0 : -1;
-        else if (GetEnemyType(i) == 13 || GetEnemyType(i) == 0 || GetEnemyType(i) == 1 || GetEnemyType(i) == 2)
+        else if (GetEnemyType(i) == ENEMYTYPE_OozeSandGrunt || GetEnemyType(i) == ENEMYTYPE_SandGruntMelee || GetEnemyType(i) == ENEMYTYPE_SandGruntMissile || GetEnemyType(i) == ENEMYTYPE_SandMonster)
             iKind = iKind == -2 || iKind == 2 ? 2 : -1;
-        else if (GetEnemyType(i) == 3 || GetEnemyType(i) == 14)
+        else if (GetEnemyType(i) == ENEMYTYPE_TurfGruntMelee || GetEnemyType(i) == ENEMYTYPE_OozeTurfGrunt)
             iKind = iKind == -2 || iKind == 1 ? 1 : -1;
-        else if (GetEnemyType(i) == 6 || GetEnemyType(i) == 7 || GetEnemyType(i) == 8)
+        else if (GetEnemyType(i) == ENEMYTYPE_RockMonster || GetEnemyType(i) == ENEMYTYPE_VolcanicGruntMelee || GetEnemyType(i) == ENEMYTYPE_VolcanicGruntMissile)
             iKind = iKind == -2 || iKind == 3 ? 3 : -1;
         if (iKind == -2 || iKind == -1)
             break;

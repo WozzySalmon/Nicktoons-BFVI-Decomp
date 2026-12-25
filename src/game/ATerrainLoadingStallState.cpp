@@ -9,6 +9,7 @@
 #include "game/T2GUI.h"
 #include "game/ATerrainInterface.h"
 #include "game/ATerrainLoadingStallState.h"
+#include "game/AMenuIDs.h"
 
 
 TClass *ATerrainLoadingStallState::GetClass() const { return &ms_oClass; }
@@ -34,7 +35,7 @@ void ATerrainLoadingStallState::OnActivate()
 {
     m_iOldMask = g_iRenderMask;
     SetRenderMask(0x80);
-    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x41);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(MENU_Loading);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();
     g_pGUI->GetRootElement()->AddChildTail(&m_oText);
     AGameState::OnActivate();

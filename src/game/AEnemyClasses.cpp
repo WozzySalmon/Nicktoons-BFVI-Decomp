@@ -15,6 +15,7 @@
 #include "game/AVolcanicGruntMelee.h"
 #include "game/AVolcanicGruntMissile.h"
 #include "game/AWildBoar.h"
+#include "game/AEnemyTypes.h"
 
 extern TClass g_oATurfMonsterClass __asm__("_12ATurfMonster.ms_oClass");
 extern TClass g_oAInsectGuardClass __asm__("_12AInsectGuard.ms_oClass");
@@ -25,43 +26,43 @@ extern TClass g_oAVortexMonsterClass __asm__("_14AVortexMonster.ms_oClass");
 TClass *GetEnemyClass(TINT a_iSquad)
 {
     switch (a_iSquad) {
-    case 0:
+    case ENEMYTYPE_SandGruntMelee:
         return &ASandGruntMelee::ms_oClass;
-    case 1:
+    case ENEMYTYPE_SandGruntMissile:
         return &ASandGruntMissile::ms_oClass;
-    case 2:
+    case ENEMYTYPE_SandMonster:
         return &ASandMonster::ms_oClass;
-    case 3:
+    case ENEMYTYPE_TurfGruntMelee:
         return &ATurfGruntMelee::ms_oClass;
-    case 5:
+    case ENEMYTYPE_TurfMonster:
         return &g_oATurfMonsterClass;
-    case 6:
+    case ENEMYTYPE_RockMonster:
         return &ARockMonster::ms_oClass;
-    case 7:
+    case ENEMYTYPE_VolcanicGruntMelee:
         return &AVolcanicGruntMelee::ms_oClass;
-    case 8:
+    case ENEMYTYPE_VolcanicGruntMissile:
         return &AVolcanicGruntMissile::ms_oClass;
-    case 9:
+    case ENEMYTYPE_InsectGuard:
         return &g_oAInsectGuardClass;
-    case 10:
+    case ENEMYTYPE_FuriousFlora:
         return &AFuriousFlora::ms_oClass;
-    case 11:
+    case ENEMYTYPE_CrustyArmoured:
         return &ACrustyArmoured::ms_oClass;
-    case 12:
+    case ENEMYTYPE_DamnBird:
         return &ADamnBird::ms_oClass;
-    case 13:
+    case ENEMYTYPE_OozeSandGrunt:
         return &AOozeSandGrunt::ms_oClass;
-    case 14:
+    case ENEMYTYPE_OozeTurfGrunt:
         return &AOozeTurfGrunt::ms_oClass;
-    case 19:
+    case ENEMYTYPE_GreatCarapace:
         return &g_oAGreatCarapaceClass;
-    case 20:
+    case ENEMYTYPE_SavageCabbage:
         return &g_oASavageCabbageClass;
-    case 21:
+    case ENEMYTYPE_VortexMonster:
         return &g_oAVortexMonsterClass;
-    case 22:
+    case ENEMYTYPE_WildBoar:
         return &AWildBoar::ms_oClass;
-    case 23:
+    case ENEMYTYPE_VegieBrute:
         return &AVegieBrute::ms_oClass;
     default:
         return TNULL;

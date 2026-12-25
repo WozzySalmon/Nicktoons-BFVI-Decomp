@@ -32,7 +32,7 @@ AFullScreenPicture g_oMenuPicture; // the picture behind the menu
 static inline void SetBackgroundGroups(TINT a_iGroups) { g_oMenuPicture.SetGroups(a_iGroups); }
 
 ABaseMenuState::ABaseMenuState()
-    : m_iChosen(-1), m_iNoBack(0), m_iShowPrompts(1), m_iMenuID(-1)
+    : m_iChosen(-1), m_iNoBack(0), m_iShowPrompts(1), m_iMenuID(MENU_None)
 {
     AInputManager2::ms_pSingleton->SetContext(0);
     m_oMenuInput.AddMapping(0, 0, -1.0f);
@@ -102,7 +102,7 @@ void ABaseMenuState::OnDeactivate()
 
 void ABaseMenuState::GoBack()
 {
-    if (m_iMenuID != -1)
+    if (m_iMenuID != MENU_None)
         EnterParentMenuState(m_iMenuID);
 }
 

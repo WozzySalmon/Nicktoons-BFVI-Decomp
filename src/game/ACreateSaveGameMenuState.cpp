@@ -89,7 +89,7 @@ void ACreateSaveGameMenuState::OnRemoval()
         break;
     case 2: {
         ANewGameRestartMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameRestartMenuState();
-        pMenu->Enter(0x26);
+        pMenu->Enter(MENU_NewGameRestart);
         break;
     }
     default:

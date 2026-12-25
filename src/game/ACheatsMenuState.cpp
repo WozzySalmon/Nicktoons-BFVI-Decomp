@@ -112,7 +112,7 @@ void ACheatsMenuState::OnRemoval()
         break;
     case 5: {
         ACheatsEntryMenuState *pMenu = new (g_apPoolBlocks[0]) ACheatsEntryMenuState();
-        pMenu->Enter(0x15);
+        pMenu->Enter(MENU_CheatsEntry);
         break;
     }
     default:

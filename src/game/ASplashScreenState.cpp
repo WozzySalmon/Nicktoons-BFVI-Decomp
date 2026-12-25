@@ -15,6 +15,7 @@
 #include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
+#include "game/AMenuIDs.h"
 
 
 void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iInBackground) __asm__("ShowBackgroundPicture__FPCci");
@@ -58,7 +59,7 @@ void ASplashScreenState::OnRemoval()
     HideBackgroundPicture();
     if (m_iNext == Next_MainMenu) {
         AMainMenuState *pMenu = new (g_apPoolBlocks[0]) AMainMenuState();
-        pMenu->Enter(0);
+        pMenu->Enter(MENU_Main);
     } else {
         AMusicManager::ms_pSingleton->StopAll();
         ATextMovieState *pMovie = new (g_apPoolBlocks[0]) ATextMovieState(117, "NT06_attractloop", 1, 0, new (g_apPoolBlocks[0]) ASplashScreenState());
@@ -95,6 +96,6 @@ void ASplashScreenState::OnActivate()
     ABaseMenuState::OnActivate();
     AInputManager2::ms_pSingleton->SetContext(4);
     PlaceButtonPrompts(13, 7, 0.0f, 0.0f);
-    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(0x40);
+    TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(MENU_SplashScreen);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();
 }

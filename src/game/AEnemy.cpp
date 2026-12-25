@@ -25,6 +25,7 @@
 #include "toshi/TModelSceneObject.h"
 #include "game/APlayer.h"
 #include "game/AEnemySchedule.h"
+#include "game/APickupTypes.h"
 
 extern const TFLOAT g_fMaxFloat;
 extern const TFLOAT g_fEpsilon;
@@ -37,7 +38,7 @@ TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
 
 AEnemy::AEnemy()
     : m_uiEnemyFlags(0), m_fFidgetTimer(0.0f), m_pSpawner(TNULL), m_vJump(TVector4::VEC_ZERO), m_fJumpTime(0.0f), m_fFallTime(0.0f),
-      m_fClosestEnemyDist(g_fMaxFloat), m_iPickupType(0), m_iNumPickups(1), m_fActiveTime(0.0f), m_pTrigger(TNULL), m_pPath(TNULL),
+      m_fClosestEnemyDist(g_fMaxFloat), m_iPickupType(PICKUPTYPE_BoarTusks), m_iNumPickups(1), m_fActiveTime(0.0f), m_pTrigger(TNULL), m_pPath(TNULL),
       m_iPathStart(-1), m_iPathPoint(-1), m_bPathLoops(TFALSE), m_oShadow(TFALSE, 1.0f)
 {
     m_pFlags->m_uFlags |= AEntityFlags::FLAG_Enemy;

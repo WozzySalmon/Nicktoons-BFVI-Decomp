@@ -237,7 +237,7 @@ void AInGameState::OnRemoval()
     } else if (!pGame->DoLastEvent()) {
         m_bToMainMenu = TTRUE;
         AMainMenuState *pState = new (g_apPoolBlocks[0]) AMainMenuState();
-        pState->Enter(0);
+        pState->Enter(MENU_Main);
     }
 
     if (m_bEnd && !m_bToMainMenu && !ABonusGame::ms_pSingleton->m_bKeepRound) {

@@ -5,6 +5,7 @@
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
 #include "toshi/TMemory.h"
+#include "dolphin/card.h"
 
 // The free bytes a new save file needs (game/GCCheckCardState.cpp).
 extern const TINT g_iSaveFileBytes;
@@ -21,11 +22,11 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
 
     m_pSKU->m_iFileNo = -1;
     m_pSKU->m_iCardResult = CARDOpen(0, SaveLoadSKU::ms_szFileName, &oFile);
-    if (m_pSKU->m_iCardResult == 0) {
+    if (m_pSKU->m_iCardResult == CARD_RESULT_READY) {
         m_pSKU->m_iFileNo = oFile.m_iFileNo;
         m_pSKU->m_iCardResult = CARDClose(&oFile);
     }
-    if (m_pSKU->m_iCardResult != 0 && m_pSKU->m_iCardResult != -4) {
+    if (m_pSKU->m_iCardResult != CARD_RESULT_READY && m_pSKU->m_iCardResult != CARD_RESULT_NOFILE) {
         switch (m_pSKU->m_iMode) {
         case SaveLoadSKU::MODE_Load:
         case SaveLoadSKU::MODE_NewGameLoad:
@@ -58,7 +59,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
 
     switch (m_pSKU->m_iMode) {
     case SaveLoadSKU::MODE_Load:
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCFinishedState(0, 0);
@@ -77,7 +78,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
     case SaveLoadSKU::MODE_NewGameSave:
     case SaveLoadSKU::MODE_SettingsSave:
     case SaveLoadSKU::MODE_EndLevelSave:
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCSaveFinishedState(0, 1);
@@ -93,7 +94,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             return new GCSaveFileState(1);
         }
     case SaveLoadSKU::MODE_AutosaveCheck:
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCQuestionState(0x1E3, 0, 0, 0, 0);
@@ -111,7 +112,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             return TNULL;
         }
     case SaveLoadSKU::MODE_HeaderSave:
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCSaveFinishedState(0, 1);
@@ -127,7 +128,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             return new GCSaveFileState(1);
         }
     case SaveLoadSKU::MODE_Autosave:
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_pSKU->m_iResult = -5;
             delete this;
             return TNULL;
@@ -144,7 +145,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             return TNULL;
         }
     case SaveLoadSKU::MODE_NewGameLoad:
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCFinishedState(0, 0);
@@ -161,7 +162,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             return TNULL;
         }
     case SaveLoadSKU::MODE_ChangedCardLoad:
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCFinishedState(0, 0);
@@ -178,7 +179,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             return TNULL;
         }
     case SaveLoadSKU::MODE_LoadGameLoad:
-        if (m_pSKU->m_iCardResult != 0) {
+        if (m_pSKU->m_iCardResult != CARD_RESULT_READY) {
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCFinishedState(0, 0);
