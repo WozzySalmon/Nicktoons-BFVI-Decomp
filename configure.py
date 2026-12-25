@@ -552,7 +552,7 @@ config.libs = [
             Object(Matching, "game/TRenderCaptureGC.cpp"),
             Object(Matching, "game/TBufferedReader.cpp"),
             Object(Matching, "game/TRenderCapture.cpp"),
-            Object(Matching, "game/AProjectileUnused12.cpp"),
+            Object(Matching, "game/AProjectileVolcanicGrunt.cpp"),
             Object(Matching, "game/TApplication.cpp"),
             Object(Matching, "game/TDebug.cpp"),
             Object(Matching, "game/TDList.cpp"),

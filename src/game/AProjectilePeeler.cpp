@@ -3,24 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AGenericProjectile.h"
-
-class AProjectilePeeler : public AGenericProjectile {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AProjectilePeeler();
-
-    AProjectilePeeler();
-
-    virtual void Activate(ABaseEntity *a_pOwner);
-    virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(AProjectileHit *a_pHit);
-    virtual void OnHitEnemy(AProjectileHit *a_pHit);
-    virtual void OnHitEntity(AProjectileHit *a_pHit);
-
-    void Reset();
-
-};
+#include "game/AProjectilePeeler.h"
 
 TClass *AProjectilePeeler::GetClass() const { return &ms_oClass; }
 TObject *AProjectilePeeler::CreateTObject() { return (TObject *)new AProjectilePeeler(); }

@@ -2,15 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/AProjectileSeedPod.h"
-
-class AProjectileVegieBruteSeedPod : public AProjectileSeedPod {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AProjectileVegieBruteSeedPod();
-
-    AProjectileVegieBruteSeedPod();
-};
+#include "game/AProjectileVegieBruteSeedPod.h"
 
 TClass *AProjectileVegieBruteSeedPod::GetClass() const { return &ms_oClass; }
 TObject *AProjectileVegieBruteSeedPod::CreateTObject() { return (TObject *)new AProjectileVegieBruteSeedPod(); }

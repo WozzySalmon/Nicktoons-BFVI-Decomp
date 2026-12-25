@@ -9,46 +9,30 @@
 #include "game/AProjectileManager.h"
 #include "game/AProjectilePool.h"
 #include "game/AAssetStreaming.h"
-
-// The resource loader.
-
-// The projectile classes, only their sizes and constructors: each is written
-// in its own file.
-#define PROJECTILE_CLASS(CLASS, SIZE, CONSTRUCTOR)      \
-    class CLASS : public AProjectile {                  \
-    public:                                             \
-        CLASS CONSTRUCTOR;                              \
-        virtual ~CLASS();                               \
-        virtual void Activate(ABaseEntity *a_pOwner);      \
-        virtual void Tick(TFLOAT a_fDeltaTime);  \
-        virtual void Deactivate(TBOOL a_bExplode);          \
-        TUINT8 m_aUnk08[SIZE - 0x8];                    \
-    }
-
-PROJECTILE_CLASS(ASandGruntBall, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileCoconutNuke, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileEctoBolt, 0x2e0, ());
-PROJECTILE_CLASS(AProjectileCrustyBoomerang, 0x340, ());
-PROJECTILE_CLASS(AProjectileBubble, 0x2e0, () __asm__("__17AProjectileBubble"));
-PROJECTILE_CLASS(AProjectileGroundEruption, 0x710, (const TCHAR *a_szEffect, TINT a_iType));
-PROJECTILE_CLASS(AProjectileOozeSpit, 0x2e0, () __asm__("__19AProjectileOozeSpit"));
-PROJECTILE_CLASS(AProjectileDebris, 0x300, ());
-PROJECTILE_CLASS(AProjectileWandaStar, 0x2e0, ());
-PROJECTILE_CLASS(AProjectilePeeler, 0x2e0, ());
-PROJECTILE_CLASS(AProjectileThrowingStar, 0x2e0, ());
-PROJECTILE_CLASS(AProjectileSeedPod, 0x2f0, (TINT a_eType));
-PROJECTILE_CLASS(AProjectileUnused12, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileTurretFish, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileTurretOoze, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileTurretCrystal, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileGenOoze, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileSavageCabbage, 0x300, () __asm__("__24AProjectileSavageCabbage"));
-PROJECTILE_CLASS(ASandGruntBall2, 0x2f0, () __asm__("__15ASandGruntBall2"));
-PROJECTILE_CLASS(AProjectileOozeGroundEruption, 0x710, ());
-PROJECTILE_CLASS(AProjectileVegieBruteSeedPod, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileVortexOozeBall, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileSavageCabbageOoze, 0x2f0, ());
-PROJECTILE_CLASS(AProjectileRipZipper, 0x2e0, ());
+#include "game/AProjectileBubble.h"
+#include "game/AProjectileCoconutNuke.h"
+#include "game/AProjectileCrustyBoomerang.h"
+#include "game/AProjectileDebris.h"
+#include "game/AProjectileEctoBolt.h"
+#include "game/AProjectileGenOoze.h"
+#include "game/AProjectileGroundEruption.h"
+#include "game/AProjectileOozeGroundEruption.h"
+#include "game/AProjectileOozeSpit.h"
+#include "game/AProjectilePeeler.h"
+#include "game/AProjectileRipZipper.h"
+#include "game/AProjectileSavageCabbage.h"
+#include "game/AProjectileSavageCabbageOoze.h"
+#include "game/AProjectileSeedPod.h"
+#include "game/AProjectileThrowingStar.h"
+#include "game/AProjectileTurretCrystal.h"
+#include "game/AProjectileTurretFish.h"
+#include "game/AProjectileTurretOoze.h"
+#include "game/AProjectileVegieBruteSeedPod.h"
+#include "game/AProjectileVolcanicGrunt.h"
+#include "game/AProjectileVortexOozeBall.h"
+#include "game/AProjectileWandaStar.h"
+#include "game/ASandGruntBall.h"
+#include "game/ASandGruntBall2.h"
 
 template <>
 AProjectileManager *TSingleton<AProjectileManager>::ms_pSingleton = TNULL;
@@ -183,10 +167,10 @@ void AProjectileManager::InitPool(TINT a_eType, TUINT a_uiSize)
             ppProjectiles[i] = new AProjectileThrowingStar();
         break;
     }
-    case PROJECTILETYPE_Unused12: {
+    case PROJECTILETYPE_VolcanicGrunt: {
         ppProjectiles = new AProjectile *[a_uiSize];
         for (TUINT i = 0; i < a_uiSize; i++)
-            ppProjectiles[i] = new AProjectileUnused12();
+            ppProjectiles[i] = new AProjectileVolcanicGrunt();
         break;
     }
     case PROJECTILETYPE_SeedPod: {

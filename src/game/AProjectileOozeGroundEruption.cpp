@@ -2,13 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/AProjectileGroundEruption.h"
-
-class AProjectileOozeGroundEruption : public AProjectileGroundEruption {
-    TDECLARE_CLASS();
-
-public:
-    AProjectileOozeGroundEruption();
-};
+#include "game/AProjectileOozeGroundEruption.h"
 
 TClass *AProjectileOozeGroundEruption::GetClass() const { return &ms_oClass; }
 TObject *AProjectileOozeGroundEruption::CreateTObject() { return (TObject *)new AProjectileOozeGroundEruption(); }

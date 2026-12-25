@@ -4,19 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/AGenericProjectile.h"
 #include "game/AEntityHash.h"
-
-class AProjectileOozeSpit : public AGenericProjectile {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AProjectileOozeSpit();
-
-    AProjectileOozeSpit();
-
-    virtual void OnHitWorld(AProjectileHit *a_pHit);
-    virtual void OnHitPlayer(AProjectileHit *a_pHit);
-    virtual TINT GetHitPacket();
-};
+#include "game/AProjectileOozeSpit.h"
 
 TClass AProjectileOozeSpit::ms_oClass("AProjectileOozeSpit", &AGenericProjectile::ms_oClass, AProjectileOozeSpit::CreateTObject, AProjectileOozeSpit::CreateTObjectInPlace,
                        AProjectileOozeSpit::InitialiseClass, AProjectileOozeSpit::DeinitialiseClass, 0x10000,

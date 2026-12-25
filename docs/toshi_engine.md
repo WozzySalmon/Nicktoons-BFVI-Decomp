@@ -202,7 +202,7 @@ Less certain than the rest:
   tell them from the class next to them.
 
 Of some only a destructor is left; their names say what can be seen (`ATwoBuffers`,
-`AGUIFourRectangles`, `AClearedObject`, `AProjectileUnused12`). `AMedalDisplay`,
+`AGUIFourRectangles`, `AClearedObject`, `AProjectileVolcanicGrunt`). `AMedalDisplay`,
 `AShadowModel` and `AShadowModelManager` are after the strings next to them.
 
 ## Library functions: where their names come from

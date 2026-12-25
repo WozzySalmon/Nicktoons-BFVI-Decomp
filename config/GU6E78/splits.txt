@@ -3415,7 +3415,7 @@ game/AProjectileVegieBruteSeedPod.cpp:
 	.rodata     start:0x80073268 end:0x80073328
 	.bss        start:0x800CFCA0 end:0x800CFCD0
 
-game/AProjectileUnused12.cpp:
+game/AProjectileVolcanicGrunt.cpp:
 	.vmtext     start:0x7F168878 end:0x7F1688EC
 	.rodata     start:0x80073328 end:0x800733C8
 

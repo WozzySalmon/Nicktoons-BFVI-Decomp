@@ -3,15 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AProjectileTurretMissile.h"
-
-class AProjectileTurretCrystal : public AProjectileTurretMissile {
-    TDECLARE_CLASS();
-
-public:
-    AProjectileTurretCrystal();
-
-    virtual void OnHitWorld(AProjectileHit *a_pHit);
-};
+#include "game/AProjectileTurretCrystal.h"
 
 TClass AProjectileTurretCrystal::ms_oClass("AProjectileTurretCrystal", &AProjectileTurretMissile::ms_oClass, AProjectileTurretCrystal::CreateTObject, AProjectileTurretCrystal::CreateTObjectInPlace,
                        AProjectileTurretCrystal::InitialiseClass, AProjectileTurretCrystal::DeinitialiseClass, 0x10000,

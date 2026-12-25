@@ -193,7 +193,7 @@ void AEnemyManager::InitEnemyPool(TINT a_iType, TINT a_iCount)
     case ENEMYTYPE_SandMonster:
         break;
     case ENEMYTYPE_VolcanicGruntMissile:
-        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_Unused12, a_iCount);
+        AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_VolcanicGrunt, a_iCount);
         break;
     case ENEMYTYPE_FuriousFlora:
         AProjectileManager::ms_pSingleton->InitPool(PROJECTILETYPE_SeedPod, a_iCount);

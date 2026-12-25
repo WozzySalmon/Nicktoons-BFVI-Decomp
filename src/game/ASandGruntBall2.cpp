@@ -2,12 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/AModelProjectile.h"
-
-class ASandGruntBall2 : public AModelProjectile {
-public:
-    ASandGruntBall2();
-    virtual ~ASandGruntBall2();
-};
+#include "game/ASandGruntBall2.h"
 
 ASandGruntBall2::ASandGruntBall2()
     : AModelProjectile(0x12, "sandgrunt_ball.trb")

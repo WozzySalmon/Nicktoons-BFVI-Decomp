@@ -51,7 +51,7 @@ TFLOAT AVolcanicGruntMissile::GetVisualRange() { return GetData()->m_fVisualRang
 TINT AVolcanicGruntMissile::GetMaxTasks() { return GetData()->m_iMaxTasks; }
 TFLOAT AVolcanicGruntMissile::GetWidthScale() { return GetData()->m_fWidthScale; }
 TFLOAT AVolcanicGruntMissile::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
-TINT AVolcanicGruntMissile::GetProjectileType() { return PROJECTILETYPE_Unused12; }
+TINT AVolcanicGruntMissile::GetProjectileType() { return PROJECTILETYPE_VolcanicGrunt; }
 TFLOAT AVolcanicGruntMissile::GetLeaderRange() { return GetData()->m_fLeaderRange * GetData()->m_fLeaderRange; }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant

@@ -3,13 +3,7 @@
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "game/AModelProjectile.h"
-
-// The ball a sand grunt throws.
-class ASandGruntBall : public AModelProjectile {
-public:
-    ASandGruntBall();
-    virtual ~ASandGruntBall();
-};
+#include "game/ASandGruntBall.h"
 
 ASandGruntBall::ASandGruntBall()
     : AModelProjectile(0, "sandgrunt_ball.trb")
