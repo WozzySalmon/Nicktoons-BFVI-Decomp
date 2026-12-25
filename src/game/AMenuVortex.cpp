@@ -18,8 +18,8 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TTRB.h"
 #include "toshi/TModelSceneObject.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fHalfPi;
 void VISetBlack(TINT a_iArg) __asm__("VISetBlack");
 
 AMenuVortex *AMenuVortex::ms_pSingleton = TNULL;

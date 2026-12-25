@@ -19,8 +19,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
-
-extern T2GlobalAllocator g_oGlobalAllocator;
+#include "game/AMoveConstants.h"
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
 
@@ -662,10 +661,6 @@ void AAINetworkCreationState::OnPointerButtonUp(TINT a_iButton)
         break;
     }
 }
-
-// The grid size, 4.0f, a constant in .sdata2 that the code reads (the
-// division isn't folded); this compile can't place it there.
-extern const TFLOAT g_fNetworkGridSize;
 
 void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
 {

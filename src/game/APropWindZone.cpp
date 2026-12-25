@@ -8,8 +8,8 @@
 #include "game/AAttackMessage.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector3.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fOnGroundTime;
 
 TDEFINE_CLASS(APropWindZone, AInvisibleEntity, 0x10000, 16);
 T2DList<APropWindZone::Victim> APropWindZone::ms_oFreeVictims;

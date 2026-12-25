@@ -17,7 +17,6 @@ typedef ACollisionRayHits::Iterator HitIterator;
 
 TString8 GetFileName(const TCHAR *a_szPath, TBOOL a_bExtension) __asm__("GetFileName__FPCci");
 
-extern const TCHAR *g_szLoadingAsset;
 
 TINT ATerrainInterface::ms_iForcedGroup = -1;
 ATerrainInterface::t_GetCurrentVISGroup ATerrainInterface::ms_fnUnforcedGetCurrentVISGroup = TNULL;

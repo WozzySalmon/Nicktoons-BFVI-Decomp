@@ -6,7 +6,6 @@
 #include "toshi/TStringManager.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // FMOD's memory now and at most.
 void GetSoundMemoryStats(TINT &a_riCurrent, TINT &a_riMax) __asm__("GetSoundMemoryStats__FRiT0");

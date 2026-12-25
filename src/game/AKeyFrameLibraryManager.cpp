@@ -4,7 +4,6 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRenderInterface.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(AKeyFrameLibraryManager, TObject, 0x10000, 4);
 

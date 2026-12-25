@@ -26,10 +26,9 @@
 #include "game/APlayer.h"
 #include "game/AEnemySchedule.h"
 #include "game/APickupTypes.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fMaxFloat;
-extern const TFLOAT g_fEpsilon;
-extern const TFLOAT g_fOnGroundTime;
 
 // What the pickups that are dropped by enemies get (game/RandomVelocity.cpp).
 TVector4 RandomVelocity(TINT a_iMinDivisor, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMaxDivisor) __asm__("RandomVelocity__Fiffi");

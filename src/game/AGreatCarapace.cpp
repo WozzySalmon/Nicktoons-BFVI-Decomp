@@ -30,9 +30,9 @@
 #include "game/ACameraManager.h"
 #include "game/AEntityHash.h"
 #include "game/APlayerManager.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fOnGroundTime;
 
 TMatrix44 g_mCarapaceTurnX(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 TMatrix44 g_mCarapaceTurnY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);

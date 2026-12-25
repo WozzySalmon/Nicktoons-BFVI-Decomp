@@ -12,10 +12,8 @@
 #include "game/AMessageBox.h"
 #include "game/ACameraManager.h"
 #include "game/AScriptedCamera.h"
+#include "game/T2GUIElement.h"
 
-
-
-extern TINT g_iRenderMask;
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 

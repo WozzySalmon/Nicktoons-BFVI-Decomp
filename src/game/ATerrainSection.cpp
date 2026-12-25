@@ -25,9 +25,9 @@
 #include "game/ACameraManager.h"
 #include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
+#include "toshi/TMathConstants.h"
 
 extern TINT g_iTerrainPositionSource;
-extern const TFLOAT g_fMaxFloat; // the largest number
 
 static inline TBOOL IsCreated(void *a_pObject) { return a_pObject ? TTRUE : TFALSE; }
 

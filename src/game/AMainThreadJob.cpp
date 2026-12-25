@@ -14,9 +14,6 @@
 #include "toshi/TStringManager.h"
 #include "string.h"
 
-// The name of the model that is loaded now, in front of its symbols.
-extern const TCHAR *g_szLoadingAsset;
-
 AKeyframeLibLoaderJob::AKeyframeLibLoaderJob()
 {
     m_szFileName[0] = '\0';

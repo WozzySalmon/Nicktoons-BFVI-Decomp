@@ -16,11 +16,10 @@
 #include "toshi/TPlane.h"
 #include "toshi/TTRB.h"
 #include "toshi/TCollision.h"
+#include "toshi/TMathConstants.h"
 
 extern "C" TINT sprintf(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
-extern const TFLOAT g_fMaxFloat;
-extern const TFLOAT g_fEpsilon;
 
 // The names of the collision groups that set what touches them, and of the
 // ones that say what the ground is made of.

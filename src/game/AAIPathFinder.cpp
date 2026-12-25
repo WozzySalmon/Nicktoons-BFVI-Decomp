@@ -9,6 +9,7 @@
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
 #include "toshi/TMath.h"
+#include "game/AMoveConstants.h"
 
 // An entity's path finding component (a helper in OpenToshi's file too).
 static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)
@@ -29,10 +30,6 @@ TBOOL AAIPathFinder::Unk7F147758(const TVector4 &a_rvStart, const TVector4 &a_rv
 {
     return TFALSE;
 }
-
-// How long ago the motor may have left the ground to jump or walk from it
-// (read from .sdata2).
-extern const TFLOAT g_fOnGroundTime;
 
 TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius)
 {
@@ -269,9 +266,6 @@ static inline TBOOL CanJumpTo(ABaseEntity *a_pEntity, const TVector4 &a_rvStart,
     APathfindingComponent *pPathfinding = GetPathfinding(a_pEntity);
     return TTRUE;
 }
-
-// The node cache's search range (read from .sdata2).
-extern const TFLOAT g_fNodeRange;
 
 AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, AAINodeCache &a_rCache, TINT &a_rMoveKind,
                                                 TBOOL a_bFromNode, TUINT32 a_uiProbeFlags)

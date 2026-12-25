@@ -8,7 +8,6 @@
 #include "game/ASoundBankFSB.h"
 #include "game/ASoundManager.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 extern const TCHAR *g_szSoundPath __asm__("g_szSoundPath");
 
 ASoundBank::ASoundBank(TINT a_iBank, const TCHAR *a_szPath, TINT a_iStream)

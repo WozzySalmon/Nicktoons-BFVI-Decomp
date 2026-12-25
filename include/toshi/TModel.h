@@ -18,7 +18,6 @@ class TTRB;
 struct TTMD;
 
 // The global allocator object, in toshi/TMemory.cpp.
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 
 // A model's collision mesh (0x2C bytes), as in OpenBarnyard. Its vectors
@@ -232,5 +231,8 @@ public:
     TINT m_iCurrentLOD;                     // 0x14
     TINT m_iUnused18;                          // 0x18
 };
+
+// The name of the asset being loaded, for messages.
+extern const TCHAR *g_szLoadingAsset;
 
 #endif

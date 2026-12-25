@@ -10,8 +10,8 @@
 #include "game/AProjectileManager.h"
 #include "game/ACollisionObject.h"
 #include "game/AAttackMessage.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
 
 class AWanda : public AFairy {
     TDECLARE_CLASS();

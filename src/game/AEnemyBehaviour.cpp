@@ -20,9 +20,9 @@
 #include "game/AEnemyManager.h"
 #include "game/APlayerSettings.h"
 #include "toshi/TMath.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi; // pi
-extern const TFLOAT g_fProbeSkin;
 
 // How many players are playing.
 

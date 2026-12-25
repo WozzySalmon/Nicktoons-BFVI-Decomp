@@ -8,9 +8,7 @@
 #include "game/AGUIText.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-
-// A stack of pages (0x36C bytes).
-extern T2GUIFont *g_pRekordFont;
+#include "game/AFontManager.h"
 
 // An unfinished screen for the things collected.
 class ACollectiblesMenuState : public ABaseMenuState {
@@ -31,7 +29,6 @@ public:
     AGUIText m_oText3;
     AGUIText m_oText4;
 };
-
 
 TClass *ACollectiblesMenuState::GetClass() const { return &ms_oClass; }
 TObject *ACollectiblesMenuState::CreateTObject() { return (TObject *)new ACollectiblesMenuState(); }

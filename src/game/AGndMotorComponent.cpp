@@ -17,6 +17,8 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "toshi/TVector2.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
 // A character this close to the ground stands on it.
 extern const TFLOAT g_fOnGroundTime = 0.03f;
@@ -25,9 +27,6 @@ AGndMotorComponent::Data *AGndMotorComponent::sm_pData = TNULL;
 TTRB *AGndMotorComponent::sm_pTRB = TNULL;
 
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
-extern const TFLOAT g_fGroundCos;
-extern const TFLOAT g_fMaxFloat;
-extern const TFLOAT g_fEpsilon;
 
 // The steepest ground it stands on.
 static TFLOAT s_fMinGroundDot = g_fGroundCos;

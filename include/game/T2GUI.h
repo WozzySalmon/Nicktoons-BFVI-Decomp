@@ -47,7 +47,6 @@ public:
 extern T2GUI *g_pGUI;
 
 // Which of the root's elements are drawn (made from their T2GUIElement::m_iUnk50).
-extern TINT g_iRenderMask;
 void SetRenderMask(TINT a_iMask);
 
 #endif

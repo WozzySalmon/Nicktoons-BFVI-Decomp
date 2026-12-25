@@ -12,9 +12,8 @@
 #include "game/AGUIManager.h"
 #include "game/T2GUI.h"
 #include "toshi/TString8.h"
+#include "game/AFontManager.h"
 
-extern T2GUIFont *g_pRekordFont;
-extern T2GUIFont *g_pCartoonFont;
 extern TINT g_iMenuMusic; // the menus' music
 extern const TINT g_iDefaultMenuMusic; // the usual one
 

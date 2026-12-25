@@ -9,7 +9,6 @@ typedef AInputMap::ActionMap::Tree ActionTree;
 typedef AInputMap::TextMap TextMap;
 typedef AInputMap::TextMap::Tree TextTree;
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 template <> ActionTree::T2RedBlackTree(T2Allocator *a_pAllocator);
 template <> ActionTree::~T2RedBlackTree();

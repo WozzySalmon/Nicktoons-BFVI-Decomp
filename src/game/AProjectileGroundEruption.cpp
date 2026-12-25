@@ -10,6 +10,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
+#include "game/AMoveConstants.h"
 
 inline TBOOL IsVisibleEntity(const ABaseEntity *a_pEntity)
 {
@@ -19,7 +20,6 @@ inline TBOOL IsVisibleEntity(const ABaseEntity *a_pEntity)
     return bFlag;
 }
 
-extern TFLOAT g_fGroundCos;
 
 TClass *AProjectileGroundEruption::GetClass() const { return &ms_oClass; }
 TObject *AProjectileGroundEruption::CreateTObject() { return (TObject *)new AProjectileGroundEruption(); }

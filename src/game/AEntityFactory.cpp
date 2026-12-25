@@ -17,7 +17,6 @@
 
 AEntityFactory *AEntityFactory::ms_pSingleton = TNULL;
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // Prepares what an enemy of this kind needs.
 void GetEnemyClass_(TINT a_iKind) __asm__("GetEnemyClass__Fi");

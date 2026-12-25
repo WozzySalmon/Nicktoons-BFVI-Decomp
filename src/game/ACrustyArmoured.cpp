@@ -19,8 +19,8 @@
 #include "toshi/TModelAnimInterface.h"
 #include "game/AModelFactory.h"
 #include "game/AAttackMessage.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fHalfPi;
 
 TDEFINE_CLASS(ACrustyArmoured, AEnemy, 0x10000, 16);
 

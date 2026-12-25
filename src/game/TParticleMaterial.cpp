@@ -15,7 +15,6 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TModelSceneObject.h"
 
-extern TTextureFactoryHAL *g_pTextureFactory;
 
 void TParticleMaterial::Create()
 {

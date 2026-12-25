@@ -7,11 +7,8 @@
 #include "game/AEnemyBehaviour.h"
 #include "game/AProjectileCrustyBoomerang.h"
 #include "toshi/TMemory.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fHalfPi;
-extern const TFLOAT g_fTwoPi;
-extern const TFLOAT g_fMaxFloat;
 
 TDEFINE_CLASS(AProjectileCrustyBoomerang, AGenericProjectile, 0x10000, 16);
 

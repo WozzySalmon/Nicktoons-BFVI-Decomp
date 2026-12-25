@@ -9,8 +9,6 @@
 #include "game/TTextureFactoryHAL.h"
 
 
-extern TTextureFactoryHAL *g_pTextureFactory;
-
 void AModelLoader::LoadSkinMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileLOD *a_pInfo)
 {
     TINT iNumMeshes = a_pInfo->m_iNumMeshes + a_pInfo->m_iNumMeshes2;

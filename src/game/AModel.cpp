@@ -13,9 +13,6 @@
 #include "toshi/TTRB.h"
 #include "toshi/TModelSceneObject.h"
 
-// The name of the model that is loaded now, in front of its symbols.
-extern const TCHAR *g_szLoadingAsset;
-
 typedef T2DList<AModelInstance> Instances;
 
 static inline TModelSceneObject *CreateSceneObject(TManagedModel *a_pModel)

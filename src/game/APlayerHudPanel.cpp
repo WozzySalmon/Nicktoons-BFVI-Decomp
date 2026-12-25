@@ -11,8 +11,8 @@
 #include "game/APlayerHud.h"
 #include "game/APlayer.h"
 #include "game/AGUIManager.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fHalfPi;
 
 // The angle of the text for a dead player.
 static TFLOAT s_fTextAngle = g_fHalfPi * -0.3f;

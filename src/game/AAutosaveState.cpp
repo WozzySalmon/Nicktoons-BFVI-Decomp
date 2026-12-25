@@ -16,9 +16,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "game/AMessageBox.h"
+#include "game/AFontManager.h"
 
-// The HUD, as far as it is used here.
-extern T2GUIFont *g_pRekordFont;
 // Its m_pUnk28, the save file.
 
 // The state that saves in the background: AAutosaveManager runs it.

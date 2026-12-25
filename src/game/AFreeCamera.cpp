@@ -10,8 +10,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fEpsilon;
 
 ACameraManager::ACameraManager()
 {

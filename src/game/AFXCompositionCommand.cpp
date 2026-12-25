@@ -8,11 +8,10 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TModelSceneObject.h"
+#include "toshi/TMathConstants.h"
 
 extern "C" TFLOAT cosf(TFLOAT a_fValue);
 
-extern const TFLOAT g_fPi; // pi
-extern const TFLOAT g_fTwoPi; // 2 pi
 
 // Plays the particle effect with this number.
 static inline TParticleEffectInstance *StartEffect(TINT a_iEffect)

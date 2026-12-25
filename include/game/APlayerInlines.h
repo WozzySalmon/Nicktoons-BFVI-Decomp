@@ -5,6 +5,7 @@
 #include "game/APlayer.h"
 #include "game/AInputManager2.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TMathConstants.h"
 
 // Small helpers that the player characters' files share: their player's stick
 // and buttons, and the angles of a rotation. The original has only inlined
@@ -13,7 +14,6 @@
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);              // sqrtf
 extern "C" TFLOAT __ieee754_atan2f(TFLOAT a_fY, TFLOAT a_fX);     // atan2f
 extern "C" TFLOAT __ieee754_asinf(TFLOAT a_fValue);              // asinf
-extern const TFLOAT g_fEpsilon;
 
 // Does its player move the stick?
 static inline TBOOL HasStick(APlayerEntity *a_pPlayer)

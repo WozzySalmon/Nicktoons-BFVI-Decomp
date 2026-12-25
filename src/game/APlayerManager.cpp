@@ -16,7 +16,6 @@
 #include "toshi/TMemory.h"
 #include "toshi/TThread.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 // The controller of the first player when there are no pads.
 extern void *g_pLastButtonController;
 

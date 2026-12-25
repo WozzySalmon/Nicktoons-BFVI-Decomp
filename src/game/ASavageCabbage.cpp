@@ -33,10 +33,9 @@
 #include "game/AEntityHash.h"
 #include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fHalfPi;
-extern const TFLOAT g_fOnGroundTime;
 
 TDEFINE_CLASS(ASavageCabbage, ABaseEntity, 0x10000, 16);
 

@@ -24,15 +24,14 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
 APlatformManager *g_pPlatformManager = TNULL;
 
 TVector4 RandomVelocity(TINT a_iMinDivisor, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMaxDivisor) __asm__("RandomVelocity__Fiffi");
 TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 
-extern const TFLOAT g_fGroundCos;
-extern const TFLOAT g_fTwoPi;
-extern const TFLOAT g_fEpsilon;
 
 APlatformManager::APlatformManager()
 {

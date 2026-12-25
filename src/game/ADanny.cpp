@@ -12,10 +12,8 @@
 #include "game/AGndMotorComponent.h"
 #include "game/APlayerManager.h"
 #include "game/AAttackMessage.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fMinSpeed;
-extern const TFLOAT g_fNearGround;
-extern const TFLOAT g_fLanded;
 
 TDEFINE_CLASS(ADanny, APlayerEntity, 0x0, 16);
 

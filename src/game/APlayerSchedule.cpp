@@ -17,8 +17,8 @@
 #include "game/APlayerManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TCollision.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fOnGroundTime;
 
 extern TScheduleTable<APlayerSchedule::NUM_SCHEDULES> s_aPlayerSchedules;
 

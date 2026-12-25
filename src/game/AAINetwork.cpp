@@ -22,8 +22,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "toshi/TUtil.h"
-
-extern T2GlobalAllocator g_oGlobalAllocator;
+#include "game/AMoveConstants.h"
 
 template <> AAINetwork *TSingleton<AAINetwork>::ms_pSingleton = TNULL;
 
@@ -811,9 +810,6 @@ inline APathfindingComponent *AAINetworkProbeEntity::GetPathfinding()
     return m_pPathfinding;
 }
 
-// cos(50 degrees), read from .sdata2 and negated at run time.
-extern const TFLOAT g_fGroundCos;
-
 // The link builder's ground search: only floors flatter than 50 degrees.
 class AAINetworkGroundFilter : public ACollisionFunctor {
 public:
@@ -1099,9 +1095,6 @@ void AAINetwork::DeleteLooseNodes()
     }
 }
 
-// The longest walk to link, squared (read from .sdata2).
-extern const TFLOAT g_fMaxWalkSq;
-
 void AAINetwork::LinkNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby, AInvisibleEntity *a_pProbeEntity)
 {
     AAIMoveProbe *pProbe = ((AAINetworkProbeEntity *)a_pProbeEntity)->m_pMoveProbe;
@@ -1158,10 +1151,6 @@ void AAINetwork::FreeLink(AAILink *a_pLink)
 // PlaceNodes' limits: the shortest edge (squared) and the biggest area.
 static TFLOAT s_fMinEdgeSq = 0.25f;
 static TFLOAT s_fMaxArea = 4.0f;
-
-// The distance within which a node stops PlaceNodes placing another (read
-// from .sdata2).
-extern const TFLOAT g_fPlaceNodeRange;
 
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 

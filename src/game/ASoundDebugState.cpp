@@ -22,8 +22,8 @@
 #include "toshi/TString16.h"
 #include "toshi/TStringManager.h"
 #include "game/AEntityModelComponent.h"
+#include "game/AFontManager.h"
 
-extern T2GUIFont *g_pRekordFont;
 
 // The time since the sound test last made its texts.
 TFLOAT g_fSoundTestTime = 0.0f;

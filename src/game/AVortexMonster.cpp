@@ -32,8 +32,8 @@
 #include "game/AEntityHash.h"
 #include "game/AWaypointData.h"
 #include "game/APlayerManager.h"
+#include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 template <> void T2DynamicStack<TString8>::PopBack();
 template <> void T2DynamicStack<TString8>::Clear();

@@ -5,8 +5,8 @@
 #include "toshi/TParticleInit.h"
 #include "toshi/TRandom.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi; // pi
 
 TRandom g_oInitV4Random;
 

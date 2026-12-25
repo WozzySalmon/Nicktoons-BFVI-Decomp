@@ -6,7 +6,6 @@
 #include "toshi/TKernelInterface.h"
 #include "toshi/TScheduler.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 AAINode::AAINode(TUINT16 a_uiID, TINT a_iNumLinks)
     : m_oLinks(&g_oGlobalAllocator, a_iNumLinks, 4), m_pAStarNode(TNULL), m_vPosition(TVector4::VEC_ZERO)

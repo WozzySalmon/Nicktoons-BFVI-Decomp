@@ -39,4 +39,6 @@ inline T2MemoryAllocator::T2MemoryAllocator() : m_pMemBlock(TNULL)
 {
 }
 
+extern T2GlobalAllocator g_oGlobalAllocator;
+
 #endif

@@ -5,8 +5,8 @@
 #include "toshi/TDebug.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 extern "C" int sprintf(char *a_szBuffer, const char *a_szFormat, ...) __asm__("fn_80007FF0");
 

@@ -22,8 +22,8 @@
 #include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
 #include "game/AAttackMessage.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
 
 // Skips the enemies and the things that aren't visible when a turret looks for
 // a player.

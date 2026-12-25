@@ -47,18 +47,13 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "toshi/TCollision.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
 // sinf under another name: GCC knows `sinf` itself, as a function that reads no memory,
 // and the original's code reads ms_pData again after the call.
 extern "C" TFLOAT Sine(TFLOAT a_fValue) __asm__("sinf");
 
-extern const TFLOAT g_fOnGroundTime;
-extern const TFLOAT g_fMinSpeed;
-extern const TFLOAT g_fGroundCos;
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fHalfPi;
-extern const TFLOAT g_fTwoPi;
-extern const TFLOAT g_fMaxFloat;
 
 void AddLevelLoss();
 TBOOL IsBlockedByShell(TINT a_iType);

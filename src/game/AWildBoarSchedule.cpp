@@ -9,8 +9,8 @@
 #include "game/AGndMotorComponent.h"
 #include "game/ACameraManager.h"
 #include "toshi/TTextureNames.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
 
 AWildBoarSchedule::AWildBoarSchedule(ABaseEntity *a_pEntity)
     : AEnemySchedule(a_pEntity),

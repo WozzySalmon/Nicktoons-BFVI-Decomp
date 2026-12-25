@@ -7,10 +7,9 @@
 #include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"
 #include "game/AOBBTests.h"
+#include "toshi/TMathConstants.h"
 
 void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
-
-extern const TFLOAT g_fPi;
 
 
 TINT ACollisionManager2_CollideSweptAABB(void *a_pManager, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,

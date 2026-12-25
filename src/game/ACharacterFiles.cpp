@@ -17,7 +17,6 @@
 #include "string.h"
 
 extern "C" int sprintf(char *a_szBuffer, const char *a_szFormat, ...) __asm__("fn_80007FF0");
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 ACharacterLoader *g_pLevelCharacters = TNULL;
 ACharacterLoader *g_pCommonCharacters = TNULL;

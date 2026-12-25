@@ -11,10 +11,9 @@
 #include "game/AGndMotorComponent.h"
 #include "game/AMoveHelper.h"
 #include "toshi/TMath.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fOnGroundTime;
-extern const TFLOAT g_fGroundCos;
-extern const TFLOAT g_fEpsilon;
 // How straight at a step an entity has to go to climb it.
 TFLOAT g_fStepClimbDot = -0.8f;
 

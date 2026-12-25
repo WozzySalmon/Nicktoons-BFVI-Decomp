@@ -10,8 +10,8 @@
 #include "game/ACollisionObject.h"
 #include "game/AEntityFlags.h"
 #include "game/AAttackMessage.h"
+#include "game/AMoveConstants.h"
 
-extern TFLOAT g_fGroundCos;
 
 class APropVolume : public AInvisibleEntity {
     TDECLARE_CLASS();

@@ -5,8 +5,8 @@
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextBox.h"
 #include "game/AGUIManager.h"
+#include "game/AFontManager.h"
 
-extern T2GUIFont *g_pRekordFont;
 
 class ATestState : public AGameState {
     TDECLARE_CLASS();

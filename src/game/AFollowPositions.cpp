@@ -9,8 +9,7 @@
 #include "game/ACollisionObject.h"
 #include "game/AFollowPositions.h"
 #include "game/APlayer.h"
-
-extern const TFLOAT g_fPi;
+#include "toshi/TMathConstants.h"
 
 
 // How wide the part of the circle is that the followers are on.

@@ -3,6 +3,7 @@
 
 #include <new>
 #include "toshi/TVector4.h"
+#include "toshi/TMathConstants.h"
 
 // sqrtf, acosf, cosf, sinf and TMath::SinCos (not identified yet).
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue);
@@ -10,9 +11,6 @@ extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue);
 extern "C" TFLOAT cosf(TFLOAT a_fValue);
 extern "C" TFLOAT sinf(TFLOAT a_fValue);
 void TMath_SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
-
-// TMath::PI, with the other math constants in .sdata2.
-extern const TFLOAT g_fPi;
 
 const TVector4 TVector4::VEC_ZERO(0, 0, 0, 1);
 const TVector4 TVector4::VEC_POSX(1, 0, 0, 1);

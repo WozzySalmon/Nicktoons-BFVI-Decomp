@@ -20,9 +20,9 @@
 #include "game/AGameStateController.h"
 #include "game/AEntityFramework.h"
 #include "game/AEnemyTypes.h"
+#include "game/AFontManager.h"
 
 class T2GUIFont;
-extern T2GUIFont *g_pRekordFont;
 
 
 class AEnemyTestState : public AGameState {

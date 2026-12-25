@@ -7,7 +7,6 @@
 #include "game/AWaypointData.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TClass *APropTrigger::GetClass() const { return &ms_oClass; }
 TObject *APropTrigger::CreateTObject() { return (TObject *)new APropTrigger(); }

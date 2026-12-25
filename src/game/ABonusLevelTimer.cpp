@@ -6,8 +6,8 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/GUIHelpers.h"
 #include "game/AGUIManager.h"
+#include "game/AFontManager.h"
 
-extern T2GUIFont *g_pCartoonFont;
 
 ABonusLevelTimer::ABonusLevelTimer()
     : m_bFlash(TFALSE), m_fFlashTime(0.0f), m_fAngle(0.0f), m_bCreated(TFALSE), m_pFont(g_pCartoonFont)

@@ -17,6 +17,7 @@
 #include "game/ACameraManager.h"
 #include "dolphin/dvd.h"
 #include <string.h>
+#include "toshi/TMathConstants.h"
 
 // FMOD 3. Its names aren't in the game; these are the functions by what they
 // do. FSOUND_...: SetReserved, SetPriority, GetPriority, StopSound, SetPaused,
@@ -77,10 +78,6 @@ extern "C" void OSSetSoundMode(TINT a_iMode);
 extern "C" void printf(const TCHAR *a_szFormat, ...) __asm__("fn_80007DB0");
 
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
-
-extern T2GlobalAllocator g_oGlobalAllocator;
-// The largest TINT, in .sdata2.
-extern const TINT g_iMaxInt;
 
 template <> ASoundManager *TSingleton<ASoundManager>::ms_pSingleton = TNULL;
 TFileSystem *ASoundManager::ms_pFileSystem = TNULL;

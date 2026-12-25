@@ -29,9 +29,8 @@
 #include "game/APlayer.h"
 #include "game/ACameraManager.h"
 #include "game/AEntityHash.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fHalfPi;
-extern const TFLOAT g_fTwoPi;
 extern "C" TFLOAT tanf(TFLOAT a_fValue); // tan
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }

@@ -9,8 +9,8 @@
 #include "game/ASandBreath.h"
 #include "game/APlayerManager.h"
 #include "toshi/TMatrix44.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fOnGroundTime;
 
 // Projectiles.
 TBOOL IsBlockedByShell(TINT a_iAttackType)

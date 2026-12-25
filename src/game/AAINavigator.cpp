@@ -15,17 +15,12 @@
 #include "game/ACollisionManager2.h"
 #include "game/AEntityFlags.h"
 #include "toshi/TMath.h"
-
+#include "game/AMoveConstants.h"
 
 // The smallest goal radius of a jump and a climb (squared).
 static TFLOAT s_fMinRadius = 0.1f * 0.1f;
 // How far the entity must move in a frame to reset the stuck time (squared).
 static TFLOAT s_fStuckDistanceSq = 0.0001f;
-
-// Read from .sdata2: how long ago the motor may have left the ground to
-// build a path, and the local search's range (squared).
-extern const TFLOAT g_fOnGroundTime;
-extern const TFLOAT g_fLocalRangeSq;
 
 // An entity's path finding component (a helper in OpenToshi's file too).
 static inline APathfindingComponent *GetPathfinding(ABaseEntity *a_pEntity)

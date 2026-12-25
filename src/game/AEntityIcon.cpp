@@ -10,9 +10,8 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi; // pi
-extern const TFLOAT g_fHalfPi; // half pi
 
 AEntityIcon::AEntityIcon()
 {

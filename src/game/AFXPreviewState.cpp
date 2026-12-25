@@ -15,8 +15,8 @@
 #include "game/ACharacterLoader.h"
 #include "game/AInputManager2.h"
 #include "game/ACameraManager.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
 
 // The texts, with two bytes for each character.
 #define TEXT_ROTATING TS16_LITERAL("\000M\000o\000v\000e\000m\000e\000n\000t\000:\000 \000R\000o\000t\000a\000t\000i\000n\000g\000")

@@ -10,8 +10,8 @@
 #include "game/AInputManager2.h"
 #include "toshi/TVector4.h"
 #include "game/ASaveFile.h"
+#include "game/T2GUIElement.h"
 
-extern TINT g_iRenderMask;
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 

@@ -14,8 +14,8 @@
 #include "game/ACameraManager.h"
 #include "game/APlayerSettings.h"
 #include "game/ARockMonster.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fOnGroundTime;
 
 // game/ATeleportSearch.cpp
 TINT TryStartTeleport(ABaseEntity *a_pEntity);

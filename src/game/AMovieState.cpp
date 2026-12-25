@@ -25,7 +25,6 @@
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 TINT MakeMask(TINT a_iIndex1, TINT a_iIndex2);

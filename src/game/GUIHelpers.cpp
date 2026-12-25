@@ -6,8 +6,8 @@
 #include "game/GUIHelpers.h"
 #include "game/T2GUIElement.h"
 #include "game/T2GUIPolygon.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fMaxFloat; // the largest float
 
 void GetElementColour(T2GUIElement *a_pElement, TFLOAT &a_rfR, TFLOAT &a_rfG, TFLOAT &a_rfB, TFLOAT &a_rfA)
 {

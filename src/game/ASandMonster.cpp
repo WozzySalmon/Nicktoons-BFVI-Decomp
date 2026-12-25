@@ -18,11 +18,11 @@
 #include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
 TFLOAT __ieee754_sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf"); // the square root
 
-extern const TFLOAT g_fOnGroundTime;
-extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(ASandMonster, ASandGrunt, 0x10000, 16);
 

@@ -14,7 +14,6 @@
 #include "string.h"
 
 extern TBOOL (*g_cbModelLoaderTMD)(void *a_pFile, TModel *a_pModel);
-extern TTextureFactoryHAL *g_pTextureFactory;
 
 AModelFileMaterials AModelLoader::ms_oFileMaterials;
 

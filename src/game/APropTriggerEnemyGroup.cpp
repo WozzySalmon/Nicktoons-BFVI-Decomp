@@ -12,7 +12,6 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TUtil.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 template <> void T2DynamicVector<APropTriggerEnemyGroup::EnemyInfo>::Clear();
 

@@ -12,8 +12,8 @@
 #include "game/AEntityHash.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS_NORUNTIME(AGenericProjectile, AProjectile, 0x0, 1);
 

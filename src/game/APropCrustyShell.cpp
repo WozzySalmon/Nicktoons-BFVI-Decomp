@@ -16,8 +16,8 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModelSceneObject.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(APropCrustyShell, AProp, 0x10000, 16);
 

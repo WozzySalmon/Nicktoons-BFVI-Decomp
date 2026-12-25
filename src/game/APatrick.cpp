@@ -16,11 +16,9 @@
 #include "game/ACameraManager.h"
 #include "game/APlayerManager.h"
 #include "toshi/TMath.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fMinSpeed;
-extern const TFLOAT g_fGroundCos;
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fHalfPi;
 
 TDEFINE_CLASS(APatrick, APlayerEntity, 0x10000, 16);
 

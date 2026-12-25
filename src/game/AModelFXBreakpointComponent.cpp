@@ -20,11 +20,11 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
 
-extern const TFLOAT g_fHalfPi;
 extern "C" TFLOAT tanf(TFLOAT a_fValue); // tan
 
 #include "game/ATRBResourceFactory.h"
 #include "game/AShadowGroundFunctor.h"
+#include "toshi/TMathConstants.h"
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 

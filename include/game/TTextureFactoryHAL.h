@@ -17,4 +17,6 @@ public:
     TTextureResourceHAL *m_pChecker;     // 0x8
 };
 
+extern TTextureFactoryHAL *g_pTextureFactory; // game/TTextureResourceHAL.cpp
+
 #endif

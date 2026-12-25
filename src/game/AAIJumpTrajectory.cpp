@@ -11,12 +11,12 @@
 #include "game/AGndMotorComponent.h"
 #include "game/ACollisionObject.h"
 #include "toshi/TMath.h"
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
 // sqrtf.
 TFLOAT __ieee754_sqrtf(TFLOAT a_fValue) __asm__("__ieee754_sqrtf");
 
-extern const TFLOAT g_fEpsilon;
-extern const TFLOAT g_fOnGroundTime;
 
 static AConsoleVar s_cvShowTrajectory("ai_jump_trajectory", false);
 

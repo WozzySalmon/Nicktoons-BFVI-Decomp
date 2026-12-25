@@ -14,9 +14,8 @@
 #include "game/AGndMotorComponent.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TScheduleTable.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fOnGroundTime;
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // AAIBaseSchedules' table (game/AAIBaseSchedules.cpp).
 extern TScheduleTable<10> g_oBaseSchedules;

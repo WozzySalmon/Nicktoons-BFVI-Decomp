@@ -18,12 +18,11 @@
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
+#include "toshi/TMathConstants.h"
 
 ACharEntity::EntityData *ACharEntity::ms_pEntityData = TNULL;
 TTRB *ACharEntity::ms_pTRB = TNULL;
 
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS_NORUNTIME(ACharEntity, AVisibleEntity, 0x10000, 1);
 

@@ -4,8 +4,8 @@
 #include "toshi/TKernelInterface.h"
 #include "toshi/TScheduler.h"
 #include "game/ATerrainInterface.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fMaxFloat; // the largest number
 
 TMemory::MemBlock *Unk7F175EFC() __asm__("fn_7F175EFC");
 

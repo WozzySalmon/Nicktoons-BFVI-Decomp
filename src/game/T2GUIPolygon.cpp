@@ -5,10 +5,7 @@
 #include "toshi/TMemory.h"
 #include "game/T2GUIPolygon.h"
 #include "game/T2GUI.h"
-
-// The largest TFLOAT and its negative.
-extern const TFLOAT g_fMinFloat;
-extern const TFLOAT g_fMaxFloat;
+#include "toshi/TMathConstants.h"
 
 T2GUIPolygon::T2GUIPolygon()
 {

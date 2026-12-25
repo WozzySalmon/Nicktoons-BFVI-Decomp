@@ -14,13 +14,8 @@
 #include "toshi/TPlane.h"
 #include "toshi/TString8.h"
 #include "toshi/TCollision.h"
-
-// The steepest ground a character can stand on (cos 50 degrees), and other
-// constants of .sdata2.
-extern const TFLOAT g_fGroundCos;
-extern const TFLOAT g_fProbeSkin;
-extern const TFLOAT g_fMaxFloat;
-extern const TFLOAT g_fEpsilon;
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
 // The pool of hit lists of the probes (only made and deleted here).
 static ACollisionHitPool *s_pProbeHitsPool = TNULL;

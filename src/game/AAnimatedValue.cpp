@@ -3,8 +3,8 @@
 #include "toshi/TEmptyName.h"
 #include "toshi/TMemory.h"
 #include "game/AAnimatedValue.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
 extern "C" TFLOAT __ieee754_acosf(TFLOAT a_fValue); // acosf
 extern "C" TFLOAT cosf(TFLOAT a_fValue);
 

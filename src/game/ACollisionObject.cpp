@@ -8,9 +8,8 @@
 #include "toshi/TCollision.h"
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fMaxFloat;
-extern const TFLOAT g_fEpsilon;
 
 // A box's axes, and the directions of its corners.
 static const TVector4 s_avAxes[3] = {

@@ -12,13 +12,11 @@
 #include "game/AGndMotorComponent.h"
 #include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
+#include "toshi/TMathConstants.h"
 
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
 TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fTwoPi;
-extern const TFLOAT g_fEpsilon;
 
 static inline TFLOAT SignOf(TFLOAT a_fValue)
 {

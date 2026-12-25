@@ -13,8 +13,8 @@
 #include "game/APlayerManager.h"
 #include "toshi/TModelAnimInterface.h"
 #include "game/AAttackMessage.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fMinSpeed;
 
 TDEFINE_CLASS(ATimmy, APlayerEntity, 0x10000, 16);
 

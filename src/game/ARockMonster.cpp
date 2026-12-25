@@ -9,8 +9,8 @@
 #include "game/AGndMotorComponent.h"
 #include "game/AAttackMessage.h"
 #include "toshi/TMemory.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
 
 TDEFINE_CLASS(ARockMonster, AEnemy, 0x10000, 16);
 

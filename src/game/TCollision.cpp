@@ -4,9 +4,9 @@
 #include <new>
 #include "toshi/TCollision.h"
 #include "toshi/TMath.h"
+#include "toshi/TMathConstants.h"
 
 extern "C" TFLOAT __ieee754_sqrtf(TFLOAT a_fValue); // sqrtf
-extern const TFLOAT g_fMaxFloat; // the largest float
 
 // 1.0f, -1.0f or 0.0f.
 static inline TFLOAT GetSign(TFLOAT a_fValue)

@@ -7,9 +7,6 @@
 #include "toshi/TUtil.h"
 #include "toshi/T2GlobalAllocator.h"
 
-// The global allocator (OpenToshi's GetGlobalAllocator()).
-extern T2GlobalAllocator g_oGlobalAllocator;
-
 // sinf and cosf of the game's maths library.
 TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf");
 TFLOAT cosf(TFLOAT a_fValue) __asm__("cosf");

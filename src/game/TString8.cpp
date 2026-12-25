@@ -10,7 +10,6 @@
 #include <string.h>
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // An empty string's buffer, and the callback that gives the allocator.
 TCHAR g_szNullString[4] = { 0 };

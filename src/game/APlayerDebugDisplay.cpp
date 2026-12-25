@@ -6,8 +6,8 @@
 #include "game/APlayer.h"
 #include "game/APlayerDebugDisplay.h"
 #include "game/APlayerManager.h"
+#include "game/AFontManager.h"
 
-extern T2GUIFont *g_pRekordFont; // Rekord_16
 
 APlayerDebugDisplay *APlayerDebugDisplay::ms_pSingleton = TNULL;
 

@@ -10,7 +10,6 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMath.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The factors from half a side of an entity's box to its diagonal.
 static TFLOAT s_fEntityDiagonal = 1.414f;

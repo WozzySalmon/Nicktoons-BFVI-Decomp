@@ -17,9 +17,7 @@
 #include "game/ATeleportSearch.h"
 #include "game/ACameraManager.h"
 #include "toshi/TMath.h"
-
-// The largest TFLOAT.
-extern const TFLOAT g_fMaxFloat;
+#include "toshi/TMathConstants.h"
 
 // tanf.
 extern "C" TFLOAT tanf(TFLOAT a_fValue);

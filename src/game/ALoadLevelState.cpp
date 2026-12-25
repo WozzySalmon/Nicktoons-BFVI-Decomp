@@ -48,9 +48,9 @@
 #include "game/TResetMonitor.h"
 #include "game/AGameStateController.h"
 #include "game/AEntityFramework.h"
+#include "toshi/TMathConstants.h"
 
 extern TINT g_iNumLosses;
-extern const TFLOAT g_fPi;
 
 void LoadModelSounds() __asm__("LoadModelSounds__Fv");
 

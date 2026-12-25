@@ -14,10 +14,8 @@
 #include "game/AGndMotorComponent.h"
 #include "game/APlayerManager.h"
 #include "game/AAttackMessage.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fMinSpeed;
-extern const TFLOAT g_fNearGround;
-extern const TFLOAT g_fLanded;
 
 // Turns between the axes of the models' bones.
 static const TMatrix44 s_oGloveRotateX90(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);

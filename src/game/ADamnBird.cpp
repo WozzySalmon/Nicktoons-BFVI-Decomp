@@ -8,8 +8,8 @@
 #include "game/AGndMotorComponent.h"
 #include "toshi/TMemory.h"
 #include "game/AAttackMessage.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fOnGroundTime;
 
 TDEFINE_CLASS(ADamnBird, AEnemy, 0x10000, 16);
 

@@ -10,7 +10,6 @@
 #include "game/APickupCount.h"
 #include "game/AFontManager.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The pictures of the kinds of pickups, small and large. Two kinds, worth 1
 // and 5, have the same.

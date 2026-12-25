@@ -21,10 +21,8 @@
 #include "toshi/TParticleSystem.h"
 #include "game/AAttackMessage.h"
 #include "game/APickupTypes.h"
+#include "game/AMoveConstants.h"
 
-extern const TFLOAT g_fMinSpeed;
-extern const TFLOAT g_fNearGround;
-extern const TFLOAT g_fLanded;
 
 TDEFINE_CLASS(ASam, APlayerEntity, 0x10000, 16);
 

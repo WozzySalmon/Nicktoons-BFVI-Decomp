@@ -11,10 +11,8 @@
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
 #include "toshi/TMath.h"
-
-// The largest TFLOAT.
-extern const TFLOAT g_fMaxFloat;
-extern const TFLOAT g_fOnGroundTime;
+#include "game/AMoveConstants.h"
+#include "toshi/TMathConstants.h"
 
 static AConsoleVar s_cvBehaviourShowEnemy("behaviour_show_enemy", false);
 

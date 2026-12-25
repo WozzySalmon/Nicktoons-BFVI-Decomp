@@ -15,11 +15,11 @@
 #include "game/APlayerSettings.h"
 #include "game/APlayerManager.h"
 #include "game/AGameStateController.h"
+#include "toshi/TMathConstants.h"
 
 // The camera manager. As an array (like g_apPoolBlocks): the compiler then
 // keeps the read in Finish after the store before it, as in the original.
 extern ACameraManager *g_apCameraManager[1] __asm__("_t10TSingleton1Z14ACameraManager.ms_pSingleton");
-extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS(APropWalkTo, APropTrigger, 0x10000, 16);
 

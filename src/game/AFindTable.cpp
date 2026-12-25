@@ -10,7 +10,6 @@
 #include "game/AGUIText.h"
 #include "game/AGameEventManager.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 AFindPicture::AFindPicture(TINT a_iFind, TINT a_iAnchor)
 {

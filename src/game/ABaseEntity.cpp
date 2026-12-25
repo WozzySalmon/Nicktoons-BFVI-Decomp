@@ -13,7 +13,6 @@
 
 ABaseEntity *ABaseEntity::sm_EntityHash[1024] = { TNULL };
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 TDEFINE_CLASS(ABaseEntity, TObject, 0x0, 16);
 

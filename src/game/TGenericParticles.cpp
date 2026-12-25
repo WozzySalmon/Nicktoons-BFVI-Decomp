@@ -16,6 +16,7 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TScheduler.h"
 #include "toshi/TModelSceneObject.h"
+#include "toshi/TMathConstants.h"
 
 TVector4 TGenericParticles::s_avQuadRotations[MAX_ROTATIONS * 4];
 TVector4 TGenericParticles::s_vRibbonUp;
@@ -45,7 +46,6 @@ template TINT TSharedBuffer<TUINT8, 32>::ms_iMainIndexShift;
 template TINT TSharedBuffer<TUINT8, 32>::ms_iSubIndexMask;
 
 extern TRandom g_oParticlesRandom;
-extern const TFLOAT g_fPi; // pi
 
 TGenericParticles::TGenericParticles()
     : m_fnFinished(TNULL), m_pFinishedUserData(TNULL), m_uiFlags(0), m_pSettings(TNULL)

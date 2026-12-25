@@ -9,7 +9,6 @@
 #include "game/AEntityParams.h"
 #include "game/ATriggerUtil.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 class ACounter : public ABaseEntity, public ATriggerUtil {
     TDECLARE_CLASS();

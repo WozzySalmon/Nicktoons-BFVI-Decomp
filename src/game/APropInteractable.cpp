@@ -38,7 +38,6 @@
 #include "game/AUsePromptManager.h"
 #include "game/AEntityHash.h"
 
-extern T2GlobalAllocator g_oGlobalAllocator;
 
 // The pickup with this name, or 23 (game/GetPickupType.cpp).
 TINT GetPickupType(const TCHAR *a_szName);

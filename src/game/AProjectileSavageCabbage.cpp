@@ -17,8 +17,6 @@
 #include "toshi/TMath.h"
 #include "game/AModelFactory.h"
 
-extern const TFLOAT g_fEpsilon;
-extern const TFLOAT g_fHalfPi;
 extern "C" TFLOAT tanf(TFLOAT a_fValue); // tan
 
 TMatrix44 g_mCabbageProjectileTurnX(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
@@ -34,6 +32,7 @@ static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 
 // After the class: the copy of its table comes before the class's.
 #include "game/AShadowGroundFunctor.h"
+#include "toshi/TMathConstants.h"
 
 TDEFINE_CLASS(AProjectileSavageCabbage, AGenericProjectile, 0x10000, 16);
 

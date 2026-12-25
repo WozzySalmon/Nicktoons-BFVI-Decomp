@@ -10,8 +10,8 @@
 #include "game/ACollisionObject.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AAIClimb.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fEpsilon;
 
 // TTRUE for an entity's collision object (a static or a moving one).
 static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)

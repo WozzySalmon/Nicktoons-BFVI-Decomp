@@ -7,8 +7,8 @@
 #include "game/AScriptedCamera.h"
 #include "game/AModelInstance.h"
 #include "game/AModelFactory.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fHalfPi;
 
 TINT AModelInstance_GetNode(AModelInstance *a_pModel, const TCHAR *a_szBone) __asm__("GetNode__14AModelInstancePCc");
 void UpdateAnimation(AModelInstance *a_pModel, TFLOAT a_fDeltaTime) __asm__("UpdateAnimation__14AModelInstancef");

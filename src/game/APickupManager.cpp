@@ -10,10 +10,10 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
+#include "toshi/TMathConstants.h"
 
 APickupManager *APickupManager::ms_pSingleton = TNULL;
 
-extern const TFLOAT g_fTwoPi;
 
 APickupManager::APickupManager()
 {

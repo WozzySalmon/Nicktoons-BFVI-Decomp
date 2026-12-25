@@ -13,9 +13,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector3.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
-extern const TFLOAT g_fEpsilon;
 
 TDEFINE_CLASS(ATurretBob, AVisibleEntity, 0x10000, 16);
 

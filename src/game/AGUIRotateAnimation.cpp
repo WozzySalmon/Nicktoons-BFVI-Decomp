@@ -5,8 +5,8 @@
 #include "game/AGUIRotateAnimation.h"
 #include "game/T2GUIElement.h"
 #include "game/AGUIManager.h"
+#include "toshi/TMathConstants.h"
 
-extern const TFLOAT g_fPi;
 
 AGUIRotateAnimation::AGUIRotateAnimation()
     : AGUIAnimation(TNULL), m_bForwards(TTRUE), m_bRemoveScale(TFALSE), m_fUnused80(1.0f), m_fUnused84(0.0f)

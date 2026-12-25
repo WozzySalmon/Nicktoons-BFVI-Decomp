@@ -52,7 +52,6 @@ void GXSetDispCopySrc(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a
 void GXSetDispCopyDst(TUINT16 a_uiWidth, TUINT16 a_uiHeight);
 }
 
-extern TTextureFactoryHAL *g_pTextureFactory;
 
 void *BinkAlloc(TUINT a_uiSize);
 void BinkFree(void *a_pMem);

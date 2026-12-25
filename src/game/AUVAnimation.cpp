@@ -3,9 +3,9 @@
 #include "game/AUVAnimation.h"
 #include "game/ARandom.h"
 #include "game/TMaterialLibrary.h"
+#include "toshi/TMathConstants.h"
 
 extern "C" TFLOAT sinf(TFLOAT a_fValue);
-extern const TFLOAT g_fTwoPi;               // 2 pi
 
 AUVAnimation::AUVAnimation()
 {

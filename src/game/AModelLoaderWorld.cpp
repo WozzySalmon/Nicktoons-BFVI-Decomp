@@ -9,8 +9,6 @@
 #include "game/TTextureFactoryHAL.h"
 
 
-extern TTextureFactoryHAL *g_pTextureFactory;
-
 static TINT s_iMeshIndex;
 
 // The cell whose tree is loaded.
