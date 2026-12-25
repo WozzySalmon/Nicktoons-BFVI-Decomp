@@ -6,11 +6,6 @@
 #include "toshi/TRenderName.h"
 #include "game/ASoundBankFSB.h"
 
-// The virtual-memory area that main.dol maps (address and size).
-extern void *g_pVirtualMemory __asm__("lbl_80196B40");
-
-extern TUINT g_uiVirtualMemorySize __asm__("lbl_80196B44");
-
 // The game's memory pools ("POOL_FrequentAllocations", "POOL_VirtualMemory").
 struct APoolInfo {
     const TCHAR *m_szName;

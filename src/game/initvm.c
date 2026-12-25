@@ -19,9 +19,10 @@ extern u8 _vmtext_start[] __asm__("__12AApplication");
 extern u8 _vmtext_end[];
 asm(".set _vmtext_end, 0x7F1EBC60");
 
-/* The part of the virtual memory after the code. Nothing uses these. */
-u8 *g_pFreeVM;
-u32 g_uiFreeVMSize;
+/* The part of the virtual memory after the code. Nothing uses these: Nicktoons Unite!
+ * made its "POOL_VirtualMemory" there (game/MemoryPools.cpp). */
+u8 *g_pVirtualMemory;
+u32 g_uiVirtualMemorySize;
 
 static void *s_pOldArenaLo;
 
@@ -46,8 +47,8 @@ void InitVM(void)
     TGFXInit();
     InitDiscErrorFont();
     VMAlloc((u32)_vmtext_start, VM_SIZE);
-    g_pFreeVM = _vmtext_start + VM_CODE_SIZE;
-    g_uiFreeVMSize = VM_SIZE - VM_CODE_SIZE;
+    g_pVirtualMemory = _vmtext_start + VM_CODE_SIZE;
+    g_uiVirtualMemorySize = VM_SIZE - VM_CODE_SIZE;
 }
 
 void LoadVMCode(void)
