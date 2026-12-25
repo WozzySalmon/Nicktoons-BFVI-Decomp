@@ -30,6 +30,7 @@
 #include "game/ACameraManager.h"
 #include "game/AEntityHash.h"
 #include "toshi/TMathConstants.h"
+#include "game/ACollisionMasks.h"
 
 extern "C" TFLOAT tanf(TFLOAT a_fValue); // tan
 
@@ -133,7 +134,7 @@ void ASavageCabbageTentacle::CreateTentacle(TINT a_iNumSmallTips)
         m_pSmallCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
         m_pSmallCollision->m_iGroups = 0;
     }
-    m_iCollisionMask = 0x200;
+    m_iCollisionMask = CollisionMask_Props;
     m_fAnimationOffset = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.75f, 1.75f);
 
     m_pLargeShadow = AModelFactory::ms_pSingleton->CreateInstance("data/common/Fx_Shadow.trb", TTRUE);
@@ -554,7 +555,7 @@ void ASavageCabbageTentacle::UpdateLargeTip(TFLOAT a_fDeltaTime)
                 pAnim->AddAnim(m_aiLargeTipAnimations[TIP_Attack], fBlend, 1.0f, 1.0f);
                 m_iLargeTipState = TIP_Attack;
                 m_fLargeTipAttackTime = 0.0f;
-                m_pCollision->m_iGroups = -0xB1;
+                m_pCollision->m_iGroups = CollisionMask_Solid;
             }
             break;
         case TIP_Flinch:
@@ -616,7 +617,7 @@ void ASavageCabbageTentacle::CheckSmallTipHits(TINT a_iTip)
     m_apSmallTips[a_iTip]->m_pModelInstance->GetMatrix(oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
     vPosition.y -= m_pSmallCollision->m_vHalfSize.y;
-    m_pSmallCollision->m_iGroups = -0xB1;
+    m_pSmallCollision->m_iGroups = CollisionMask_Solid;
     TUINT32 uiCount = 0;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vPosition, m_pSmallCollision->GetHalfSize().Magnitude(), &uiCount,
                                                                            TNULL, TFALSE, 500, 0, TTRUE);
@@ -642,7 +643,7 @@ void ASavageCabbageTentacle::CheckLargeTipHits()
     m_pLargeTip->m_pModelInstance->GetMatrix(oMatrix);
     TVector4 vPosition = oMatrix.GetTranslation();
     vPosition.y -= m_pCollision->m_vHalfSize.y;
-    m_pCollision->m_iGroups = -0xB1;
+    m_pCollision->m_iGroups = CollisionMask_Solid;
     TUINT32 uiCount = 0;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vPosition, m_pCollision->GetHalfSize().Magnitude(), &uiCount,
                                                                            TNULL, TFALSE, 500, 0, TTRUE);

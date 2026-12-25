@@ -32,6 +32,7 @@
 #include "game/APlayerManager.h"
 #include "game/AMoveConstants.h"
 #include "toshi/TMathConstants.h"
+#include "game/ACollisionMasks.h"
 
 
 TMatrix44 g_mCarapaceTurnX(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -143,7 +144,7 @@ void AGreatCarapace::ProcessParams(AEntityParams *a_pParams)
     const TCHAR *szDebris;
     a_pParams->GetValue(&szDebris, "CarapaceDebris");
     CreateParts(szDebris);
-    m_iCollisionMask = 0x200;
+    m_iCollisionMask = CollisionMask_Props;
     if (!GetCollisionObject()) {
         m_pCollision = new ACollisionObject(this, 1, -1);
         ACollisionModelSet *pMeshes = GetModelComponent()->m_pModelInstance->m_pModel->m_pCollision;
@@ -155,7 +156,7 @@ void AGreatCarapace::ProcessParams(AEntityParams *a_pParams)
             m_pCollision->SetHalfSize(GetHalfSize());
         }
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
-        m_pCollision->m_iGroups = -0xB1;
+        m_pCollision->m_iGroups = CollisionMask_Solid;
     }
     SetState(STATE_Idle);
 }
@@ -778,7 +779,7 @@ void AGreatCarapace::SetBBox(TVector4 a_vHalfSize)
     ABaseEntity::SetBBox(a_vHalfSize);
     m_fEntityRadius = a_vHalfSize.Magnitude();
     m_pCollision->SetHalfSize(a_vHalfSize);
-    m_pCollision->m_iGroups = -0xB1;
+    m_pCollision->m_iGroups = CollisionMask_Solid;
 }
 
 void AGreatCarapace::SetPosition(const TVector4 &a_rcPosition)

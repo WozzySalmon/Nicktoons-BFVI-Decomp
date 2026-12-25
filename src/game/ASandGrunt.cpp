@@ -11,6 +11,7 @@
 #include "game/AEnemyManager.h"
 #include "game/AEnemySchedule.h"
 #include "game/ASandGruntBehaviour.h"
+#include "game/ACollisionMasks.h"
 
 TDEFINE_CLASS_NORUNTIME(ASandGrunt, AEnemy, 0x10000, 1);
 
@@ -95,7 +96,7 @@ void ASandGrunt::OnEnterState(TINT a_iState)
     case STATE_Appear:
         SetVisible(TTRUE);
         SetAlpha(0.0f);
-        m_pCollision->m_iGroups = ~0xB0;
+        m_pCollision->m_iGroups = CollisionMask_Solid;
         break;
     case STATE_TeleportOut:
         SetAlpha(1.0f);

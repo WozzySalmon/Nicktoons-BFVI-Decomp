@@ -20,6 +20,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "game/ACollisionMasks.h"
 
 
 TDEFINE_CLASS(APropHint, AProp, 0x10000, 16);
@@ -118,7 +119,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
             m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         }
     } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Trigger && m_bStartHidden == TTRUE && !IsFlagged(AEntityFlags::FLAG_Visible)) {
-        GetCollisionObject()->m_iGroups = ~0xB0;
+        GetCollisionObject()->m_iGroups = CollisionMask_Solid;
         SetVisible(TTRUE);
         SetHash(1);
         m_eState = HINTSTATE_Spawn;

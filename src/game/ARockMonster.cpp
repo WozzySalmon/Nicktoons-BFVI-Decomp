@@ -10,6 +10,7 @@
 #include "game/AAttackMessage.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMathConstants.h"
+#include "game/ACollisionMasks.h"
 
 
 TDEFINE_CLASS(ARockMonster, AEnemy, 0x10000, 16);
@@ -58,8 +59,8 @@ void ARockMonster::OnEnterState(TINT a_iState)
     case STATE_Appear:
         m_iOldCollisionMask = m_iCollisionMask;
         m_iOldCollisionGroup = GetCollisionObject()->m_iGroups;
-        m_iCollisionMask = m_iOldCollisionGroup & ~0x101;
-        GetCollisionObject()->m_iGroups = m_iOldCollisionGroup & ~0x101;
+        m_iCollisionMask = m_iOldCollisionGroup & ~(CollisionMask_Players | CollisionMask_Allies);
+        GetCollisionObject()->m_iGroups = m_iOldCollisionGroup & ~(CollisionMask_Players | CollisionMask_Allies);
         break;
     case STATE_JumpLand:
         UpdateJump(0.0f);

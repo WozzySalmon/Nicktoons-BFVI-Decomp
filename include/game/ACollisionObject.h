@@ -89,7 +89,7 @@ public:
     TUINT32 m_uiFlags80;   // 0x80
     ACollisionModelInstance *m_pModelInstance; // 0x84: the meshes, or TNULL for a box
     TObject *m_pOwner;     // 0x88
-    TINT m_iGroups;         // 0x8C: groups?
+    TINT m_iGroups;         // 0x8C: for which COLLISIONMASK it is solid
     TINT m_iType;          // 0x90
     TFLOAT m_fRadius;       // 0x94: the radius around the centre
     TVector4 m_vMin;       // 0xA0: the box around it in the world

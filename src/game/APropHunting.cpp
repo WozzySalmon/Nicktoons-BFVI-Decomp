@@ -8,6 +8,7 @@
 #include "game/AEntityParams.h"
 #include "game/ACollisionObject.h"
 #include "toshi/TStringManager.h"
+#include "game/ACollisionMasks.h"
 
 TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
 TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
@@ -52,7 +53,7 @@ void APropHunting::ProcessParams(AEntityParams *a_pProperties)
 void APropHunting::PostCreate()
 {
     AProp::PostCreate();
-    GetCollisionObject()->m_iGroups = ~0xB0;
+    GetCollisionObject()->m_iGroups = CollisionMask_Solid;
 }
 
 void APropHunting::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)

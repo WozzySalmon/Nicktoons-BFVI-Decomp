@@ -422,6 +422,7 @@ config.libs = [
             Object(Matching, "game/AEntityIconManager.cpp"),
             Object(Matching, "game/ACollisionHitPool.cpp"),
             Object(Matching, "game/ACollisionHitSweep.cpp"),
+            Object(Matching, "game/ACollisionMasks.cpp"),
             Object(Matching, "game/ACollisionManager2.cpp"),
             Object(Matching, "game/ACollisionModel.cpp"),
             Object(Matching, "game/ACollisionModelInstance.cpp"),

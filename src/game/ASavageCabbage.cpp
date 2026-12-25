@@ -35,6 +35,7 @@
 #include "game/AGameStateController.h"
 #include "game/AMoveConstants.h"
 #include "toshi/TMathConstants.h"
+#include "game/ACollisionMasks.h"
 
 
 TDEFINE_CLASS(ASavageCabbage, ABaseEntity, 0x10000, 16);
@@ -204,10 +205,10 @@ void ASavageCabbage::Create()
         m_pCollision = new ACollisionObject(this, 1, 0);
         m_pCollision->SetHalfSize(s_avHeadSizes[0]);
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
-        m_pCollision->m_iGroups = -0xB1;
+        m_pCollision->m_iGroups = CollisionMask_Solid;
         m_pCollision->m_pModelInstance = m_apMeshes[0];
     }
-    m_iCollisionMask = 0x200;
+    m_iCollisionMask = CollisionMask_Props;
 
     // The original hides the first head's effects each time.
     m_oHeadFX1.Initialize("CabbageHead1.trb", m_apHeads[0]);
@@ -745,7 +746,7 @@ void ASavageCabbage::OnLeaveState(TINT a_iState)
         case STATE_Idle:
             break;
         case STATE_Close:
-            m_pCollision->m_iGroups = -0xB1;
+            m_pCollision->m_iGroups = CollisionMask_Solid;
             break;
     }
 }

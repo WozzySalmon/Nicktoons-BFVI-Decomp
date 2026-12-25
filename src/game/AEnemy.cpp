@@ -28,6 +28,7 @@
 #include "game/APickupTypes.h"
 #include "game/AMoveConstants.h"
 #include "toshi/TMathConstants.h"
+#include "game/ACollisionMasks.h"
 
 
 // What the pickups that are dropped by enemies get (game/RandomVelocity.cpp).
@@ -77,8 +78,8 @@ void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
         InitialiseComponents();
         m_iHealth = GetMaxLife();
         m_iRecoil = -1;
-        m_iCollisionMask = 2;
-        m_pCollision->m_iGroups = ~0xB0;
+        m_iCollisionMask = CollisionMask_Enemies;
+        m_pCollision->m_iGroups = CollisionMask_Solid;
         SetAlpha(1.0f);
         ResetCollisionFlags();
     } else {
@@ -438,8 +439,8 @@ void AEnemy::ForgetEnemy(ABaseEntity *a_pEntity)
 
 void AEnemy::OnDeath(const AEntityIOPacket &a_rcPacket)
 {
-    m_iCollisionMask = 0x10;
-    GetCollisionObject()->m_iGroups = 0x40;
+    m_iCollisionMask = CollisionMask_Phased;
+    GetCollisionObject()->m_iGroups = CollisionMask_Fallen;
     AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pData;
     if (pAttack) {
         SetRecoil(5, pAttack->m_vDirection);

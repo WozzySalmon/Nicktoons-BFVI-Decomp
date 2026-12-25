@@ -17,6 +17,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TModelSceneObject.h"
 #include "toshi/TMathConstants.h"
+#include "game/ACollisionMasks.h"
 
 
 TDEFINE_CLASS(APropCrustyShell, AProp, 0x10000, 16);
@@ -203,8 +204,8 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Hiding:
-        m_iCollisionMask = 0x200;
-        GetCollisionObject()->m_iGroups = ~0xB0;
+        m_iCollisionMask = CollisionMask_Props;
+        GetCollisionObject()->m_iGroups = CollisionMask_Solid;
         break;
     case STATE_Exploding: {
         SetVisible(TFALSE);
@@ -229,19 +230,19 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
         break;
     }
     case STATE_Idle:
-        m_iCollisionMask = 0x200;
-        GetCollisionObject()->m_iGroups = ~0xB0;
+        m_iCollisionMask = CollisionMask_Props;
+        GetCollisionObject()->m_iGroups = CollisionMask_Solid;
         break;
     case STATE_Thrown:
-        GetCollisionObject()->m_iGroups = ~0xB0;
+        GetCollisionObject()->m_iGroups = CollisionMask_Solid;
         break;
     case STATE_Worn:
         GetCollisionObject()->m_iGroups = 0;
         m_iCollisionMask = 0;
         break;
     case STATE_FadeOut:
-        GetCollisionObject()->m_iGroups = 0x40;
-        m_iCollisionMask = 0x40;
+        GetCollisionObject()->m_iGroups = CollisionMask_Fallen;
+        m_iCollisionMask = CollisionMask_Fallen;
         break;
     case STATE_Free:
         SetVisible(TFALSE);

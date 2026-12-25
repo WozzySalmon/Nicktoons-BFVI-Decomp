@@ -17,6 +17,7 @@
 #include "game/ACollisionModelInstance.h"
 #include "game/ACollisionObject.h"
 #include "game/AEntityFlags.h"
+#include "game/ACollisionMasks.h"
 
 TDEFINE_CLASS(AGreatCarapaceBack, ABaseEntity, 0x10000, 16);
 
@@ -68,8 +69,8 @@ void AGreatCarapaceBack::CreatePart(AGreatCarapace *a_pOwner, TINT a_iPart, cons
         }
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
-    m_iCollisionMask = 0x200;
-    m_pCollision->m_iGroups = -0xB1;
+    m_iCollisionMask = CollisionMask_Props;
+    m_pCollision->m_iGroups = CollisionMask_Solid;
 }
 
 void AGreatCarapaceBack::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
@@ -101,7 +102,7 @@ void AGreatCarapaceBack::SetBBox(TVector4 a_vHalfSize)
     m_fEntityRadius = a_vHalfSize.Magnitude();
     if (m_pCollision) {
         m_pCollision->SetHalfSize(a_vHalfSize);
-        m_pCollision->m_iGroups = -0xB1;
+        m_pCollision->m_iGroups = CollisionMask_Solid;
     }
 }
 
@@ -129,7 +130,7 @@ void AGreatCarapaceBack::SetVisible(TBOOL a_bVisible)
         m_pModel->m_pModelInstance->SetVisible(a_bVisible);
     if (m_pCollision) {
         if (a_bVisible)
-            m_pCollision->m_iGroups = -0xB1;
+            m_pCollision->m_iGroups = CollisionMask_Solid;
         else
             m_pCollision->m_iGroups = 0;
     }

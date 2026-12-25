@@ -13,6 +13,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionObject.h"
 #include "game/AEntityHash.h"
+#include "game/ACollisionMasks.h"
 
 TTRB *APickupableComponent::sm_pTRB;
 APickupableComponent::Data *APickupableComponent::sm_pData;
@@ -90,7 +91,7 @@ void APickupableComponent::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityI
                 vDirection = TVector4::RotateAboutAxis(vDirection, vAxis, sm_pData->m_fThrowAngle);
                 vDirection.Normalise();
                 m_vVelocity = vDirection * sm_pData->m_fThrowSpeed;
-                m_pOwner->GetCollisionObject()->m_iGroups = -0x1B1;
+                m_pOwner->GetCollisionObject()->m_iGroups = CollisionMask_Solid & ~CollisionMask_Players;
                 break;
             }
             m_iState = STATE_Dropped;

@@ -33,6 +33,7 @@
 #include "game/AWaypointData.h"
 #include "game/APlayerManager.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "game/ACollisionMasks.h"
 
 
 template <> void T2DynamicStack<TString8>::PopBack();
@@ -728,7 +729,7 @@ void AVortexMonster::SetBBox(TVector4 a_vHalfSize)
     ABaseEntity::SetBBox(a_vHalfSize);
     m_fEntityRadius = a_vHalfSize.Magnitude();
     m_pCollision->SetHalfSize(a_vHalfSize);
-    m_pCollision->m_iGroups = -0xB1;
+    m_pCollision->m_iGroups = CollisionMask_Solid;
 }
 
 void AVortexMonster::SetPosition(const TVector4 &a_rcPosition)

@@ -13,6 +13,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/AAttackMessage.h"
+#include "game/ACollisionMasks.h"
 
 // A random speed for something that is dropped (game/RandomVelocity.cpp).
 TVector4 RandomVelocity(TINT a_iMinDivisor, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMaxDivisor) __asm__("RandomVelocity__Fiffi");
@@ -47,8 +48,8 @@ void AWildBoar::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
         m_pSchedule->StartSchedule(25);
         SetAlpha(1.0f);
         GetPathfinding()->m_iCollisionFlags = 4;
-        m_iCollisionMask = 0x10;
-        GetCollisionObject()->m_iGroups = ~0x2B0;
+        m_iCollisionMask = CollisionMask_Phased;
+        GetCollisionObject()->m_iGroups = CollisionMask_Solid & ~CollisionMask_Props;
     }
 }
 

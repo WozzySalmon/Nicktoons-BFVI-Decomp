@@ -8,6 +8,7 @@
 #include "game/ACollisionObject.h"
 #include "toshi/TModelAnimInterface.h"
 #include "toshi/TSkeleton.h"
+#include "game/ACollisionMasks.h"
 
 TDEFINE_CLASS_NORUNTIME(AProp, AVisibleEntity, 0x0, 1);
 
@@ -70,7 +71,7 @@ void AProp::CreateCollisionObject()
         }
         m_pCollisionObject->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
-    m_iCollisionMask = 0x200;
+    m_iCollisionMask = CollisionMask_Props;
 }
 
 void AProp::SetBBox(TVector4 a_oHalfSize)
@@ -78,7 +79,7 @@ void AProp::SetBBox(TVector4 a_oHalfSize)
     ABaseEntity::SetBBox(a_oHalfSize);
     m_fEntityRadius = a_oHalfSize.Magnitude();
     m_pCollisionObject->SetHalfSize(a_oHalfSize);
-    m_pCollisionObject->m_iGroups = -0xb1;
+    m_pCollisionObject->m_iGroups = CollisionMask_Solid;
 }
 
 void AProp::SetPosition(const TVector4 &a_rcPosition)

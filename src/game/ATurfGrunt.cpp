@@ -5,6 +5,7 @@
 #include "game/ATurfGrunt.h"
 #include "game/ACollisionObject.h"
 #include "game/AEnemySchedule.h"
+#include "game/ACollisionMasks.h"
 
 TDEFINE_CLASS_NORUNTIME(ATurfGrunt, AEnemy, 0x10000, 1);
 
@@ -67,7 +68,7 @@ void ATurfGrunt::OnEnterState(TINT a_iState)
         break;
     case STATE_Appear:
         SetVisible(TTRUE);
-        m_pCollision->m_iGroups = ~0xB0;
+        m_pCollision->m_iGroups = CollisionMask_Solid;
         break;
     default:
         AEnemy::OnEnterState(a_iState);

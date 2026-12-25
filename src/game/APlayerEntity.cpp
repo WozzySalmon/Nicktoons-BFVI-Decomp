@@ -49,6 +49,7 @@
 #include "toshi/TCollision.h"
 #include "game/AMoveConstants.h"
 #include "toshi/TMathConstants.h"
+#include "game/ACollisionMasks.h"
 
 // sinf under another name: GCC knows `sinf` itself, as a function that reads no memory,
 // and the original's code reads ms_pData again after the call.
@@ -233,7 +234,7 @@ void APlayerEntity::Create()
     GetPathfinding()->m_bEnabled = TTRUE;
     GetBehaviour()->m_bEnabled = TTRUE;
     GetSchedule()->m_bEnabled = TTRUE;
-    m_iCollisionMask = 1;
+    m_iCollisionMask = CollisionMask_Allies;
     m_iHandNode = GetModelComponent()->m_pModelInstance->GetNode("ch_r_locator");
 }
 
@@ -259,7 +260,7 @@ void APlayerEntity::SetPlayer(APlayer *a_pEntry, TBOOL a_bEndSuit)
         GetBehaviour()->ResetComponent();
         GetSchedule()->m_bEnabled = TTRUE;
         GetSchedule()->ResetComponent();
-        m_iCollisionMask = 1;
+        m_iCollisionMask = CollisionMask_Allies;
     } else {
         m_bHuman = TTRUE;
         m_eCurrentTask = TASK_Invalid;
@@ -268,7 +269,7 @@ void APlayerEntity::SetPlayer(APlayer *a_pEntry, TBOOL a_bEndSuit)
         GetBehaviour()->m_bEnabled = TFALSE;
         GetSchedule()->ResetComponent();
         GetSchedule()->m_bEnabled = TFALSE;
-        m_iCollisionMask = 0x100;
+        m_iCollisionMask = CollisionMask_Players;
         StopMoved();
         SetState(GetMoveState());
         m_uiButtons |= BUTTON_Swap;
@@ -2135,7 +2136,7 @@ void APlayerEntity::SetInDeathZone(TBOOL a_bInDeathZone)
             OnLODChanging(AEntityFlags::LOD_High);
         m_pFlags->m_uFlags &= ~AEntityFlags::LOD_Mask;
         m_pFlags->m_uFlags |= AEntityFlags::LOD_High | AEntityFlags::FLAG_LODDone;
-        m_iCollisionMask = m_bHuman ? 0x100 : 1;
+        m_iCollisionMask = m_bHuman ? CollisionMask_Players : CollisionMask_Allies;
     } else {
         TVector4 vVelocity = GetMotor()->GetVelocity();
         vVelocity.y = vVelocity.y < 0.0f ? 0.0f : vVelocity.y;

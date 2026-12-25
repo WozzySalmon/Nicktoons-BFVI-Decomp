@@ -19,6 +19,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "toshi/TMathConstants.h"
+#include "game/ACollisionMasks.h"
 
 ACharEntity::EntityData *ACharEntity::ms_pEntityData = TNULL;
 TTRB *ACharEntity::ms_pTRB = TNULL;
@@ -85,7 +86,7 @@ void ACharEntity::AddComponents()
 {
     m_pMotor = new AGndMotorComponent(this);
     m_pCollision = new ACollisionObject(this, 1, -1);
-    m_pCollision->m_iGroups = ~0xB0;
+    m_pCollision->m_iGroups = CollisionMask_Solid;
     m_pPathfinding = new APathfindingComponent(this, m_pMotor);
     CreateBehaviour();
     CreateSchedule();

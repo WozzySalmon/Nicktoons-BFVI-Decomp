@@ -12,6 +12,7 @@
 #include "game/ACollisionObject.h"
 #include "game/AEntityFlags.h"
 #include "game/AEntityHash.h"
+#include "game/ACollisionMasks.h"
 
 TMatrix44 g_mStamper2TurnX(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
 TMatrix44 g_mStamper2TurnY(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
@@ -77,9 +78,9 @@ void APropStamper2::PostCreate()
     m_vEnd.Add(m_oMatrix.AsBasisVector3(BASISVECTOR_UP) * m_fDistance);
     TFLOAT fUp = TVector4::DotProduct3(TVector4::VEC_POSY, m_oMatrix.AsBasisVector4(BASISVECTOR_UP));
     m_bVertical = fUp >= 0.9f || fUp <= -0.9f;
-    m_iCollisionMask = 0x200;
+    m_iCollisionMask = CollisionMask_Props;
     if (m_bUseCollision)
-        GetCollisionObject()->m_iGroups = 0x103;
+        GetCollisionObject()->m_iGroups = CollisionMask_Allies | CollisionMask_Enemies | CollisionMask_Players;
     else
         GetCollisionObject()->m_iGroups = 0;
     GetCollisionObject()->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
@@ -138,7 +139,7 @@ void APropStamper2::Tick(TFLOAT a_fDeltaTime)
                 m_iState = STATE_Wait;
                 m_fTimer = m_fGapDelay;
                 if (m_bUseCollision)
-                    GetCollisionObject()->m_iGroups = 0x103;
+                    GetCollisionObject()->m_iGroups = CollisionMask_Allies | CollisionMask_Enemies | CollisionMask_Players;
             } else {
                 TVector4 vPosition = m_vStart;
                 TVector4::Lerp3(vPosition, vPosition, m_vEnd, m_fTimer / m_fReturnTime);

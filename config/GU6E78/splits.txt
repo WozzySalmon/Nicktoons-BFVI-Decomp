@@ -1425,7 +1425,7 @@ game/ACollisionHitSweep.cpp:
 	.vmtext     start:0x7F07B6C0 end:0x7F07BFFC
 	.rodata     start:0x80053950 end:0x80053988
 
-game/Unk80053988.cpp:
+game/ACollisionMasks.cpp:
 	.rodata     start:0x80053988 end:0x80053A38
 
 game/ACollisionManager2.cpp:

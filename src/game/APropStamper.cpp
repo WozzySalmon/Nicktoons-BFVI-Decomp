@@ -7,6 +7,7 @@
 #include "game/ACollisionObject.h"
 #include "game/AAttackMessage.h"
 #include "game/AEntityHash.h"
+#include "game/ACollisionMasks.h"
 
 class APropStamper : public AProp {
     TDECLARE_CLASS();
@@ -152,7 +153,7 @@ void APropStamper::SetBBox(TVector4 a_vHalfSize)
     AProp::SetBBox(a_vHalfSize);
     m_fEntityRadius = a_vHalfSize.Magnitude();
     GetCollisionObject()->SetHalfSize(a_vHalfSize);
-    GetCollisionObject()->m_iGroups = -0xb1;
+    GetCollisionObject()->m_iGroups = CollisionMask_Solid;
 }
 
 void APropStamper::SetPosition(const TVector4 &a_rcPosition)

@@ -20,6 +20,7 @@
 #include "game/AModelFactory.h"
 #include "game/AAttackMessage.h"
 #include "toshi/TMathConstants.h"
+#include "game/ACollisionMasks.h"
 
 
 TDEFINE_CLASS(ACrustyArmoured, AEnemy, 0x10000, 16);
@@ -157,12 +158,12 @@ void ACrustyArmoured::StartStatesForTask(TINT a_eTask)
 {
     switch (a_eTask) {
     case ACrustyArmouredSchedule::TASK_GotoShell:
-        GetCollisionObject()->m_iGroups = ~0x2B0;
+        GetCollisionObject()->m_iGroups = CollisionMask_Solid & ~CollisionMask_Props;
         SetState(STATE_Run);
         break;
     case ACrustyArmouredSchedule::TASK_PickUpShell:
         SetState(STATE_PickUpStart);
-        GetCollisionObject()->m_iGroups = ~0xB0;
+        GetCollisionObject()->m_iGroups = CollisionMask_Solid;
         break;
     }
     AEnemy::StartStatesForTask(a_eTask);
@@ -193,8 +194,8 @@ void ACrustyArmoured::OnEnterState(TINT a_iState)
         break;
     case STATE_Appear:
         SetVisible(TTRUE);
-        m_iCollisionMask = 2;
-        m_pCollision->m_iGroups = ~0xB0;
+        m_iCollisionMask = CollisionMask_Enemies;
+        m_pCollision->m_iGroups = CollisionMask_Solid;
         GetMotor()->m_bEnabled = 1;
         CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_CrustyArmouredMelee, -1.0f, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f, 0.0f,
                             GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);

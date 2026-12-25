@@ -14,6 +14,7 @@
 #include "game/AEntityFlags.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModelAnimInterface.h"
+#include "game/ACollisionMasks.h"
 
 TDEFINE_CLASS_NORUNTIME(ASavageCabbageLeaves, ABaseEntity, 0x10000, 1);
 
@@ -97,7 +98,7 @@ void ASavageCabbageLeaves::CreateRing(TINT a_iRing)
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
         m_pCollision->m_iGroups = 0;
     }
-    m_iCollisionMask = 0x200;
+    m_iCollisionMask = CollisionMask_Props;
     SetState(STATE_Closed);
 }
 
@@ -210,7 +211,7 @@ void ASavageCabbageLeaves::OnEnterState(TINT a_iState)
         case STATE_Open100:
         case STATE_Open100Loop:
         case STATE_Shake:
-            m_pCollision->m_iGroups = -0xB1;
+            m_pCollision->m_iGroups = CollisionMask_Solid;
             break;
     }
 }

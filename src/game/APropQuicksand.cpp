@@ -8,6 +8,7 @@
 #include "game/AEntityParams.h"
 #include "game/ACollisionObject.h"
 #include "game/AEntityFlags.h"
+#include "game/ACollisionMasks.h"
 
 TClass *APropQuicksand::GetClass() const { return &ms_oClass; }
 TObject *APropQuicksand::CreateTObject() { return (TObject *)new APropQuicksand(); }
@@ -30,8 +31,8 @@ void APropQuicksand::ProcessParams(AEntityParams *a_pProperties)
     AInvisibleEntity::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->GetValue(&m_fSolidTime, "SolidTime");
-    m_iCollisionMask = 2;
-    GetCollisionObject()->m_iGroups = 2;
+    m_iCollisionMask = CollisionMask_Enemies;
+    GetCollisionObject()->m_iGroups = CollisionMask_Enemies;
 }
 
 void APropQuicksand::PostCreate()

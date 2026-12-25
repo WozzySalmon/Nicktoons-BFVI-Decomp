@@ -37,6 +37,7 @@
 #include "game/ACameraManager.h"
 #include "game/AUsePromptManager.h"
 #include "game/AEntityHash.h"
+#include "game/ACollisionMasks.h"
 
 
 // The pickup with this name, or 23 (game/GetPickupType.cpp).
@@ -231,7 +232,7 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
             KillManualAllAnimations();
             PlayIdleAnimation();
             m_iHitPoints = m_iMaxHitPoints;
-            GetCollisionObject()->m_iGroups = -0xB1;
+            GetCollisionObject()->m_iGroups = CollisionMask_Solid;
             SetVisible(TTRUE);
             SetHash(1);
         }
@@ -645,7 +646,7 @@ void APropInteractable::UpdateRespawn(TFLOAT a_fDeltaTime)
                 m_iState = STATE_FadeIn;
                 m_fTimer = m_fFadeInTime;
                 m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
-                GetCollisionObject()->m_iGroups = -0xB1;
+                GetCollisionObject()->m_iGroups = CollisionMask_Solid;
             }
         }
     } else if (m_iState == STATE_FadeIn) {

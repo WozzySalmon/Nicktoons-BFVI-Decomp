@@ -9,6 +9,7 @@
 #include "game/AGreatCarapaceHead.h"
 #include "game/ACollisionObject.h"
 #include "game/AEntityFlags.h"
+#include "game/ACollisionMasks.h"
 
 TDEFINE_CLASS(AGreatCarapaceHead, ABaseEntity, 0x10000, 16);
 
@@ -31,8 +32,8 @@ void AGreatCarapaceHead::CreateHead(AGreatCarapace *a_pOwner)
         m_pCollision->SetHalfSize(GetHalfSize());
         m_pCollision->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
     }
-    m_iCollisionMask = 0x200;
-    m_pCollision->m_iGroups = -0xB1;
+    m_iCollisionMask = CollisionMask_Props;
+    m_pCollision->m_iGroups = CollisionMask_Solid;
 }
 
 void AGreatCarapaceHead::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
@@ -62,7 +63,7 @@ void AGreatCarapaceHead::SetBBox(TVector4 a_vHalfSize)
     m_fEntityRadius = a_vHalfSize.Magnitude();
     if (m_pCollision) {
         m_pCollision->SetHalfSize(a_vHalfSize);
-        m_pCollision->m_iGroups = -0xB1;
+        m_pCollision->m_iGroups = CollisionMask_Solid;
     }
 }
 
