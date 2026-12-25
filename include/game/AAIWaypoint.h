@@ -12,7 +12,7 @@ class AAIWaypoint : public T2DList<AAIWaypoint>::Node {
 public:
     // m_uiFlags
     enum {
-        FLAG_Unk1 = 0x1, // the path's optimisation doesn't cut it
+        FLAG_NoOptimise = 0x1, // the path's optimisation doesn't cut it
         FLAG_Jump = 0x2,
         FLAG_Fly = 0x4,
         FLAG_Climb = 0x8,

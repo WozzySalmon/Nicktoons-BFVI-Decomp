@@ -86,7 +86,7 @@ AMenuBackground::AMenuBackground()
     m_iType = Type_None;
     m_bShown = TFALSE;
     m_pVortex = TNULL;
-    m_iShowsType1 = 0;
+    m_iShowsVortex1 = 0;
     LoadData();
 }
 
@@ -455,27 +455,27 @@ void AMenuBackground::SetShowEndLevel(TINT a_iShow)
     m_oEndLevel.m_iShow = a_iShow;
 }
 
-void AMenuBackground::ShowType1()
+void AMenuBackground::ShowVortex1()
 {
     m_bShown = TTRUE;
-    m_iShowsType1 = 1;
+    m_iShowsVortex1 = 1;
     m_pVortex->m_bShown = 1;
 }
 
-void AMenuBackground::HideType1()
+void AMenuBackground::HideVortex1()
 {
     m_bShown = TFALSE;
-    m_iShowsType1 = 0;
+    m_iShowsVortex1 = 0;
     m_pVortex->m_bShown = 0;
 }
 
-void AMenuBackground::ShowType2()
+void AMenuBackground::ShowVortex2()
 {
     m_bShown = TTRUE;
     m_pVortex->m_bShown = 1;
 }
 
-void AMenuBackground::HideType2()
+void AMenuBackground::HideVortex2()
 {
     m_bShown = TFALSE;
     m_pVortex->m_bShown = 0;
@@ -497,11 +497,11 @@ void AMenuBackground::HideMovie()
 void AMenuBackground::Hide()
 {
     switch (m_iType) {
-    case Type_Unk1:
-        HideType1();
+    case Type_Vortex1:
+        HideVortex1();
         break;
-    case Type_Unk2:
-        HideType2();
+    case Type_Vortex2:
+        HideVortex2();
         break;
     case Type_Movie:
         HideMovie();
@@ -512,11 +512,11 @@ void AMenuBackground::Hide()
 void AMenuBackground::Show()
 {
     switch (m_iType) {
-    case Type_Unk1:
-        ShowType1();
+    case Type_Vortex1:
+        ShowVortex1();
         break;
-    case Type_Unk2:
-        ShowType2();
+    case Type_Vortex2:
+        ShowVortex2();
         break;
     case Type_Movie:
         ShowMovie();
@@ -595,7 +595,7 @@ void AMenuBackground::ShowForState(TINT a_iState)
     case 61:
     case 62:
     case 64:
-        iType = Type_Unk1;
+        iType = Type_Vortex1;
         break;
     case 6:
     case 7:
@@ -611,7 +611,7 @@ void AMenuBackground::ShowForState(TINT a_iState)
     case 63:
     case 65:
     case 66:
-        iType = Type_Unk2;
+        iType = Type_Vortex2;
         break;
     default:
         iType = Type_None;

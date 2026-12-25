@@ -31,7 +31,7 @@ public:
     // Sends them the packet of type GetMessageToSend().
     virtual void TriggerAllTargets(ABaseEntity *a_pEntity);
     // Sends them a packet of type 10.
-    virtual void SendMessage10(ABaseEntity *a_pEntity);
+    virtual void SendReset(ABaseEntity *a_pEntity);
     virtual TBOOL GetMessageToSend();
 
     // The entity linked to this one at the given place, or TNULL.

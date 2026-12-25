@@ -44,7 +44,7 @@ TBOOL ACrustyArmouredSchedule::StartTask(TINT a_eTask)
     case TASK_PickUpShell: {
         ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
         APropCrustyShell *pShell = pOwner->m_pTargetShell;
-        if (pShell->IsState6Or7() || pShell->IsState8Or9()) {
+        if (pShell->IsHit() || pShell->IsExploding()) {
             pOwner->ForgetShell();
             return TFALSE;
         }
@@ -62,7 +62,7 @@ TBOOL ACrustyArmouredSchedule::StartTask(TINT a_eTask)
             OnTaskFinished(9, TFALSE);
             return TTRUE;
         }
-        OverrideTaskTime(GetData()->m_fTask9Time);
+        OverrideTaskTime(GetData()->m_fFaceEnemyTime);
         return AEnemySchedule::StartTask(9);
     default:
         return AEnemySchedule::StartTask(a_eTask);
@@ -89,7 +89,7 @@ void ACrustyArmouredSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         } else {
             ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
             APropCrustyShell *pShell = pOwner->m_pTargetShell;
-            if (pShell->IsState6Or7() || pShell->IsState8Or9()) {
+            if (pShell->IsHit() || pShell->IsExploding()) {
                 pOwner->ForgetShell();
                 OnTaskFailed(a_eTask);
             } else {
@@ -103,7 +103,7 @@ void ACrustyArmouredSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
     case TASK_PickUpShell: {
         ACrustyArmoured *pOwner = (ACrustyArmoured *)m_pOwner;
         APropCrustyShell *pShell = pOwner->m_pTargetShell;
-        if (pShell && (pShell->IsState6Or7() || pShell->IsState8Or9())) {
+        if (pShell && (pShell->IsHit() || pShell->IsExploding())) {
             pOwner->ForgetShell();
             OnTaskFailed(a_eTask);
         } else if (GetEnemy()->HasFinishedTask(a_eTask)) {

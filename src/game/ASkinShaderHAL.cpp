@@ -218,7 +218,7 @@ void ASkinMaterialHAL::PreRender()
     if (iNumTextures > 1) {
         for (TINT i = 1; i < iNumTextures; i++) {
             TTextureResourceHAL *pTexture = static_cast<TTextureResourceHAL *>(m_pTextures[i]);
-            if (pTexture && pTexture->IsUnk10())
+            if (pTexture && pTexture->NeedsTwoMaps())
                 m_iNumTextures = 1;
         }
     }
@@ -228,8 +228,8 @@ void ASkinMaterialHAL::PreRender()
     for (TINT i = 0; i < iNumTextures; i++) {
         TTextureResourceHAL *pTexture = static_cast<TTextureResourceHAL *>(m_pTextures[i]);
         if (pTexture) {
-            bAlpha |= pTexture->IsUnk40();
-            TBOOL bTwoMaps = pTexture->IsUnk10();
+            bAlpha |= pTexture->HasAlpha();
+            TBOOL bTwoMaps = pTexture->NeedsTwoMaps();
             if (bTwoMaps == TTRUE) {
                 pTexture->BindDual(iMap);
                 iMap += 2;

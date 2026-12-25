@@ -88,9 +88,9 @@ TBOOL ADamnBird::UpdateAttackState(TFLOAT a_fDeltaTime)
     return HasStateTimedOut();
 }
 
-void ADamnBird::InitTask28State() { SetState(22); }
+void ADamnBird::InitAppearState() { SetState(22); }
 
-TBOOL ADamnBird::UpdateTask28State(TFLOAT a_fDeltaTime)
+TBOOL ADamnBird::UpdateAppearState(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
     switch (m_iEntityState) {

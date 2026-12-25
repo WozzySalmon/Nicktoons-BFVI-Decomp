@@ -55,7 +55,7 @@ public:
     virtual void ProcessParams(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
     virtual void AProp_PostCreate() __asm__("PostCreate__5AProp");
     virtual void TriggerAllTargets() __asm__("TriggerAllTargets__12ATriggerUtilP11ABaseEntity");
-    virtual void SendMessage10() __asm__("SendMessage10__12ATriggerUtilP11ABaseEntity");
+    virtual void SendReset() __asm__("SendReset__12ATriggerUtilP11ABaseEntity");
     virtual void GetMessageToSend() __asm__("GetMessageToSend__12ATriggerUtil");
 
     void *m_pSelf; // 0x0

@@ -27,7 +27,7 @@ public:
         TINT m_iWalk;            // 0x04
         TINT m_iRun;             // 0x08
         TINT m_iRunStop;         // 0x0C
-        TINT m_iAltIdle;         // 0x10: where packet 31 says so
+        TINT m_iBalance;         // 0x10: where packet 31 says so
         TINT m_iJump;            // 0x14
         TINT m_iJumpFall;        // 0x18
         TINT m_iJumpLand;        // 0x1C
@@ -66,9 +66,9 @@ public:
         TINT m_iAllDead;         // 0xA0
         TINT m_iRestart;         // 0xA4: at the last checkpoint
         TINT m_iFloat;           // 0xA8: carried by the wind
-        TINT m_iWadeIdle;        // 0xAC: where packet 27 says so
-        TINT m_iWade;            // 0xB0
-        TINT m_iWadeJump;        // 0xB4
+        TINT m_iQuicksandIdle;   // 0xAC: where packet 27 says so
+        TINT m_iQuicksandWalk;   // 0xB0
+        TINT m_iQuicksandJump;   // 0xB4
         TINT m_iShellPickUp;     // 0xB8
         TINT m_iShellReady;      // 0xBC
         TINT m_iShellIdle;       // 0xC0
@@ -87,8 +87,8 @@ public:
         TINT m_iIdle;       // 0x00: -1 for a character that can't climb
         TINT m_iLeft;       // 0x04
         TINT m_iRight;      // 0x08
-        TINT m_iDown;       // 0x0C
-        TINT m_iUp;         // 0x10
+        TINT m_iUp;         // 0x0C
+        TINT m_iDown;       // 0x10
         TINT m_iClimbDown;  // 0x14: from the edge above
         TINT m_iClimbOff;   // 0x18: onto it
         TINT m_iLeap;       // 0x1C: up along the wall
@@ -123,8 +123,8 @@ public:
         FLAG_CanDoubleJump = 0x20,  // out of a recoil
         FLAG_InWind = 0x40,
         FLAG_InBobbingWind = 0x80,
-        FLAG_Wading = 0x100,
-        FLAG_AltIdle = 0x200,
+        FLAG_InQuicksand = 0x100,
+        FLAG_Balancing = 0x200,
         FLAG_HintAnimation = 0x400, // the hint's animation is playing
         FLAG_HintDone = 0x800,
         FLAG_Light = 0x1000,        // the light ones in the wind?
@@ -428,8 +428,8 @@ inline TBOOL APlayerEntity::IsDeadState(TINT a_iState)
 inline TBOOL APlayerEntity::IsClimbState(TINT a_iState)
 {
     const ClimbStates *pStates = GetClimbStates();
-    if (pStates->m_iIdle == a_iState || pStates->m_iLeft == a_iState || pStates->m_iRight == a_iState || pStates->m_iDown == a_iState ||
-        pStates->m_iUp == a_iState || pStates->m_iClimbDown == a_iState || pStates->m_iClimbOff == a_iState ||
+    if (pStates->m_iIdle == a_iState || pStates->m_iLeft == a_iState || pStates->m_iRight == a_iState || pStates->m_iUp == a_iState ||
+        pStates->m_iDown == a_iState || pStates->m_iClimbDown == a_iState || pStates->m_iClimbOff == a_iState ||
         pStates->m_iLeap == a_iState || pStates->m_iLeapFall == a_iState)
         return TTRUE;
     return TFALSE;
@@ -467,7 +467,7 @@ inline TBOOL APlayerEntity::IsMoveState(TINT a_iState)
 {
     const States *pStates = GetStates();
     if (pStates->m_iIdle == a_iState || pStates->m_iWalk == a_iState || pStates->m_iRun == a_iState || pStates->m_iRunStop == a_iState ||
-        pStates->m_iWadeIdle == a_iState || pStates->m_iWade == a_iState || pStates->m_iAltIdle == a_iState || pStates->m_iRestart == a_iState)
+        pStates->m_iQuicksandIdle == a_iState || pStates->m_iQuicksandWalk == a_iState || pStates->m_iBalance == a_iState || pStates->m_iRestart == a_iState)
         return TTRUE;
     return IsFidgetState(a_iState) == TTRUE;
 }

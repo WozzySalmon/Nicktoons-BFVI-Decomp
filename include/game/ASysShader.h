@@ -97,8 +97,8 @@ public:
     TString8 m_SomeString;                       // 0x18
     TVertexPoolResourceInterface *m_pVertexPool; // 0x24
     TIndexPoolResourceInterface *m_pIndexPool;   // 0x28
-    TBOOL m_bFlag1;                              // 0x2C
-    TBOOL m_bFlag2;                              // 0x30
+    TBOOL m_bUnused1;                            // 0x2C
+    TBOOL m_bUnused2;                            // 0x30
 };
 
 inline TUINT16 ASysMesh::GetMaxVertices() const

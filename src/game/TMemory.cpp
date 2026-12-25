@@ -47,8 +47,8 @@ TMemory::TMemory()
         m_FreeBlocks.InsertTail(&m_aBlockSlots[i]);
     }
     TUtil::MemSet(m_auiUnused248, 0, sizeof(m_auiUnused248));
-    m_bFlag1 = TFALSE;
-    m_bFlag2 = TTRUE;
+    m_bUnused1 = TFALSE;
+    m_bUnused2 = TTRUE;
 }
 
 TMemory::~TMemory()

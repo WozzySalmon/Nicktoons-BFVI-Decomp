@@ -20,7 +20,7 @@ public:
     enum FLAG {
         FLAG_Collides = 0x1,
         FLAG_HasLifetime = 0x2,
-        FLAG_Unk4 = 0x4,       // sent with its hits
+        FLAG_DamageBoost = 0x4, // sent with its hits
         FLAG_NoParticles = 0x8
     };
 

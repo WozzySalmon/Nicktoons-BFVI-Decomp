@@ -31,7 +31,7 @@ TBOOL ASandMonsterSchedule::StartTask(TINT a_eTask)
         GetEnemy()->StartStatesForTask(a_eTask);
         break;
     case 9:
-        OverrideTaskTime(GetData()->m_fTask9Time);
+        OverrideTaskTime(GetData()->m_fFaceEnemyTime);
         return ASandGruntSchedule::StartTask(9);
     default:
         return ASandGruntSchedule::StartTask(a_eTask);

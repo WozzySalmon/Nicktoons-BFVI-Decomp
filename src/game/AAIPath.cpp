@@ -125,7 +125,7 @@ TBOOL AAIPath::CanShortcut(const TVector4 &a_rcPosition) const
 
 TBOOL AAIPath::CanOptimise(AAIWaypoint *a_pWaypoint) const
 {
-    return !AAIWaypointIsFlagSet(a_pWaypoint, AAIWaypoint::FLAG_Unk1);
+    return !AAIWaypointIsFlagSet(a_pWaypoint, AAIWaypoint::FLAG_NoOptimise);
 }
 
 AAIWaypoint *AAIPath::OptimisePath(AAIWaypoint *a_pStartWaypoint)

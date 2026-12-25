@@ -26,7 +26,7 @@ void AInsectGuard::OnEnterState(TINT a_iState)
     case STATE_Attack:
         SetShadowHidden(TTRUE);
         break;
-    case STATE_Dead15:
+    case STATE_Die:
     case STATE_Dead:
     default:
         AEnemy::OnEnterState(a_iState);
@@ -37,7 +37,7 @@ void AInsectGuard::OnEnterState(TINT a_iState)
 void AInsectGuard::OnLeaveState(TINT a_iState)
 {
     switch (a_iState) {
-    case STATE_Dead15:
+    case STATE_Die:
     case STATE_Dead:
         SetShadowHidden(TFALSE);
         break;
@@ -96,13 +96,13 @@ void AInsectGuard::InitDeathState()
 {
     AEnemy::InitDeathState();
     if ((TUINT32)m_iRecoil + 1 > 1)
-        SetState(STATE_Dead15);
+        SetState(STATE_Die);
 }
 
 TBOOL AInsectGuard::UpdateDeathState(TFLOAT a_fDeltaTime)
 {
     switch (m_iEntityState) {
-    case STATE_Dead15:
+    case STATE_Die:
         if (AEnemy::UpdateDeathState(a_fDeltaTime))
             SetState(STATE_Dead);
         break;

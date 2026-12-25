@@ -45,8 +45,8 @@ public:
     virtual TINT GetMaxTasks();
     virtual TFLOAT GetLeaderRange();
     virtual TFLOAT GetFidgetFreq();
-    virtual void InitTask28State();
-    virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
+    virtual void InitAppearState();
+    virtual TBOOL UpdateAppearState(TFLOAT a_fDeltaTime);
     virtual TFLOAT GetWidthScale();
     virtual TBOOL CanPlayFallSchedule();
 

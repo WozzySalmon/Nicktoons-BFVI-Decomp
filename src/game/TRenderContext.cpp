@@ -127,7 +127,7 @@ const TPlane *TRenderContext::GetWorldPlanes()
     return m_aWorldPlanes;
 }
 
-const TPlane *TRenderContext::GetUnkPlanes()
+const TPlane *TRenderContext::GetGuardWorldPlanes()
 {
     if (!(m_eFlags & FLAG_HAS_GUARDWORLDPLANES)) {
         const TMatrix44 &rViewWorld = GetViewWorldMatrix();

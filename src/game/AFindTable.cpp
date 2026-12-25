@@ -16,7 +16,7 @@ AFindPicture::AFindPicture(TINT a_iFind, TINT a_iAnchor)
 {
     m_pPicture = new (g_apPoolBlocks[0]) AGUIPolygon();
     m_pPicture->CreateBuffers(4);
-    m_pPicture->SetFlag158(AGUIText::FLAG170_Fades, TTRUE);
+    m_pPicture->SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
     const TCHAR *szPicture;
     if (AGameEventManager::ms_pSingleton->IsFound(a_iFind))
         szPicture = GetFindPicture(a_iFind);

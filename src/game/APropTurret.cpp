@@ -435,7 +435,7 @@ void APropTurret::SetVisible(TBOOL a_bVisible)
         m_pBase->SetHash(a_bVisible);
         m_pBase->SetVisible(a_bVisible);
     }
-    m_oShadow.SetFlag2(a_bVisible);
+    m_oShadow.SetVisible(a_bVisible);
 }
 
 void APropTurret::Reset()

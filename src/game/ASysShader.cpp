@@ -60,8 +60,8 @@ ASysMesh::ASysMesh()
 {
     m_pVertexPool = TNULL;
     m_pIndexPool = TNULL;
-    m_bFlag1 = TFALSE;
-    m_bFlag2 = TFALSE;
+    m_bUnused1 = TFALSE;
+    m_bUnused2 = TFALSE;
 }
 
 ASysMesh::~ASysMesh()

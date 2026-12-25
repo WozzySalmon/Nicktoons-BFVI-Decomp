@@ -32,7 +32,7 @@ public:
     // Adds the models of the shadows of this frame.
     static void DrawAll();
 
-    void SetFlag2(TBOOL a_bOn)
+    void SetVisible(TBOOL a_bOn)
     {
         if (a_bOn)
             m_ucFlags |= 2;
@@ -40,7 +40,7 @@ public:
             m_ucFlags &= ~2;
     }
 
-    void SetFlag4(TBOOL a_bOn)
+    void SetHidden(TBOOL a_bOn)
     {
         if (a_bOn)
             m_ucFlags |= 4;

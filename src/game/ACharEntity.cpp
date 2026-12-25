@@ -493,13 +493,13 @@ void ACharEntity::SetCanDoubleJump(TBOOL a_bCanDoubleJump)
         pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_DoubleJump;
 }
 
-void ACharEntity::SetFlag10(TBOOL a_bOn)
+void ACharEntity::SetClimbing(TBOOL a_bOn)
 {
     APathfindingComponent *pPathfinding = m_pPathfinding;
     if (a_bOn)
-        pPathfinding->m_uiFlags |= APathfindingComponent::FLAG_Unk10;
+        pPathfinding->m_uiFlags |= APathfindingComponent::FLAG_Climb;
     else
-        pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_Unk10;
+        pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_Climb;
 }
 
 void ACharEntity::SetUseNetwork(TBOOL a_bUseNetwork)

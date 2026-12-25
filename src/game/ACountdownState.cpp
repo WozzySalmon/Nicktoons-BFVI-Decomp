@@ -27,9 +27,9 @@ void ACountdownState::OnInsertion()
     AAnimatedValueSettings oAnim2 = GetFadeSettings();
     GetText().StartScaling(oAnim1, &m_oText);
     GetText().StartFade(oAnim2, &m_oText);
-    GetText().SetFlag170(AGUIText::FLAG170_Scales, TTRUE);
-    GetText().SetFlag170(AGUIText::FLAG170_Fades, TTRUE);
-    GetText().m_uiFlags170 |= AGUIText::FLAG170_Animated;
+    GetText().SetAnimFlag(AGUIText::ANIMFLAG_Scales, TTRUE);
+    GetText().SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
+    GetText().m_uiAnimFlags |= AGUIText::ANIMFLAG_Animated;
     m_iCount = TMath_FloorToInt(m_fTime + 1.0f);
     ShowCount();
     AGameState::OnInsertion();

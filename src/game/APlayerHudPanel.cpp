@@ -41,11 +41,11 @@ void APlayerHudPanel::Init()
     m_oFace.m_oTransform.Scale(pData->m_oFaceScaling.m_fScale, pData->m_oFaceScaling.m_fScale);
     m_oFace.StartScaling(rScaling, &m_oFace);
     m_oFace.SetAnimated(TTRUE);
-    m_oFace.SetFlag158(1, TTRUE);
-    m_oFace.SetFlag158(4, TTRUE);
+    m_oFace.SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
+    m_oFace.SetAnimFlag(AGUIText::ANIMFLAG_Scales, TTRUE);
     m_oFace.SetAnchors(4, 4);
     m_oBack.SetAnimated(TTRUE);
-    m_oBack.SetFlag158(1, TTRUE);
+    m_oBack.SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
     m_oNumber.Init();
     AddChildTail(&m_oNumber);
     m_oDead.AddSection(T2GUITextureSectionManager::GetTextureSection(pDisplay->GetDeadPicture(1)));

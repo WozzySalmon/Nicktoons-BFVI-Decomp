@@ -137,7 +137,7 @@ TBOOL TModelSceneObject::RenderIfVisible()
         if (iClipFlags < 0)
             return TFALSE;
         if (iClipFlags != 0) {
-            iClipFlags = TRenderContext::CullSphereToFrustum(oBounding, pContext->GetUnkPlanes(), iClipFlags,
+            iClipFlags = TRenderContext::CullSphereToFrustum(oBounding, pContext->GetGuardWorldPlanes(), iClipFlags,
                                                              pContext->m_iGuardClipFlags);
             if (iClipFlags < 0)
                 return TFALSE;

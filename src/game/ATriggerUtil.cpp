@@ -99,7 +99,7 @@ void ATriggerUtil::SendMessageToTargets(ABaseEntity *a_pEntity, TINT a_iType)
     }
 }
 
-void ATriggerUtil::SendMessage10(ABaseEntity *a_pEntity)
+void ATriggerUtil::SendReset(ABaseEntity *a_pEntity)
 {
     List::Iterator it = m_oList.Begin();
     List::Iterator itEnd = m_oList.End();

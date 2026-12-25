@@ -16,14 +16,14 @@ void *g_pLastButtonController = TNULL;
 AGUIButton::AGUIButton()
     : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame),
       m_pTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oButtonText), m_pfnCallback(TNULL), m_pUserData(TNULL),
-      m_pFont(AFontManager::GetFont(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
+      m_pFont(AFontManager::GetFont(m_pTextStyle->m_iFont)), m_uiButtonFlags(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
 {
     Init();
 }
 
 AGUIButton::AGUIButton(const AGUIFrameStyle *a_pFrameStyle, const AGUIButtonStyle *a_pTextStyle)
     : AGUIFrame(TFALSE, TFALSE, a_pFrameStyle), m_pTextStyle(a_pTextStyle), m_pfnCallback(TNULL), m_pUserData(TNULL),
-      m_pFont(AFontManager::GetFont(m_pTextStyle->m_iFont)), m_uiFlags210(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
+      m_pFont(AFontManager::GetFont(m_pTextStyle->m_iFont)), m_uiButtonFlags(0), m_iState(STATE_Wait), m_bNotPressed(TTRUE)
 {
     Init();
 }
@@ -102,7 +102,7 @@ void AGUIButton::SetEnabled(TBOOL a_bEnabled)
 
 void AGUIButton::SetHighlighted(TBOOL a_bHighlighted, TBOOL a_bForce)
 {
-    SetFlag210(FLAG210_Highlighted, a_bHighlighted);
+    SetButtonFlag(BUTTONFLAG_Highlighted, a_bHighlighted);
     if (a_bHighlighted) {
         if (m_bNotPressed == TTRUE || a_bForce == TTRUE)
             m_oText.SetColour(PackColour(m_pTextStyle->m_afHighlightedColour[0], m_pTextStyle->m_afHighlightedColour[1], m_pTextStyle->m_afHighlightedColour[2], 1.0f));
@@ -120,20 +120,20 @@ void AGUIButton::Select()
 {
     SetHighlighted(TTRUE, TFALSE);
     m_oText.SetColour(PackColour(m_pTextStyle->m_afSelectedColour[0], m_pTextStyle->m_afSelectedColour[1], m_pTextStyle->m_afSelectedColour[2], 1.0f));
-    m_uiFlags210 |= FLAG210_Selected;
+    m_uiButtonFlags |= BUTTONFLAG_Selected;
 }
 
 void AGUIButton::Deselect()
 {
     SetHighlighted(TFALSE, TTRUE);
     m_oText.SetColour(PackColour(m_pTextStyle->m_afHighlightedColour[0], m_pTextStyle->m_afHighlightedColour[1], m_pTextStyle->m_afHighlightedColour[2], 1.0f));
-    m_uiFlags210 &= ~FLAG210_Selected;
+    m_uiButtonFlags &= ~BUTTONFLAG_Selected;
 }
 
 void AGUIButton::Tick(TFLOAT a_fDeltaTime)
 {
-    m_uiFlags210 &= ~FLAG210_Down;
-    if (IsFlagged(FLAG210_Highlighted) == TTRUE && !IsFlagged(FLAG210_Locked)) {
+    m_uiButtonFlags &= ~BUTTONFLAG_Down;
+    if (IsFlagged(BUTTONFLAG_Highlighted) == TTRUE && !IsFlagged(BUTTONFLAG_Locked)) {
         AInputManager2 *pInput = AInputManager2::ms_pSingleton;
         switch (m_iState) {
         case STATE_Wait:
@@ -170,7 +170,7 @@ void AGUIButton::ResetColour()
 {
     m_oText.SetColour(PackColour(m_pTextStyle->m_afHighlightedColour[0], m_pTextStyle->m_afHighlightedColour[1], m_pTextStyle->m_afHighlightedColour[2], 1.0f));
     m_bNotPressed = TTRUE;
-    if (IsFlagged(FLAG210_Selected) == TTRUE)
+    if (IsFlagged(BUTTONFLAG_Selected) == TTRUE)
         m_oText.SetColour(PackColour(m_pTextStyle->m_afSelectedColour[0], m_pTextStyle->m_afSelectedColour[1], m_pTextStyle->m_afSelectedColour[2], 1.0f));
 }
 
@@ -201,7 +201,7 @@ void AGUIButton::UpdateScale(TFLOAT a_fDeltaTime)
 
 void AGUIButton::SetLocked(TBOOL a_bLocked)
 {
-    SetFlag210(FLAG210_Locked, a_bLocked);
+    SetButtonFlag(BUTTONFLAG_Locked, a_bLocked);
 }
 
 TBOOL AGUIButton::IsPressed()

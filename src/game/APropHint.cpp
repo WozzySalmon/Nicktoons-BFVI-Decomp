@@ -198,7 +198,7 @@ void APropHint::Tick(TFLOAT a_fDeltaTime)
 void APropHint::SetVisible(TBOOL a_bVisible)
 {
     AProp::SetVisible(a_bVisible);
-    m_oShadow.SetFlag2(a_bVisible);
+    m_oShadow.SetVisible(a_bVisible);
 }
 
 void APropHint::OnLODChanging(TINT a_iLOD)

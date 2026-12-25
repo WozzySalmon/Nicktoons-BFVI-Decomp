@@ -7,6 +7,7 @@
 #include "game/AAnimatedValueSettings.h"
 #include "game/AFullScreenPicture.h"
 #include "game/AGUIPicture.h"
+#include "game/AGUIText.h"
 #include "game/T2GUI.h"
 
 // The screen's picture and its text.
@@ -167,7 +168,7 @@ void CreateHealthText()
 
     s_pText->SetColour(0xff);
     s_pText->StartFade(oStyle, s_pText);
-    s_pText->SetFlag168(1, TTRUE);
-    s_pText->m_uiFlags168 |= 0x20;
+    s_pText->SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
+    s_pText->m_uiAnimFlags |= AGUIText::ANIMFLAG_Animated;
     s_pText->PlayFade(TFALSE);
 }

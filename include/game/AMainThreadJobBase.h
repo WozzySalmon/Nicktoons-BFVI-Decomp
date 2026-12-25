@@ -21,7 +21,7 @@ public:
         TYPE_TRB,
         TYPE_KeyframeLibStream,
         NUM_TYPES,
-        TYPE_Unk7 = 7
+        TYPE_MatLibBlock = 7
     };
 
     AMainThreadJob() TSTRIPPED;

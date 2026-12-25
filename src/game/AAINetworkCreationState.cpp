@@ -297,8 +297,8 @@ TBOOL AAINetworkCreationState::OnQuit(Button *a_pButton, CallbackData *a_pData)
 {
     if (m_bEntitiesHidden) {
         for (TINT i = 0; i < m_oHiddenEntities.Size(); i++) {
-            m_oHiddenEntities.At(i).m_pEntity->SetVisible(m_oHiddenEntities.At(i).m_bFlag4);
-            m_oHiddenEntities.At(i).m_pEntity->SetHash(m_oHiddenEntities.At(i).m_bFlag2);
+            m_oHiddenEntities.At(i).m_pEntity->SetVisible(m_oHiddenEntities.At(i).m_bVisible);
+            m_oHiddenEntities.At(i).m_pEntity->SetHash(m_oHiddenEntities.At(i).m_bHashed);
         }
         m_bEntitiesHidden = TFALSE;
         m_oHiddenEntities.Clear();
@@ -469,8 +469,8 @@ void AAINetworkCreationState::OnToggleEntityVisButton(Button *a_pButton, Callbac
 {
     if ((*a_pData)->m_bEntitiesHidden) {
         for (TINT i = 0; i < (*a_pData)->m_oHiddenEntities.Size(); i++) {
-            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetVisible((*a_pData)->m_oHiddenEntities.At(i).m_bFlag4);
-            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetHash((*a_pData)->m_oHiddenEntities.At(i).m_bFlag2);
+            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetVisible((*a_pData)->m_oHiddenEntities.At(i).m_bVisible);
+            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetHash((*a_pData)->m_oHiddenEntities.At(i).m_bHashed);
         }
         (*a_pData)->m_bEntitiesHidden = TFALSE;
         (*a_pData)->m_oHiddenEntities.Clear();
@@ -484,8 +484,8 @@ void AAINetworkCreationState::OnToggleEntityVisButton(Button *a_pButton, Callbac
             ABaseEntity *pEntity = it;
             HiddenEntity oHidden;
             oHidden.m_pEntity = pEntity;
-            oHidden.m_bFlag2 = (pEntity->GetFlags() >> 1) & 1;
-            oHidden.m_bFlag4 = pEntity->IsFlagged(4);
+            oHidden.m_bHashed = (pEntity->GetFlags() >> 1) & 1;
+            oHidden.m_bVisible = pEntity->IsFlagged(4);
             (*a_pData)->m_oHiddenEntities.PushBack(oHidden);
             pEntity->SetHash(TFALSE);
             pEntity->SetVisible(TFALSE);

@@ -9,7 +9,7 @@
 
 AGUIText::AGUIText()
 {
-    m_uiFlags170 = 0;
+    m_uiAnimFlags = 0;
     m_pStyle = &AGUIManager::ms_pSingleton->m_pData->m_oDefaultText;
     ApplyStyle();
     SetColour(PackColour(m_pStyle->m_afColour[0], m_pStyle->m_afColour[1], m_pStyle->m_afColour[2], 1.0f));
@@ -17,7 +17,7 @@ AGUIText::AGUIText()
 
 AGUIText::AGUIText(const AGUITextStyle *a_pStyle)
 {
-    m_uiFlags170 = 0;
+    m_uiAnimFlags = 0;
     m_pStyle = a_pStyle;
     ApplyStyle();
     SetColour(PackColour(m_pStyle->m_afColour[0], m_pStyle->m_afColour[1], m_pStyle->m_afColour[2], 1.0f));
@@ -56,20 +56,20 @@ void AGUIText::PlayScaling(TBOOL a_bPlaying)
     m_oScaling.SetPlaying(a_bPlaying);
 }
 
-void AGUIText::SetFlag170(TUINT32 a_uiFlag, TBOOL a_bSet)
+void AGUIText::SetAnimFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
 {
     if (a_bSet)
-        m_uiFlags170 |= a_uiFlag;
+        m_uiAnimFlags |= a_uiFlag;
     else
-        m_uiFlags170 &= ~a_uiFlag;
+        m_uiAnimFlags &= ~a_uiFlag;
 }
 
 void AGUIText::Tick(TFLOAT a_fDeltaTime)
 {
-    if (IsFlag170(FLAG170_Animated)) {
-        if (IsFlag170(FLAG170_Fades))
+    if (HasAnimFlag(ANIMFLAG_Animated)) {
+        if (HasAnimFlag(ANIMFLAG_Fades))
             m_oFade.Update(a_fDeltaTime);
-        if (IsFlag170(FLAG170_Scales))
+        if (HasAnimFlag(ANIMFLAG_Scales))
             m_oScaling.Update(a_fDeltaTime);
     }
     T2GUITextBox::Tick(a_fDeltaTime);

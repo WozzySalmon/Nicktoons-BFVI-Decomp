@@ -89,7 +89,7 @@ void APropTrigger::ToggleWaypoints()
 
 void APropTrigger::Untrigger()
 {
-    SendMessage10(this);
+    SendReset(this);
     for (TINT i = 0; i < m_iNumWaypoints; i++) {
         Waypoint &rWaypoint = m_aWaypoints[i];
         if (rWaypoint.m_bToggled) {

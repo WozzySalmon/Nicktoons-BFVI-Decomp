@@ -23,7 +23,7 @@ struct ASandMonsterData {
     TFLOAT m_fBeenAttackedTime; // 0x38
     TFLOAT m_fGotoAttackTimeLimit; // 0x3C
     TFLOAT m_fGotoAttackTimeUpdate; // 0x40
-    TFLOAT m_fTask9Time; // 0x44
+    TFLOAT m_fFaceEnemyTime; // 0x44
     TINT m_iSelectEnemyType; // 0x48
     TINT m_iMobBehaviourType; // 0x4C
     TFLOAT m_afThreat[6]; // 0x50

@@ -28,7 +28,7 @@ APickupCount::APickupCount(TINT a_iType, TINT a_iCount, TINT a_iLarge)
 {
     m_pPicture = new (g_apPoolBlocks[0]) AGUIPolygon();
     m_pPicture->CreateBuffers(4);
-    m_pPicture->SetFlag158(AGUIText::FLAG170_Fades, TTRUE);
+    m_pPicture->SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(GetPickupPicture(a_iType, a_iLarge));
     m_pPicture->SetMaterial(pSection->m_pMaterial);
     TFLOAT afHalf[2] = { pSection->GetWidth() * 0.5f, pSection->GetHeight() * 0.5f };
@@ -62,7 +62,7 @@ APickupCount::APickupCount(TINT a_iType, TINT a_iCount, TINT a_iLarge)
     }
     m_pText->ShowText(m_strCount.GetBuffer(), TTRUE);
     m_pText->SetWidth(g_pRekordFont->GetTextWidth(TS16_LITERAL("\0009\0009\0009\000"), 1.0f));
-    m_pText->SetFlag170(AGUIText::FLAG170_Fades, TTRUE);
+    m_pText->SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
     m_pText->SetAnchors(5, 5);
     m_pText->SetAlign(0);
     m_pText->GetDimensions(afText[0], afText[1]);

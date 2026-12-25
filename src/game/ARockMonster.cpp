@@ -136,9 +136,9 @@ TBOOL ARockMonster::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
     }
 }
 
-void ARockMonster::InitTask28State() { SetState(30); }
+void ARockMonster::InitAppearState() { SetState(30); }
 
-TBOOL ARockMonster::UpdateTask28State(TFLOAT a_fDeltaTime)
+TBOOL ARockMonster::UpdateAppearState(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
     switch (m_iEntityState) {

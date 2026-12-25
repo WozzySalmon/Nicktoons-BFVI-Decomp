@@ -33,10 +33,10 @@ public:
 
     // The probes' flags
     enum {
-        FLAG_Unk2 = 0x2,
-        FLAG_Unk4 = 0x4,
-        FLAG_Unk8 = 0x8,
-        FLAG_Unk20 = 0x20
+        FLAG_IgnoreAI = 0x2,
+        FLAG_IgnoreEntities = 0x4,
+        FLAG_IgnoreWorld = 0x8,
+        FLAG_IgnoreCharacters = 0x20
     };
 
     AAIMoveProbe(ABaseEntity *a_pEntity);

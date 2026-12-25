@@ -57,7 +57,7 @@ public:
     void InitReduce();
     FrustumIntersectSphereResult IntersectSphereReduce(const TSphere &a_rSphere);
 
-    TUINT16 aUnknown[6];            // 0x0
+    TUINT16 aUnused[6];             // 0x0
     FrustumPlane aFrustumPlanes[6]; // 0x10
     TPlane *apActivePlanes[6];      // 0xD0
     TINT iActivePlaneCount;         // 0xE8

@@ -198,13 +198,13 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
 
     ACollisionManager2 *pWorld = ACollisionManager2::GetSingleton();
     TINT iFlags = 0;
-    if (a_uiFlags & FLAG_Unk2)
+    if (a_uiFlags & FLAG_IgnoreAI)
         iFlags = 8;
-    if (a_uiFlags & FLAG_Unk20)
+    if (a_uiFlags & FLAG_IgnoreCharacters)
         iFlags |= 0x28;
-    if (a_uiFlags & FLAG_Unk4)
+    if (a_uiFlags & FLAG_IgnoreEntities)
         iFlags |= 1;
-    if (a_uiFlags & FLAG_Unk8)
+    if (a_uiFlags & FLAG_IgnoreWorld)
         iFlags |= 2;
 
     TVector4 vPosition = vStart;
@@ -425,7 +425,7 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, const TVector4 &a_rvG
     TVector4 vDirection = a_rvGoal - a_rvStart;
     TFLOAT fDistance = vDirection.Magnitude();
     vDirection /= fDistance;
-    if (a_uiFlags & FLAG_Unk2)
+    if (a_uiFlags & FLAG_IgnoreAI)
         iFlags = 8;
 
     TVector4 vNormal;

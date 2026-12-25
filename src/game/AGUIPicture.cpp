@@ -6,7 +6,7 @@
 
 AGUIPicture::AGUIPicture()
 {
-    m_uiFlags168 = 0;
+    m_uiAnimFlags = 0;
 }
 
 AGUIPicture::~AGUIPicture()
@@ -23,20 +23,20 @@ void AGUIPicture::PlayScaling(TBOOL a_bPlaying)
     m_oScaling.SetPlaying(a_bPlaying);
 }
 
-void AGUIPicture::SetFlag168(TUINT32 a_uiFlag, TBOOL a_bSet)
+void AGUIPicture::SetAnimFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
 {
     if (a_bSet)
-        m_uiFlags168 |= a_uiFlag;
+        m_uiAnimFlags |= a_uiFlag;
     else
-        m_uiFlags168 &= ~a_uiFlag;
+        m_uiAnimFlags &= ~a_uiFlag;
 }
 
 void AGUIPicture::Tick(TFLOAT a_fDeltaTime)
 {
-    if (IsFlag168(AGUIText::FLAG170_Animated)) {
-        if (IsFlag168(AGUIText::FLAG170_Fades))
+    if (HasAnimFlag(AGUIText::ANIMFLAG_Animated)) {
+        if (HasAnimFlag(AGUIText::ANIMFLAG_Fades))
             m_oFade.Update(a_fDeltaTime);
-        if (IsFlag168(AGUIText::FLAG170_Scales))
+        if (HasAnimFlag(AGUIText::ANIMFLAG_Scales))
             m_oScaling.Update(a_fDeltaTime);
     }
     T2GUIRectangle::Tick(a_fDeltaTime);

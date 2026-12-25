@@ -41,8 +41,8 @@ void ABonusLevelRounds::SetWon(TBOOL a_bWon1, TBOOL a_bWon2, TBOOL a_bWon3)
             pSection = pWon;
             SetElementScale(&m_aRounds[i].m_oPicture, 0.0f);
             m_aRounds[i].m_oPicture.StartScaling(rAnimation, &m_aRounds[i].m_oPicture);
-            m_aRounds[i].m_oPicture.SetFlag168(AGUIText::FLAG170_Scales, TTRUE);
-            m_aRounds[i].m_oPicture.m_uiFlags168 |= AGUIText::FLAG170_Animated;
+            m_aRounds[i].m_oPicture.SetAnimFlag(AGUIText::ANIMFLAG_Scales, TTRUE);
+            m_aRounds[i].m_oPicture.m_uiAnimFlags |= AGUIText::ANIMFLAG_Animated;
         } else {
             pSection = pNotWon;
         }

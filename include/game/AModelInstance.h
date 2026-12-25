@@ -29,7 +29,7 @@ public:
         FLAG_FindShader = 0x100, // which of the two it is
         FLAG_OtherMaterial = 0x200,
         FLAG_NoAnimation = 0x800,
-        FLAG_Unk1000 = 0x1000,
+        FLAG_CanRender = 0x1000,
         FLAG_DrawnLater = 0x2000
     };
 
@@ -106,6 +106,6 @@ inline void AModelInstance::SetVisible(TBOOL a_bVisible)
 inline void SetScale(AModelInstance *a_pInstance, TFLOAT a_fScale) { a_pInstance->m_vScale.Set(a_fScale, a_fScale, a_fScale, 1.0f); }
 inline TBOOL AModelInstance::IsFlagged(TUINT a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
 inline TBOOL AModelInstance::IsVisible() const { return IsFlagged(FLAG_Visible); }
-inline TBOOL AModelInstance::IsRenderable() const { return m_pSceneObject != TNULL && IsFlagged(FLAG_Visible) && IsFlagged(FLAG_Unk1000); }
+inline TBOOL AModelInstance::IsRenderable() const { return m_pSceneObject != TNULL && IsFlagged(FLAG_Visible) && IsFlagged(FLAG_CanRender); }
 
 #endif

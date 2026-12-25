@@ -23,10 +23,10 @@ public:
         FLAG_Jump = 2,
         FLAG_DoubleJump = 4,
         FLAG_Fly = 8,
-        FLAG_Unk10 = 0x10,
+        FLAG_Climb = 0x10,
         FLAG_Triangulate = 0x20,
         FLAG_Network = 0x40,
-        FLAG_Unk80 = 0x80 // no jumps
+        FLAG_NoJump = 0x80 // no jumps
     };
 
     // What blocks the move.
@@ -86,7 +86,7 @@ inline ABaseEntity *APathfindingComponent::GetEntity() const
 
 inline TBOOL APathfindingComponent::CanJump() const
 {
-    return IsFlagged(FLAG_Jump) && !IsFlagged(FLAG_Unk80);
+    return IsFlagged(FLAG_Jump) && !IsFlagged(FLAG_NoJump);
 }
 
 inline TINT APathfindingComponent::GetCollisionFlags() const

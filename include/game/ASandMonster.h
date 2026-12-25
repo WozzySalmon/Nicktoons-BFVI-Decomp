@@ -26,10 +26,10 @@ public:
         STATE_StunStart = 32,
         STATE_Stunned = 33,
         STATE_StunEnd = 34,
-        STATE_Unk35 = 35,
+        STATE_InQuicksand = 35,
         STATE_Block = 36,
-        STATE_TurnLeft = 37,
-        STATE_TurnRight = 38
+        STATE_TurnRight = 37,
+        STATE_TurnLeft = 38
     };
 
     ASandMonster();
@@ -66,8 +66,8 @@ public:
     virtual TBOOL IsInvulnerable();
     virtual TINT GetMaxTasks();
     virtual TBOOL IsStunned();
-    virtual void InitTask34State();
-    virtual TBOOL UpdateTask34State(TFLOAT a_fDeltaTime);
+    virtual void InitStunState();
+    virtual TBOOL UpdateStunState(TFLOAT a_fDeltaTime);
     virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
     virtual TFLOAT GetTrapTime();
     virtual TFLOAT GetShakeOffTime();

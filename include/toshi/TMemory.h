@@ -100,8 +100,8 @@ public:
     MemBlock *m_pGlobalBlock;               // 0x834
     TUINT m_uiGlobalFlags;                  // 0x838
     TUINT m_uiUnused23C;                       // 0x83C
-    TBOOL m_bFlag1;                         // 0x840
-    TBOOL m_bFlag2;                         // 0x844
+    TBOOL m_bUnused1;                       // 0x840
+    TBOOL m_bUnused2;                       // 0x844
     TUINT m_auiUnused248[0x68 / 4];            // 0x848
 }; // 0x8B0
 

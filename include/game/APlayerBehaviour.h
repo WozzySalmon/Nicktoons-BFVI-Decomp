@@ -70,7 +70,7 @@ public:
     TBOOL CanFight(ABaseEntity *a_pEntity);
     TBOOL IsSelectedEnemyInRange();
 
-    TBOOL IsUnk10Flagged(TUINT a_uiFlag) const TSTRIPPED;
+    TBOOL HasCondition(TUINT a_uiFlag) const TSTRIPPED;
 
     AAISchedule *m_pSchedule;      // 0xD0
     TINT m_eAttacker;              // 0xD4: ATTACKER
@@ -85,7 +85,7 @@ public:
     AAIHint *m_pHint;              // 0x1104
 };
 
-inline TBOOL APlayerBehaviour::IsUnk10Flagged(TUINT a_uiFlag) const
+inline TBOOL APlayerBehaviour::HasCondition(TUINT a_uiFlag) const
 {
     return (m_uiConditions & a_uiFlag) != 0;
 }

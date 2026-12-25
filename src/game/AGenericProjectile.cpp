@@ -192,7 +192,7 @@ void AGenericProjectile::Deactivate(TBOOL a_bExplode)
     m_iRecoil = 0;
     m_fRadius = 0.0f;
     m_iAttackType = 0;
-    m_uiProjectileFlags &= ~FLAG_Unk4;
+    m_uiProjectileFlags &= ~FLAG_DamageBoost;
 }
 
 void AGenericProjectile::HitEntity(AProjectileHit *a_pHit)
@@ -204,7 +204,7 @@ void AGenericProjectile::Damage(ABaseEntity *a_pEntity)
 {
     TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
     vDirection.NormaliseXZ();
-    AAttackMessage oHit(m_iAttackType, m_vPosition, m_iDamage, m_iRecoil, vDirection, HasFlag(FLAG_Unk4));
+    AAttackMessage oHit(m_iAttackType, m_vPosition, m_iDamage, m_iRecoil, vDirection, HasFlag(FLAG_DamageBoost));
     AEntityIOPacket oPacket(GetHitPacket(), &oHit);
     a_pEntity->HandleEntityIO(m_pOwner, oPacket);
 }

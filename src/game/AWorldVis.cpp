@@ -211,8 +211,8 @@ void AWorldVis::Build(const TMatrix44 &a_rcModelView, const TMatrix44 &a_rcProje
 // left: the file's .sbss has 4 more bytes than its code uses.
 static TSTRIPPED TINT AWorldVis_Stripped()
 {
-    static TINT s_iUnk;
-    return s_iUnk++;
+    static TINT s_iCounter;
+    return s_iCounter++;
 }
 
 void AWorldVis::RenderLeafNodeIntersect(CellSphereTreeBranchNode *a_pNode, RenderData *a_pRenderData)

@@ -47,7 +47,7 @@ AEnemy::AEnemy()
 {
     m_pFlags->m_uFlags |= 0x20;
     m_pFlags->m_uFlags |= 0x8;
-    m_uiFlags198 |= FLAG198_CanTimeOut;
+    m_uiLODFlags |= LODFLAG_CanTimeOut;
     m_pFlags->m_uFlags |= 0x100;
 }
 
@@ -119,10 +119,10 @@ void AEnemy::Tick(TFLOAT a_fDeltaTime)
 void AEnemy::SetVisible(TBOOL a_bVisible)
 {
     ACharEntity::SetVisible(a_bVisible);
-    m_oShadow.SetFlag2(a_bVisible);
+    m_oShadow.SetVisible(a_bVisible);
 }
 
-void AEnemy::SetShadowHidden(TBOOL a_bHidden) { m_oShadow.SetFlag4(a_bHidden); }
+void AEnemy::SetShadowHidden(TBOOL a_bHidden) { m_oShadow.SetHidden(a_bHidden); }
 
 void AEnemy::UpdateLowLOD(TFLOAT a_fDeltaTime)
 {
@@ -154,23 +154,23 @@ void AEnemy::OnLODChanging(TINT a_iLOD)
 
 void AEnemy::UpdateActiveTime(TFLOAT a_fDeltaTime)
 {
-    if (HasFlag198(FLAG198_CanTimeOut) == TTRUE) {
+    if (HasLODFlag(LODFLAG_CanTimeOut) == TTRUE) {
         if ((GetFlags() & 0xE00) != 0x800) {
-            if (!HasFlag198(FLAG198_InactiveTimedOut)) {
+            if (!HasLODFlag(LODFLAG_InactiveTimedOut)) {
                 m_fActiveTime += a_fDeltaTime;
                 if (m_fActiveTime >= AEnemyManager::ms_pSingleton->m_pData->m_fMaxInactiveTime) {
                     OnInactiveTimeOut();
                     m_fActiveTime = 0.0f;
                 }
             }
-        } else if (HasFlag198(FLAG198_InactiveTimedOut) == TTRUE) {
-            m_uiFlags198 &= ~FLAG198_InactiveTimedOut;
+        } else if (HasLODFlag(LODFLAG_InactiveTimedOut) == TTRUE) {
+            m_uiLODFlags &= ~LODFLAG_InactiveTimedOut;
             m_fActiveTime = 0.0f;
         }
     }
 }
 
-void AEnemy::OnInactiveTimeOut() { m_uiFlags198 |= FLAG198_InactiveTimedOut; }
+void AEnemy::OnInactiveTimeOut() { m_uiLODFlags |= LODFLAG_InactiveTimedOut; }
 
 #define START_HIT_EFFECT(NAME)                                                                                   \
     if (AStaticCVars::cvEnableParticles.GetBool() == TTRUE && !(m_uiEnemyFlags & ENEMYFLAG_NoHitEffects)) {      \
@@ -344,20 +344,20 @@ void AEnemy::StartStatesForTask(TINT a_eTask)
 {
     switch (a_eTask) {
     case 12:
-        InitTask12State();
+        InitWaitState();
         break;
     case 33:
     case 37:
         InitMoveState();
         break;
     case 31:
-        InitTask31State();
+        InitChooseAttackState();
         break;
     case 28:
-        InitTask28State();
+        InitAppearState();
         break;
     case 34:
-        InitTask34State();
+        InitStunState();
         break;
     case 36:
         InitFallState();
@@ -370,18 +370,18 @@ TBOOL AEnemy::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 {
     switch (m_eCurrentTask) {
     case 12:
-        return UpdateTask12State(a_fDeltaTime);
+        return UpdateWaitState(a_fDeltaTime);
     case 33:
     case 37:
         return UpdateMoveState(a_fDeltaTime);
     case 31:
-        return UpdateTask31State(a_fDeltaTime);
+        return UpdateChooseAttackState(a_fDeltaTime);
     case 28:
-        return UpdateTask28State(a_fDeltaTime);
+        return UpdateAppearState(a_fDeltaTime);
     case 35:
         return TFALSE;
     case 34:
-        return UpdateTask34State(a_fDeltaTime);
+        return UpdateStunState(a_fDeltaTime);
     case 36:
         return UpdateFallState(a_fDeltaTime);
     default:
@@ -468,7 +468,7 @@ TBOOL AEnemy::IsRecoilState(TINT a_iState)
     case STATE_BlownDown:
     case STATE_BlownLand:
     case STATE_BlownGetUp:
-    case STATE_Dead15:
+    case STATE_Die:
     case STATE_Dead:
         return TTRUE;
     default:
@@ -527,9 +527,9 @@ TBOOL AEnemy::UpdateIdleState(TFLOAT a_fDeltaTime)
     return bResult;
 }
 
-void AEnemy::InitTask12State() { SetState(STATE_Idle); }
+void AEnemy::InitWaitState() { SetState(STATE_Idle); }
 
-TBOOL AEnemy::UpdateTask12State(TFLOAT a_fDeltaTime)
+TBOOL AEnemy::UpdateWaitState(TFLOAT a_fDeltaTime)
 {
     if (m_iEntityState == STATE_Idle)
         return TFALSE;
@@ -589,7 +589,7 @@ TBOOL AEnemy::UpdateDeathState(TFLOAT a_fDeltaTime)
             SetState(STATE_Dead);
         }
         break;
-    case STATE_Dead15:
+    case STATE_Die:
         if (GetMotor()->IsEnabled() && GetMotor()->IsOnGround(g_fOnGroundTime)) {
             GetMotor()->m_bEnabled = TFALSE;
             SetHash(TFALSE);
@@ -726,12 +726,12 @@ inline void AEnemy::TakeDamage(TINT a_iDamage) { m_iHealth -= a_iDamage; }
 inline TBOOL AEnemy::IsStunned() { return TFALSE; }
 inline TBOOL AEnemy::CanChangeEnemy() { return TTRUE; }
 inline TBOOL AEnemy::UpdateMoveState(TFLOAT a_fDeltaTime) { return TFALSE; }
-inline void AEnemy::InitTask31State() {}
-inline TBOOL AEnemy::UpdateTask31State(TFLOAT a_fDeltaTime) { return TTRUE; }
-inline void AEnemy::InitTask28State() {}
-inline TBOOL AEnemy::UpdateTask28State(TFLOAT a_fDeltaTime) { return TTRUE; }
-inline void AEnemy::InitTask34State() {}
-inline TBOOL AEnemy::UpdateTask34State(TFLOAT a_fDeltaTime) { return TTRUE; }
+inline void AEnemy::InitChooseAttackState() {}
+inline TBOOL AEnemy::UpdateChooseAttackState(TFLOAT a_fDeltaTime) { return TTRUE; }
+inline void AEnemy::InitAppearState() {}
+inline TBOOL AEnemy::UpdateAppearState(TFLOAT a_fDeltaTime) { return TTRUE; }
+inline void AEnemy::InitStunState() {}
+inline TBOOL AEnemy::UpdateStunState(TFLOAT a_fDeltaTime) { return TTRUE; }
 inline void AEnemy::UpdateTurnState(TFLOAT a_fDeltaTime) {}
 inline TFLOAT AEnemy::GetJumpSpeed() { return 0.0f; }
 inline TFLOAT AEnemy::GetJumpMin() { return 0.0f; }

@@ -6,7 +6,7 @@
 
 AGUIPolygon::AGUIPolygon()
 {
-    m_uiFlags158 = 0;
+    m_uiAnimFlags = 0;
 }
 
 AGUIPolygon::~AGUIPolygon()
@@ -23,20 +23,20 @@ void AGUIPolygon::PlayScaling(TBOOL a_bPlaying)
     m_oScaling.SetPlaying(a_bPlaying);
 }
 
-void AGUIPolygon::SetFlag158(TUINT32 a_uiFlag, TBOOL a_bSet)
+void AGUIPolygon::SetAnimFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
 {
     if (a_bSet)
-        m_uiFlags158 |= a_uiFlag;
+        m_uiAnimFlags |= a_uiFlag;
     else
-        m_uiFlags158 &= ~a_uiFlag;
+        m_uiAnimFlags &= ~a_uiFlag;
 }
 
 void AGUIPolygon::Tick(TFLOAT a_fDeltaTime)
 {
-    if (IsFlag158(AGUIText::FLAG170_Animated)) {
-        if (IsFlag158(AGUIText::FLAG170_Fades))
+    if (HasAnimFlag(AGUIText::ANIMFLAG_Animated)) {
+        if (HasAnimFlag(AGUIText::ANIMFLAG_Fades))
             m_oFade.Update(a_fDeltaTime);
-        if (IsFlag158(AGUIText::FLAG170_Scales))
+        if (HasAnimFlag(AGUIText::ANIMFLAG_Scales))
             m_oScaling.Update(a_fDeltaTime);
     }
     T2GUIPolygon::Tick(a_fDeltaTime);
@@ -54,9 +54,9 @@ void AGUIPolygon::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 void AGUIPolygon::SetAnimated(TBOOL a_bAnimated)
 {
     if (a_bAnimated)
-        m_uiFlags158 |= AGUIText::FLAG170_Animated;
+        m_uiAnimFlags |= AGUIText::ANIMFLAG_Animated;
     else
-        m_uiFlags158 &= ~AGUIText::FLAG170_Animated;
+        m_uiAnimFlags &= ~AGUIText::ANIMFLAG_Animated;
 }
 
 void AGUIPolygon::ResetFade()

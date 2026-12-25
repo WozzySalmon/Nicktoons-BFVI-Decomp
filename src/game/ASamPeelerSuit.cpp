@@ -171,7 +171,7 @@ void ASamPeelerSuit::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_Attack1End:
     case STATE_Attack2End:
         if (HasStateTimedOut() == TTRUE)
-            SetState(STATE_AttackEnd);
+            SetState(STATE_AttackIdle);
         break;
     case STATE_Attack3Hit:
     case STATE_ShootEnd:
@@ -179,7 +179,7 @@ void ASamPeelerSuit::UpdateAttack(TFLOAT a_fDeltaTime)
         if (HasStateTimedOut() == TTRUE)
             SetState(GetMoveState());
         break;
-    case STATE_AttackEnd:
+    case STATE_AttackIdle:
         if (HasStateTimedOut() == TTRUE || GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
             SetState(GetMoveState());
         break;
@@ -189,7 +189,7 @@ void ASamPeelerSuit::UpdateAttack(TFLOAT a_fDeltaTime)
 TBOOL ASamPeelerSuit::CanAttackFromState(TINT a_iState)
 {
     switch (a_iState) {
-    case STATE_AttackEnd:
+    case STATE_AttackIdle:
     case STATE_ShootEnd:
     case STATE_RunShootEnd:
     case STATE_AirShootEnd:
@@ -279,8 +279,8 @@ const APlayerEntity::ClimbStates ASamPeelerSuit::ms_oClimbStates = {
     STATE_ClimbIdle,
     STATE_ClimbLeft,
     STATE_ClimbRight,
-    STATE_ClimbDown,
     STATE_ClimbUp,
+    STATE_ClimbDown,
     STATE_ClimbDownFrom,
     STATE_ClimbOff,
     STATE_ClimbLeap,
@@ -297,7 +297,7 @@ TBOOL ASamPeelerSuit::CanDoubleJump()
     return bResult;
 }
 
-TBOOL ASamPeelerSuit::CanJumpFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL ASamPeelerSuit::CanJumpFromState(TINT a_iState) { return a_iState == STATE_AttackIdle; }
 
 void ASamPeelerSuit::InitBlockState() { SetState(STATE_Block); }
 
@@ -308,7 +308,7 @@ const APlayerEntity::States ASamPeelerSuit::ms_oStates = {
     STATE_Walk,
     STATE_Run,
     STATE_RunStop,
-    STATE_AltIdle,
+    STATE_Balance,
     STATE_Jump,
     STATE_JumpFall,
     STATE_JumpLand,
@@ -347,9 +347,9 @@ const APlayerEntity::States ASamPeelerSuit::ms_oStates = {
     STATE_AllDead,
     STATE_Restart,
     STATE_Float,
-    STATE_WadeIdle,
-    STATE_Wade,
-    STATE_WadeJump,
+    STATE_QuicksandIdle,
+    STATE_QuicksandWalk,
+    STATE_QuicksandJump,
     STATE_ShellPickUp,
     STATE_ShellReady,
     STATE_ShellIdle,
@@ -358,8 +358,8 @@ const APlayerEntity::States ASamPeelerSuit::ms_oStates = {
     STATE_ShellDrop,
     STATE_Attack3,
     STATE_Use,
-    STATE_Unk80,
-    STATE_Unk81,
+    STATE_Unused1,
+    STATE_Unused2,
     STATE_SuitCelebrate,
 };
 

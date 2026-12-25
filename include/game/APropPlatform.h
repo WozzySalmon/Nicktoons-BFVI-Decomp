@@ -17,7 +17,7 @@ public:
         FLAG_Start = 0x4,
         FLAG_Bob = 0x8,      // like a boat, always
         FLAG_BobOnEnd = 0x10,
-        FLAG_Unk20 = 0x20,
+        FLAG_BobPending = 0x20,
         FLAG_BobAtEnd = 0x40 // it bobs until it stands still
     };
 
@@ -52,7 +52,7 @@ class APropPlatform : public AProp {
 public:
     enum PLATFORMFLAG {
         PLATFORMFLAG_Linear = 0x1,      // straight from point to point
-        PLATFORMFLAG_Unk2 = 0x2,
+        PLATFORMFLAG_Unused2 = 0x2,
         PLATFORMFLAG_Continuous = 0x4,  // starts again at the end
         PLATFORMFLAG_Reset = 0x8,
         PLATFORMFLAG_Reverse = 0x10,    // goes back at the end

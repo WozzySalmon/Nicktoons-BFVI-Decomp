@@ -35,8 +35,8 @@ public:
     // m_iType: what is behind the menus
     enum {
         Type_None = 0,
-        Type_Unk1 = 1,
-        Type_Unk2 = 2,
+        Type_Vortex1 = 1,
+        Type_Vortex2 = 2,
         Type_Movie = 3
     };
 
@@ -47,10 +47,10 @@ public:
     void FreeData();
     void SetEndLevel(TINT a_iShow, TINT a_iNext);
     void SetShowEndLevel(TINT a_iShow);
-    void ShowType1();
-    void HideType1();
-    void ShowType2();
-    void HideType2();
+    void ShowVortex1();
+    void HideVortex1();
+    void ShowVortex2();
+    void HideVortex2();
     void ShowMovie();
     void HideMovie();
     void Hide();
@@ -68,7 +68,7 @@ public:
     TINT m_iType;              // 0x8C
     TBOOL m_bShown;            // 0x90
     AMenuVortex *m_pVortex;    // 0x94
-    TINT m_iShowsType1;             // 0x98
+    TINT m_iShowsVortex1;           // 0x98
 
     virtual ~AMenuBackground();
 };

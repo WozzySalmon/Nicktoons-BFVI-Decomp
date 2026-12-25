@@ -391,7 +391,7 @@ void APickup::OnDataLoad()
 void APickup::SetVisible(TBOOL a_bVisible)
 {
     ABaseEntity::SetVisible(a_bVisible);
-    m_oShadow.SetFlag2(a_bVisible);
+    m_oShadow.SetVisible(a_bVisible);
 }
 
 void APickup::Splash()

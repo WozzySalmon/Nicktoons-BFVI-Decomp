@@ -420,9 +420,9 @@ void ACrustyArmoured::ResetBadJumps()
     m_fBadJumpTimer = 0.0f;
 }
 
-void ACrustyArmoured::InitTask28State() { SetState(STATE_Appear); }
+void ACrustyArmoured::InitAppearState() { SetState(STATE_Appear); }
 
-TBOOL ACrustyArmoured::UpdateTask28State(TFLOAT a_fDeltaTime)
+TBOOL ACrustyArmoured::UpdateAppearState(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = TFALSE;
     switch (m_iEntityState) {
@@ -460,8 +460,8 @@ void ACrustyArmoured::FindShell()
     TFLOAT fRange = GetData()->m_fShellRange;
     TFLOAT fClosest = fRange * fRange;
     for (TINT i = 0; i < ms_iNumShells; i++) {
-        if (ms_ppShells[i]->IsFlagged(4) && ms_ppShells[i]->GetState() == APropCrustyShell::STATE_Idle && !ms_ppShells[i]->IsState6Or7() &&
-            !ms_ppShells[i]->IsState8Or9()) {
+        if (ms_ppShells[i]->IsFlagged(4) && ms_ppShells[i]->GetState() == APropCrustyShell::STATE_Idle && !ms_ppShells[i]->IsHit() &&
+            !ms_ppShells[i]->IsExploding()) {
             TFLOAT fDistance = TVector4::DistanceSq(GetPosition(), ms_ppShells[i]->GetPosition());
             if (fDistance < fClosest) {
                 // DEADLOCAL: 16 bytes of the original's frame, before vDirection,

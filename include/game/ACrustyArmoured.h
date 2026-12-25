@@ -59,8 +59,8 @@ public:
     virtual void SetActive(TBOOL a_bActive, TBOOL a_bHidden);
     virtual TINT GetMaxTasks();
     virtual void TakeDamage(TINT a_iDamage);
-    virtual void InitTask28State();
-    virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
+    virtual void InitAppearState();
+    virtual TBOOL UpdateAppearState(TFLOAT a_fDeltaTime);
     virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
     virtual TBOOL StartJump(const TVector4 &a_rcTarget, TBOOL a_bNoMotor);
     virtual TFLOAT GetJumpSpeed();

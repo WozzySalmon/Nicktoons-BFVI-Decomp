@@ -182,7 +182,7 @@ void AEnemyBehaviour::UpdateEnvironment()
         }
     }
 
-    if (IsSelectEnemyType1Or2()) {
+    if (WorksInSquad()) {
         if (!HasLeader() || (IsLeader() && m_iNumFollowers <= 0))
             ChooseLeader();
     }
@@ -232,7 +232,7 @@ void AEnemyBehaviour::ChooseLeader()
 
 void AEnemyBehaviour::OnEnemyInSight(Enemy *a_pEnemy)
 {
-    if (!IsSelectEnemyType1Or2())
+    if (!WorksInSquad())
         return;
 
     if (IsLeader() && m_pSquadMember != TNULL) {
@@ -256,7 +256,7 @@ void AEnemyBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPack
     }
     case 6:
         if (!GetEnemyOwner()->IsInvulnerable() && !GetEnemyOwner()->IsRecoilState(GetEntity()->m_iEntityState) &&
-            IsHitByType20Or31(a_pEntity, a_rPacket))
+            IsHitByMonsterJump(a_pEntity, a_rPacket))
             BeenHit(a_pEntity, a_rPacket);
         break;
     case 5:
@@ -280,7 +280,7 @@ void AEnemyBehaviour::BeenHit(ABaseEntity *a_pEntity, const AEntityIOPacket &a_r
     }
 }
 
-TBOOL AEnemyBehaviour::IsHitByType20Or31(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+TBOOL AEnemyBehaviour::IsHitByMonsterJump(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     if (a_pEntity == GetEntity())
         return TFALSE;
@@ -941,7 +941,7 @@ void AEnemyBehaviour::GetThreatFactors(TFLOAT *a_pHitFactor, TFLOAT *a_pHumanFac
     *a_pTargetFactor = pData->m_afThreatFactors[3];
 }
 
-TBOOL AEnemyBehaviour::IsSelectEnemyType1Or2()
+TBOOL AEnemyBehaviour::WorksInSquad()
 {
     TBOOL bResult = TFALSE;
     if (GetSelectEnemyType() == 2 || GetSelectEnemyType() == 1)

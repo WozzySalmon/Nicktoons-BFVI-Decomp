@@ -166,10 +166,10 @@ Unk7F050228__15AMenuBackground	game/AMenuBackground	7F050228	deepseek-v4.1-flash
 Enter__14ABaseMenuStatei	game/AMenuBackground	7F050CE4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
 SetEndLevel__15AMenuBackgroundii	game/AMenuBackground	7F050D14	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
 SetShowEndLevel__15AMenuBackgroundi	game/AMenuBackground	7F050D20	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
-ShowType1__15AMenuBackground	game/AMenuBackground	7F050D28	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
-HideType1__15AMenuBackground	game/AMenuBackground	7F050D40	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
-ShowType2__15AMenuBackground	game/AMenuBackground	7F050D58	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
-HideType2__15AMenuBackground	game/AMenuBackground	7F050D6C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
+ShowVortex1__15AMenuBackground	game/AMenuBackground	7F050D28	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
+HideVortex1__15AMenuBackground	game/AMenuBackground	7F050D40	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
+ShowVortex2__15AMenuBackground	game/AMenuBackground	7F050D58	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
+HideVortex2__15AMenuBackground	game/AMenuBackground	7F050D6C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
 OnRender__15AMenuBackground	game/AMenuBackground	7F05100C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
 Update__15AMenuBackground	game/AMenuBackground	7F051124	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F050228_ds1 landed
 __22ASaveLoadStartAppStateP12TUnk7F240314i	game/ASaveLoadStartAppState	7F051BE0	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F051BBC_ds1 landed
@@ -9859,7 +9859,7 @@ StartStatesForTask__10ASandGrunti	game/ASandGrunt	7F0D9E90	claude	2026-12-23	mat
 UpdateCurrentStateTask__10ASandGruntf	game/ASandGrunt	7F0D9F10	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 OnEnterState__10ASandGrunti	game/ASandGrunt	7F0D9F88	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 OnLeaveState__10ASandGrunti	game/ASandGrunt	7F0DA12C	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
-UpdateTask28State__10ASandGruntf	game/ASandGrunt	7F0DA270	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
+UpdateAppearState__10ASandGruntf	game/ASandGrunt	7F0DA270	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 UpdateTeleportState__10ASandGruntf	game/ASandGrunt	7F0DA374	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 SetTeleport__10ASandGruntRC8TVector4	game/ASandGrunt	7F0DA53C	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
 __15ASandGruntMelee	game/ASandGruntMelee	7F0DAF14	claude	2026-12-23	matched	real AEnemy subclass, pattern of OpenToshi's AEnemyMelee
@@ -9933,7 +9933,7 @@ GetSquad__11AVegieBrute	game/AVegieBrute	7F0FC374	claude	2026-12-23	matched	real
 GetProjectileType__11AVegieBrute	game/AVegieBrute	7F0FC37C	claude	2026-12-23	matched	real AEnemy subclass; CheckMeleeCollision's parameter order found by trying all 126 (damage and recoil last)
 SetActive__12ARockMonsterii	game/ARockMonster	7F0DE3B4	claude	2026-12-23	matched	real AEnemy subclass
 HandleEntityIO__12ARockMonsterP11ABaseEntityRC15AEntityIOPacket	game/ARockMonster	7F0DE780	claude	2026-12-23	matched	real AEnemy subclass
-UpdateTask28State__12ARockMonsterf	game/ARockMonster	7F0DE98C	claude	2026-12-23	matched	real AEnemy subclass
+UpdateAppearState__12ARockMonsterf	game/ARockMonster	7F0DE98C	claude	2026-12-23	matched	real AEnemy subclass
 InitAttackState__12ARockMonster	game/ARockMonster	7F0DEA88	claude	2026-12-23	matched	real AEnemy subclass
 UpdateAttackState__12ARockMonsterf	game/ARockMonster	7F0DEB38	claude	2026-12-23	matched	real AEnemy subclass
 UpdateSwingState__12ARockMonster	game/ARockMonster	7F0DED30	claude	2026-12-23	matched	real AEnemy subclass
@@ -9959,8 +9959,8 @@ CanPlayFallSchedule__9ADamnBird	game/ADamnBird	7F0E6904	claude	2026-12-23	matche
 OnEnterState__9ADamnBirdi	game/ADamnBird	7F0E696C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 InitAttackState__9ADamnBird	game/ADamnBird	7F0E6AE8	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 UpdateAttackState__9ADamnBirdf	game/ADamnBird	7F0E6B0C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
-InitTask28State__9ADamnBird	game/ADamnBird	7F0E6B78	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
-UpdateTask28State__9ADamnBirdf	game/ADamnBird	7F0E6B9C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
+InitAppearState__9ADamnBird	game/ADamnBird	7F0E6B78	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
+UpdateAppearState__9ADamnBirdf	game/ADamnBird	7F0E6B9C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 InitFidgetState__9ADamnBird	game/ADamnBird	7F0E6C68	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 UpdateFidgetState__9ADamnBirdf	game/ADamnBird	7F0E6D28	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
 __12ADamnBirdEggP9ADamnBird	game/ADamnBirdEgg	7F0E722C	claude	2026-12-23	matched	real AEnemy subclass; the egg is ADamnBirdEgg (damnbirdEgg.trb)
@@ -10054,7 +10054,7 @@ Unk112__15ACrustyArmouredP11ABaseEntity	game/ACrustyArmoured	7F0E4D80	claude	202
 Unk113__15ACrustyArmoured	game/ACrustyArmoured	7F0E4E30	claude	2026-12-23	matched	real class, from the asm
 Unk117__15ACrustyArmouredR8TVector4i	game/ACrustyArmoured	7F0E4F18	claude	2026-12-23	matched	real class, from the asm
 Unk118__15ACrustyArmoured	game/ACrustyArmoured	7F0E4FE8	claude	2026-12-23	matched	real class, from the asm
-UpdateTask28State__15ACrustyArmouredf	game/ACrustyArmoured	7F0E5024	claude	2026-12-23	matched	real class, from the asm
+UpdateAppearState__15ACrustyArmouredf	game/ACrustyArmoured	7F0E5024	claude	2026-12-23	matched	real class, from the asm
 Unk104__15ACrustyArmouredf	game/ACrustyArmoured	7F0E5080	claude	2026-12-23	matched	real class, from the asm
 UpdatePickUpState__15ACrustyArmoured	game/ACrustyArmoured	7F0E531C	claude	2026-12-23	matched	real class, from the asm
 ForgetShell__15ACrustyArmoured	game/ACrustyArmoured	7F0E5384	claude	2026-12-23	matched	real class, from the asm
@@ -10107,7 +10107,7 @@ UpdateAttackState__12ASandMonsterf	game/ASandMonster	7F0D83A8	claude	2026-12-23	
 StartStatesForTask__12ASandMonsteri	game/ASandMonster	7F0D86D8	claude	2026-12-23	matched	real class, from the asm
 UpdateDeathState__12ASandMonsterf	game/ASandMonster	7F0D87D0	claude	2026-12-23	matched	real class, from the asm
 UpdateCurrentStateTask__12ASandMonsterf	game/ASandMonster	7F0D8838	claude	2026-12-23	matched	real class, from the asm
-UpdateTask34State__12ASandMonsterf	game/ASandMonster	7F0D88FC	claude	2026-12-23	matched	real class, from the asm
+UpdateStunState__12ASandMonsterf	game/ASandMonster	7F0D88FC	claude	2026-12-23	matched	real class, from the asm
 UpdateKnock__12ASandMonsterf	game/ASandMonster	7F0D89C4	claude	2026-12-23	matched	real class, from the asm
 GetTurnSettings__12ASandMonster	game/ASandMonster	7F0D8A60	claude	2026-12-23	matched	real class, from the asm
 Unk104__12ASandMonsterf	game/ASandMonster	7F0D8AEC	claude	2026-12-23	matched	real class, from the asm
@@ -11329,7 +11329,7 @@ __11AGUIPolygon	game/AGUIPolygon	7F07016C	claude	2026-12-23	matched	written in t
 _._11AGUIPolygon	game/AGUIPolygon	7F0701C0	claude	2026-12-23	matched	written in the split-up GUI file
 PlayFade__11AGUIPolygoni	game/AGUIPolygon	7F07021C	claude	2026-12-23	matched	written in the split-up GUI file
 PlayScaling__11AGUIPolygoni	game/AGUIPolygon	7F070240	claude	2026-12-23	matched	written in the split-up GUI file
-SetFlag158__11AGUIPolygonUli	game/AGUIPolygon	7F070264	claude	2026-12-23	matched	written in the split-up GUI file
+SetAnimFlag__11AGUIPolygonUli	game/AGUIPolygon	7F070264	claude	2026-12-23	matched	written in the split-up GUI file
 Tick__11AGUIPolygonf	game/AGUIPolygon	7F07028C	claude	2026-12-23	matched	written in the split-up GUI file
 StartScaling__11AGUIPolygonRC22AAnimatedValueSettingsP12T2GUIElement	game/AGUIPolygon	7F070334	claude	2026-12-23	matched	written in the split-up GUI file
 SetDimensions__11AGUIPolygonff	game/AGUIPolygon	7F070358	claude	2026-12-23	matched	written in the split-up GUI file
@@ -11340,7 +11340,7 @@ __11AGUIPicture	game/AGUIPicture	7F0703CC	claude	2026-12-23	matched	written in t
 _._11AGUIPicture	game/AGUIPicture	7F070420	claude	2026-12-23	matched	written in the split-up GUI file
 PlayFade__11AGUIPicturei	game/AGUIPicture	7F07047C	claude	2026-12-23	matched	written in the split-up GUI file
 PlayScaling__11AGUIPicturei	game/AGUIPicture	7F0704A0	claude	2026-12-23	matched	written in the split-up GUI file
-SetFlag168__11AGUIPictureUli	game/AGUIPicture	7F0704C4	claude	2026-12-23	matched	written in the split-up GUI file
+SetAnimFlag__11AGUIPictureUli	game/AGUIPicture	7F0704C4	claude	2026-12-23	matched	written in the split-up GUI file
 Tick__11AGUIPicturef	game/AGUIPicture	7F0704EC	claude	2026-12-23	matched	written in the split-up GUI file
 StartFade__11AGUIPictureRC22AAnimatedValueSettingsP12T2GUIElement	game/AGUIPicture	7F070594	claude	2026-12-23	matched	written in the split-up GUI file
 StartScaling__11AGUIPictureRC22AAnimatedValueSettingsP12T2GUIElement	game/AGUIPicture	7F0705B8	claude	2026-12-23	matched	written in the split-up GUI file
@@ -11357,7 +11357,7 @@ ApplyStyle__8AGUIText	game/AGUIText	7F071D78	claude	2026-12-23	matched	written i
 ShowText__8AGUITextPCUsi	game/AGUIText	7F071E48	claude	2026-12-23	matched	written in the split-up GUI file
 PlayFade__8AGUITexti	game/AGUIText	7F071E7C	claude	2026-12-23	matched	written in the split-up GUI file
 PlayScaling__8AGUITexti	game/AGUIText	7F071EA0	claude	2026-12-23	matched	written in the split-up GUI file
-SetFlag170__8AGUITextUli	game/AGUIText	7F071EC4	claude	2026-12-23	matched	written in the split-up GUI file
+SetAnimFlag__8AGUITextUli	game/AGUIText	7F071EC4	claude	2026-12-23	matched	written in the split-up GUI file
 Tick__8AGUITextf	game/AGUIText	7F071EEC	claude	2026-12-23	matched	written in the split-up GUI file
 SetStyle__8AGUITextPC13AGUITextStyle	game/AGUIText	7F071F94	claude	2026-12-23	matched	written in the split-up GUI file
 ResetColour__8AGUIText	game/AGUIText	7F071FB8	claude	2026-12-23	matched	written in the split-up GUI file

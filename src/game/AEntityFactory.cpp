@@ -167,7 +167,7 @@ void AEntityFactory::SetAllUnitTimeStamps(TUINT a_uiSearch)
         it->m_uiSearch = a_uiSearch;
 }
 
-void AEntityFactory::SendMessage10()
+void AEntityFactory::SendReset()
 {
     T2DList<ABaseEntity>::Iterator it = m_oEntities.Begin();
     T2DList<ABaseEntity>::Iterator itEnd = m_oEntities.End();

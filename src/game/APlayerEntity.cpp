@@ -435,10 +435,10 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         break;
     }
     case 0x1B:
-        m_uiPlayerFlags |= FLAG_Wading;
+        m_uiPlayerFlags |= FLAG_InQuicksand;
         break;
     case 0x1F:
-        m_uiPlayerFlags |= FLAG_AltIdle;
+        m_uiPlayerFlags |= FLAG_Balancing;
         break;
     case 0x1A:
         if (*(TINT *)a_rcPacket.m_pData)
@@ -544,7 +544,7 @@ void APlayerEntity::OnEnterState(TINT a_iState)
         GetMotor()->SetCustomGravity(0.0f);
         GetMotor()->SetCustomTraction(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
         GetMotor()->SetCustomFriction(TVector4(200.0f, 200.0f, 200.0f, 1.0f));
-        SetFlag10(TTRUE);
+        SetClimbing(TTRUE);
     } else if (a_iState == pStates->m_iPound) {
         GetMotor()->SetCustomGravity(0.0f);
         GetMotor()->SetVelocity(TVector4::VEC_ZERO);
@@ -590,7 +590,7 @@ void APlayerEntity::OnLeaveState(TINT a_iState)
         GetMotor()->m_uiFlags &= ~2;
         GetMotor()->m_uiFlags &= ~4;
         GetMotor()->m_uiFlags &= ~8;
-        SetFlag10(TFALSE);
+        SetClimbing(TFALSE);
     } else if (a_iState == pStates->m_iPound) {
         GetMotor()->m_uiFlags &= ~1;
     } else if (a_iState == pStates->m_iPoundFall) {
@@ -643,7 +643,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     }
     m_uiPlayerFlags &= ~FLAG_NoRespawnPoint;
     m_uiZoneFlags &= ~(ZONEFLAG_Walk | ZONEFLAG_NoJump);
-    m_uiPlayerFlags &= ~(FLAG_InWind | FLAG_InBobbingWind | FLAG_Wading | FLAG_AltIdle);
+    m_uiPlayerFlags &= ~(FLAG_InWind | FLAG_InBobbingWind | FLAG_InQuicksand | FLAG_Balancing);
 
     TVector4 vOldPosition = GetPosition();
     ACharEntity::Tick(a_fDeltaTime);
@@ -742,12 +742,12 @@ void APlayerEntity::UpdateMovement(TFLOAT a_fDeltaTime)
             } else {
                 GetMotor()->m_fSpeed = ms_pData->m_fWalkSpeed * GetSpeedFactor();
                 if (IsMoveState(m_iEntityState)) {
-                    if (HasPlayerFlag(FLAG_Wading))
-                        SetState(pStates->m_iWade);
+                    if (HasPlayerFlag(FLAG_InQuicksand))
+                        SetState(pStates->m_iQuicksandWalk);
                     else
                         SetState(pStates->m_iWalk);
                 } else if (pStates->m_iShellIdle == m_iEntityState || pStates->m_iShellReady == m_iEntityState) {
-                    SetState(HasPlayerFlag(FLAG_Wading) ? pStates->m_iWade : pStates->m_iShellRun);
+                    SetState(HasPlayerFlag(FLAG_InQuicksand) ? pStates->m_iQuicksandWalk : pStates->m_iShellRun);
                 }
             }
             vDirection *= ms_pData->m_fAcceleration;
@@ -757,19 +757,19 @@ void APlayerEntity::UpdateMovement(TFLOAT a_fDeltaTime)
                 SetState(pStates->m_iRunStop);
             } else {
                 m_fRunTime = 0.0f;
-                SetState(HasPlayerFlag(FLAG_AltIdle) ? pStates->m_iAltIdle : pStates->m_iIdle);
+                SetState(HasPlayerFlag(FLAG_Balancing) ? pStates->m_iBalance : pStates->m_iIdle);
             }
         } else if (m_iEntityState == pStates->m_iShellRun) {
             m_fRunTime = 0.0f;
             SetState(pStates->m_iShellIdle);
-        } else if (m_iEntityState == pStates->m_iWade) {
+        } else if (m_iEntityState == pStates->m_iQuicksandWalk) {
             m_fRunTime = 0.0f;
-            SetState(pStates->m_iWadeIdle);
+            SetState(pStates->m_iQuicksandIdle);
         }
 
         if (m_iEntityState == pStates->m_iRunStop) {
             if (GetTimeInState() > GetPoseController()->GetPoseLength(pStates->m_iRunStop))
-                SetState(HasPlayerFlag(FLAG_AltIdle) ? pStates->m_iAltIdle : pStates->m_iIdle);
+                SetState(HasPlayerFlag(FLAG_Balancing) ? pStates->m_iBalance : pStates->m_iIdle);
         } else if (GetMotor()->m_fCurrentSpeed > ms_pData->m_fWalkSpeed + 0.1f) {
             m_fRunTime += a_fDeltaTime;
         }
@@ -1055,9 +1055,9 @@ void APlayerEntity::UpdateJumping(TFLOAT a_fDeltaTime)
         } else if (CanDoubleJump() == TTRUE) {
             m_uiButtons |= BUTTON_Jump;
             SetState(GetMotor()->m_fCurrentSpeed > g_fMinSpeed ? pStates->m_iRunDoubleJump : pStates->m_iDoubleJump);
-        } else if (HasPlayerFlag(FLAG_Wading) == TTRUE) {
+        } else if (HasPlayerFlag(FLAG_InQuicksand) == TTRUE) {
             m_uiButtons |= BUTTON_Jump;
-            SetState(pStates->m_iWadeJump);
+            SetState(pStates->m_iQuicksandJump);
         }
     }
 
@@ -1101,7 +1101,7 @@ void APlayerEntity::UpdateJumping(TFLOAT a_fDeltaTime)
     } else if (pStates->m_iJumpLand == iState || pStates->m_iDoubleJumpLand == iState) {
         if (HasStateTimedOut() == TTRUE || GetMotor()->m_fCurrentSpeed > g_fMinSpeed)
             SetState(GetMoveState());
-    } else if (pStates->m_iWadeJump == iState) {
+    } else if (pStates->m_iQuicksandJump == iState) {
         if (HasStateTimedOut() == TTRUE)
             SetState(GetMoveState());
     } else if (!GetMotor()->IsOnGround(0.3f) && IsMoveState(iState) == TTRUE) {
@@ -1231,18 +1231,18 @@ TINT APlayerEntity::GetMoveState()
         if (m_pShell)
             return pStates->m_iShellRun;
         if (HasZoneFlag(ZONEFLAG_Walk) == TTRUE || fStick < ms_pData->m_fRunStick) {
-            if (HasPlayerFlag(FLAG_Wading))
-                return pStates->m_iWade;
+            if (HasPlayerFlag(FLAG_InQuicksand))
+                return pStates->m_iQuicksandWalk;
             return pStates->m_iWalk;
         }
         return pStates->m_iRun;
     }
     if (m_pShell)
         return pStates->m_iShellIdle;
-    if (HasPlayerFlag(FLAG_Wading))
-        return pStates->m_iWadeIdle;
-    if (HasPlayerFlag(FLAG_AltIdle))
-        return pStates->m_iAltIdle;
+    if (HasPlayerFlag(FLAG_InQuicksand))
+        return pStates->m_iQuicksandIdle;
+    if (HasPlayerFlag(FLAG_Balancing))
+        return pStates->m_iBalance;
     return pStates->m_iIdle;
 }
 
@@ -1263,8 +1263,8 @@ TINT APlayerEntity::GetClimbState()
         return pStates->m_iRight;
     }
     if (vDirection.y < 0.0f)
-        return pStates->m_iDown;
-    return pStates->m_iUp;
+        return pStates->m_iUp;
+    return pStates->m_iDown;
 }
 
 TBOOL APlayerEntity::CanBounce()
@@ -1305,7 +1305,7 @@ TBOOL APlayerEntity::CanJump()
 
 TBOOL APlayerEntity::CanMove()
 {
-    if (IsClimbState(m_iEntityState) != TTRUE && IsRecoilState(m_iEntityState) != TTRUE && IsDeadState(m_iEntityState) != TTRUE && IsComboState(m_iEntityState) != TTRUE && IsTrapped() != TTRUE && IsCatapultState(m_iEntityState) != TTRUE && GetStates()->m_iShellPickUp != m_iEntityState && GetStates()->m_iShellReady != m_iEntityState && IsPoundState(m_iEntityState) != TTRUE && GetStates()->m_iWadeJump != m_iEntityState) {
+    if (IsClimbState(m_iEntityState) != TTRUE && IsRecoilState(m_iEntityState) != TTRUE && IsDeadState(m_iEntityState) != TTRUE && IsComboState(m_iEntityState) != TTRUE && IsTrapped() != TTRUE && IsCatapultState(m_iEntityState) != TTRUE && GetStates()->m_iShellPickUp != m_iEntityState && GetStates()->m_iShellReady != m_iEntityState && IsPoundState(m_iEntityState) != TTRUE && GetStates()->m_iQuicksandJump != m_iEntityState) {
         if (m_bInDeathZone == TTRUE)
             return TFALSE;
         return TTRUE;
@@ -1865,7 +1865,7 @@ void APlayerEntity::HandleTaskFinished(TINT a_eTask, TBOOL a_bScheduleDone)
 
 void APlayerEntity::InitIdleState()
 {
-    SetState(HasPlayerFlag(FLAG_Wading) ? GetStates()->m_iWadeIdle : GetStates()->m_iIdle);
+    SetState(HasPlayerFlag(FLAG_InQuicksand) ? GetStates()->m_iQuicksandIdle : GetStates()->m_iIdle);
 }
 
 void APlayerEntity::InitMoveState()
@@ -1881,7 +1881,7 @@ void APlayerEntity::InitMoveState()
         SetState(GetClimbStates()->m_iIdle);
     } else {
         GetMotor()->m_fSpeed = HasZoneFlag(ZONEFLAG_Walk) ? ms_pData->m_fWalkSpeed : ms_pData->m_fRunSpeed;
-        SetState(HasPlayerFlag(FLAG_Wading) ? pStates->m_iWade : pStates->m_iRun);
+        SetState(HasPlayerFlag(FLAG_InQuicksand) ? pStates->m_iQuicksandWalk : pStates->m_iRun);
     }
 }
 
@@ -1892,7 +1892,7 @@ TBOOL APlayerEntity::UpdateMoveState(TFLOAT a_fDeltaTime)
             GetMotor()->m_fSpeed = ms_pData->m_fWalkSpeed;
         else if (GetMotor()->m_fSpeed < ms_pData->m_fRunSpeed)
             GetMotor()->m_fSpeed = ms_pData->m_fRunSpeed;
-        SetState(HasPlayerFlag(FLAG_Wading) ? GetStates()->m_iWade : GetStates()->m_iRun);
+        SetState(HasPlayerFlag(FLAG_InQuicksand) ? GetStates()->m_iQuicksandWalk : GetStates()->m_iRun);
     }
     return TFALSE;
 }
@@ -2080,7 +2080,7 @@ void APlayerEntity::Restart()
 void APlayerEntity::SetVisible(TBOOL a_bVisible)
 {
     ACharEntity::SetVisible(a_bVisible);
-    m_oShadow.SetFlag2(a_bVisible);
+    m_oShadow.SetVisible(a_bVisible);
 }
 
 TBOOL APlayerEntity::HasBlownUpEnemy(TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a_fRange, TFLOAT a_fHeight)

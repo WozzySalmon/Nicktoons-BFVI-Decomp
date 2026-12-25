@@ -40,8 +40,8 @@ public:
     virtual TINT GetSquad();
     virtual void SetActive(TBOOL a_bActive, TBOOL a_bHidden);
     virtual TINT GetMaxTasks();
-    virtual void InitTask28State();
-    virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
+    virtual void InitAppearState();
+    virtual TBOOL UpdateAppearState(TFLOAT a_fDeltaTime);
     virtual TFLOAT GetWidthScale();
 
     // The closest player in its visual range, or TNULL.

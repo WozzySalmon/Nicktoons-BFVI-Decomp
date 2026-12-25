@@ -245,7 +245,7 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
         }
         m_bDone = TFALSE;
         m_iHitPoints = m_iMaxHitPoints;
-        SendMessage10(this);
+        SendReset(this);
     } else if (!m_bDone && HasUnlockEvent()) {
         switch (a_rcPacket.m_iMessage) {
             case 3:
@@ -622,7 +622,7 @@ void APropInteractable::SetVisible(TBOOL a_bVisible)
 {
     AProp::SetVisible(a_bVisible);
     if (m_pShadow)
-        m_pShadow->SetFlag2(a_bVisible);
+        m_pShadow->SetVisible(a_bVisible);
 }
 
 TBOOL APropInteractable::CanRespawnAt(const TVector4 &a_rcPosition)

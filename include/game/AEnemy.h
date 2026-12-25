@@ -22,10 +22,10 @@ public:
         ENEMYFLAG_NoHitEffects = 0x4
     };
 
-    // m_uiFlags198
+    // m_uiLODFlags
     enum {
-        FLAG198_InactiveTimedOut = 0x1, // out of the high level of detail for too long
-        FLAG198_CanTimeOut = 0x2
+        LODFLAG_InactiveTimedOut = 0x1, // out of the high level of detail for too long
+        LODFLAG_CanTimeOut = 0x2
     };
 
     // The states all enemies have.
@@ -45,7 +45,7 @@ public:
         STATE_BlownDown = 12,
         STATE_BlownLand = 13,
         STATE_BlownGetUp = 14,
-        STATE_Dead15 = 15,
+        STATE_Die = 15,
         STATE_Dead = 16,
         STATE_Fall = 17,
         STATE_FallLand = 18
@@ -104,14 +104,14 @@ public:
     virtual void UpdateLowLOD(TFLOAT a_fDeltaTime);
     virtual void UpdateMediumLOD(TFLOAT a_fDeltaTime);
     // More states for tasks: Init starts one, Update returns TTRUE at its end.
-    virtual void InitTask12State();
-    virtual TBOOL UpdateTask12State(TFLOAT a_fDeltaTime);
-    virtual void InitTask31State();
-    virtual TBOOL UpdateTask31State(TFLOAT a_fDeltaTime);
-    virtual void InitTask28State();
-    virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
-    virtual void InitTask34State();
-    virtual TBOOL UpdateTask34State(TFLOAT a_fDeltaTime);
+    virtual void InitWaitState();
+    virtual TBOOL UpdateWaitState(TFLOAT a_fDeltaTime);
+    virtual void InitChooseAttackState();
+    virtual TBOOL UpdateChooseAttackState(TFLOAT a_fDeltaTime);
+    virtual void InitAppearState();
+    virtual TBOOL UpdateAppearState(TFLOAT a_fDeltaTime);
+    virtual void InitStunState();
+    virtual TBOOL UpdateStunState(TFLOAT a_fDeltaTime);
     virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
     virtual void InitFallState();
     virtual TBOOL UpdateFallState(TFLOAT a_fDeltaTime);
@@ -133,7 +133,7 @@ public:
 
     TBOOL HasEnemyFlag(TUINT a_uiFlag) const TSTRIPPED;
     void SetEnemyFlag(TUINT a_uiFlag, TBOOL a_bSet) TSTRIPPED;
-    TBOOL HasFlag198(TUINT a_uiFlag) const TSTRIPPED;
+    TBOOL HasLODFlag(TUINT a_uiFlag) const TSTRIPPED;
 
     // Gives it back to its trigger and to the enemy manager.
     void ReleaseToWrapper();
@@ -167,7 +167,7 @@ public:
     TVector4 m_vJump;                    // 0x180: the speed of its jump
     TFLOAT m_fJumpTime;                  // 0x190
     TFLOAT m_fFallTime;                  // 0x194
-    TUINT m_uiFlags198;                  // 0x198
+    TUINT m_uiLODFlags;                  // 0x198
     TFLOAT m_fClosestEnemyDist;          // 0x19C
     TINT m_iPickupType;                  // 0x1A0: what it drops
     TINT m_iNumPickups;                  // 0x1A4
@@ -190,6 +190,6 @@ inline void AEnemy::SetEnemyFlag(TUINT a_uiFlag, TBOOL a_bSet)
         m_uiEnemyFlags &= ~a_uiFlag;
 }
 
-inline TBOOL AEnemy::HasFlag198(TUINT a_uiFlag) const { return (m_uiFlags198 & a_uiFlag) != 0; }
+inline TBOOL AEnemy::HasLODFlag(TUINT a_uiFlag) const { return (m_uiLODFlags & a_uiFlag) != 0; }
 
 #endif

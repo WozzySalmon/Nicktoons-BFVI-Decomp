@@ -40,7 +40,7 @@ void APlayerHudCounter::Init()
         m_aPictures[i].m_oTransform.SetTranslation(fX, fY);
         m_aPictures[i].StartScaling(rScaling, &m_aPictures[i]);
         m_aPictures[i].SetAnimated(TTRUE);
-        m_aPictures[i].SetFlag158(4, TTRUE);
+        m_aPictures[i].SetAnimFlag(AGUIText::ANIMFLAG_Scales, TTRUE);
         AddChildTail(&m_aPictures[i]);
         fMaxX = TMath::Max(fMaxX, fX + pSection->GetWidth() * pData->m_oPictureScaling.m_fScale);
         fMaxY = TMath::Max(fMaxY, fY + pSection->GetHeight() * pData->m_oPictureScaling.m_fScale);

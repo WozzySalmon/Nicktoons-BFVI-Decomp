@@ -131,7 +131,7 @@ void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
             AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
         } else if (m_bPulledByEvent) {
             m_bPulledByEvent = TFALSE;
-            SendMessage10(this);
+            SendReset(this);
         }
         break;
     }

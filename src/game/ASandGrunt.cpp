@@ -48,7 +48,7 @@ void ASandGrunt::Tick(TFLOAT a_fDeltaTime)
 TBOOL ASandGrunt::IsInvulnerable()
 {
     switch (m_iEntityState) {
-    case STATE_Dead15:
+    case STATE_Die:
     case STATE_Dead:
     case STATE_Appear:
     case STATE_TeleportOut:
@@ -133,9 +133,9 @@ void ASandGrunt::OnLeaveState(TINT a_iState)
     }
 }
 
-void ASandGrunt::InitTask28State() { SetState(STATE_Appear); }
+void ASandGrunt::InitAppearState() { SetState(STATE_Appear); }
 
-TBOOL ASandGrunt::UpdateTask28State(TFLOAT a_fDeltaTime)
+TBOOL ASandGrunt::UpdateAppearState(TFLOAT a_fDeltaTime)
 {
     if (HasStateTimedOut())
         return TTRUE;

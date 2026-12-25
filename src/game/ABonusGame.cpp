@@ -306,7 +306,7 @@ void ABonusGame::ResetRound()
         ((AGameCamera *)ACameraManager::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
     AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
     ResetPlayers();
-    AEntityFactory::ms_pSingleton->SendMessage10();
+    AEntityFactory::ms_pSingleton->SendReset();
     T2DList<ABaseEntity> &rEntities = AEntityFactory::ms_pSingleton->m_oEntities;
     for (T2DList<ABaseEntity>::Iterator it = rEntities.Begin(); it != rEntities.End(); it++) {
         ABaseEntity *pEntity = it;

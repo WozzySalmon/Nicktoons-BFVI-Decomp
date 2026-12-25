@@ -76,13 +76,13 @@ ATerrainLODBlock::ATerrainLODBlock(TUINT a_uiHeapSize, const TCHAR *a_szName)
 
 ATerrainLODBlock::~ATerrainLODBlock()
 {
-    static TUINT32 s_uiUnk = 0;
+    static TUINT32 s_uiTRBAllocatedSize = 0;
     static TUINT32 s_uiAllocatedSize = 0;
     TMemory::GetSingleton()->DestroyMemBlock(m_pMemBlock);
     m_pMemBlock = Unk7F175EFC();
     m_oAllocator.m_pMemBlock = TNULL;
     m_oContext.m_puiAllocatedSize = &s_uiAllocatedSize;
-    m_oTRBContext.m_puiAllocatedSize = &s_uiUnk;
+    m_oTRBContext.m_puiAllocatedSize = &s_uiTRBAllocatedSize;
 }
 
 void ATerrainLODBlock::Assign(ATerrainVISGroup *a_pGroup, TINT a_eLODType)

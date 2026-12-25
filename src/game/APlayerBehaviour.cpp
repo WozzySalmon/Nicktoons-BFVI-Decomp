@@ -289,7 +289,7 @@ void APlayerBehaviour::SelectSchedule()
         else if (HasClosePlayerMoved() == TTRUE)
             eSchedule = BASESCHEDULE_GotoLeader;
     } else {
-        if (IsUnk10Flagged(1))
+        if (HasCondition(1))
             eSchedule = BASESCHEDULE_GotoLeader;
     }
     GetPlayer()->GetSchedule()->StartSchedule(eSchedule);

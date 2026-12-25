@@ -11,7 +11,7 @@
 #include "game/AEntityFlags.h"
 #include "game/APlayerManager.h"
 
-inline TBOOL IsFlag4(const ABaseEntity *a_pEntity)
+inline TBOOL IsVisibleEntity(const ABaseEntity *a_pEntity)
 {
     TBOOL bFlag = TTRUE;
     if (!(((AEntityFlags *)a_pEntity->m_pFlags)->m_uFlags & 4))
@@ -57,7 +57,7 @@ void AProjectileGroundEruption::Deactivate(TBOOL a_bExplode)
         TFLOAT fRange = pOwner->GetEruptionRange();
         TFLOAT fRangeSq = fRange * fRange;
         for (TINT i = 0; i < 4; i++) {
-            if (apPlayers[i] != TNULL && IsFlag4((ABaseEntity *)apPlayers[i])) {
+            if (apPlayers[i] != TNULL && IsVisibleEntity((ABaseEntity *)apPlayers[i])) {
                 if (TVector4::DistanceSq(m_vPosition, ((ABaseEntity *)apPlayers[i])->m_oMatrix.GetTranslation()) <= fRangeSq)
                     Damage((ABaseEntity *)apPlayers[i]);
             }

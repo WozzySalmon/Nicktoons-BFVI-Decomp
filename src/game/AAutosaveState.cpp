@@ -94,9 +94,9 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
         break;
     case STATE_Start: {
         m_eState = STATE_Save;
-        TINT iOldUnk = AInputManager2::ms_pSingleton->m_iContext;
+        TINT iOldContext = AInputManager2::ms_pSingleton->m_iContext;
         m_pAutosaveState = new AAutosaveState();
-        AInputManager2::ms_pSingleton->SetContext(iOldUnk);
+        AInputManager2::ms_pSingleton->SetContext(iOldContext);
         break;
     }
     case STATE_Save:

@@ -240,6 +240,18 @@ them; the same in every override. `a_iUnused`: this game's code doesn't use it. 
 functions have the names from its documentation. A search's last number is the mask of
 the surface groups it looks at (`a_iGroupMask`; `0x27` is the usual one).
 
+## States and flags
+
+A character's states (`STATE_...`) can be checked against the disc:
+`Data/Entities/<Entity>/PoseMap.trb` has one entry per state number (`AEntityPoseController::PoseMap`),
+with the animation's name or a pose of `Poses.trb`, which names it. State 63 of Bob plays
+`climb_up`, so it is `STATE_ClimbUp`. That showed that climbing up and down, and the sand monster's
+turns, had each other's names, and that "wading" is walking in quicksand. `STATE_Unused...`: no
+animation, and nothing sets it. Flags are named after what the code that tests them does.
+
+Two static variables of one function lie in memory in the order they are declared. `fncmp.py` says
+`VERIFIED` when they are the wrong way round; only the build's checksum shows it.
+
 ## Function names: whose they are
 
 The disc has no function names (class names are there, as text in each `TClass`).
@@ -257,8 +269,10 @@ few also needed a caller to make sense of the code, so trust them less:
   the code only tells a save from a load; which one it is comes from the class that
   calls it (`InGameOptionsTrySavingState`, `AEndLevelSaveState`, ...).
 - `GetLostSound` (`APlayerEntity`): a sound's number, played when it is left behind.
-- `SendMessage10` (`AEntityFactory`, `ATriggerUtil`), `IsSelectEnemyType1Or2`,
-  `IsHitByType20Or31`: what the number means isn't known.
+- `SendReset` (`AEntityFactory`, `ATriggerUtil`): sends message 10, which puts triggers,
+  doors and checkpoints back; a bonus game sends it when a round starts again.
+- `IsHitByMonsterJump` (`AEnemyBehaviour`): attack types 20 and 31, the jumps of the sand
+  monster and the rock monster. `WorksInSquad`: the enemy types that pick a leader.
 - `RestoreAfterRestart`, `RestoreAfterLoad`, `OnLevelInputStart` (`AGameEventManager`):
   after who calls them. `IsInSpecialLevel`: the base camp, a bonus level or level 5.
 - `StartHeaderSave`, `StartChangedCardLoad` (`SaveLoadSKU`): from their steps and caller.

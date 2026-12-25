@@ -722,8 +722,8 @@ TFLOAT TMath::DistancePointToLineSq(const TVector4 &a_rcPoint, const TVector4 &a
 // Another removed function had a static of 4 bytes.
 static TSTRIPPED TINT TMath_Stripped41b()
 {
-    static TINT s_iUnk;
-    return s_iUnk++;
+    static TINT s_iCounter;
+    return s_iCounter++;
 }
 
 static TFLOAT s_fEpsilon = 0.001f;

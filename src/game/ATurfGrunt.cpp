@@ -30,7 +30,7 @@ void ATurfGrunt::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
 TBOOL ATurfGrunt::IsInvulnerable()
 {
     switch (m_iEntityState) {
-    case STATE_Dead15:
+    case STATE_Die:
     case STATE_Dead:
     case STATE_Hidden:
     case STATE_Appear:
@@ -82,9 +82,9 @@ void ATurfGrunt::OnLeaveState(TINT a_iState)
         AEnemy::OnLeaveState(a_iState);
 }
 
-void ATurfGrunt::InitTask28State() { SetState(STATE_Appear); }
+void ATurfGrunt::InitAppearState() { SetState(STATE_Appear); }
 
-TBOOL ATurfGrunt::UpdateTask28State(TFLOAT a_fDeltaTime) { return HasStateTimedOut(); }
+TBOOL ATurfGrunt::UpdateAppearState(TFLOAT a_fDeltaTime) { return HasStateTimedOut(); }
 
 void ATurfGrunt::InitHiddenState() { SetState(STATE_Hidden); }
 

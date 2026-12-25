@@ -179,9 +179,9 @@ ABaseEntity *AWildBoar::GetClosestPlayer()
 
 TBOOL AWildBoar::UpdateIdleState(TFLOAT a_fDeltaTime) { return TTRUE; }
 
-void AWildBoar::InitTask28State() { SetState(STATE_Appear); }
+void AWildBoar::InitAppearState() { SetState(STATE_Appear); }
 
-TBOOL AWildBoar::UpdateTask28State(TFLOAT a_fDeltaTime) { return HasStateTimedOut(); }
+TBOOL AWildBoar::UpdateAppearState(TFLOAT a_fDeltaTime) { return HasStateTimedOut(); }
 
 void AWildBoar::DropPickup(TINT a_iType)
 {

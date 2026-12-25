@@ -62,7 +62,7 @@ public:
     // Sets every entity's last search.
     void SetAllUnitTimeStamps(TUINT a_uiSearch);
     // Sends every entity packet 10.
-    void SendMessage10();
+    void SendReset();
     // The level needs a_iCount enemies of this kind: more of them with a_bAdd,
     // else at least that many.
     void AddEnemyCount(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd);

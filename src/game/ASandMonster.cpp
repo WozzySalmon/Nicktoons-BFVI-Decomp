@@ -305,7 +305,7 @@ void ASandMonster::StartStatesForTask(TINT a_eTask)
             m_fStunTimer = GetData()->m_fStunTime;
         break;
     case ASandMonsterSchedule::TASK_Stunned:
-        SetState(STATE_Unk35);
+        SetState(STATE_InQuicksand);
         break;
     case ASandMonsterSchedule::TASK_BlockMelee:
         SetState(STATE_Block);
@@ -316,7 +316,7 @@ void ASandMonster::StartStatesForTask(TINT a_eTask)
     ASandGrunt::StartStatesForTask(a_eTask);
 }
 
-void ASandMonster::InitTask34State() { SetState(STATE_StunStart); }
+void ASandMonster::InitStunState() { SetState(STATE_StunStart); }
 
 TBOOL ASandMonster::UpdateDeathState(TFLOAT a_fDeltaTime)
 {
@@ -350,7 +350,7 @@ TBOOL ASandMonster::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL ASandMonster::UpdateTask34State(TFLOAT a_fDeltaTime)
+TBOOL ASandMonster::UpdateStunState(TFLOAT a_fDeltaTime)
 {
     switch (m_iEntityState) {
     case STATE_StunStart:
@@ -398,16 +398,16 @@ const ACharEntity::TurnSettings *ASandMonster::GetTurnSettings()
 
 void ASandMonster::UpdateTurnState(TFLOAT a_fDeltaTime)
 {
-    if (GetState() == STATE_Idle || GetState() == STATE_TurnLeft || GetState() == STATE_TurnRight) {
+    if (GetState() == STATE_Idle || GetState() == STATE_TurnRight || GetState() == STATE_TurnLeft) {
         switch (m_iTurnFlags) {
         case 0:
             SetState(STATE_Idle);
             break;
         case 1:
-            SetState(STATE_TurnRight);
+            SetState(STATE_TurnLeft);
             break;
         case 2:
-            SetState(STATE_TurnLeft);
+            SetState(STATE_TurnRight);
             break;
         }
     }

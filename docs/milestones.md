@@ -4,6 +4,7 @@ Hand-written entries for the dashboard's log (`tools/dashboard.py` adds the
 automatic ones: each 10% of in-scope code matched, each 100 files linked).
 One line per entry: `- YYYY-MM-DD: text`.
 
+- 2026-12-25: The numbered flags and states get names, checked against the animation lists on the disc.
 - 2026-12-25: The rest of the names: 319 global variables, 400 class variables, 59 more functions, and about 570 library functions (Nintendo's, FMOD's, Bink's, the maths library's), and all parameters and local variables.
 - 2026-12-25: The last function, `RenderModelInstance`, matches after a look at the PS2 version: all 10,943 functions match and all 689 files are linked from source.
 - 2026-12-25: `TViewport::BeginSKU` matches with a find from Nicktoons Unite!: 10,942 of 10,943 functions match and 688 of 689 files are linked from source. One is left.

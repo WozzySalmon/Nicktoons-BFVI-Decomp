@@ -21,7 +21,7 @@ public:
         STATE_Hiding = 4,    // a crab waits under it
         STATE_Targeted = 5,  // a crab is on its way to it
         STATE_Hit = 6,
-        STATE_Unk7 = 7,
+        STATE_Unused7 = 7,
         STATE_Triggered = 8,
         STATE_Exploding = 9,
         STATE_FadeOut = 10,
@@ -51,8 +51,8 @@ public:
     void PutOn(ACrustyArmoured *a_pOwner);
     void SetTargeted(TBOOL a_bTargeted);
 
-    TBOOL IsState6Or7() const TSTRIPPED;
-    TBOOL IsState8Or9() const TSTRIPPED;
+    TBOOL IsHit() const TSTRIPPED;
+    TBOOL IsExploding() const TSTRIPPED;
 
     ACrustyArmoured *m_pOwner;        // 0x140: the crab that wears it, or TNULL
     TINT m_iUnused144;                   // 0x144: not used
@@ -68,7 +68,7 @@ public:
     AFXCompositionInstance m_oEffect; // 0x180
 };
 
-inline TBOOL APropCrustyShell::IsState6Or7() const { return GetState() == STATE_Hit || GetState() == STATE_Unk7; }
-inline TBOOL APropCrustyShell::IsState8Or9() const { return GetState() == STATE_Triggered || GetState() == STATE_Exploding; }
+inline TBOOL APropCrustyShell::IsHit() const { return GetState() == STATE_Hit || GetState() == STATE_Unused7; }
+inline TBOOL APropCrustyShell::IsExploding() const { return GetState() == STATE_Triggered || GetState() == STATE_Exploding; }
 
 #endif

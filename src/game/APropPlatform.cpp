@@ -531,7 +531,7 @@ void APlatformOscillator::Start(TFLOAT a_fAccelDown, TFLOAT a_fAccelUp, TFLOAT a
         m_fSpeed = 0.0f;
         m_fOffset = 0.0f;
     }
-    SetFlag(FLAG_Start | FLAG_Unk20);
+    SetFlag(FLAG_Start | FLAG_BobPending);
     m_uiFlags &= ~(FLAG_Rest | FLAG_BobAtEnd);
 }
 
@@ -545,7 +545,7 @@ TFLOAT APlatformOscillator::Update(TFLOAT a_fDeltaTime)
         TFLOAT fSin = sinf(m_fPhase * g_fTwoPi);
         if (m_fAmplitude <= 0.0f) {
             m_fAmplitude = 0.0f;
-            m_uiFlags &= ~(FLAG_Unk20 | FLAG_BobAtEnd);
+            m_uiFlags &= ~(FLAG_BobPending | FLAG_BobAtEnd);
         }
         if (IsFlagged(FLAG_BobAtEnd)) {
             TFLOAT fDistance = fSin * m_fDistance;
@@ -574,7 +574,7 @@ TFLOAT APlatformOscillator::Update(TFLOAT a_fDeltaTime)
                 m_fOffset = 0.0f;
                 m_uiFlags &= ~FLAG_Up;
                 m_fSpeed = 0.0f;
-                if (IsFlagged(FLAG_Unk20) && IsFlagged(FLAG_BobOnEnd)) {
+                if (IsFlagged(FLAG_BobPending) && IsFlagged(FLAG_BobOnEnd)) {
                     SetFlag(FLAG_BobAtEnd);
                     m_fAmplitude = 1.0f;
                     m_fPhase = 0.0f;

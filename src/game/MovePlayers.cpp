@@ -37,6 +37,6 @@ TVector4 GetPlayerPlace(TINT a_iPlayer, const TVector4 &a_rcPosition)
 // are left.
 static TSTRIPPED TFLOAT Unk7F1413B4_Stripped(TINT a_iIndex)
 {
-    static const TFLOAT s_afUnk[4] = { -1.0f, 0.0f, 0.0f, 0.0f };
-    return s_afUnk[a_iIndex];
+    static const TFLOAT s_afValues[4] = { -1.0f, 0.0f, 0.0f, 0.0f };
+    return s_afValues[a_iIndex];
 }

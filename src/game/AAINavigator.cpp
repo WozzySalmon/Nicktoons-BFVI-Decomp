@@ -345,7 +345,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, AAIPath *a_pPath, c
 
     if (a_pWaypoint != TNULL) {
         if (AStaticCVars::cvOptimisePath.GetBool() && (((AEntityFlags *)GetEntity()->m_pFlags)->m_uFlags & 0xE00) == 0x800) {
-            TBOOL bOptimise = !(AAIWaypointIsFlagSet(a_pWaypoint, AAIWaypoint::FLAG_Unk1));
+            TBOOL bOptimise = !(AAIWaypointIsFlagSet(a_pWaypoint, AAIWaypoint::FLAG_NoOptimise));
 
             if (bOptimise) {
                 // Not across a jump link.

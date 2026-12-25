@@ -11,7 +11,7 @@ struct ACollisionHits {
     enum TYPE {
         TYPE_Triangle,
         TYPE_Box,
-        TYPE_Unk2
+        TYPE_Unused2
     };
 
     struct Item {

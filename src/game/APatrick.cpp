@@ -79,7 +79,7 @@ void APatrick::OnEnterState(TINT a_iState)
                GetData()->m_iDamage3, GetData()->m_iRecoil3);
         break;
     case STATE_Slide:
-        if (!HasPlayerFlag(FLAG_Wading)) {
+        if (!HasPlayerFlag(FLAG_InQuicksand)) {
             GetMotor()->m_fSpeed = GetData()->m_fSlideSpeed;
             TVector4 vVelocity = GetAimDirection();
             vVelocity.NormaliseXZ();
@@ -126,13 +126,13 @@ void APatrick::UpdateAttack(TFLOAT a_fDeltaTime)
     case STATE_Attack1End:
     case STATE_Attack2End:
         if (HasStateTimedOut() == TTRUE)
-            SetState(STATE_AttackEnd);
+            SetState(STATE_AttackIdle);
         break;
     case STATE_Attack3Hit:
         if (HasStateTimedOut() == TTRUE)
             SetState(GetMoveState());
         break;
-    case STATE_AttackEnd:
+    case STATE_AttackIdle:
         if (HasStateTimedOut() == TTRUE || GetMotor()->GetCurrentSpeed() > g_fMinSpeed)
             SetState(GetMoveState());
         break;
@@ -183,9 +183,9 @@ TBOOL APatrick::IsComboState(TINT a_iState)
     return TFALSE;
 }
 
-TBOOL APatrick::CanJumpFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
-TBOOL APatrick::CanSwapFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
-TBOOL APatrick::CanAttackFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
+TBOOL APatrick::CanJumpFromState(TINT a_iState) { return a_iState == STATE_AttackIdle; }
+TBOOL APatrick::CanSwapFromState(TINT a_iState) { return a_iState == STATE_AttackIdle; }
+TBOOL APatrick::CanAttackFromState(TINT a_iState) { return a_iState == STATE_AttackIdle; }
 
 TINT APatrick::DoesAIFightBack() { return GetData()->m_bAIFightsBack != TFALSE; }
 TINT APatrick::DoesAIBlock() { return GetData()->m_bAIBlocks != TFALSE; }
@@ -203,7 +203,7 @@ const APlayerEntity::States APatrick::ms_oStates = {
     STATE_Walk,
     STATE_Run,
     STATE_RunStop,
-    STATE_AltIdle,
+    STATE_Balance,
     STATE_Jump,
     STATE_JumpFall,
     STATE_JumpLand,
@@ -242,9 +242,9 @@ const APlayerEntity::States APatrick::ms_oStates = {
     STATE_AllDead,
     STATE_Restart,
     STATE_Float,
-    STATE_WadeIdle,
-    STATE_Wade,
-    STATE_WadeJump,
+    STATE_QuicksandIdle,
+    STATE_QuicksandWalk,
+    STATE_QuicksandJump,
     STATE_ShellPickUp,
     STATE_ShellReady,
     STATE_ShellIdle,
@@ -253,8 +253,8 @@ const APlayerEntity::States APatrick::ms_oStates = {
     STATE_ShellDrop,
     STATE_Attack3,
     STATE_Use,
-    STATE_Unk81,
-    STATE_Unk82,
+    STATE_Unused1,
+    STATE_Unused2,
     STATE_Celebrate,
 };
 
@@ -264,8 +264,8 @@ const APlayerEntity::ClimbStates APatrick::ms_oClimbStates = {
     STATE_ClimbIdle,
     STATE_ClimbLeft,
     STATE_ClimbRight,
-    STATE_ClimbDown,
     STATE_ClimbUp,
+    STATE_ClimbDown,
     STATE_ClimbDownFrom,
     STATE_ClimbOff,
     STATE_ClimbLeap,
@@ -295,8 +295,8 @@ void APatrick::UpdateSlide(TFLOAT a_fDeltaTime)
 {
     if (m_iEntityState == STATE_Slide) {
         if (!IsJumpPressed(this)) {
-            if (HasPlayerFlag(FLAG_Wading)) {
-                SetState(STATE_WadeJump);
+            if (HasPlayerFlag(FLAG_InQuicksand)) {
+                SetState(STATE_QuicksandJump);
                 return;
             }
             TBOOL bHit = TFALSE;

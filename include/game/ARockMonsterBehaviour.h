@@ -24,7 +24,7 @@ struct ARockMonsterData {
     TFLOAT m_fAttackedTimeOut; // 0x38
     TFLOAT m_fBeenAttackedTime; // 0x3C
     TUINT8 m_aUnk40[0x8];
-    TFLOAT m_fTask9Time; // 0x48
+    TFLOAT m_fFaceEnemyTime; // 0x48
     TINT m_iSelectEnemyType; // 0x4C
     TINT m_iMobBehaviourType; // 0x50
     TFLOAT m_afThreat[6]; // 0x54

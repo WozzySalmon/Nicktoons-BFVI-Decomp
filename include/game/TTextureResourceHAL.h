@@ -34,13 +34,13 @@ public:
     void Unlock();
 
     // It takes two of GX's textures.
-    TBOOL IsUnk10() const
+    TBOOL NeedsTwoMaps() const
     {
         if (m_uiFlags & 0x10)
             return TTRUE;
         return TFALSE;
     }
-    bool IsUnk40() const { return (m_uiFlags & 0x40) != 0; }
+    bool HasAlpha() const { return (m_uiFlags & 0x40) != 0; }
     TINT GetGXFormat() const { return m_iFormat; }
     TINT GetGXTlutFormat() const { return m_iPaletteFormat; }
 

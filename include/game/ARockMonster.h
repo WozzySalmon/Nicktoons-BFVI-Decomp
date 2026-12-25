@@ -62,8 +62,8 @@ public:
     virtual TBOOL IsInvulnerable();
     virtual TINT GetMaxTasks();
     virtual TFLOAT GetFidgetFreq();
-    virtual void InitTask28State();
-    virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
+    virtual void InitAppearState();
+    virtual TBOOL UpdateAppearState(TFLOAT a_fDeltaTime);
     virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
     virtual TFLOAT GetJumpSpeed();
     virtual TFLOAT GetJumpMin();

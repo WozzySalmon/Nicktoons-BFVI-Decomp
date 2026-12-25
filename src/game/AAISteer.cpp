@@ -100,7 +100,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
         pWaypoint->m_vPosition = oGoal.GetGoal();
         pWaypoint->m_fRadius = 0.01f;
         pWaypoint->m_pNode = TNULL;
-        pWaypoint->m_uiFlags = AAIWaypoint::FLAG_Unk1 | AAIWaypoint::FLAG_Steer;
+        pWaypoint->m_uiFlags = AAIWaypoint::FLAG_NoOptimise | AAIWaypoint::FLAG_Steer;
 
         m_pLastBlocker = m_pBlocker;
         m_fLastSolution = fSolution;

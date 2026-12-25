@@ -124,7 +124,7 @@ class AMatLibBlockLoaderJob : public AMainThreadJob {
 public:
     AMatLibBlockLoaderJob();
     virtual ~AMatLibBlockLoaderJob();
-    virtual TINT GetType() { return TYPE_Unk7; }
+    virtual TINT GetType() { return TYPE_MatLibBlock; }
     virtual void BeginJob();
     virtual TBOOL RunJob();
     virtual TBOOL CancelJob();

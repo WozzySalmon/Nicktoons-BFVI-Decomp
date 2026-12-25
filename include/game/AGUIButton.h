@@ -13,12 +13,12 @@ class AGUIButton : public AGUIFrame {
 public:
     typedef void (*t_Callback)(AGUIButton *a_pButton, void *a_pUserData);
 
-    // m_uiFlags210
+    // m_uiButtonFlags
     enum {
-        FLAG210_Highlighted = 1,
-        FLAG210_Down = 2,     // while the pointer holds the button down
-        FLAG210_Selected = 4,
-        FLAG210_Locked = 8    // the pads' buttons don't press it
+        BUTTONFLAG_Highlighted = 1,
+        BUTTONFLAG_Down = 2,  // while the pointer holds the button down
+        BUTTONFLAG_Selected = 4,
+        BUTTONFLAG_Locked = 8 // the pads' buttons don't press it
     };
 
     // m_iState
@@ -52,7 +52,7 @@ public:
 
     void SetCallback(t_Callback a_pfnCallback, void *a_pUserData) TSTRIPPED;
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
-    void SetFlag210(TUINT a_uiFlag, TBOOL a_bSet) TSTRIPPED;
+    void SetButtonFlag(TUINT a_uiFlag, TBOOL a_bSet) TSTRIPPED;
 
     const AGUIButtonStyle *m_pTextStyle; // 0xD8
     T2GUIElement m_oContent;               // 0xDC: what grows and shrinks: the text
@@ -62,7 +62,7 @@ public:
     void *m_pUserData;                     // 0x204
     const TWCHAR *m_wszText;               // 0x208
     T2GUIFont *m_pFont;                    // 0x20C
-    TUINT m_uiFlags210;                    // 0x210
+    TUINT m_uiButtonFlags;                 // 0x210
     TINT m_iState;                         // 0x214
     TBOOL m_bNotPressed;                   // 0x218
     AAnimatedValue m_oScale;                 // 0x21C
@@ -77,15 +77,15 @@ inline void AGUIButton::SetCallback(t_Callback a_pfnCallback, void *a_pUserData)
 
 inline TBOOL AGUIButton::IsFlagged(TUINT a_uiFlag) const
 {
-    return (m_uiFlags210 & a_uiFlag) != 0;
+    return (m_uiButtonFlags & a_uiFlag) != 0;
 }
 
-inline void AGUIButton::SetFlag210(TUINT a_uiFlag, TBOOL a_bSet)
+inline void AGUIButton::SetButtonFlag(TUINT a_uiFlag, TBOOL a_bSet)
 {
     if (a_bSet)
-        m_uiFlags210 |= a_uiFlag;
+        m_uiButtonFlags |= a_uiFlag;
     else
-        m_uiFlags210 &= ~a_uiFlag;
+        m_uiButtonFlags &= ~a_uiFlag;
 }
 
 #endif

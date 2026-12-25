@@ -137,7 +137,7 @@ public:
     void SetCanWalk(TBOOL a_bCanWalk);
     void SetCanJump(TBOOL a_bCanJump);
     void SetCanDoubleJump(TBOOL a_bCanDoubleJump);
-    void SetFlag10(TBOOL a_bOn);
+    void SetClimbing(TBOOL a_bOn);
     void SetUseNetwork(TBOOL a_bUseNetwork);
 
     // Whether the states of this AI task have ended.

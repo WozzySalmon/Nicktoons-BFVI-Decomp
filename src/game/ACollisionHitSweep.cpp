@@ -164,7 +164,7 @@ ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVect
                 }
                 break;
             case ACollisionHits::TYPE_Triangle:
-            case ACollisionHits::TYPE_Unk2:
+            case ACollisionHits::TYPE_Unused2:
             default:
                 if (!a_pFunctor || !a_pFunctor->PreFilterAABBPoly(pItems[j].m_vCenter)) {
                     TFLOAT fDot = a_rcDirection.DotProduct3(pItems[j].m_vCenter);

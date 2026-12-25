@@ -98,7 +98,7 @@ public:
     void UpdateEnemyList(TFLOAT a_fDeltaTime);
     void ChooseLeader();
     void BeenHit(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-    TBOOL IsHitByType20Or31(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
+    TBOOL IsHitByMonsterJump(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     void UpdateFrustration(TBOOL a_bReset);
     void ClearTasks();
     // How often a_eSchedule ran since it finished well; how many schedules
@@ -127,7 +127,7 @@ public:
     TBOOL FaceEnemyPredictedPosition(TFLOAT a_fTime, TBOOL a_bInstant, ACharEntity *a_pEnemy);
     TBOOL CanSeeEnemy(ABaseEntity *a_pEnemy);
     AEnemy *GetEnemyOwner();
-    TBOOL IsSelectEnemyType1Or2();
+    TBOOL WorksInSquad();
     // Does nothing (it showed the points).
     void Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_pPoint, TINT a_iUnused1, TINT a_iUnused2);
 
