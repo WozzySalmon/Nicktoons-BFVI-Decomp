@@ -1,0 +1,2 @@
+cd /root/projects/Nicktoons_BFVI_Decomp
+python3 tools/prodg_cc.py -- env SN_NGC_PATH=build/compilers/ProDG/3.7 TMP=/dev/shm TEMP=/dev/shm TMPDIR=/dev/shm build/tools/wibo build/compilers/ProDG/3.7/ngccc.exe -O2 -fno-weak -frepo -fno-implicit-inline-templates -Iinclude -Ibuild/GU6E78/include -DBUILD_VERSION=0 -DVERSION_GU6E78 -c src/game/Unk7F$1.cpp -o /dev/shm/cl_link/s$1.o 2>/dev/null; build/binutils/powerpc-eabi-objcopy --rename-section .text=.vmtext --remove-section .stripped /dev/shm/cl_link/s$1.o
