@@ -139,30 +139,30 @@ void TRenderGCInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
     TRenderInterface::ConnectDefaultViewportHandlers(a_pViewport);
 }
 
-TModel *TRenderGCInterface::CreateModel(const TCHAR *a_szName, TINT a_iUnk)
+TModel *TRenderGCInterface::CreateModel(const TCHAR *a_szName, TINT a_iLoadImmediately)
 {
     TModelHAL *pModel = new TModelHAL();
-    if (pModel && !pModel->Create(a_szName, a_iUnk)) {
+    if (pModel && !pModel->Create(a_szName, a_iLoadImmediately)) {
         pModel->Delete();
         return TNULL;
     }
     return pModel;
 }
 
-TModel *TRenderGCInterface::CreateModel2(void *a_pUnk, TINT a_iUnk)
+TModel *TRenderGCInterface::CreateModel2(void *a_pTTMD, TINT a_iLoadImmediately)
 {
     TModelHAL *pModel = new TModelHAL();
-    if (!pModel->Create((TTMD *)a_pUnk, a_iUnk)) {
+    if (!pModel->Create((TTMD *)a_pTTMD, a_iLoadImmediately)) {
         pModel->Delete();
         pModel = TNULL;
     }
     return pModel;
 }
 
-TModel *TRenderGCInterface::CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk)
+TModel *TRenderGCInterface::CreateModelTRB(const TCHAR *a_szName, TINT a_iLoadImmediately)
 {
     TModelHAL *pModel = new TModelHAL();
-    if (!pModel->CreateTRB(a_szName, a_iUnk)) {
+    if (!pModel->CreateTRB(a_szName, a_iLoadImmediately)) {
         pModel->Delete();
         pModel = TNULL;
     }

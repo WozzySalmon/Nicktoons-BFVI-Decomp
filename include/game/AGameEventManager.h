@@ -231,7 +231,7 @@ public:
     // The levels before it are done; and the level too.
     void SetRequiredDone(const TString8 &a_rcLevel);
     void SetLevelDone(const TString8 &a_rcLevel);
-    TBOOL IsRequired(TINT a_iLevel, TINT a_iRequired, TBOOL a_bUnk);
+    TBOOL IsRequired(TINT a_iLevel, TINT a_iRequired, TBOOL a_bBaseCamp);
     // How much is done and found in a game.
     TINT GetNumDone(const ASavedGame &a_rcGame);
     TINT GetNumFound(const ASavedGame &a_rcGame);

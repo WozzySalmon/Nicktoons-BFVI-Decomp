@@ -17,7 +17,7 @@
 #include "game/AGameStateController.h"
 
 
-void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) __asm__("ShowBackgroundPicture__FPCci");
+void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iInBackground) __asm__("ShowBackgroundPicture__FPCci");
 void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
 void PlayMenuMusic() __asm__("PlayMenuMusic__Fv");
 

@@ -23,7 +23,7 @@ public:
 };
 
 TINT GetSoundReverb() __asm__("GetSoundReverb__Fv");
-void SetSoundReverb(TBOOL a_bUnk, TINT a_iReverbType) __asm__("SetSoundReverb__Fii");
+void SetSoundReverb(TBOOL a_bOn, TINT a_iReverbType) __asm__("SetSoundReverb__Fii");
 
 TClass *APropTriggerReverb::GetClass() const { return &ms_oClass; }
 TObject *APropTriggerReverb::CreateTObject() { return (TObject *)new APropTriggerReverb(); }

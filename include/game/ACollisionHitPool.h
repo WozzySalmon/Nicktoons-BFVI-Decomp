@@ -62,6 +62,6 @@ class ACollisionObject;
 // hits, with the distance (the range goes in) and the normal.
 ACollisionObject *CollideSweptAABBWithHits(const TVector4 &a_rcFrom, const TVector4 &a_rcHalfSize, const TVector4 &a_rcDirection,
                           TFLOAT &a_rfDistance, ACollisionHitPool *a_pHits, ACollisionFunctor *a_pFunctor, TVector4 &a_rvNormal,
-                          TFLOAT a_fUnk, TUINT &a_ruiUnk, TFLOAT &a_rfUnk);
+                          TFLOAT a_fMaxStep, TUINT &a_ruiUnused, TFLOAT &a_rfStep);
 
 #endif

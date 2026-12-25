@@ -71,8 +71,8 @@ void AModelLoader::LoadWorldMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD,
         TINT iNumCells = pModel->m_iNumCells;
         for (TINT j = 0; j < iNumCells; j++) {
             AWorldCell *pCell = pModel->m_ppCells[j];
-            TINT iUnk4 = 0;
-            LoadTreeIntersect(pCell->m_pTree, AWorldCellRef(pCell, iUnk4), a_pLOD);
+            TINT iUnused4 = 0;
+            LoadTreeIntersect(pCell->m_pTree, AWorldCellRef(pCell, iUnused4), a_pLOD);
         }
     }
 }

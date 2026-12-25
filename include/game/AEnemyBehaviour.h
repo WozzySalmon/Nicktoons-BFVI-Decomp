@@ -70,7 +70,7 @@ public:
     virtual void AddedNewEnemy(Enemy *a_pEnemy);
     virtual TBOOL GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, TFLOAT a_fGroundDistance);
 
-    virtual void ChangeSelectedEnemy(ABaseEntity *a_pEnemy, TBOOL a_bUnk);
+    virtual void ChangeSelectedEnemy(ABaseEntity *a_pEnemy, TBOOL a_bUnused);
     // How enemies are chosen: 1 and 2 in a squad with a leader, 3 only the
     // ones no other enemy has.
     virtual TINT GetSelectEnemyType();
@@ -81,8 +81,8 @@ public:
     virtual TINT GetIdleType() = 0;
     virtual TINT GetAttackType() = 0;
     virtual TINT GetAttackedType() = 0;
-    virtual void GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5,
-                                  TFLOAT *a_pUnk6);
+    virtual void GetThreatFactors(TFLOAT *a_pHitFactor, TFLOAT *a_pHumanFactor, TFLOAT *a_pHealthFactor, TFLOAT *a_pDistanceFactor, TFLOAT *a_pFrustrationFactor,
+                                  TFLOAT *a_pTargetFactor);
     virtual TINT GetMaxMobSquadSize();
     // 0 idle, 1 just attacked, 2 with an enemy
     virtual TINT GetSituation();
@@ -129,7 +129,7 @@ public:
     AEnemy *GetEnemyOwner();
     TBOOL IsSelectEnemyType1Or2();
     // Does nothing (it showed the points).
-    void Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2);
+    void Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_pPoint, TINT a_iUnused1, TINT a_iUnused2);
 
     TBOOL HasLeader() const TSTRIPPED;
     TBOOL IsLeader() TSTRIPPED;

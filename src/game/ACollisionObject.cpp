@@ -90,11 +90,11 @@ TBOOL ACollisionObject::CollideSweptAABB(const TVector4 &a_rcCenter, const TVect
     return bResult;
 }
 
-TBOOL ACollisionObject::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iUnk)
+TBOOL ACollisionObject::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance, TINT a_iGroupMask)
 {
     TBOOL bResult;
     if (m_pModelInstance != TNULL) {
-        bResult = m_pModelInstance->CollideRay(a_rcOrigin, a_rcDirection, a_rfDistance, a_iUnk);
+        bResult = m_pModelInstance->CollideRay(a_rcOrigin, a_rcDirection, a_rfDistance, a_iGroupMask);
     } else if (!IsOriented()) {
         bResult = TMath::RayVsAABB(a_rcOrigin, a_rcDirection, m_vCenter, m_vHalfSize, a_rfDistance);
     } else {
@@ -104,11 +104,11 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a
 }
 
 TBOOL ACollisionObject::CollideRay(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, TFLOAT &a_rfDistance,
-                                ACollisionRayHits *a_pHits, TINT a_iUnk)
+                                ACollisionRayHits *a_pHits, TINT a_iGroupMask)
 {
     TBOOL bResult;
     if (m_pModelInstance != TNULL) {
-        bResult = m_pModelInstance->CollideRay(a_rcOrigin, a_rcDirection, a_rfDistance, a_pHits, a_iUnk);
+        bResult = m_pModelInstance->CollideRay(a_rcOrigin, a_rcDirection, a_rfDistance, a_pHits, a_iGroupMask);
         if (bResult && (m_iType == 1 || m_iType == 2))
             a_pHits->Back().m_pOwner = m_pOwner;
     } else if (IsOriented()) {
@@ -286,10 +286,10 @@ TBOOL ACollisionObject::CollideSphere(const TVector4 &a_rcSphere, TFLOAT &a_rfDe
     return SphereIntersectsAABB(a_rcSphere, m_vCenter, m_vHalfSize);
 }
 
-void ACollisionObject::CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, ACollisionHits *a_pHits, TINT a_iUnk)
+void ACollisionObject::CollideBox(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfSize, ACollisionHits *a_pHits, TINT a_iGroupMask)
 {
     if (m_pModelInstance != TNULL) {
-        m_pModelInstance->CollideBox(a_rcCenter, a_rcHalfSize, a_pHits, a_iUnk);
+        m_pModelInstance->CollideBox(a_rcCenter, a_rcHalfSize, a_pHits, a_iGroupMask);
     } else if (TCollision::AABBvsAABB(a_rcCenter, a_rcHalfSize, m_vCenter, m_vHalfSize)) {
         ACollisionHits::Item *pItem = &a_pHits->m_aItems[a_pHits->m_iCount++];
         pItem->m_uiType = ACollisionHits::TYPE_Box;

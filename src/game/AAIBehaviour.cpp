@@ -286,7 +286,7 @@ TFLOAT AAIBehaviour::GetAttackRangeOptimal()
     return 2.0f;
 }
 
-TBOOL AAIBehaviour::FaceSelectedEnemy(TBOOL a_bUnk)
+TBOOL AAIBehaviour::FaceSelectedEnemy(TBOOL a_bUnused)
 {
     return FaceEntity(m_pSelectedEnemy, TFALSE);
 }
@@ -341,7 +341,7 @@ TBOOL AAIBehaviour::GetAttackPoint(ABaseEntity *a_pEntity, TVector4 *a_pPoint, T
     return TTRUE;
 }
 
-TBOOL AAIBehaviour::EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, ACollisionObject *a_pIgnore, TINT a_iUnk)
+TBOOL AAIBehaviour::EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, ACollisionObject *a_pIgnore, TINT a_iUnused)
 {
     ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRaySolidFast(
         *a_pPosition, TVector4::VEC_POSY, a_fDistance, a_pIgnore, TNULL, 0, GetCharOwner()->GetCollisionMask(), 4);

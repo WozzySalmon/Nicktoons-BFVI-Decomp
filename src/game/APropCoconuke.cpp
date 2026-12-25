@@ -12,7 +12,7 @@
 #include "game/AUsePromptManager.h"
 
 TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
-TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TClass *APropCoconuke::GetClass() const { return &ms_oClass; }
 TObject *APropCoconuke::CreateTObject() { return (TObject *)new APropCoconuke(); }

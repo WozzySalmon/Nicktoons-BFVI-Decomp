@@ -20,7 +20,7 @@ public:
     virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal) { return TFALSE; }
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) { return TFALSE; }
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject) { return TFALSE; }
-    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk) {}
+    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iGroupMask) {}
     virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject) TSTRIPPED;
     virtual void AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance) {}
 #else
@@ -31,7 +31,7 @@ public:
     virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal);
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject);
-    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk);
+    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iGroupMask);
     // TTRUE skips the object (in game/AFloorFunctor.cpp).
     virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
     virtual void AABBSweptHitPoly(const TVector4 *a_pTriangle, TFLOAT a_fDistance);

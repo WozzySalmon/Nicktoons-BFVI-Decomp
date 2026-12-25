@@ -451,7 +451,7 @@ void APropTurret::Reset()
     }
 }
 
-TVector4 APropTurret::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 APropTurret::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity)
 {
     TVector4 vForce = a_pEntity->GetPosition() - GetPosition();
     vForce.NormaliseXZ();

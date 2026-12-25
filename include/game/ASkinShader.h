@@ -58,8 +58,8 @@ public:
     virtual ~ASkinMaterial();
     virtual TBOOL Create();
     virtual TBOOL Create(BLENDMODE a_eBlendMode);
-    virtual void SetBlendMode(BLENDMODE a_eBlendMode, TBOOL a_bUnk);
-    virtual void EnableEnvMap(TINT a_iUnk, TINT a_iIndex);
+    virtual void SetBlendMode(BLENDMODE a_eBlendMode, TBOOL a_bStage);
+    virtual void EnableEnvMap(TINT a_iUnused, TINT a_iIndex);
 
     BLENDMODE m_eBlendMode;
     TINT m_iUnused50;

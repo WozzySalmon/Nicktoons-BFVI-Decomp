@@ -75,7 +75,7 @@ TINT DVDGetDriveStatus() __asm__("DVDGetDriveStatus");
 void FMOD_StopAux() __asm__("fn_7F1B1310");
 void FSOUND_Close() __asm__("FSOUND_Close");
 void AXQuit() __asm__("AXQuit");
-void OSResetSystem(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3) __asm__("OSResetSystem");
+void OSResetSystem(TINT a_iReset, TINT a_iResetCode, TINT a_iForceMenu) __asm__("OSResetSystem");
 void GXSetCopyClear(TUINT32 *a_puiColour, TUINT32 a_uiDepth) __asm__("GXSetCopyClear");
 void GXDrawDone() __asm__("GXDrawDone");
 

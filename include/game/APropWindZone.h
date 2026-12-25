@@ -52,7 +52,7 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void SetMatrix(const TMatrix44 &a_rcMatrix);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual TVector4 GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity);
     virtual TVector4 GetBasePosition();
 
     static void InitialiseStatic();

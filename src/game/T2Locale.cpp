@@ -66,13 +66,13 @@ void *T2Locale::TRBAlloc(TUINT32 a_uiSize)
     return pMem;
 }
 
-void *T2Locale::TRBAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk,
+void *T2Locale::TRBAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused,
                              void *a_pUserData)
 {
     return ((T2Locale *)a_pUserData)->TRBAlloc(a_uiSize);
 }
 
-void T2Locale::TRBDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,
+void T2Locale::TRBDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused,
                               void *a_pUserData)
 {
 }

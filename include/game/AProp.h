@@ -31,7 +31,7 @@ public:
 
     TINT CreateManualAnimation(const TCHAR *a_szName);
     // Plays an animation from a_fStart on (-1: from its end).
-    TAnimation *AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk);
+    TAnimation *AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut);
     // Whether that animation has ended; it then stops it.
     TBOOL IsManualAnimationFinished(TINT a_iAnim);
     void KillManualAllAnimations();

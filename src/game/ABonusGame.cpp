@@ -246,7 +246,7 @@ void ABonusGame::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void ABonusGame::EndRound(ABaseEntity *a_pEntity, TINT a_iUnk)
+void ABonusGame::EndRound(ABaseEntity *a_pEntity, TINT a_iMessage)
 {
     m_oTimer.RemoveSelf();
     m_oTimes.RemoveSelf();

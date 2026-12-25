@@ -47,7 +47,7 @@ public:
     void FreePickups();
     // One of those that isn't in use, or TNULL.
     APickup *GetPickup(TINT a_iType);
-    APickup *CreatePickup(TINT a_iType, TBOOL a_bUnk);
+    APickup *CreatePickup(TINT a_iType, TBOOL a_bUnused);
     void LoadData();
     void UnloadData();
     // The model of a pickup type.

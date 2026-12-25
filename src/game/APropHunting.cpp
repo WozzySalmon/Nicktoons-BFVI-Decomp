@@ -10,7 +10,7 @@
 #include "toshi/TStringManager.h"
 
 TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
-TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TDEFINE_CLASS(APropHunting, AProp, 0x10000, 16);
 

@@ -49,40 +49,40 @@ static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
 
 void ConvertMatrixToGX(GXMatrix *a_pOut, const TMatrix44 *a_pMatrix) ;
 void GXLoadPosMtxImm(const GXMatrix *a_pMatrix, TINT a_iType) __asm__("GXLoadPosMtxImm");
-void GXSetCurrentMtx(TINT a_iUnk) __asm__("GXSetCurrentMtx");
-void GXSetCullMode(TINT a_iUnk) __asm__("GXSetCullMode");
-void GXSetZMode(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("GXSetZMode");
+void GXSetCurrentMtx(TINT a_iId) __asm__("GXSetCurrentMtx");
+void GXSetCullMode(TINT a_iMode) __asm__("GXSetCullMode");
+void GXSetZMode(TINT a_iCompareEnable, TINT a_iFunc, TINT a_iUpdateEnable) __asm__("GXSetZMode");
 void GXClearVtxDesc() __asm__("GXClearVtxDesc");
-void GXSetVtxDesc(TINT a_i0, TINT a_i1) __asm__("GXSetVtxDesc");
-void GXSetVtxAttrFmt(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("GXSetVtxAttrFmt");
-void GXSetBlendMode(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("GXSetBlendMode");
-void GXSetChanCtrl(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TINT a_i6)
+void GXSetVtxDesc(TINT a_iAttr, TINT a_iType) __asm__("GXSetVtxDesc");
+void GXSetVtxAttrFmt(TINT a_iVtxFmt, TINT a_iAttr, TINT a_iCount, TINT a_iType, TINT a_iFrac) __asm__("GXSetVtxAttrFmt");
+void GXSetBlendMode(TINT a_iType, TINT a_iSrcFactor, TINT a_iDstFactor, TINT a_iOp) __asm__("GXSetBlendMode");
+void GXSetChanCtrl(TINT a_iChannel, TINT a_iEnable, TINT a_iAmbSrc, TINT a_iMatSrc, TINT a_iLightMask, TINT a_iDiffuseFn, TINT a_iAttnFn)
     __asm__("GXSetChanCtrl");
-void GXSetColorUpdate(TINT a_i0) __asm__("GXSetColorUpdate");
-void GXSetNumChans(TINT a_i0) __asm__("GXSetNumChans");
-void GXSetTevOp(TINT a_i0, TINT a_i1) __asm__("GXSetTevOp");
-void GXSetNumTexGens(TINT a_i0) __asm__("GXSetNumTexGens");
-void GXSetTexCoordGen2(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+void GXSetColorUpdate(TINT a_iEnable) __asm__("GXSetColorUpdate");
+void GXSetNumChans(TINT a_iNumChannels) __asm__("GXSetNumChans");
+void GXSetTevOp(TINT a_iStage, TINT a_iMode) __asm__("GXSetTevOp");
+void GXSetNumTexGens(TINT a_iNumTexGens) __asm__("GXSetNumTexGens");
+void GXSetTexCoordGen2(TINT a_iDstCoord, TINT a_iFunc, TINT a_iSrcParam, TINT a_iMtx, TINT a_iNormalize, TINT a_iPostMtx)
     __asm__("GXSetTexCoordGen2");
-void GXSetTevOrder(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("GXSetTevOrder");
-void GXSetZCompLoc(TINT a_i0) __asm__("GXSetZCompLoc");
-void GXSetNumTevStages(TINT a_i0) __asm__("GXSetNumTevStages");
-void GXSetChanAmbColor(TINT a_i0, GXColor a_oColour) __asm__("GXSetChanAmbColor");
-void GXSetChanMatColor(TINT a_i0, GXColor a_oColour) __asm__("GXSetChanMatColor");
-void GXSetAlphaCompare(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("GXSetAlphaCompare");
-void GXSetTevColor(TINT a_i0, GXColor a_oColour) __asm__("GXSetTevColor");
-void GXSetTevSwapModeTable(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("GXSetTevSwapModeTable");
-void GXSetTevSwapMode(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("GXSetTevSwapMode");
-void GXSetTevColorIn(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("GXSetTevColorIn");
-void GXSetTevColorOp(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("GXSetTevColorOp");
-void GXSetTevAlphaIn(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("GXSetTevAlphaIn");
-void GXSetTevAlphaOp(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("GXSetTevAlphaOp");
-void GXSetAlphaUpdate(TINT a_i0) __asm__("GXSetAlphaUpdate");
-void GXSetDstAlpha(TINT a_i0, TINT a_i1) __asm__("GXSetDstAlpha");
+void GXSetTevOrder(TINT a_iStage, TINT a_iCoord, TINT a_iMap, TINT a_iColor) __asm__("GXSetTevOrder");
+void GXSetZCompLoc(TINT a_iBeforeTex) __asm__("GXSetZCompLoc");
+void GXSetNumTevStages(TINT a_iNumStages) __asm__("GXSetNumTevStages");
+void GXSetChanAmbColor(TINT a_iChannel, GXColor a_oColour) __asm__("GXSetChanAmbColor");
+void GXSetChanMatColor(TINT a_iChannel, GXColor a_oColour) __asm__("GXSetChanMatColor");
+void GXSetAlphaCompare(TINT a_iComp0, TINT a_iRef0, TINT a_iOp, TINT a_iComp1, TINT a_iRef1) __asm__("GXSetAlphaCompare");
+void GXSetTevColor(TINT a_iId, GXColor a_oColour) __asm__("GXSetTevColor");
+void GXSetTevSwapModeTable(TINT a_iTable, TINT a_iRed, TINT a_iGreen, TINT a_iBlue, TINT a_iAlpha) __asm__("GXSetTevSwapModeTable");
+void GXSetTevSwapMode(TINT a_iStage, TINT a_iRasSel, TINT a_iTexSel) __asm__("GXSetTevSwapMode");
+void GXSetTevColorIn(TINT a_iStage, TINT a_iA, TINT a_iB, TINT a_iC, TINT a_iD) __asm__("GXSetTevColorIn");
+void GXSetTevColorOp(TINT a_iStage, TINT a_iOp, TINT a_iBias, TINT a_iScale, TINT a_iClamp, TINT a_iOutReg) __asm__("GXSetTevColorOp");
+void GXSetTevAlphaIn(TINT a_iStage, TINT a_iA, TINT a_iB, TINT a_iC, TINT a_iD) __asm__("GXSetTevAlphaIn");
+void GXSetTevAlphaOp(TINT a_iStage, TINT a_iOp, TINT a_iBias, TINT a_iScale, TINT a_iClamp, TINT a_iOutReg) __asm__("GXSetTevAlphaOp");
+void GXSetAlphaUpdate(TINT a_iEnable) __asm__("GXSetAlphaUpdate");
+void GXSetDstAlpha(TINT a_iEnable, TINT a_iAlpha) __asm__("GXSetDstAlpha");
 void GXCallDisplayList(const void *a_pDisplayList, TUINT32 a_uiSize) __asm__("GXCallDisplayList");
 void PSMTXTrans(GXMatrix *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("PSMTXTrans");
-void GXLoadTexMtxImm(const GXMatrix *a_pMatrix, TINT a_i0, TINT a_i1) __asm__("GXLoadTexMtxImm");
-void GXSetArray(TINT a_i0, const void *a_pData, TINT a_i1) __asm__("GXSetArray");
+void GXLoadTexMtxImm(const GXMatrix *a_pMatrix, TINT a_iId, TINT a_iType) __asm__("GXLoadTexMtxImm");
+void GXSetArray(TINT a_iAttr, const void *a_pData, TINT a_iStride) __asm__("GXSetArray");
 void GXInvalidateVtxCache() __asm__("GXInvalidateVtxCache");
 void DCFlushRange(void *a_pData, TUINT32 a_uiSize) __asm__("DCFlushRange");
 void DCStoreRange(void *a_pData, TUINT32 a_uiSize) __asm__("DCStoreRange");
@@ -95,7 +95,7 @@ struct GXLightObj {
 void GXInitLightColor(GXLightObj *a_pLight, GXColor a_oColour) __asm__("GXInitLightColor");
 void GXInitLightPos(GXLightObj *a_pLight, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("GXInitLightPos");
 void GXLoadLightObjImm(const GXLightObj *a_pLight, TINT a_iLight) __asm__("GXLoadLightObjImm");
-void GXBegin(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("GXBegin");
+void GXBegin(TINT a_iType, TINT a_iVtxFmt, TINT a_iNumVertices) __asm__("GXBegin");
 
 // The projection (perspective or not) and the parts of the picture drawn to.
 struct GXMatrix44 {

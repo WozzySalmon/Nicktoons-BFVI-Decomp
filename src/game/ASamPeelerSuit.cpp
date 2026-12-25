@@ -58,9 +58,9 @@ void ASamPeelerSuit::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacke
     }
 }
 
-void ASamPeelerSuit::SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk)
+void ASamPeelerSuit::SetPlayer(APlayer *a_pEntry, TBOOL a_bEndSuit)
 {
-    if (!a_pEntry && a_bUnk) {
+    if (!a_pEntry && a_bEndSuit) {
         ACharacterEffects::ms_pSingleton->StopEffect(m_pSam, 3);
         ACharacterEffects::ms_pSingleton->StopEffect(m_pSam, 4);
         ACharacterEffects::ms_pSingleton->StopEffect(this, 3);
@@ -68,7 +68,7 @@ void ASamPeelerSuit::SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk)
         m_pSam->SetInSuit(TFALSE);
         m_pSam->SetPlayer(TNULL, TFALSE);
     }
-    APlayerEntity::SetPlayer(a_pEntry, a_bUnk);
+    APlayerEntity::SetPlayer(a_pEntry, a_bEndSuit);
 }
 
 TBOOL ASamPeelerSuit::CanSwap() { return TFALSE; }

@@ -75,14 +75,14 @@ TFLOAT AInsectGuardBehaviour::GetBeenAttackedTime() { return GetData()->m_fBeenA
 
 TINT AInsectGuardBehaviour::GetMobBehaviourType() { return GetData()->m_iMobBehaviourType; }
 
-void AInsectGuardBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6)
+void AInsectGuardBehaviour::GetThreatFactors(TFLOAT *a_pHitFactor, TFLOAT *a_pHumanFactor, TFLOAT *a_pHealthFactor, TFLOAT *a_pDistanceFactor, TFLOAT *a_pFrustrationFactor, TFLOAT *a_pTargetFactor)
 {
-    *a_pUnk1 = GetData()->m_afThreat[0];
-    *a_pUnk2 = GetData()->m_afThreat[4];
-    *a_pUnk3 = GetData()->m_afThreat[1];
-    *a_pUnk4 = GetData()->m_afThreat[5];
-    *a_pUnk5 = GetData()->m_afThreat[2];
-    *a_pUnk6 = GetData()->m_afThreat[3];
+    *a_pHitFactor = GetData()->m_afThreat[0];
+    *a_pHumanFactor = GetData()->m_afThreat[4];
+    *a_pHealthFactor = GetData()->m_afThreat[1];
+    *a_pDistanceFactor = GetData()->m_afThreat[5];
+    *a_pFrustrationFactor = GetData()->m_afThreat[2];
+    *a_pTargetFactor = GetData()->m_afThreat[3];
 }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant

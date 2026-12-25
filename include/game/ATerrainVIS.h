@@ -90,8 +90,8 @@ public:
     // The file's data goes into this block.
     void SetupTRB(TTRB *a_pTRB, TRBContext *a_pContext);
 
-    static void *TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
-    static void TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
+    static void *TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData);
+    static void TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData);
 
     TMemory::MemBlock *GetMemBlock() const { return m_pMemBlock; }
 

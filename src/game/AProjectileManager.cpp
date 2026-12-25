@@ -19,7 +19,7 @@
     public:                                             \
         CLASS CONSTRUCTOR;                              \
         virtual ~CLASS();                               \
-        virtual void Activate(ABaseEntity *a_pUnk);      \
+        virtual void Activate(ABaseEntity *a_pOwner);      \
         virtual void Tick(TFLOAT a_fDeltaTime);  \
         virtual void Deactivate(TBOOL a_bExplode);          \
         TUINT8 m_aUnk08[SIZE - 0x8];                    \
@@ -30,7 +30,7 @@ PROJECTILE_CLASS(AProjectileCoconutNuke, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileEctoBolt, 0x2e0, ());
 PROJECTILE_CLASS(AProjectileCrustyBoomerang, 0x340, ());
 PROJECTILE_CLASS(AProjectileBubble, 0x2e0, () __asm__("__17AProjectileBubble"));
-PROJECTILE_CLASS(AProjectileGroundEruption, 0x710, (const TCHAR *a_szEffect, TINT a_iUnk));
+PROJECTILE_CLASS(AProjectileGroundEruption, 0x710, (const TCHAR *a_szEffect, TINT a_iType));
 PROJECTILE_CLASS(AProjectileOozeSpit, 0x2e0, () __asm__("__19AProjectileOozeSpit"));
 PROJECTILE_CLASS(AProjectileDebris, 0x300, ());
 PROJECTILE_CLASS(AProjectileWandaStar, 0x2e0, ());

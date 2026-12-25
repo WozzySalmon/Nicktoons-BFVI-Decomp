@@ -130,9 +130,9 @@ AGUIMenuList *AGUIMenu::AddList(const TWCHAR *a_wszLabel, TINT a_iNumVisible, co
     return pList;
 }
 
-AGUISaveSlot *AGUIMenu::AddSaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
+AGUISaveSlot *AGUIMenu::AddSaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bNewGame)
 {
-    AGUISaveSlot *pSlot = new (g_apPoolBlocks[0]) AGUISaveSlot(a_iNumber, a_pSlot, a_wszEmpty, a_bUnk);
+    AGUISaveSlot *pSlot = new (g_apPoolBlocks[0]) AGUISaveSlot(a_iNumber, a_pSlot, a_wszEmpty, a_bNewGame);
     m_aEntries.PushBack(pSlot);
     m_aElements.PushBack(pSlot);
     AddChildTail(pSlot);

@@ -284,13 +284,13 @@ TINT ASoundManager::PlayCue(TINT a_iSound, TSoundExtra a_oExtra)
     return PlayCueEx(a_iSound, 0, a_oExtra, 1.0f, 0.0f);
 }
 
-TINT ASoundManager::PlayCueEx(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fDelay)
+TINT ASoundManager::PlayCueEx(TINT a_iSound, TINT a_iPaused, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fDelay)
 {
-    return PlayCueEx(a_iSound, a_fVolume, a_i0, a_fDelay, a_oExtra.m_iStartTime, a_oExtra.m_iSample, a_oExtra.m_iChannel, -1);
+    return PlayCueEx(a_iSound, a_fVolume, a_iPaused, a_fDelay, a_oExtra.m_iStartTime, a_oExtra.m_iSample, a_oExtra.m_iChannel, -1);
 }
 
-TINT ASoundManager::PlayCueEx(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay, TINT a_i1, TINT a_i2,
-                                TINT a_i3, TINT a_iTrack)
+TINT ASoundManager::PlayCueEx(TINT a_iSound, TFLOAT a_fVolume, TINT a_iPaused, TFLOAT a_fDelay, TINT a_iStartTime, TINT a_iStartSample,
+                                TINT a_iReservedChannel, TINT a_iTrack)
 {
     TINT iVoice = -1;
     if (a_iSound != -1) {
@@ -300,13 +300,13 @@ TINT ASoundManager::PlayCueEx(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT
             if (iVoice == -1)
                 return -1;
             ASoundVoice *pVoice = GetVoice(iVoice);
-            pVoice->m_iStartTime = a_i1;
-            pVoice->m_iStartSample = a_i2;
-            pVoice->m_iReservedChannel = a_i3;
+            pVoice->m_iStartTime = a_iStartTime;
+            pVoice->m_iStartSample = a_iStartSample;
+            pVoice->m_iReservedChannel = a_iReservedChannel;
             pVoice->m_fStartTime = GetTime();
             m_aGroups[pSound->m_iGroup].m_oVoices.PushBack(pVoice);
             TUINT32 uiFlags = pSound->m_uiFlags;
-            if (a_i0 == 1) {
+            if (a_iPaused == 1) {
                 uiFlags |= 1;
                 pVoice->m_fPauseTime = GetTime();
             }
@@ -349,13 +349,13 @@ TINT ASoundManager::PlayCueAtPosition(TINT a_iSound, const TVector4 &a_rcPositio
     return PlayCueAtPositionEx(a_iSound, a_rcPosition, 1.0f, 0, 0.0f, a_fDistanceSq, a_iTrack);
 }
 
-TINT ASoundManager::PlayCueAtPositionEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay,
+TINT ASoundManager::PlayCueAtPositionEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_iPaused, TFLOAT a_fDelay,
                                 TFLOAT a_fDistanceSq, TINT a_iTrack)
 {
     ACamera *pCamera = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera();
     if (a_fDistanceSq != -1.0f && a_fDistanceSq < TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), a_rcPosition))
         return -1;
-    TINT iVoice = PlayCueEx(a_iSound, a_fVolume, a_i0, a_fDelay, -1, -2, -1, a_iTrack);
+    TINT iVoice = PlayCueEx(a_iSound, a_fVolume, a_iPaused, a_fDelay, -1, -2, -1, a_iTrack);
     if (iVoice == -1)
         return -1;
     if (!(m_oData.GetSound(a_iSound).m_uiFlags & 4))
@@ -1521,7 +1521,7 @@ void ASoundManager::DelayCommands(ASoundVoice *a_pVoice, TFLOAT a_fTime)
 // picks one of them, else each plays (flag 0x10: streamed, 0x80: picked by
 // weight). a_fDelay (-1: none) delays them.
 void ASoundManager::CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,
-                                TFLOAT a_fDelay, TINT a_iUnk)
+                                TFLOAT a_fDelay, TINT a_iFirstTime)
 {
     ASoundDef *pSound = a_pVoice->m_pSound;
     TINT iLoop = pSound->m_pTrackLoops[a_iTrack];
@@ -1560,9 +1560,9 @@ void ASoundManager::CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, T
         TFLOAT fStart = pSound->m_pStarts[iSample] + fDelay;
         ASoundBankSoundDef oSound = m_oData.GetBank(pSound->m_pBanks[iSample]).m_pSounds[pSound->m_pSamples[iSample]];
         TINT iSampleArg = iSample;
-        if (a_fDelay != -1.0f || !a_iUnk) {
+        if (a_fDelay != -1.0f || !a_iFirstTime) {
             fStart += a_fDelay;
-            if (!a_iUnk) {
+            if (!a_iFirstTime) {
                 if (fStart < 0.0f)
                     fStart = 0.0f;
                 fStart += oSound.m_fLength;
@@ -1584,17 +1584,17 @@ void ASoundManager::CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, T
             TINT iSample = pSound->GetNextSample(a_iTrack, a_uiFlags, pVoice->m_oPlayed, a_iStart, a_iEnd);
             if (iSample == -1)
                 iSample = a_iStart;
-            QueueSample(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
+            QueueSample(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iFirstTime);
         } else if (a_uiFlags & 0x10) {
             TINT iSample;
             if ((a_uiFlags & 0x80) && pSound->m_pTrackCounts[a_iTrack] > 1)
                 iSample = pSound->GetRandomSampleWeighted(a_iTrack, a_iStart, a_iEnd);
             else
                 iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
-            QueueSample(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
+            QueueSample(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iFirstTime);
         } else {
             for (TINT i = a_iStart; i < a_iEnd; i++)
-                QueueSample(a_pVoice, i, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
+                QueueSample(a_pVoice, i, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iFirstTime);
         }
     }
 }
@@ -1602,7 +1602,7 @@ void ASoundManager::CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, T
 // Queues one sample. With a timed start (a_iUnk 0), it starts after the
 // previous one in the range (streamed) or the longest one in it.
 void ASoundManager::QueueSample(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd,
-                                TUINT32 a_uiFlags, TFLOAT a_fDelay, TINT a_iUnk)
+                                TUINT32 a_uiFlags, TFLOAT a_fDelay, TINT a_iFirstTime)
 {
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
     ASoundDef *pSound = a_pVoice->m_pSound;
@@ -1620,9 +1620,9 @@ void ASoundManager::QueueSample(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iT
     TFLOAT fStart = pSound->m_pStarts[a_iSample] + fVarDelay * pRandom->GetFloat();
     ASoundBankDef *pBank = &m_oData.m_pBanks->m_pBanks[pSound->m_pBanks[a_iSample]];
     TINT iSample = a_iSample;
-    if (a_fDelay != -1.0f || !a_iUnk) {
+    if (a_fDelay != -1.0f || !a_iFirstTime) {
         fStart += a_fDelay;
-        if (!a_iUnk) {
+        if (!a_iFirstTime) {
             if (fStart < 0.0f)
                 fStart = 0.0f;
             TFLOAT fLength = 0.0f;
@@ -1650,9 +1650,9 @@ void ASoundManager::QueueSample(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iT
     CreateSoundEvent(iStream, fStart, a_pVoice, iSample, vParams, TNULL, a_uiFlags, a_iTrack);
 }
 
-void ASoundManager::SetMasterVolume(TINT a_iUnk)
+void ASoundManager::SetMasterVolume(TINT a_iVolume)
 {
-    FMOD_SetMasterVolume(a_iUnk);
+    FMOD_SetMasterVolume(a_iVolume);
 }
 
 TINT ASoundManager::PlayMusic(TINT a_iSound)
@@ -1660,7 +1660,7 @@ TINT ASoundManager::PlayMusic(TINT a_iSound)
     if (a_iSound == -1)
         return -1;
     TSoundExtra oExtra;
-    oExtra.m_i0 = 1;
+    oExtra.m_iUnused0 = 1;
     oExtra.SetChannel(0x12);
     return PlayCue(a_iSound, oExtra);
 }
@@ -1670,19 +1670,19 @@ TINT ASoundManager::PlaySpeech(TINT a_iSound)
     if (a_iSound == -1)
         return -1;
     TSoundExtra oExtra;
-    oExtra.m_i0 = 1;
+    oExtra.m_iUnused0 = 1;
     oExtra.SetChannel(0x11);
     return PlayCue(a_iSound, oExtra);
 }
 
-TINT ASoundManager::PlayMusicFrom(TINT a_iSound, TINT a_i1, TINT a_i2)
+TINT ASoundManager::PlayMusicFrom(TINT a_iSound, TINT a_iStartTime, TINT a_iSample)
 {
     if (a_iSound == -1)
         return -1;
     TSoundExtra oExtra;
-    oExtra.m_i0 = 1;
-    oExtra.SetStartTime(a_i1);
-    oExtra.SetSample(a_i2);
+    oExtra.m_iUnused0 = 1;
+    oExtra.SetStartTime(a_iStartTime);
+    oExtra.SetSample(a_iSample);
     return PlayCue(a_iSound, oExtra);
 }
 
@@ -1776,9 +1776,9 @@ TBOOL ASoundManager::UnloadLevel(TINT a_iLevel)
     return TTRUE;
 }
 
-void ASoundManager::SetReverb(TINT a_iUnk1, TINT a_iUnk2)
+void ASoundManager::SetReverb(TINT a_iOn, TINT a_iPreset)
 {
-    m_oReverb.SetReverb(a_iUnk1, a_iUnk2);
+    m_oReverb.SetReverb(a_iOn, a_iPreset);
 }
 
 void ASoundManager::UpdateLevelLoad()

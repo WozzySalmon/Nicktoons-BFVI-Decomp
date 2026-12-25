@@ -9,11 +9,11 @@ class AProjectileSeedPod : public AGenericProjectile {
     TDECLARE_CLASS();
 
 public:
-    AProjectileSeedPod(TINT a_iUnk);
+    AProjectileSeedPod(TINT a_iType);
     virtual ~AProjectileSeedPod();
 
-    virtual void OnHitWorld(AProjectileHit *a_pUnk);
-    virtual void OnHitPlayer(AProjectileHit *a_pUnk);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitPlayer(AProjectileHit *a_pHit);
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 

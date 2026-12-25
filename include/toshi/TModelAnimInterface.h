@@ -13,7 +13,7 @@ public:
     ~TModelAnimInterface();
 
     TINT GetAnimID(const TCHAR *a_szName);
-    TAnimation *AddAnim(TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk);
+    TAnimation *AddAnim(TINT16 a_iSequence, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut);
     void StopAnim(TINT16 a_iSequence, TFLOAT a_fTime);
     // The animation that plays this sequence, or TNULL.
     TAnimation *GetAnimation(TINT16 a_iSequence);

@@ -44,7 +44,7 @@ extern AShadow *g_apShadows[AShadow::MAX_SHADOWS];
 TINT g_iNumShadows = 0;
 TINT g_iNumShadowRays = 0;
 
-AShadow::AShadow(TINT a_iType, TFLOAT a_fUnk)
+AShadow::AShadow(TINT a_iType, TFLOAT a_fUnused)
 {
     m_vPosition = TVector4::VEC_ZERO;
     m_ucFlags = FLAG_UPDATE;

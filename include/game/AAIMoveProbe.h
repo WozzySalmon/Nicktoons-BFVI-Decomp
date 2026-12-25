@@ -55,8 +55,8 @@ public:
     TINT CheckFlyMove(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TUINT a_uiFlags);
 
 private:
-    TINT SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TFLOAT a_fUnk, TFLOAT a_fStepHeight,
-                           TFLOAT a_fUnk2, TUINT a_uiFlags);
+    TINT SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TFLOAT a_fUnused1, TFLOAT a_fStepHeight,
+                           TFLOAT a_fUnused2, TUINT a_uiFlags);
     void ResetObstruction();
 
     ABaseEntity *GetEntity() const TSTRIPPED;

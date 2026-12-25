@@ -14,7 +14,7 @@ public:
     virtual ~APickupDamageBoost();
 
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void OnLODChanging(TINT a_iLOD);
     virtual void SetVisible(TBOOL a_bValue);
     virtual void Hide();
     virtual TINT GetAmount();

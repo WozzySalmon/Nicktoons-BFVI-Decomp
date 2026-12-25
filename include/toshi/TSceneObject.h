@@ -24,7 +24,7 @@ public:
 
     virtual TBOOL Update(TScene &a_rScene);
     virtual TBOOL Render(TScene &a_rScene);
-    virtual TBOOL CountResources(TResourceCount *a_pUnk);
+    virtual TBOOL CountResources(TResourceCount *a_pCount);
     virtual void GetIdentity(TMatrix44 *a_pMatrix);
 
     TUINT32 m_uiFlags; // 0x2c, FLAGS_UNK2 in OpenJPOG

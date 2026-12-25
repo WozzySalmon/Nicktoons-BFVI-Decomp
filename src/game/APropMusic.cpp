@@ -57,9 +57,9 @@ void APropMusic::ProcessParams(AEntityParams *a_pProperties)
     const TCHAR *szMusic;
     a_pProperties->GetValue(&szMusic, "MusicID");
     a_pProperties->GetBoolValue(&m_bTriggerOnce, "TriggerOnce");
-    ASoundData *pUnk = GetSoundData();
+    ASoundData *pSounds = GetSoundData();
     m_iMusicID = FindSound(szMusic);
-    pUnk->GetCategory(m_iMusicID);
+    pSounds->GetCategory(m_iMusicID);
 }
 
 void APropMusic::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)

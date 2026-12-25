@@ -39,7 +39,7 @@ public:
     virtual void PostCreate();
     virtual void OnDataLoad();
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual TVector4 GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity);
     virtual void PreRenderUpdate();
     virtual void OnLeaveState(TINT a_iState);
     virtual void OnEnterState(TINT a_iState);
@@ -56,13 +56,13 @@ public:
     virtual void InitAttackState();
     virtual TBOOL UpdateAttackState(TFLOAT a_fDeltaTime);
     virtual TINT GetSquad();
-    virtual void SetActive(TBOOL a_bActive, TBOOL a_bUnk);
+    virtual void SetActive(TBOOL a_bActive, TBOOL a_bHidden);
     virtual TINT GetMaxTasks();
     virtual void TakeDamage(TINT a_iDamage);
     virtual void InitTask28State();
     virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);
     virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
-    virtual TBOOL StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk);
+    virtual TBOOL StartJump(const TVector4 &a_rcTarget, TBOOL a_bNoMotor);
     virtual TFLOAT GetJumpSpeed();
     virtual TFLOAT GetJumpMin();
     virtual TFLOAT GetJumpMax();

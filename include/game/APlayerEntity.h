@@ -171,7 +171,7 @@ public:
     // Which character it is.
     virtual TINT GetCharacter();
     // Gives it to a player, or with TNULL to the AI.
-    virtual void SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk);
+    virtual void SetPlayer(APlayer *a_pEntry, TBOOL a_bEndSuit);
     // Caught by the savage cabbage.
     virtual TBOOL IsTrapped();
     // Does its player push buttons to get free?

@@ -377,9 +377,9 @@ void ACharEntity::SetPosition(const TVector4 &a_rcPosition)
 void ACharEntity::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
 {
     TFLOAT fForce = 0.0f;
-    TFLOAT fUnk0C = 0.0f;
+    TFLOAT fDrag = 0.0f;
     TFLOAT fLift = 0.0f;
-    TFLOAT fUnk08 = 0.0f;
+    TFLOAT fTime = 0.0f;
     TVector4 vFacing = a_rcDirection;
     vFacing.Negate3();
     GetMotor()->SetFacing(vFacing);
@@ -388,43 +388,43 @@ void ACharEntity::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
         break;
     case 1:
         fForce = ms_pEntityData->m_fForce1;
-        fUnk0C = ms_pEntityData->m_fDrag1;
-        fUnk08 = ms_pEntityData->m_fTime1;
+        fDrag = ms_pEntityData->m_fDrag1;
+        fTime = ms_pEntityData->m_fTime1;
         break;
     case 2:
         fForce = ms_pEntityData->m_aRecoils[0].m_fForce;
-        fUnk0C = ms_pEntityData->m_aRecoils[0].m_fDrag;
+        fDrag = ms_pEntityData->m_aRecoils[0].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[0].m_fLift;
-        fUnk08 = ms_pEntityData->m_aRecoils[0].m_fTime;
+        fTime = ms_pEntityData->m_aRecoils[0].m_fTime;
         break;
     case 3:
         fForce = ms_pEntityData->m_aRecoils[1].m_fForce;
-        fUnk0C = ms_pEntityData->m_aRecoils[1].m_fDrag;
+        fDrag = ms_pEntityData->m_aRecoils[1].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[1].m_fLift;
-        fUnk08 = ms_pEntityData->m_aRecoils[1].m_fTime;
+        fTime = ms_pEntityData->m_aRecoils[1].m_fTime;
         break;
     case 4:
         fForce = ms_pEntityData->m_aRecoils[2].m_fForce;
-        fUnk0C = ms_pEntityData->m_aRecoils[2].m_fDrag;
+        fDrag = ms_pEntityData->m_aRecoils[2].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[2].m_fLift;
-        fUnk08 = ms_pEntityData->m_aRecoils[2].m_fTime;
+        fTime = ms_pEntityData->m_aRecoils[2].m_fTime;
         break;
     case 5:
         fForce = ms_pEntityData->m_aRecoils[3].m_fForce;
-        fUnk0C = ms_pEntityData->m_aRecoils[3].m_fDrag;
+        fDrag = ms_pEntityData->m_aRecoils[3].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[3].m_fLift;
-        fUnk08 = ms_pEntityData->m_aRecoils[3].m_fTime;
+        fTime = ms_pEntityData->m_aRecoils[3].m_fTime;
         break;
     }
     TVector4 vForce = a_rcDirection;
     vForce *= fForce * GetRecoilFactor();
     vForce.y = -fLift * GetRecoilFactor();
     if (vForce.MagnitudeSq() > 0.0f)
-        GetMotor()->Launch(vForce, fUnk08, fUnk0C, TFALSE);
+        GetMotor()->Launch(vForce, fTime, fDrag, TFALSE);
     OnRecoil(a_iRecoil);
 }
 
-TVector4 ACharEntity::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 ACharEntity::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity)
 {
     TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
     vDirection.NormaliseXZ();
@@ -493,10 +493,10 @@ void ACharEntity::SetCanDoubleJump(TBOOL a_bCanDoubleJump)
         pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_DoubleJump;
 }
 
-void ACharEntity::SetFlag10(TBOOL a_bUnk)
+void ACharEntity::SetFlag10(TBOOL a_bOn)
 {
     APathfindingComponent *pPathfinding = m_pPathfinding;
-    if (a_bUnk)
+    if (a_bOn)
         pPathfinding->m_uiFlags |= APathfindingComponent::FLAG_Unk10;
     else
         pPathfinding->m_uiFlags &= ~APathfindingComponent::FLAG_Unk10;

@@ -46,7 +46,7 @@ public:
     virtual TFLOAT GetAxisFloat(Doodad a_iDoodad, TINT a_iAxis) const;
     // SetVibration and Unknown2 keep their addresses' names, as the base's
     // (include/toshi/TInputDeviceController.h).
-    virtual void SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown);
+    virtual void SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnused);
     virtual TBOOL WasDown(Doodad a_iDoodad) const;
     virtual TINT GetPortIndex() { return m_iPort; }
     virtual TBOOL Unknown2();

@@ -24,12 +24,12 @@ ASandGrunt::ASandGrunt()
 
 ASandGrunt::~ASandGrunt() {}
 
-void ASandGrunt::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
+void ASandGrunt::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
 {
     AEnemy::SetActive(a_bActive, TFALSE);
     m_fTeleportTime = 0.0f;
     if (a_bActive) {
-        if (a_bUnk) {
+        if (a_bHidden) {
             m_bHidden = TTRUE;
             GetSchedule()->StartSchedule(31);
         } else {

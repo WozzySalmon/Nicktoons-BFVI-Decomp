@@ -174,10 +174,10 @@ public:
     {
         m_pManager = a_pManager;
         m_iTrack = a_iTrack;
-        m_iStreamArgument2 = a_iStreamArgument2;
+        m_iSample = a_iStreamArgument2;
         m_fElapsed = 0.0f;
         m_fDuration = a_fDuration;
-        m_iStreamArgument1 = a_iStreamArgument1;
+        m_iStartTime = a_iStreamArgument1;
     }
     virtual ~AMusicStreamCommand() {}
     virtual TINT GetType() { return 4; }
@@ -185,7 +185,7 @@ public:
     virtual void Start()
     {
         m_pManager->Stop();
-        m_pManager->PlayStreamed(m_iTrack, m_iStreamArgument1, m_iStreamArgument2);
+        m_pManager->PlayStreamed(m_iTrack, m_iStartTime, m_iSample);
         if (m_fDuration <= 0.0f) {
             m_pManager->SetVolume(1.0f);
             return;
@@ -210,10 +210,10 @@ public:
     }
 
     TINT m_iTrack;      // 0xC
-    TINT m_iStreamArgument2;      // 0x10
+    TINT m_iSample;      // 0x10
     TFLOAT m_fElapsed;  // 0x14
     TFLOAT m_fDuration; // 0x18
-    TINT m_iStreamArgument1;      // 0x1C
+    TINT m_iStartTime;      // 0x1C
 };
 
 AMusicManager::AMusicManager()
@@ -331,21 +331,21 @@ void AMusicManager::ClearQueue()
     m_pCommand = TNULL;
 }
 
-void AMusicManager::QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fMaxPause)
+void AMusicManager::QueuePlay(TINT a_iId, TFLOAT a_fDuration, TFLOAT a_fMaxPause)
 {
     m_fMaxPause = a_fMaxPause;
     m_iTrack = a_iId;
-    QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iId, a_fUnk1));
+    QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iId, a_fDuration));
 }
 
-void AMusicManager::QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fMaxPause)
+void AMusicManager::QueuePlay(TINT a_iTrack, TINT a_iSample, TINT a_iStartTime, TFLOAT a_fDuration, TFLOAT a_fMaxPause)
 {
     m_fMaxPause = a_fMaxPause;
     m_iTrack = a_iTrack;
-    if (a_iUnk1C == 0)
-        QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iTrack, a_fUnk1));
+    if (a_iStartTime == 0)
+        QueueCommand(new (g_apPoolBlocks[0]) AMusicPlayCommand(this, a_iTrack, a_fDuration));
     else
-        QueueCommand(new (g_apPoolBlocks[0]) AMusicStreamCommand(this, a_iTrack, a_iUnk10, a_iUnk1C, a_fUnk1));
+        QueueCommand(new (g_apPoolBlocks[0]) AMusicStreamCommand(this, a_iTrack, a_iSample, a_iStartTime, a_fDuration));
 }
 
 void AMusicManager::QueueFadeOut(TFLOAT a_fDuration)
@@ -359,7 +359,7 @@ void AMusicManager::QueuePause(TBOOL a_bPause, TFLOAT a_fDuration)
         QueuePause(a_bPause, a_fDuration, 1);
 }
 
-void AMusicManager::QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3)
+void AMusicManager::QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iDontLock)
 {
     if (m_iHold == 1) {
         if (!CanQueuePause(m_oHeld, a_bPause))
@@ -372,7 +372,7 @@ void AMusicManager::QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3)
         return;
     if (a_bPause == TFALSE && IsCurrentCommand(3) == TTRUE)
         return;
-    if (a_iArg3 == 0)
+    if (a_iDontLock == 0)
         m_iPauseLocked = a_bPause;
     else
         m_iPauseLocked = 0;
@@ -469,10 +469,10 @@ void AMusicManager::SetPaused(TBOOL a_bPause)
     }
 }
 
-void AMusicManager::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
+void AMusicManager::PlayStreamed(TINT a_iTrack, TINT a_iStartTime, TINT a_iSample)
 {
     m_iTrack = a_iTrack;
-    m_iVoice = PlayMusicFrom(a_iTrack, a_iUnk1, a_iUnk2);
+    m_iVoice = PlayMusicFrom(a_iTrack, a_iStartTime, a_iSample);
     if (m_iVoice != -1)
         m_iState = 1;
     else

@@ -9,7 +9,7 @@
 // GCCheckCardState. Code in game/GCStartTextState.cpp.
 class GCStartTextState : public GCSaveLoadState {
 public:
-    GCStartTextState(TINT a_iText, TINT a_iUnk, TFLOAT a_fTime, TFLOAT a_fTime2);
+    GCStartTextState(TINT a_iText, TINT a_iAlign, TFLOAT a_fTime, TFLOAT a_fTime2);
     virtual ~GCStartTextState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 

@@ -26,7 +26,7 @@ public:
     virtual void StartStatesForTask(TINT a_eTask);
     virtual TBOOL UpdateCurrentStateTask(TFLOAT a_fDeltaTime);
     // a_bUnk: it stays hidden.
-    virtual void SetActive(TBOOL a_bActive, TBOOL a_bUnk);
+    virtual void SetActive(TBOOL a_bActive, TBOOL a_bHidden);
     virtual TBOOL IsInvulnerable();
     virtual void InitTask28State();
     virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);

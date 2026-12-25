@@ -233,6 +233,13 @@ Global variables are named after what they hold; singletons are `ms_pSingleton` 
 where the class is ours, `g_p...` otherwise. The fonts are named after their font files.
 Less certain: `g_iSkipSysMeshes`, `g_iSysStateSet`, `m_bStaysWhenDestroyed` (always off).
 
+## Parameters and local variables
+
+Named after what the function does with them, or after what the function they are passed to calls
+them; the same in every override. `a_iUnused`: this game's code doesn't use it. Nintendo's
+functions have the names from its documentation. A search's last number is the mask of
+the surface groups it looks at (`a_iGroupMask`; `0x27` is the usual one).
+
 ## Function names: whose they are
 
 The disc has no function names (class names are there, as text in each `TClass`).

@@ -70,7 +70,7 @@ public:
     virtual void ProcessParams(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
 
     TINT CreateManualAnimation(const TCHAR *a_szName) __asm__("CreateManualAnimation__5APropPCc");
-    void AddManualAnimation(TINT a_iAnim, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("AddManualAnimation__5APropiffff");
+    void AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut) __asm__("AddManualAnimation__5APropiffff");
     TBOOL IsManualAnimationFinished(TINT a_iAnim) __asm__("IsManualAnimationFinished__5APropi");
 
     TUINT8 m_aUnk[0x18]; // 0x128..0x13f
@@ -114,7 +114,7 @@ public:
     TCollisionMaterial *m_pMaterial; // 0x4
 };
 
-TINT CompareName(const TCHAR *a_sz1, const TCHAR *a_sz2, TINT a_iFlag) __asm__("String8CompareNoCase__14TStringManagerPCcT1i");
+TINT CompareName(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iFlag) __asm__("String8CompareNoCase__14TStringManagerPCcT1i");
 
 class APropTramp : public AProp {
     TDECLARE_CLASS();

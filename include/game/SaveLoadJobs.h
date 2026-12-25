@@ -169,7 +169,7 @@ public:
 // 1.5 seconds, else it asks whether to retry.
 class GCSaveFinishedState : public GCSaveLoadState {
 public:
-    GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iUnk);
+    GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iShowSaved);
     virtual ~GCSaveFinishedState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 

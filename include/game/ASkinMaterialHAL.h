@@ -16,10 +16,10 @@ public:
     virtual void PreRender();
     virtual void PostRender();
     virtual TBOOL Create(BLENDMODE a_eBlendMode);
-    virtual void SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iUnk);
-    virtual void EnableEnvMap(TINT a_iUnk, TINT a_iIndex) { m_abUnk75[a_iIndex] = 1; }
+    virtual void SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage);
+    virtual void EnableEnvMap(TINT a_iUnused, TINT a_iIndex) { m_abUnk75[a_iIndex] = 1; }
 
-    void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk);
+    void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnused);
     // The order table of a blended material, from its flags.
     void SetBlendOrderTable();
 

@@ -543,11 +543,11 @@ TBOOL AEnemyBehaviour::ShouldSelectNewEnemy(TBOOL a_bSelect)
     return TFALSE;
 }
 
-void AEnemyBehaviour::ChangeSelectedEnemy(ABaseEntity *a_pEnemy, TBOOL a_bUnk)
+void AEnemyBehaviour::ChangeSelectedEnemy(ABaseEntity *a_pEnemy, TBOOL a_bUnused)
 {
     if (IsEnemy(a_pEnemy) && !IsKnownEnemy(a_pEnemy))
         AddToEnemyList(a_pEnemy);
-    AEnemyManager::ms_pSingleton->OnTargetChanged(GetEnemyOwner(), a_pEnemy, a_bUnk);
+    AEnemyManager::ms_pSingleton->OnTargetChanged(GetEnemyOwner(), a_pEnemy, a_bUnused);
     m_pSelectedEnemy = a_pEnemy;
 }
 
@@ -929,16 +929,16 @@ AEnemy *AEnemyBehaviour::GetEnemyOwner()
     return (AEnemy *)m_pOwner;
 }
 
-void AEnemyBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5,
-                                       TFLOAT *a_pUnk6)
+void AEnemyBehaviour::GetThreatFactors(TFLOAT *a_pHitFactor, TFLOAT *a_pHumanFactor, TFLOAT *a_pHealthFactor, TFLOAT *a_pDistanceFactor, TFLOAT *a_pFrustrationFactor,
+                                       TFLOAT *a_pTargetFactor)
 {
     AEnemyManager::EnemiesData *pData = AEnemyManager::ms_pSingleton->m_pData;
-    *a_pUnk1 = pData->m_afThreatFactors[0];
-    *a_pUnk2 = pData->m_afThreatFactors[4];
-    *a_pUnk3 = pData->m_afThreatFactors[1];
-    *a_pUnk4 = pData->m_afThreatFactors[5];
-    *a_pUnk5 = pData->m_afThreatFactors[2];
-    *a_pUnk6 = pData->m_afThreatFactors[3];
+    *a_pHitFactor = pData->m_afThreatFactors[0];
+    *a_pHumanFactor = pData->m_afThreatFactors[4];
+    *a_pHealthFactor = pData->m_afThreatFactors[1];
+    *a_pDistanceFactor = pData->m_afThreatFactors[5];
+    *a_pFrustrationFactor = pData->m_afThreatFactors[2];
+    *a_pTargetFactor = pData->m_afThreatFactors[3];
 }
 
 TBOOL AEnemyBehaviour::IsSelectEnemyType1Or2()
@@ -954,7 +954,7 @@ void AEnemyBehaviour::PauseForCutscene(TBOOL a_bPause)
     s_bPausedForCutscene = a_bPause;
 }
 
-void AEnemyBehaviour::Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2)
+void AEnemyBehaviour::Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_pPoint, TINT a_iUnused1, TINT a_iUnused2)
 {
 }
 

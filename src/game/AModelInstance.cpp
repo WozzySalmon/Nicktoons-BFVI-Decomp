@@ -305,29 +305,29 @@ void AModelInstance::ApplyWorldAmbient()
     }
 }
 
-TBOOL AModelInstance::CullAndRender(TModelSceneObject *a_pUnk)
+TBOOL AModelInstance::CullAndRender(TModelSceneObject *a_pSceneObject)
 {
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-    const TSphere &rcBounding = a_pUnk->m_pModelInstance->GetModel()->m_LODs[0].m_BoundingSphere;
-    const TVector3 &rcScale = a_pUnk->m_TransformObject.m_vScale;
+    const TSphere &rcBounding = a_pSceneObject->m_pModelInstance->GetModel()->m_LODs[0].m_BoundingSphere;
+    const TVector3 &rcScale = a_pSceneObject->m_TransformObject.m_vScale;
     TSphere oBounding(TVector3(rcBounding.m_Origin.x * rcScale.x, rcBounding.m_Origin.y * rcScale.y, rcBounding.m_Origin.z * rcScale.z), rcBounding.m_fRadius);
-    oBounding.m_fRadius *= TMath::Max(a_pUnk->m_TransformObject.m_vScale.x, a_pUnk->m_TransformObject.m_vScale.y, a_pUnk->m_TransformObject.m_vScale.z);
+    oBounding.m_fRadius *= TMath::Max(a_pSceneObject->m_TransformObject.m_vScale.x, a_pSceneObject->m_TransformObject.m_vScale.y, a_pSceneObject->m_TransformObject.m_vScale.z);
     oBounding.m_fRadius *= TMath::Max(m_vScale.x, m_vScale.y, m_vScale.z);
     TVector3 &rvOrigin = oBounding.m_Origin;
-    TTransformObject &rTransform = a_pUnk->m_TransformObject;
+    TTransformObject &rTransform = a_pSceneObject->m_TransformObject;
     TMatrix44::TransformVector(rvOrigin, rTransform.GetLocalMatrix(), rvOrigin);
     if (oBounding.m_fRadius > 0.0f) {
         if (!TRenderContext::CullSphereToFrustumSimple(oBounding, pContext->GetWorldPlanes(), 6))
             return TFALSE;
     }
     g_iNumModelsDrawn++;
-    a_pUnk->m_pModelInstance->SetLOD(0);
+    a_pSceneObject->m_pModelInstance->SetLOD(0);
     pContext->m_fAlphaBlend = 1.0f;
-    a_pUnk->m_TransformObject.Push();
+    a_pSceneObject->m_TransformObject.Push();
     if (m_pSceneObject->m_eFlags & TModelSceneObject::FLAGS_OPACITY)
         pContext->m_fAlphaBlend = m_pSceneObject->m_fOpacity;
-    a_pUnk->m_pModelInstance->m_fnCustomRenderCb(a_pUnk->m_pModelInstance, a_pUnk->m_pModelInstance->m_pCustomRenderCbUserData);
-    a_pUnk->m_TransformObject.Pop();
+    a_pSceneObject->m_pModelInstance->m_fnCustomRenderCb(a_pSceneObject->m_pModelInstance, a_pSceneObject->m_pModelInstance->m_pCustomRenderCbUserData);
+    a_pSceneObject->m_TransformObject.Pop();
     return TTRUE;
 }
 

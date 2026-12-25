@@ -50,7 +50,7 @@ void ACrustyArmoured::Create()
     m_iShellNode = GetModelComponent()->m_pModelInstance->GetNode("ch_ShellLocator");
 }
 
-void ACrustyArmoured::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
+void ACrustyArmoured::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
 {
     AEnemy::SetActive(a_bActive, TFALSE);
     if (a_bActive) {
@@ -62,9 +62,9 @@ void ACrustyArmoured::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
         m_pShell = pShell;
         if (m_pShell) {
             m_pShell->SetOwner(this);
-            m_pShell->SetActive(a_bActive, a_bUnk);
+            m_pShell->SetActive(a_bActive, a_bHidden);
             m_iShellHealth = GetData()->m_iShellLife;
-            if (a_bUnk) {
+            if (a_bHidden) {
                 // It waits under the shell.
                 TVector4 vFacing = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
                 vFacing.w = 1.0f;
@@ -360,7 +360,7 @@ void ACrustyArmoured::ThrowBoomerang()
     }
 }
 
-TBOOL ACrustyArmoured::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
+TBOOL ACrustyArmoured::StartJump(const TVector4 &a_rcTarget, TBOOL a_bNoMotor)
 {
     TVector4 vTarget = TVector4::VEC_ZERO;
     if (GetBehaviour()->GetCurrentAttackType() == 2) {
@@ -376,7 +376,7 @@ TBOOL ACrustyArmoured::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
         if (((AEnemyBehaviour *)GetBehaviour())->GetSurroundPoint(vTarget, this, fDistance, TTRUE, TFALSE, TFALSE, TTRUE, vDirection) != 0)
             return TFALSE;
     }
-    return AEnemy::StartJump(vTarget, a_bUnk);
+    return AEnemy::StartJump(vTarget, a_bNoMotor);
 }
 
 TBOOL ACrustyArmoured::Unk112(ABaseEntity *a_pEntity)
@@ -512,11 +512,11 @@ void ACrustyArmoured::FindOtherShell()
     FindShell();
 }
 
-TVector4 ACrustyArmoured::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 ACrustyArmoured::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity)
 {
     if (m_bHiding)
         return TVector4::VEC_ZERO;
-    return AEnemy::GetReactionForce(a_pUnk, a_pEntity);
+    return AEnemy::GetReactionForce(a_pUnused, a_pEntity);
 }
 
 const TCHAR *ACrustyArmoured::GetModelName() { return GetData()->m_szModelName; }

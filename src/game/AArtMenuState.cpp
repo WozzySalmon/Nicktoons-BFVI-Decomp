@@ -12,7 +12,7 @@ extern AFullScreenPicture g_oMenuPicture; // the picture behind the menu
 static inline TBOOL IsPictureLoaded() { return !g_oMenuPicture.GetState(); }
 
 // Shows a picture behind the menu, and takes it away.
-void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) __asm__("ShowBackgroundPicture__FPCci");
+void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iInBackground) __asm__("ShowBackgroundPicture__FPCci");
 void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");
 
 TClass *AArtMenuState::GetClass() const { return &ms_oClass; }

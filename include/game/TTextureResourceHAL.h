@@ -13,14 +13,14 @@ public:
     // Frees the pixels and palettes unless they were given to it.
     ~TTextureResourceHAL();
     void Delete();
-    void SetWrap(TUINT a_ui0, TUINT a_ui1);
+    void SetWrap(TUINT a_uiWrapS, TUINT a_uiWrapT);
 
     TUINT GetBitsPerTexel(TINT a_iFormat) const;
     void AlignToTile(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType);
-    TINT Bind(TINT a_iUnk0, TINT a_iUnk1);
-    void BindDual(TINT a_iUnk0);
-    void BindToMap(TINT a_iUnk0);
-    void SetupDualStages(TUINT a_ui0);
+    TINT Bind(TINT a_iMap, TINT a_iDualMode);
+    void BindDual(TINT a_iMap);
+    void BindToMap(TINT a_iMap);
+    void SetupDualStages(TUINT a_uiMode);
     void TileData();
     void Tile4Bit();
     void Tile8Bit();
@@ -28,7 +28,7 @@ public:
     void Tile32Bit();
 
     void InitTexObjects();
-    void SetFilter(TUINT a_ui0, TUINT a_ui1);
+    void SetFilter(TUINT a_uiMagFilter, TUINT a_uiMinFilter);
     void GenerateMipmaps();
     void *Lock();
     void Unlock();

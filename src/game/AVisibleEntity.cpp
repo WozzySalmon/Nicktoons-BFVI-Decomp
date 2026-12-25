@@ -82,9 +82,9 @@ void AVisibleEntity::PreRenderUpdate()
         m_pModelComponent->SetTransform(m_oMatrix);
 }
 
-void AVisibleEntity::OnLODChanging(TINT a_iUnk)
+void AVisibleEntity::OnLODChanging(TINT a_iLOD)
 {
-    if (!(a_iUnk & 0x800)) {
+    if (!(a_iLOD & 0x800)) {
         m_pModelComponent->m_pModelInstance->SetVisible(TFALSE);
     } else {
         AModelInstance *pModel = m_pModelComponent->m_pModelInstance;

@@ -28,9 +28,9 @@ ASkinMaterial::~ASkinMaterial()
 {
 }
 
-void ASkinMaterial::SetBlendMode(BLENDMODE a_eBlendMode, TBOOL a_bUnk)
+void ASkinMaterial::SetBlendMode(BLENDMODE a_eBlendMode, TBOOL a_bStage)
 {
-    if (a_bUnk != TFALSE)
+    if (a_bStage != TFALSE)
         return;
 
     m_eBlendMode = a_eBlendMode;

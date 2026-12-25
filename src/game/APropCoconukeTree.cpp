@@ -39,7 +39,7 @@ public:
     TUINT8 m_aUnk154[0x160 - 0x154];
 };
 
-TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TClass *APropCoconukeTree::GetClass() const { return &ms_oClass; }
 TObject *APropCoconukeTree::CreateTObject() { return (TObject *)new APropCoconukeTree(); }

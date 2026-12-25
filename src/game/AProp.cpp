@@ -116,11 +116,11 @@ TINT AProp::CreateManualAnimation(const TCHAR *a_szName)
     return GetModelComponent()->m_pModelInstance->m_pAnimInterface->GetAnimID(a_szName);
 }
 
-TAnimation *AProp::AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fUnk)
+TAnimation *AProp::AddManualAnimation(TINT a_iAnim, TFLOAT a_fStart, TFLOAT a_fTime, TFLOAT a_fBlendIn, TFLOAT a_fBlendOut)
 {
     TModelAnimInterface *pInterface = GetModelComponent()->m_pModelInstance->m_pAnimInterface;
     pInterface->StopAllAnims(0.15f);
-    TAnimation *pAnimation = pInterface->AddAnim(a_iAnim, a_fTime, a_fBlendIn, a_fUnk);
+    TAnimation *pAnimation = pInterface->AddAnim(a_iAnim, a_fTime, a_fBlendIn, a_fBlendOut);
     if (!pAnimation)
         return TNULL;
     if (a_fStart == -1.0f)

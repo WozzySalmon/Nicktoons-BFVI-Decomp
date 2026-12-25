@@ -28,9 +28,9 @@ AProjectileDebris::AProjectileDebris()
 
 AProjectileDebris::~AProjectileDebris() {}
 
-void AProjectileDebris::Activate(ABaseEntity *a_pUnk)
+void AProjectileDebris::Activate(ABaseEntity *a_pOwner)
 {
-    AGenericProjectile::Activate(a_pUnk);
+    AGenericProjectile::Activate(a_pOwner);
     m_iNumBounces = 0;
     m_fUnused2E4 = 0.0f;
     m_fUnused2E8 = 0.0f;
@@ -38,7 +38,7 @@ void AProjectileDebris::Activate(ABaseEntity *a_pUnk)
     m_fUnused2F0 = 1.0f;
 }
 
-void AProjectileDebris::Unk7F157AA0(TINT a_iUnk)
+void AProjectileDebris::Unk7F157AA0(TINT a_iUnused)
 {
 }
 
@@ -53,7 +53,7 @@ void AProjectileDebris::Tick(TFLOAT a_fDeltaTime)
     AGenericProjectile::Tick(a_fDeltaTime);
 }
 
-void AProjectileDebris::OnHitWorld(AProjectileHit *a_pUnk)
+void AProjectileDebris::OnHitWorld(AProjectileHit *a_pHit)
 {
     if (m_iNumBounces <= 1) {
         TVector4 vDirection = m_vVelocity;

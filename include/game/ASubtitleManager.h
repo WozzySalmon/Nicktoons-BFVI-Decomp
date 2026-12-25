@@ -75,8 +75,8 @@ public:
     void Stop(ASubtitle *a_pSubtitles);
     // The file is loaded into m_pBuffer.
     void *Alloc(TUINT32 a_uiSize);
-    static void *TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
-    static void TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
+    static void *TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData);
+    static void TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData);
 
     // Whether there are any now.
     TBOOL HasSubtitles() const TSTRIPPED;

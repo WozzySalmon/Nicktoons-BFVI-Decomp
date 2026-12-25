@@ -40,8 +40,8 @@ TClass AProjectileTurretMissile::ms_oClass("AProjectileTurretMissile", &AGeneric
                        AProjectileTurretMissile::InitialiseClass, AProjectileTurretMissile::DeinitialiseClass, 0x10000,
                        sizeof(AProjectileTurretMissile), 16);
 
-AProjectileTurretMissile::AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_szName, TFLOAT a_fUnk)
-    : AGenericProjectile(a_iUnk, new AProjectileSphereCollision(this, a_fUnk, -0x93, 0)),
+AProjectileTurretMissile::AProjectileTurretMissile(TINT a_iType, const TCHAR *a_szName, TFLOAT a_fRadius)
+    : AGenericProjectile(a_iType, new AProjectileSphereCollision(this, a_fRadius, -0x93, 0)),
       m_pModelInstance(TNULL),
       m_iSequence(-1)
 {
@@ -58,9 +58,9 @@ AProjectileTurretMissile::~AProjectileTurretMissile()
         AModelFactory::ms_pSingleton->DestroyInstance(m_pModelInstance);
 }
 
-void AProjectileTurretMissile::Activate(ABaseEntity *a_pUnk)
+void AProjectileTurretMissile::Activate(ABaseEntity *a_pOwner)
 {
-    AGenericProjectile::Activate(a_pUnk);
+    AGenericProjectile::Activate(a_pOwner);
     if (m_pModelInstance != TNULL) {
         m_pModelInstance->m_uiFlags |= 1;
         if (m_iSequence != -1)
@@ -105,26 +105,26 @@ void AProjectileTurretMissile::UpdateModel()
     }
 }
 
-void AProjectileTurretMissile::OnHitWorld(AProjectileHit *a_pUnk)
+void AProjectileTurretMissile::OnHitWorld(AProjectileHit *a_pHit)
 {
     Disappear();
 }
 
-void AProjectileTurretMissile::OnHitPlayer(AProjectileHit *a_pUnk)
+void AProjectileTurretMissile::OnHitPlayer(AProjectileHit *a_pHit)
 {
-    HitEntity(a_pUnk);
+    HitEntity(a_pHit);
     Disappear();
 }
 
-void AProjectileTurretMissile::OnHitEnemy(AProjectileHit *a_pUnk)
+void AProjectileTurretMissile::OnHitEnemy(AProjectileHit *a_pHit)
 {
-    HitEntity(a_pUnk);
+    HitEntity(a_pHit);
     Disappear();
 }
 
-void AProjectileTurretMissile::OnHitEntity(AProjectileHit *a_pUnk)
+void AProjectileTurretMissile::OnHitEntity(AProjectileHit *a_pHit)
 {
-    HitEntity(a_pUnk);
+    HitEntity(a_pHit);
     Disappear();
 }
 

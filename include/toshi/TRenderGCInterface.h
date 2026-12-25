@@ -29,9 +29,9 @@ public:
     virtual TRenderCapture *CreateCapture();
     virtual void DestroyCapture(TRenderCapture *a_pCapture);
     virtual void ConnectDefaultViewportHandlers(void *a_pViewport);
-    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk);
-    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk);
-    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk);
+    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iLoadImmediately);
+    virtual TModel *CreateModel2(void *a_pTTMD, TINT a_iLoadImmediately);
+    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iLoadImmediately);
     virtual void CreateDebugText();
     virtual void DestroyDebugText();
     // OpenToshi's WaitForEndOfRender, from its callers.

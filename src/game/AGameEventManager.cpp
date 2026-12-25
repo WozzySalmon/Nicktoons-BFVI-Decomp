@@ -183,12 +183,12 @@ void AGameEventManager::Free()
 }
 
 // The level's data is in the first pool.
-static void *AllocLevelData(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+static void *AllocLevelData(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData)
 {
     return g_aPoolAllocators[0].Malloc(a_uiSize, a_iAlignment);
 }
 
-static void FreeLevelData(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+static void FreeLevelData(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData)
 {
     g_aPoolAllocators[0].Free(a_pMem);
 }
@@ -790,10 +790,10 @@ void AGameEventManager::SetSecretBonus(TINT a_iSecretBonus) { m_iSecretBonus = a
 
 TBOOL AGameEventManager::IsInSpecialLevel()
 {
-    TBOOL bUnk = TFALSE;
+    TBOOL bResult = TFALSE;
     if (IsInBaseCamp() == TTRUE || IsInBonusLevel() == TTRUE || m_iLevel == 5)
-        bUnk = TTRUE;
-    return bUnk;
+        bResult = TTRUE;
+    return bResult;
 }
 
 TINT AGameEventManager::GetSecretBonus() { return m_iSecretBonus; }

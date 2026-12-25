@@ -38,16 +38,16 @@ AWorldMaterial::~AWorldMaterial()
 {
 }
 
-void AWorldMaterial::SetTextureOffset(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AWorldMaterial::SetTextureOffset(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV)
 {
-    m_afOffsetU[a_iIndex] = a_fUnk1;
-    m_afOffsetV[a_iIndex] = a_fUnk2;
+    m_afOffsetU[a_iIndex] = a_fU;
+    m_afOffsetV[a_iIndex] = a_fV;
 }
 
-void AWorldMaterial::GetTextureOffset(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TINT a_iIndex)
+void AWorldMaterial::GetTextureOffset(TFLOAT *a_pfU, TFLOAT *a_pfV, TINT a_iIndex)
 {
-    *a_pfUnk1 = m_afOffsetU[a_iIndex];
-    *a_pfUnk2 = m_afOffsetV[a_iIndex];
+    *a_pfU = m_afOffsetU[a_iIndex];
+    *a_pfV = m_afOffsetV[a_iIndex];
 }
 
 void AWorldMaterial::SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage)

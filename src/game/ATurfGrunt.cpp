@@ -14,11 +14,11 @@ ATurfGrunt::ATurfGrunt()
 
 ATurfGrunt::~ATurfGrunt() {}
 
-void ATurfGrunt::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
+void ATurfGrunt::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
 {
     AEnemy::SetActive(a_bActive, TFALSE);
     if (a_bActive) {
-        if (a_bUnk) {
+        if (a_bHidden) {
             m_bHidden = TTRUE;
             GetSchedule()->StartSchedule(31);
         } else {

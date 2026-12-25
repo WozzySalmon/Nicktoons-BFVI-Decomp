@@ -65,7 +65,7 @@ public:
     TBOOL IsNearEndGoal(TFLOAT a_fDistance);
     TBOOL GetEndGoal(TVector4 &a_rvOutGoal);
     // Adds a path build job to the queue.
-    ABuildPathJob *BuildPath(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnk,
+    ABuildPathJob *BuildPath(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnused,
                     const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer);
     // Makes the other (auxiliary) path the current one and follows it.
     void ActivateAuxPath();
@@ -87,7 +87,7 @@ private:
     // two draw the waypoints and the goal.
     void Unk7F146AAC();
     void Unk7F146AB0();
-    void Unk7F146AB4(const TVector4 &a_rvGoal, TINT a_iUnk);
+    void Unk7F146AB4(const TVector4 &a_rvGoal, TINT a_iUnused);
 
     ABaseEntity *GetEntity() const TSTRIPPED;
     AAIPath *CurrentPath() const TSTRIPPED;

@@ -12,10 +12,10 @@
 #include "game/AGUIManager.h"
 
 
-AGUISaveSlot::AGUISaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
+AGUISaveSlot::AGUISaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bNewGame)
     : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame)
 {
-    Create(a_iNumber, a_pSlot, a_wszEmpty, a_bUnk);
+    Create(a_iNumber, a_pSlot, a_wszEmpty, a_bNewGame);
     ShowFrame(TFALSE);
     InitAnimation();
 }
@@ -39,7 +39,7 @@ void AGUISaveSlot::Tick(TFLOAT a_fDeltaTime)
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk)
+void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bNewGame)
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
 
@@ -136,10 +136,10 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     T2GUITextureSection *pPicture = pNoPicture;
     if (iLevel != -1)
         pPicture = GetLevelSection(iLevel);
-    else if (a_bUnk == TTRUE)
+    else if (a_bNewGame == TTRUE)
         pPicture = T2GUITextureSectionManager::GetTextureSection(pData->m_szEmptySlotPicture);
     else
-        pPicture = T2GUITextureSectionManager::GetTextureSection(pData->m_szOtherSlotPicture);
+        pPicture = T2GUITextureSectionManager::GetTextureSection(pData->m_szNoGamePicture);
     SetPictureSection(&m_oPicture, pPicture);
     m_oPicture.SetAnchors(3, 3);
     TFLOAT fPictureWidth, fPictureHeight;

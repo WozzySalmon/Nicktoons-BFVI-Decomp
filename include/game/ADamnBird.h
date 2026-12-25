@@ -41,7 +41,7 @@ public:
     virtual void InitAttackState();
     virtual TBOOL UpdateAttackState(TFLOAT a_fDeltaTime);
     virtual TINT GetSquad();
-    virtual void SetActive(TBOOL a_bActive, TBOOL a_bUnk);
+    virtual void SetActive(TBOOL a_bActive, TBOOL a_bHidden);
     virtual TINT GetMaxTasks();
     virtual TFLOAT GetLeaderRange();
     virtual TFLOAT GetFidgetFreq();

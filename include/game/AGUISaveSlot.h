@@ -29,7 +29,7 @@ public:
         TWCHAR m_awText[0x100]; // 0x174
     };
 
-    AGUISaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk);
+    AGUISaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bNewGame);
     virtual ~AGUISaveSlot();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Select();
@@ -38,7 +38,7 @@ public:
     virtual TBOOL IsPressed();
     virtual void UpdateScale(TFLOAT a_fDeltaTime);
 
-    void Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk);
+    void Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bNewGame);
     void SetTextColour(TUINT32 a_uiColour);
     void InitAnimation();
     T2GUITextureSection *GetLevelSection(TINT a_iLevel);

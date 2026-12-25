@@ -22,7 +22,7 @@ public:
 
     virtual void ProcessParams(AEntityParams *a_pProps);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual TVector4 GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity);
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
@@ -73,7 +73,7 @@ void APropVolume::ProcessParams(AEntityParams *a_pProps)
     a_pProps->GetBoolValue(&m_iAffectEnemies, "AffectEnemies");
 }
 
-TVector4 APropVolume::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 APropVolume::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity)
 {
     if (m_iAttack == 1) {
         TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();

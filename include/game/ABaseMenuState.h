@@ -27,8 +27,8 @@ public:
     void SetChosenEntry(TINT a_iState);
     // Goes back to the menu before this one.
     void GoBack();
-    void ShowButtonPrompts(TBOOL a_bUnk);
-    void PlaceButtonPrompts(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4);
+    void ShowButtonPrompts(TBOOL a_bHasBack);
+    void PlaceButtonPrompts(TINT a_iSet, TINT a_iAnchor, TFLOAT a_fArg3, TFLOAT a_fArg4);
     void Enter(TINT a_iArg) __asm__("Enter__14ABaseMenuStatei");
     TBOOL AGameState_OnUpdate(TFLOAT a_fDeltaTime) __asm__("OnUpdate__10AGameStatef");
 

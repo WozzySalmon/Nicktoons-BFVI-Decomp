@@ -15,7 +15,7 @@ public:
     virtual ~APropFX();
 
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void OnLODChanging(TINT a_iLOD);
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
@@ -34,7 +34,7 @@ public:
 };
 
 TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__FPCc");
-void PlaySoundAtPosition(TINT a_iSoundID, const TVector4 *a_pPosition, TFLOAT a_fUnk, TINT a_iUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
+void PlaySoundAtPosition(TINT a_iSoundID, const TVector4 *a_pPosition, TFLOAT a_fTrack, TINT a_iDistanceSq) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TClass *APropFX::GetClass() const { return &ms_oClass; }
 TObject *APropFX::CreateTObject() { return (TObject *)new APropFX(); }
@@ -104,9 +104,9 @@ void APropFX::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropFX::OnLODChanging(TINT a_iUnk)
+void APropFX::OnLODChanging(TINT a_iLOD)
 {
-    if (a_iUnk & 0x200) {
+    if (a_iLOD & 0x200) {
         StopEffect();
         m_uiState &= ~STATE_PLAYED;
     }

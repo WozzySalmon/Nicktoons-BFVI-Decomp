@@ -6,7 +6,7 @@
 
 TDEFINE_CLASS_NORUNTIME(APickupSolid, APickup, 0x10000, 1);
 
-APickupSolid::APickupSolid(TINT a_iPickupType, TINT a_iUnk, TFLOAT a_fUnk) : APickup(a_iPickupType, a_iUnk, 0)
+APickupSolid::APickupSolid(TINT a_iPickupType, TINT a_iShadow, TFLOAT a_fUnused) : APickup(a_iPickupType, a_iShadow, 0)
 {
     m_fDyingTime = 3.0f;
     m_fDyingTimer = 0.0f;

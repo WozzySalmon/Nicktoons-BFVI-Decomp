@@ -47,8 +47,8 @@ void APropSpawnPoint::ProcessParams(AEntityParams *a_pProperties)
 {
     const TCHAR *szLevel;
     a_pProperties->GetString(&szLevel, "ActivateAfterLevel");
-    AGameEventManager *pUnk = g_pGameEventManager;
-    m_bActive = pUnk->GetLastDoneLevel() == pUnk->GetLevelIndex(TString8(szLevel));
+    AGameEventManager *pGame = g_pGameEventManager;
+    m_bActive = pGame->GetLastDoneLevel() == pGame->GetLevelIndex(TString8(szLevel));
 }
 
 void APropSpawnPoint::PostCreate()

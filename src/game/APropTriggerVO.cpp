@@ -48,9 +48,9 @@ void APropTriggerVO::ProcessParams(AEntityParams *a_pProperties)
     APropTrigger::ProcessParams(a_pProperties);
     const TCHAR *szVoice;
     a_pProperties->GetValue(&szVoice, "VO_ID");
-    ASoundData *pUnk = GetSoundData();
-    m_iVoiceID = pUnk->FindSound(szVoice);
-    pUnk->GetCategory(m_iVoiceID);
+    ASoundData *pSounds = GetSoundData();
+    m_iVoiceID = pSounds->FindSound(szVoice);
+    pSounds->GetCategory(m_iVoiceID);
 }
 
 void APropTriggerVO::PostCreate()

@@ -12,14 +12,14 @@ class AProjectileTurretMissile : public AGenericProjectile {
 public:
     void UpdateModel();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-    AProjectileTurretMissile(TINT a_iUnk, const TCHAR *a_szName, TFLOAT a_fUnk);
+    AProjectileTurretMissile(TINT a_iType, const TCHAR *a_szName, TFLOAT a_fRadius);
     virtual ~AProjectileTurretMissile();
-    virtual void Activate(ABaseEntity *a_pUnk);
+    virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(AProjectileHit *a_pUnk);
-    virtual void OnHitEnemy(AProjectileHit *a_pUnk);
-    virtual void OnHitPlayer(AProjectileHit *a_pUnk);
-    virtual void OnHitEntity(AProjectileHit *a_pUnk);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
+    virtual void OnHitEnemy(AProjectileHit *a_pHit);
+    virtual void OnHitPlayer(AProjectileHit *a_pHit);
+    virtual void OnHitEntity(AProjectileHit *a_pHit);
     virtual TINT GetHitPacket() { return 6; }
     virtual void Disappear();
 

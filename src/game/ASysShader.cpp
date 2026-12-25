@@ -105,7 +105,7 @@ TBOOL ASysMesh::CreatePools(FLAGS a_eFlags, TUINT16 a_uiMaxVertices, TUINT16 a_u
     return TMesh::Create();
 }
 
-TBOOL ASysMesh::Create(void *a_pUnk, const TCHAR *a_szSomeString)
+TBOOL ASysMesh::Create(void *a_pUnused, const TCHAR *a_szSomeString)
 {
     m_SomeString = a_szSomeString;
     return TMesh::Create();

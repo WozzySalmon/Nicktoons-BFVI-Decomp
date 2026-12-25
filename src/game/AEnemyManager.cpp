@@ -241,7 +241,7 @@ AEnemy *AEnemyManager::FindTimedOutEnemy(TINT a_iType)
 }
 
 AEnemy *AEnemyManager::CreateEnemy(TINT a_iType, const TVector4 &a_rcPosition, const TVector4 &a_rcFacing, TINT a_iPickupType,
-                                   TINT a_iNumPickups, TBOOL a_bUnk, TINT a_iSource, AWaypointDataPath *a_pPath, TINT a_iPathPoint)
+                                   TINT a_iNumPickups, TBOOL a_bHidden, TINT a_iSource, AWaypointDataPath *a_pPath, TINT a_iPathPoint)
 {
     AEnemy *pEnemy = TNULL;
     if (!m_aFreeLists[a_iType].IsEmpty()) {
@@ -271,7 +271,7 @@ AEnemy *AEnemyManager::CreateEnemy(TINT a_iType, const TVector4 &a_rcPosition, c
             pEnemy->SetFacing(a_rcFacing);
             pEnemy->GetMotor()->m_vFacing = a_rcFacing;
             pEnemy->SetPath(a_pPath, a_iPathPoint);
-            pEnemy->SetActive(TTRUE, a_bUnk);
+            pEnemy->SetActive(TTRUE, a_bHidden);
             pEnemy->m_iPickupType = a_iPickupType;
             pEnemy->m_iNumPickups = a_iNumPickups;
             ABaseEntity *pSource;
@@ -524,7 +524,7 @@ void AEnemyManager::Unk7F0D62A4(TINT a_iList)
 {
 }
 
-void AEnemyManager::Unk7F0D62A8(TBOOL a_bEnvironment, TINT a_iUnk, AEnemyUpdateNode *a_pNode)
+void AEnemyManager::Unk7F0D62A8(TBOOL a_bEnvironment, TINT a_iUnused, AEnemyUpdateNode *a_pNode)
 {
 }
 
@@ -591,7 +591,7 @@ void AEnemyManager::CheckTargets()
     }
 }
 
-void AEnemyManager::OnTargetChanged(AEnemy *a_pEnemy, ABaseEntity *a_pTarget, TBOOL a_bUnk)
+void AEnemyManager::OnTargetChanged(AEnemy *a_pEnemy, ABaseEntity *a_pTarget, TBOOL a_bUnused)
 {
     SetTarget(a_pEnemy, a_pEnemy->GetBehaviour()->GetSelectedEnemy(), a_pTarget);
 }

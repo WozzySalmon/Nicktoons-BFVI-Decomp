@@ -38,7 +38,7 @@ public:
     virtual void InitMoveState();
     virtual TBOOL UpdateMoveState(TFLOAT a_fDeltaTime);
     virtual TINT GetSquad();
-    virtual void SetActive(TBOOL a_bActive, TBOOL a_bUnk);
+    virtual void SetActive(TBOOL a_bActive, TBOOL a_bHidden);
     virtual TINT GetMaxTasks();
     virtual void InitTask28State();
     virtual TBOOL UpdateTask28State(TFLOAT a_fDeltaTime);

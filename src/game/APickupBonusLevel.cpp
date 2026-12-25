@@ -18,7 +18,7 @@ public:
     virtual ~APickupBonusLevel();
 
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void OnLODChanging(TINT a_iLOD);
     virtual void SetVisible(TBOOL a_bValue);
     virtual void Hide();
     virtual const TCHAR *GetModelName() { return ((APickupTypeData *)GetTypeData())->m_szModel; }
@@ -102,11 +102,11 @@ void APickupBonusLevel::SetVisible(TBOOL a_bValue)
     }
 }
 
-void APickupBonusLevel::OnLODChanging(TINT a_iUnk)
+void APickupBonusLevel::OnLODChanging(TINT a_iLOD)
 {
-    if (a_iUnk != 0x800) {
+    if (a_iLOD != 0x800) {
         if (!m_oEffect.IsFinished())
             m_oEffect.StopInstant();
     }
-    APickup::OnLODChanging(a_iUnk);
+    APickup::OnLODChanging(a_iLOD);
 }

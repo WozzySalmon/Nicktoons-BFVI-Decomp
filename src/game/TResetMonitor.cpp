@@ -18,13 +18,13 @@ TResetMonitor::~TResetMonitor()
         delete m_pThread;
 }
 
-void TResetMonitor::ExitOnReset(TINT a_iUnk)
+void TResetMonitor::ExitOnReset(TINT a_iUnused)
 {
     if (m_pThread->IsReset())
         m_fnExit();
 }
 
-TBOOL TResetMonitor::IsReset(TINT a_iUnk)
+TBOOL TResetMonitor::IsReset(TINT a_iUnused)
 {
     return m_pThread->IsReset();
 }

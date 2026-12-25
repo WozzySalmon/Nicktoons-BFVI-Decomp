@@ -18,7 +18,7 @@ public:
     // m_uiEnemyFlags
     enum {
         ENEMYFLAG_Active = 0x1,     // it is in the level
-        ENEMYFLAG_Unk2 = 0x2,       // its jump isn't thrown by the motor
+        ENEMYFLAG_NoMotorJump = 0x2,       // its jump isn't thrown by the motor
         ENEMYFLAG_NoHitEffects = 0x4
     };
 
@@ -88,7 +88,7 @@ public:
     // Which of the manager's lists it is in.
     virtual TINT GetSquad() = 0;
     // It comes into the level or leaves it.
-    virtual void SetActive(TBOOL a_bActive, TBOOL a_bUnk);
+    virtual void SetActive(TBOOL a_bActive, TBOOL a_bHidden);
     virtual TBOOL IsInvulnerable();
     virtual void OnDeath(const AEntityIOPacket &a_rcPacket);
     virtual void OnAttackTimedOut(ABaseEntity *a_pTarget); // it had its target for itself too long
@@ -117,7 +117,7 @@ public:
     virtual TBOOL UpdateFallState(TFLOAT a_fDeltaTime);
     // Jumps to a_rcTarget, or at its selected enemy for VEC_ZERO. Returns
     // whether it can.
-    virtual TBOOL StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk);
+    virtual TBOOL StartJump(const TVector4 &a_rcTarget, TBOOL a_bNoMotor);
     virtual TFLOAT GetJumpSpeed();
     virtual TFLOAT GetJumpMin();
     virtual TFLOAT GetJumpMax();
@@ -142,7 +142,7 @@ public:
     void UpdateFallTime(TFLOAT a_fDeltaTime);
     // While it jumps; TFALSE at the end.
     TBOOL UpdateJump(TFLOAT a_fDeltaTime);
-    void LaunchJump(TBOOL a_bUnk);
+    void LaunchJump(TBOOL a_bNoMotor);
     // The path finding forgets its collision flags.
     void ResetCollisionFlags();
     // The states of being thrown and of dying.

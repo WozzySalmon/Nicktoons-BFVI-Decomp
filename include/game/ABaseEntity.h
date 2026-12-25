@@ -29,7 +29,7 @@ public:
     virtual ~ABaseEntity();
 
     virtual void Tick(TFLOAT a_fValue);
-    virtual void OnLODChanging(TINT a_iUnk) __asm__("OnLODChanging__11ABaseEntityi");
+    virtual void OnLODChanging(TINT a_iLOD) __asm__("OnLODChanging__11ABaseEntityi");
     virtual void Create();
     virtual void PostCreate() __asm__("PostCreate__11ABaseEntity");
     virtual void Destroy() __asm__("Destroy__11ABaseEntity");
@@ -47,7 +47,7 @@ public:
     virtual APathfindingComponent *GetPathfinding() __asm__("GetPathfinding__11ABaseEntity");
     virtual AEntityStateComponent *GetStateComponent() __asm__("GetStateComponent__11ABaseEntity");
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) __asm__("HandleEntityIO__11ABaseEntityP11ABaseEntityRC15AEntityIOPacket");
-    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual TVector4 GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity);
     virtual void OnTouched(void *a_pEntity, void *a_pPosition, void *a_pNormal);
     virtual void PreRenderUpdate() __asm__("PreRenderUpdate__11ABaseEntity");
     virtual ACollisionObject *GetCollisionObject() __asm__("GetCollisionObject__11ABaseEntity");
@@ -94,7 +94,7 @@ public:
     typedef T2Map<TString8, TINT, NameComparator> NameMap;
 
     void SetState(TINT a_iState);
-    void SetHash(TINT a_iUnk);
+    void SetHash(TINT a_iOn);
     // Whether the state's animations have ended.
     TBOOL HasStateTimedOut();
     TBOOL HasPoseFinished();
@@ -185,7 +185,7 @@ inline AEntityPoseController *ABaseEntity::GetPoseController() { return TNULL; }
 inline APathfindingComponent *ABaseEntity::GetPathfinding() { return TNULL; }
 inline AEntityStateComponent *ABaseEntity::GetStateComponent() { return TNULL; }
 inline void ABaseEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket) {}
-inline TVector4 ABaseEntity::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity) { return TVector4::VEC_ZERO; }
+inline TVector4 ABaseEntity::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity) { return TVector4::VEC_ZERO; }
 inline void ABaseEntity::OnTouched(void *a_pEntity, void *a_pPosition, void *a_pNormal) {}
 inline void ABaseEntity::PreRenderUpdate() {}
 inline ACollisionObject *ABaseEntity::GetCollisionObject() { return TNULL; }

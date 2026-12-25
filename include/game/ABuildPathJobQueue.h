@@ -15,7 +15,7 @@ public:
     virtual void InitFreeLists();
 
     ABuildPathJob *AddNewJob(AAINavigator *a_pNavigator, const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius,
-                             TBOOL a_bUnk, const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer);
+                             TBOOL a_bUnused, const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer);
 
     static ABuildPathJobQueue *GetBuildPathJobQueue() TSTRIPPED;
 

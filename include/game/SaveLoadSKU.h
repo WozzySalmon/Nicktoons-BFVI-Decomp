@@ -30,7 +30,7 @@ public:
         MODE_None = 10
     };
 
-    SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnk);
+    SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnused);
     virtual ~SaveLoadSKU();
 
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
@@ -60,7 +60,7 @@ public:
     // Cancels and deletes the job.
     void CancelJob();
     // Shows a message for a_fTime seconds (TNULL hides it).
-    void ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iUnk = 1);
+    void ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iAlign = 1);
     // Fills the save file's comment and its icon and banner pictures.
     void FillFileHeader();
     // Unmounts the card if the callbacks said so.

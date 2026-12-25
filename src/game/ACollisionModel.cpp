@@ -239,63 +239,63 @@ TBOOL ACollisionModel::Create(TINT a_iMesh, TModel *a_pModel)
     if (bBuilt) {
         for (TINT i = 0; i < pCollision->m_vecCollGroups.Size(); i++) {
             TModelCollisionData::CollGroup *pGroup = &pCollision->m_vecCollGroups.Data()[i];
-            pGroup->uiUnk3 |= 0x27;
+            pGroup->uiGroupMask |= 0x27;
             if (pGroup->strName == s_szCollisionChar) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~2;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~2;
             } else if (pGroup->strName == s_szCollisionWater) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~1;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~4;
             } else if (pGroup->strName == s_szCollisionGoo) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~1;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~4;
             } else if (pGroup->strName == s_szCollisionPhase) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~2;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~1;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~2;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~4;
             } else if (pGroup->strName == s_szCollisionDamage) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~1;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~4;
             } else if (pGroup->strName == s_szCollisionKback) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~1;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~4;
             } else if (pGroup->strName == s_szCollisionKbackdam) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~1;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~4;
             } else if (pGroup->strName == s_szCollisionNopathfind) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~1;
             } else if (pGroup->strName == s_szCollisionPathonly) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
-                pCollision->m_vecCollGroups[i].uiUnk3 |= 8;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~2;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~1;
+                pCollision->m_vecCollGroups[i].uiGroupMask |= 8;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~4;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~2;
             } else if (pGroup->strName == s_szCollisionCameraonly) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~4;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~1;
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~2;
-                pCollision->m_vecCollGroups[i].uiUnk3 |= 0x10;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~4;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~1;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~2;
+                pCollision->m_vecCollGroups[i].uiGroupMask |= 0x10;
             } else if (pGroup->strName == s_szCollisionNoocclude) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~0x20;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~0x20;
             } else if (pGroup->strName == s_szMaterialRock) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~0xFE00;
-                pCollision->m_vecCollGroups[i].uiUnk3 |= 0x200;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~0xFE00;
+                pCollision->m_vecCollGroups[i].uiGroupMask |= 0x200;
             } else if (pGroup->strName == s_szMaterialSand) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~0xFE00;
-                pCollision->m_vecCollGroups[i].uiUnk3 |= 0x400;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~0xFE00;
+                pCollision->m_vecCollGroups[i].uiGroupMask |= 0x400;
             } else if (pGroup->strName == s_szMaterialGoo) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~0xFE00;
-                pCollision->m_vecCollGroups[i].uiUnk3 |= 0x800;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~0xFE00;
+                pCollision->m_vecCollGroups[i].uiGroupMask |= 0x800;
             } else if (pGroup->strName == s_szMaterialWater) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~0xFE00;
-                pCollision->m_vecCollGroups[i].uiUnk3 |= 0x1000;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~0xFE00;
+                pCollision->m_vecCollGroups[i].uiGroupMask |= 0x1000;
             } else if (pGroup->strName == s_szMaterialMetal) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~0xFE00;
-                pCollision->m_vecCollGroups[i].uiUnk3 |= 0x2000;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~0xFE00;
+                pCollision->m_vecCollGroups[i].uiGroupMask |= 0x2000;
             } else if (pGroup->strName == s_szMaterialGrass) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~0xFE00;
-                pCollision->m_vecCollGroups[i].uiUnk3 |= 0x4000;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~0xFE00;
+                pCollision->m_vecCollGroups[i].uiGroupMask |= 0x4000;
             } else if (pGroup->strName == s_szMaterialWood) {
-                pCollision->m_vecCollGroups[i].uiUnk3 &= ~0xFE00;
-                pCollision->m_vecCollGroups[i].uiUnk3 |= 0x8000;
+                pCollision->m_vecCollGroups[i].uiGroupMask &= ~0xFE00;
+                pCollision->m_vecCollGroups[i].uiGroupMask |= 0x8000;
             }
         }
     }
@@ -351,7 +351,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
             if (pFace->mDistance < fBest) {
                 TINT iGroup = pCollision->GetGroup(pFace->mFaceID);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
-                TBOOL bMatch = (rGroup.uiUnk3 & a_uiMask) != 0;
+                TBOOL bMatch = (rGroup.uiGroupMask & a_uiMask) != 0;
                 if (bMatch) {
                     fBest = pFace->mDistance;
                     iBest = pFace->mFaceID;
@@ -374,7 +374,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
                 TFLOAT fDistance = pFace->mDistance;
                 TINT iGroup = pCollision->GetGroup(pFace->mFaceID);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
-                if (rGroup.uiUnk3 & a_uiMask) {
+                if (rGroup.uiGroupMask & a_uiMask) {
                     ACollisionRayHit *pItem = a_pHits->PushBack();
                     pItem->m_pList = a_pList;
                     pItem->m_iMesh = m_iMesh;
@@ -430,7 +430,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, const TVecto
             if (pFace->mDistance < fBest) {
                 TINT iGroup = pCollision->GetGroup(pFace->mFaceID);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
-                TBOOL bMatch = (rGroup.uiUnk3 & a_uiMask) != 0;
+                TBOOL bMatch = (rGroup.uiGroupMask & a_uiMask) != 0;
                 if (bMatch) {
                     fBest = pFace->mDistance;
                     iBest = pFace->mFaceID;
@@ -488,7 +488,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, const TVe
         pCollision->GetTriangle(iFace, oHit.m_apVertices);
         oHit.m_iGroup = pCollision->GetGroup(iFace);
         TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
-        if (rGroup.uiUnk3 & a_uiMask) {
+        if (rGroup.uiGroupMask & a_uiMask) {
             oPlane.Set(oHit.m_apVertices[0]->AsVector3(), oHit.m_apVertices[1]->AsVector3(), oHit.m_apVertices[2]->AsVector3());
             if (oPlane.GetDistance(vCenter) < -oSphere.mRadius)
                 continue;
@@ -532,7 +532,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, const TVe
         oMatrix.RotateVector(a_rvNormal);
         if (a_pFunctor) {
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
-            a_pFunctor->HitGroup(rGroup.strName, rGroup.uiUnk3);
+            a_pFunctor->HitGroup(rGroup.strName, rGroup.uiGroupMask);
         }
     }
     return iHits > 0;
@@ -575,7 +575,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector
             TINT iFace = pFaces[i];
             TINT iGroup = pCollision->GetGroup(iFace);
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
-            if (rGroup.uiUnk3 & a_uiMask) {
+            if (rGroup.uiGroupMask & a_uiMask) {
                 pItem->m_uiType = ACollisionHits::TYPE_Triangle;
                 pCollision->GetTriangle(iFace, pItem->m_apVertices);
                 TMath::TriangleUnscaledNormalCounterClockwise(pItem->m_vCenter, pItem->m_apVertices);
@@ -634,7 +634,7 @@ TBOOL ACollisionModel::CollideAABB(ACollisionModelInstance *a_pList, const TVect
             }
             TINT iGroup = pCollision->GetGroup(iFace);
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
-            if (rGroup.uiUnk3 & a_uiMask)
+            if (rGroup.uiGroupMask & a_uiMask)
                 iNumHits++;
         }
         return iNumHits > 0;
@@ -801,7 +801,7 @@ TBOOL ACollisionModel::CollideSweptAABB(ACollisionModelInstance *a_pList, const 
                 TINT iFace = pFaces[i];
                 aRecords[i].m_iGroup = pCollision->GetGroup(iFace);
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[aRecords[i].m_iGroup];
-                if (!(rGroup.uiUnk3 & a_uiMask)) {
+                if (!(rGroup.uiGroupMask & a_uiMask)) {
                     aRecords[i].m_iGroup = -1;
                     continue;
                 }
@@ -867,7 +867,7 @@ TBOOL ACollisionModel::CollideSweptAABB(ACollisionModelInstance *a_pList, const 
                 a_rfStep = -1.0f;
             if (a_pFunctor) {
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[pBest->m_iGroup];
-                a_pFunctor->HitGroup(rGroup.strName, rGroup.uiUnk3);
+                a_pFunctor->HitGroup(rGroup.strName, rGroup.uiGroupMask);
                 TVector4 avCorners[3];
                 if (bMoved) {
                     TMatrix44::TransformVectorBatched(avCorners, rMatrix, pBest->m_apVertices, 3);
@@ -967,7 +967,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, cons
             oHit.m_oPlane = oPlane;
             oHit.m_iGroup = pCollision->GetGroup(iFace);
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
-            if (!(rGroup.uiUnk3 & a_uiMask))
+            if (!(rGroup.uiGroupMask & a_uiMask))
                 continue;
             if (a_pFunctor) {
                 vPlaneNormal = oHit.m_oPlane.m_Normal;
@@ -1039,7 +1039,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, cons
             a_rfStep = fStep;
             if (a_pFunctor) {
                 TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[iGroup];
-                a_pFunctor->HitGroup(rGroup.strName, rGroup.uiUnk3);
+                a_pFunctor->HitGroup(rGroup.strName, rGroup.uiGroupMask);
             }
         }
     }

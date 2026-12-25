@@ -22,9 +22,9 @@ void AGUIRotateAnimation::Init()
 {
     AAnimatedValueSettings oSettings;
     TBOOL bForwards;
-    TFLOAT fUnk80;
-    GetDefaults(oSettings, bForwards, fUnk80);
-    Start(oSettings, TNULL, bForwards, fUnk80);
+    TFLOAT fUnused;
+    GetDefaults(oSettings, bForwards, fUnused);
+    Start(oSettings, TNULL, bForwards, fUnused);
 }
 
 void AGUIRotateAnimation::Start(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnused80)
@@ -57,7 +57,7 @@ void AGUIRotateAnimation::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void AGUIRotateAnimation::GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnk80)
+void AGUIRotateAnimation::GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnused)
 {
     a_rSettings.m_iHasStopValue = 1;
     a_rSettings.m_iMode = 0;
@@ -67,7 +67,7 @@ void AGUIRotateAnimation::GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL
     a_rSettings.m_fStartValue = 0.0f;
     a_rSettings.m_fStopValue = 1.0f;
     a_rbForwards = AGUIManager::ms_pSingleton->m_pData->m_bRotateBackwards == TFALSE;
-    a_rfUnk80 = AGUIManager::ms_pSingleton->m_pData->m_fRotateUnused758;
+    a_rfUnused = AGUIManager::ms_pSingleton->m_pData->m_fRotateUnused758;
 }
 
 void AGUIRotateAnimation::Reset()

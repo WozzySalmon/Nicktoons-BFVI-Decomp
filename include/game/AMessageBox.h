@@ -46,12 +46,12 @@ public:
     void UnloadTRB();
     void Init();
     // Shows a text; it stays as long as it takes to read.
-    void ShowText(TINT a_iText, TFLOAT a_fUnk);
+    void ShowText(TINT a_iText, TFLOAT a_fTime);
     // How many more of a type something still costs.
     void ShowCost(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy);
     void HideText();
     void UnhideText();
-    void ShowText(const TWCHAR *a_wszText, TFLOAT a_fUnk);
+    void ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime);
     void Update(TFLOAT a_fDeltaTime);
     void GetFade(TINT a_eState, AAnimatedValueSettings &a_rSettings);
     void SetState(TINT a_eState);

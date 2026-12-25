@@ -137,7 +137,7 @@ void AWorldMaterialHAL::OnDestroy()
     TMaterial::OnDestroy();
 }
 
-void AWorldMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk)
+void AWorldMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnused)
 {
     TOrderTable *pOld = m_pOrderTable;
     if (a_pOrderTable != pOld) {

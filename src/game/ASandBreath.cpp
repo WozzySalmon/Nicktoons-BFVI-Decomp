@@ -13,9 +13,9 @@
 extern const TFLOAT g_fOnGroundTime;
 
 // Which of some numbers these are is unknown.
-TBOOL IsBlockedByShell(TINT a_iUnk)
+TBOOL IsBlockedByShell(TINT a_iAttackType)
 {
-    switch (a_iUnk) {
+    switch (a_iAttackType) {
     case 2:
     case 4:
     case 5:

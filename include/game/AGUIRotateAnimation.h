@@ -17,7 +17,7 @@ public:
     virtual void Start(const AAnimatedValueSettings &a_rcSettings, T2GUIElement *a_pElement, TBOOL a_bForwards, TFLOAT a_fUnused80);
 
     void Init();
-    static void GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnk80);
+    static void GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnused);
 
     AAnimatedValue m_oValue;  // 0x34: in turns
     TBOOL m_bForwards;      // 0x78

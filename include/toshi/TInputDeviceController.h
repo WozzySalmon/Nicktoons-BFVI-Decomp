@@ -53,7 +53,7 @@ public:
     virtual const TCHAR *GetButtonFromDoodad(Doodad a_iDoodad) const;
     virtual TBOOL IsDown(Doodad a_iDoodad) const;
 
-    virtual void SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown);
+    virtual void SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnused);
     virtual TBOOL WasDown(Doodad a_iDoodad) const;
     virtual TINT GetPortIndex() = 0;
     virtual TBOOL Unknown2();
@@ -68,7 +68,7 @@ public:
 };
 
 // Inline, emitted after TInputDeviceController.cpp's static initialiser.
-inline void TInputDeviceController::SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown)
+inline void TInputDeviceController::SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnused)
 {
 }
 

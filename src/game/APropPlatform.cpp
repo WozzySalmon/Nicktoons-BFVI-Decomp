@@ -25,7 +25,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 
-TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
+TVector4 RandomVelocity(TINT a_iMinDivisor, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMaxDivisor) __asm__("RandomVelocity__Fiffi");
 TFLOAT sinf(TFLOAT a_fValue) __asm__("sinf"); // the sine
 
 extern const TFLOAT g_fGroundCos;
@@ -377,7 +377,7 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
 }
 
 // How it moves something that stands on it; it also turns it.
-TVector4 APropPlatform::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 APropPlatform::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity)
 {
     TVector4 vVelocity = m_vVelocity;
     if (TMath::Abs(m_fAngularSpeed) > g_fEpsilon) {

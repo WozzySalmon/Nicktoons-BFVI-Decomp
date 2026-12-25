@@ -388,7 +388,7 @@ TBOOL AAINetwork::IsNodeReachable(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iS
 }
 
 AAINode **AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, ABaseEntity *a_pEntity, TINT &a_rPathLength,
-                               TINT a_iStaleFlags, TINT a_iUnk, TFLOAT *a_pCost)
+                               TINT a_iStaleFlags, TINT a_iUnused, TFLOAT *a_pCost)
 {
     a_rPathLength = 0;
 

@@ -74,14 +74,14 @@ void ABaseEntity::Destroy()
 {
 }
 
-void ABaseEntity::SetHash(TBOOL a_bUnk)
+void ABaseEntity::SetHash(TBOOL a_bOn)
 {
-    if (!a_bUnk)
+    if (!a_bOn)
         AEntityHash::ms_pSingleton->Remove(this);
     else if (!IsFlagged(0x2))
         AEntityHash::ms_pSingleton->Add(this, 0);
 
-    if (a_bUnk)
+    if (a_bOn)
         m_pFlags->m_uFlags |= 0x2;
     else
         m_pFlags->m_uFlags &= ~0x2;
@@ -106,8 +106,8 @@ void ABaseEntity::SetBBox(TVector4 a_oHalfSize)
 TBOOL ABaseEntity::DoLevelEvent()
 {
     if (m_pUnlockEvent) {
-        AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
-        return pUnk->DoEvent(*m_pUnlockEvent, pUnk->IsInBaseCamp() || pUnk->IsInBonusLevel()) != 0;
+        AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
+        return pGame->DoEvent(*m_pUnlockEvent, pGame->IsInBaseCamp() || pGame->IsInBonusLevel()) != 0;
     }
     return TTRUE;
 }

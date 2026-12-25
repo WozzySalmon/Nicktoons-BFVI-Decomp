@@ -52,7 +52,7 @@ public:
     AGUIMenuSlider *AddBar(const TWCHAR *a_wszLabel, const AGUISliderStyle *a_pBarStyle, const AGUIMenuSliderStyle *a_pNumberStyle, const AGUIMenuEntryStyle *a_pStyle);
     AGUIMenuChoice *AddChoice(const TWCHAR *a_wszLabel, TINT a_iNumVisible, const AGUIValueListStyle *a_pValueStyle, const AGUIMenuEntryStyle *a_pStyle);
     AGUIMenuList *AddList(const TWCHAR *a_wszLabel, TINT a_iNumVisible, const AGUIValueListStyle *a_pValueStyle, const AGUIMenuEntryStyle *a_pStyle);
-    AGUISaveSlot *AddSaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bUnk);
+    AGUISaveSlot *AddSaveSlot(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_wszEmpty, TBOOL a_bNewGame);
 
     // Places the elements. a_iCurrent is the entry to mark, or -1.
     void Layout(TINT a_iCurrent);

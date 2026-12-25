@@ -62,7 +62,7 @@ public:
     virtual TBOOL UpdateAttackState(TFLOAT a_fDeltaTime);
     virtual TBOOL UpdateDeathState(TFLOAT a_fDeltaTime);
     virtual TINT GetSquad();
-    virtual void SetActive(TBOOL a_bActive, TBOOL a_bUnk);
+    virtual void SetActive(TBOOL a_bActive, TBOOL a_bHidden);
     virtual TBOOL IsInvulnerable();
     virtual TINT GetMaxTasks();
     virtual TBOOL IsStunned();

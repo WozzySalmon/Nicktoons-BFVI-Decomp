@@ -52,11 +52,11 @@ void AConfirmLoadLevelState::OnRemoval()
         AInputDeviceHandle oZero;
         AInputManager2::ms_pSingleton->m_oActiveDevice = oZero;
 
-        AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
-        if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel())
+        AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
+        if (!pGame->IsInBaseCamp() && !pGame->IsInBonusLevel())
             TSingleton<AMenuBackground>::ms_pSingleton->SetEndLevel(1, 0);
-        pUnk->SaveSubQuests(0);
-        pUnk->LeaveLevel();
+        pGame->SaveSubQuests(0);
+        pGame->LeaveLevel();
 
         // Leave every state above the game itself.
         AGameStateController *pStates = AGameStateController::ms_pSingleton;

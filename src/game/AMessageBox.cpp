@@ -52,9 +52,9 @@ void AMessageBox::Init()
     TStringManager::String16Copy(m_awText, TS16_LITERAL("\000"));
 }
 
-void AMessageBox::ShowText(TINT a_iText, TFLOAT a_fUnk)
+void AMessageBox::ShowText(TINT a_iText, TFLOAT a_fTime)
 {
-    ShowText(T2Locale::ms_pSingleton->GetString(a_iText), a_fUnk);
+    ShowText(T2Locale::ms_pSingleton->GetString(a_iText), a_fTime);
 }
 
 void AMessageBox::ShowCost(TINT a_iCount, TINT a_iPickup, TINT a_iTrophy)
@@ -81,7 +81,7 @@ void AMessageBox::UnhideText()
     m_oText.Show();
 }
 
-void AMessageBox::ShowText(const TWCHAR *a_wszText, TFLOAT a_fUnk)
+void AMessageBox::ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime)
 {
     TFLOAT fTime = GetReadTime(a_wszText);
     if (TStringManager::String16Compare(a_wszText, m_awText, 0x100) != 0 || m_eState == STATE_FadeOut || m_eState == STATE_Hidden) {

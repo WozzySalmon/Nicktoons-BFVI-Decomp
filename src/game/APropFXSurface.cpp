@@ -8,7 +8,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TCollision.h"
 
-TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
+TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq) __asm__("PlaySoundAtPosition__FiRC8TVector4if");
 
 TDEFINE_CLASS(APropFXSurface, AInvisibleEntity, 0x10000, 16);
 T2DList<APropFXSurface::Visitor> APropFXSurface::ms_oFreeVisitors;

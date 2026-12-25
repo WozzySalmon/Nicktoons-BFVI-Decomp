@@ -50,8 +50,8 @@ void AReturnToBaseCampState::OnRemoval()
         AInputDeviceHandle oZero;
         AInputManager2::ms_pSingleton->m_oActiveDevice = oZero;
 
-        AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
-        if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel()) {
+        AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
+        if (!pGame->IsInBaseCamp() && !pGame->IsInBonusLevel()) {
             TSingleton<AMenuBackground>::ms_pSingleton->SetEndLevel(1, 1);
         } else {
             AGameEventManager::ms_pSingleton->SkipToEndLevel();
@@ -59,8 +59,8 @@ void AReturnToBaseCampState::OnRemoval()
             g_oTheApp.SetPaused(0);
             return;
         }
-        pUnk->SaveLevel(pUnk->GetLastBaseCamp(), TNULL, 1, 0);
-        pUnk->LeaveLevel();
+        pGame->SaveLevel(pGame->GetLastBaseCamp(), TNULL, 1, 0);
+        pGame->LeaveLevel();
         AGameStateController::ms_pSingleton->PopCurrentState();
         AGameEventManager::ms_pSingleton->m_iPaused = 0;
         return;

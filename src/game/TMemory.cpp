@@ -267,7 +267,7 @@ TBOOL TMemory::Free(const void *a_pMem)
         return TFALSE;
 
     MemNode *pAllocationNode = (MemNode *)((TUINT)a_pMem - 0xC);
-    TBOOL bUnk = TFALSE;
+    TBOOL bAlwaysFalse = TFALSE;
     TUINT uiAllocationSize = pAllocationNode->uiSize & ~3;
     MemBlock *pMemBlock = pAllocationNode->pMemBlock;
     pAllocationNode->uiSize = uiAllocationSize;
@@ -303,7 +303,7 @@ TBOOL TMemory::Free(const void *a_pMem)
         *(MemNode **)((TUINT)pNextLyingNode + (pNextLyingNode->uiSize & ~3) + 0xC) = pAllocationNode;
     }
 
-    if (!bUnk) {
+    if (!bAlwaysFalse) {
         TUINT uiId = MapSizeToFreeList(pAllocationNode->uiSize & ~3);
         pAllocationNode->pPrevHole = TNULL;
         MemNode *pOld = pMemBlock->m_apHoles[uiId];
@@ -420,13 +420,13 @@ void TMemory::GetMemInfo(MemInfo &a_rMemInfo, MemBlock *a_pMemBlock)
     a_rMemInfo.m_iNumProcesses = 0;
     MemNode *pHole = a_pMemBlock->m_pFirstHole;
     TUINT uiTotalSize = a_pMemBlock->m_uiTotalSize1;
-    TUINT uiUnk = (TUINT)pHole - (TUINT)a_pMemBlock - 88;
-    a_rMemInfo.m_uiOverhead = uiUnk;
+    TUINT uiOverhead = (TUINT)pHole - (TUINT)a_pMemBlock - 88;
+    a_rMemInfo.m_uiOverhead = uiOverhead;
     a_rMemInfo.m_uiTotalSize = uiTotalSize;
     a_rMemInfo.m_uiLogicTotalSize = uiTotalSize;
     a_rMemInfo.m_uiSmallestProcess = (TUINT)-1;
     a_rMemInfo.m_uiSmallestHole = (TUINT)-1;
-    a_rMemInfo.m_uiFixedOverhead = uiUnk;
+    a_rMemInfo.m_uiFixedOverhead = uiOverhead;
     a_rMemInfo.m_uiLargestProcess = 0;
     a_rMemInfo.m_uiLargestHole = 0;
 

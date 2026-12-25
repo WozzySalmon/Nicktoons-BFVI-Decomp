@@ -29,8 +29,8 @@ struct TTMDSkeletonHeader {
 
 struct TTMDCollisionGroup {
     const TCHAR *pszName;  // 0x0
-    TINT iUnk4;            // 0x4
-    TUINT32 iUnk3;         // 0x8
+    TINT iUnused4;            // 0x4
+    TUINT32 uiUnused8;         // 0x8
     TUINT32 uiNumFaces;    // 0xC
     TINT iSomeCount;       // 0x10
     TModelCollisionData::S1 *pS1; // 0x14
@@ -168,12 +168,12 @@ TBOOL TModel::LoadTRB()
         for (TINT k = 0; k < rHeader.m_uiNumCollTypes; k++) {
             TTMDCollisionGroup &rGroupHeader = rHeader.m_pCollGroups[k];
             m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].strName = rGroupHeader.pszName;
-            m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].uiUnk1 = rGroupHeader.iUnk3;
+            m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].uiUnused1 = rGroupHeader.uiUnused8;
             m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].uiNumFaces = rGroupHeader.uiNumFaces;
             m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1.SetSize(rGroupHeader.iSomeCount);
             for (TINT j = 0; j < rGroupHeader.iSomeCount; j++) {
-                m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1[j].uiUnk1 = rGroupHeader.pS1[j].uiUnk1;
-                m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1[j].uiUnk2 = rGroupHeader.pS1[j].uiUnk2;
+                m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1[j].uiUnused1 = rGroupHeader.pS1[j].uiUnused1;
+                m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1[j].uiUnused2 = rGroupHeader.pS1[j].uiUnused2;
             }
         }
         m_pCollisionMeshes[i].m_bOneGroup = m_pCollisionMeshes[i].m_vecCollGroups.Size() == 1;

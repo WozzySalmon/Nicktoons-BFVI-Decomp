@@ -12,11 +12,11 @@ public:
 
     AProjectileDebris();
 
-    virtual void Activate(ABaseEntity *a_pUnk);
+    virtual void Activate(ABaseEntity *a_pOwner);
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnHitWorld(AProjectileHit *a_pUnk);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
 
-    void Unk7F157AA0(TINT a_iUnk);
+    void Unk7F157AA0(TINT a_iUnused);
     void Disappear();
 
     TINT m_iNumBounces;

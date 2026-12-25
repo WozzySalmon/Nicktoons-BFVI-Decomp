@@ -9,13 +9,13 @@
 #include "toshi/TMemory.h"
 
 
-GCSaveFinishedState::GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iUnk)
+GCSaveFinishedState::GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iShowSaved)
 {
     m_fTime = 0.0f;
     m_bSucceeded = a_bSucceeded;
     if (a_bSucceeded) {
         AAutosaveManager::GetSingleton()->m_bEnabled = 1;
-        if (m_pSKU->m_iFileNo >= 0 && a_iUnk)
+        if (m_pSKU->m_iFileNo >= 0 && a_iShowSaved)
             m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1EB), 5.0f);
         else
             m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1D9), 5.0f);

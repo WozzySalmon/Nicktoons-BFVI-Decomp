@@ -19,8 +19,8 @@ TClass AProjectileSeedPod::ms_oClass("AProjectileSeedPod", &AGenericProjectile::
                        AProjectileSeedPod::InitialiseClass, AProjectileSeedPod::DeinitialiseClass, 0x10000,
                        sizeof(AProjectileSeedPod), 16);
 
-AProjectileSeedPod::AProjectileSeedPod(TINT a_iUnk)
-    : AGenericProjectile(a_iUnk, new AProjectileSphereCollision(this, 0.279f, -0x93, 0))
+AProjectileSeedPod::AProjectileSeedPod(TINT a_iType)
+    : AGenericProjectile(a_iType, new AProjectileSphereCollision(this, 0.279f, -0x93, 0))
 {
     m_fBurstRadius = 0.0f;
 }

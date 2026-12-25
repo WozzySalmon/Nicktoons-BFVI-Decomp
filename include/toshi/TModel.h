@@ -31,8 +31,8 @@ public:
         S1() {}
         ~S1() {}
 
-        TUINT16 uiUnk1; // 0x0
-        TUINT16 uiUnk2; // 0x2
+        TUINT16 uiUnused1; // 0x0
+        TUINT16 uiUnused2; // 0x2
     };
 
     class S1Vector : public T2GenericDynamicVector {
@@ -64,13 +64,13 @@ public:
 
     // One collision group (0x2C bytes).
     struct CollGroup {
-        CollGroup() : uiUnk1(0), uiNumFaces(0), uiUnk3(0) {}
+        CollGroup() : uiUnused1(0), uiNumFaces(0), uiGroupMask(0) {}
 
         TString8 strName;   // 0x0
-        TUINT32 uiUnk1;     // 0xC
+        TUINT32 uiUnused1;     // 0xC
         TUINT32 uiNumFaces; // 0x10
         S1Vector vecS1;     // 0x14
-        TUINT32 uiUnk3;     // 0x28
+        TUINT32 uiGroupMask;     // 0x28
     };
 
     class CollGroupVector : public T2GenericDynamicVector {

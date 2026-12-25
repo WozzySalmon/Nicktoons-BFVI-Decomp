@@ -23,7 +23,7 @@ public:
     };
 
     // a_iType: which model and colour (0 is a real shadow). a_fUnk isn't used.
-    AShadow(TINT a_iType, TFLOAT a_fUnk);
+    AShadow(TINT a_iType, TFLOAT a_fUnused);
     ~AShadow();
     // Puts it below the object, if it isn't hidden.
     void Update(const TVector4 &a_rcPosition, ACollisionObject *a_pObject, TBOOL a_bUpdate);
@@ -32,17 +32,17 @@ public:
     // Adds the models of the shadows of this frame.
     static void DrawAll();
 
-    void SetFlag2(TBOOL a_bUnk)
+    void SetFlag2(TBOOL a_bOn)
     {
-        if (a_bUnk)
+        if (a_bOn)
             m_ucFlags |= 2;
         else
             m_ucFlags &= ~2;
     }
 
-    void SetFlag4(TBOOL a_bUnk)
+    void SetFlag4(TBOOL a_bOn)
     {
-        if (a_bUnk)
+        if (a_bOn)
             m_ucFlags |= 4;
         else
             m_ucFlags &= ~4;

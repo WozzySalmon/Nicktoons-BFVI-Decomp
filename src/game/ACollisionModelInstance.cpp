@@ -19,11 +19,11 @@ TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats0(TFLOAT a_fValue)
     return a_fValue * 0.01f;
 }
 
-TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats1(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5)
+TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats1(TFLOAT a_fValue1, TFLOAT a_fValue2, TFLOAT a_fValue3, TFLOAT a_fValue4, TFLOAT a_fValue5)
 {
-    TFLOAT fSum = (a_f1 + 1.0f) * a_f2 * 0.01f;
-    if (a_f3 > 0.0f)
-        fSum += a_f4 * 0.1f + a_f5 * 0.004f;
+    TFLOAT fSum = (a_fValue1 + 1.0f) * a_fValue2 * 0.01f;
+    if (a_fValue3 > 0.0f)
+        fSum += a_fValue4 * 0.1f + a_fValue5 * 0.004f;
     return fSum;
 }
 

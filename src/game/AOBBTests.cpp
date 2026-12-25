@@ -12,9 +12,9 @@ void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
 extern const TFLOAT g_fPi;
 
 
-TINT ACollisionManager2_CollideSweptAABB(void *a_p1, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,
-                 const TFLOAT &a_rF2, const TVector4 &a_rV4, TFLOAT a_f1, TFLOAT *a_pFOut,
-                 TINT a_i1, ACollisionFunctor *a_pObj, TINT a_i2, TINT a_i3, TUINT32 a_i4) __asm__("CollideSweptAABB__18ACollisionManager2RC8TVector4N21RfR8TVector4fT4P16ACollisionObjectP17ACollisionFunctoriUli");
+TINT ACollisionManager2_CollideSweptAABB(void *a_pManager, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,
+                 const TFLOAT &a_rF2, const TVector4 &a_rV4, TFLOAT a_fStepHeight, TFLOAT *a_pFOut,
+                 TINT a_iIgnore, ACollisionFunctor *a_pObj, TINT a_iFlags, TINT a_iMask, TUINT32 a_iGroupMask) __asm__("CollideSweptAABB__18ACollisionManager2RC8TVector4N21RfR8TVector4fT4P16ACollisionObjectP17ACollisionFunctoriUli");
 
 class AOBBTests : public TObject {
     TDECLARE_CLASS();
@@ -161,25 +161,25 @@ void AOBBTests::RunTests()
     m_pObject->m_vCenter = TVector4::VEC_ZERO;
     TVector4 v4 = TVector4::VEC_ZERO;
     TFLOAT fOut;
-    TFLOAT fUnk1;
+    TFLOAT fDistance;
     fOut = 0.0f;
-    fUnk1 = 0.0f;
+    fDistance = 0.0f;
     TMatrix44 mat = TMatrix44::IDENTITY;
     m_pObject->SetMatrix(mat);
 
-    fUnk1 = 2.0f;
+    fDistance = 2.0f;
     ACollisionManager2_CollideSweptAABB(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
                 TVector4(0.5f, 0.5f, 0.5f, 1.0f),
-                TVector4(-1.0f, 0.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                TVector4(-1.0f, 0.0f, 0.0f, 1.0f), fDistance, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                 0x27);
 
     for (TINT i = 0; i < 8; i++) {
         mat.RotateY(g_fPi * 0.25f);
         m_pObject->SetMatrix(mat);
-        fUnk1 = 2.0f;
+        fDistance = 2.0f;
         ACollisionManager2_CollideSweptAABB(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
-                    TVector4(-1.0f, 0.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                    TVector4(-1.0f, 0.0f, 0.0f, 1.0f), fDistance, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                     0x27);
     }
 
@@ -187,10 +187,10 @@ void AOBBTests::RunTests()
     for (TINT i = 0; i < 8; i++) {
         mat.RotateX(g_fPi * 0.25f);
         m_pObject->SetMatrix(mat);
-        fUnk1 = 2.0f;
+        fDistance = 2.0f;
         ACollisionManager2_CollideSweptAABB(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(0.0f, 3.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
-                    TVector4(0.0f, -1.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                    TVector4(0.0f, -1.0f, 0.0f, 1.0f), fDistance, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                     0x27);
     }
 
@@ -198,10 +198,10 @@ void AOBBTests::RunTests()
     for (TINT i = 0; i < 8; i++) {
         mat.RotateZ(g_fPi * 0.25f);
         m_pObject->SetMatrix(mat);
-        fUnk1 = 2.0f;
+        fDistance = 2.0f;
         ACollisionManager2_CollideSweptAABB(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(0.0f, -3.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
-                    TVector4(0.0f, 1.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                    TVector4(0.0f, 1.0f, 0.0f, 1.0f), fDistance, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                     0x27);
     }
 
@@ -209,10 +209,10 @@ void AOBBTests::RunTests()
     for (TINT i = 0; i < 8; i++) {
         mat.RotateZ(g_fPi * 0.25f);
         m_pObject->SetMatrix(mat);
-        fUnk1 = 2.0f;
+        fDistance = 2.0f;
         ACollisionManager2_CollideSweptAABB(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(0.0f, 0.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
-                    TVector4(0.0f, 1.0f, 0.0f, 1.0f), fUnk1, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
+                    TVector4(0.0f, 1.0f, 0.0f, 1.0f), fDistance, v4, 0.0f, &fOut, 0, &unk, 1, -0xb1,
                     0x27);
     }
 }

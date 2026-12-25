@@ -144,7 +144,7 @@ void ASkinMaterialHAL::OnDestroy()
     TMaterial::OnDestroy();
 }
 
-void ASkinMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk)
+void ASkinMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnused)
 {
     TOrderTable *pOld = m_pOrderTable;
     if (a_pOrderTable != pOld) {
@@ -156,9 +156,9 @@ void ASkinMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk)
     }
 }
 
-void ASkinMaterialHAL::SetBlendMode(TINT a_eBlendMode, TINT a_iUnk)
+void ASkinMaterialHAL::SetBlendMode(TINT a_eBlendMode, TINT a_iStage)
 {
-    if (a_iUnk == 0) {
+    if (a_iStage == 0) {
         switch (a_eBlendMode) {
         case 0:
             SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable0, 0);

@@ -18,7 +18,7 @@ class TPString8Pool {
 public:
     typedef T2Map<const TCHAR *, TPooledString8 *, T2String8Comparator> Map;
 
-    TPString8Pool(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, T2Allocator *a_pAllocator, void *a_pUnk);
+    TPString8Pool(const TCHAR *a_szFile, TINT a_iUnknown1, TINT a_iUnknown2, T2Allocator *a_pAllocator, void *a_pUnknown3);
     ~TPString8Pool();
 
     void Remove(TPooledString8 *a_pString);

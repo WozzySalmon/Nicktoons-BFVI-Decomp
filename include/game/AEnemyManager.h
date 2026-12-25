@@ -122,7 +122,7 @@ public:
     AEnemy *FindTimedOutEnemy(TINT a_iType);
     // Gives out an enemy; a_iSource: the ID of what it comes out of, or -1.
     AEnemy *CreateEnemy(TINT a_iType, const TVector4 &a_rcPosition, const TVector4 &a_rcFacing, TINT a_iPickupType, TINT a_iNumPickups,
-                        TBOOL a_bUnk, TINT a_iSource, AWaypointDataPath *a_pPath, TINT a_iPathPoint);
+                        TBOOL a_bHidden, TINT a_iSource, AWaypointDataPath *a_pPath, TINT a_iPathPoint);
     void ReleaseEnemy(AEnemy *a_pEnemy);
     void ReleaseActiveEnemies(TINT a_iType);
     // a_pEnemy forgets its leader and its target.
@@ -141,13 +141,13 @@ public:
     // They did something for debugging.
     void Unk7F0D62A0();
     void Unk7F0D62A4(TINT a_iList);
-    void Unk7F0D62A8(TBOOL a_bEnvironment, TINT a_iUnk, AEnemyUpdateNode *a_pNode);
+    void Unk7F0D62A8(TBOOL a_bEnvironment, TINT a_iUnused, AEnemyUpdateNode *a_pNode);
 
     // a_pEnemy's target changes from a_pOld to a_pNew (TNULL: none).
     void SetTarget(AEnemy *a_pEnemy, ABaseEntity *a_pOld, ABaseEntity *a_pNew);
     void RemoveAttacker(AEnemy *a_pEnemy, ABaseEntity *a_pTarget);
     void CheckTargets();
-    void OnTargetChanged(AEnemy *a_pEnemy, ABaseEntity *a_pTarget, TBOOL a_bUnk);
+    void OnTargetChanged(AEnemy *a_pEnemy, ABaseEntity *a_pTarget, TBOOL a_bUnused);
     // How many enemies of a type (-1: all) have this target.
     TINT GetNumAttackers(ABaseEntity *a_pTarget, TINT a_iType);
     void OnLeaderChanged(AEnemy *a_pEnemy, ABaseEntity *a_pLeader);

@@ -11,7 +11,7 @@ class AProjectileGenOoze : public AGenericProjectile {
 public:
     AProjectileGenOoze();
     virtual ~AProjectileGenOoze();
-    virtual void OnHitWorld(AProjectileHit *a_pUnk);
+    virtual void OnHitWorld(AProjectileHit *a_pHit);
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
     void SetTarget(TVector4 a_vTarget) TSTRIPPED;

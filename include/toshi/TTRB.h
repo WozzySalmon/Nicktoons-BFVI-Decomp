@@ -25,8 +25,8 @@ public:
         AllocType_Symbols,
     };
 
-    typedef void *(*t_MemoryFuncAlloc)(AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
-    typedef void (*t_MemoryFuncDealloc)(AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
+    typedef void *(*t_MemoryFuncAlloc)(AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData);
+    typedef void (*t_MemoryFuncDealloc)(AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData);
 
     struct SecInfo {
         TINT16 m_iUnused;    // 0x0

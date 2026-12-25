@@ -24,9 +24,9 @@ AKeyFrameLibraryManager::~AKeyFrameLibraryManager()
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its strings
 // are left.
-static TSTRIPPED const TCHAR *AKeyFrameLibraryManager_Stripped(TBOOL a_bUnk)
+static TSTRIPPED const TCHAR *AKeyFrameLibraryManager_Stripped(TBOOL a_bValue)
 {
-    return a_bUnk ? "" : "%s.tkl";
+    return a_bValue ? "" : "%s.tkl";
 }
 
 void AKeyFrameLibraryManager::UnloadAllLibraries()

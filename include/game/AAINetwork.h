@@ -159,7 +159,7 @@ public:
     // a_rPathLength nodes), or TNULL. a_iStaleFlags goes to MoveCost;
     // a_iUnk is unused.
     AAINode **FindPath(AAINode *a_pStart, AAINode *a_pGoal, ABaseEntity *a_pEntity, TINT &a_rPathLength,
-                       TINT a_iStaleFlags, TINT a_iUnk, TFLOAT *a_pCost);
+                       TINT a_iStaleFlags, TINT a_iUnused, TFLOAT *a_pCost);
 
     TFLOAT AStarHeuristic(AAINode *a_pNode, AAINode *a_pGoal);
     TFLOAT MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ABaseEntity *a_pEntity, TINT a_iStaleFlags);

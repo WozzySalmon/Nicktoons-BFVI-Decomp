@@ -143,9 +143,9 @@ AAIWaypoint *AAIPath::OptimisePath(AAIWaypoint *a_pStartWaypoint)
     return a_pStartWaypoint;
 }
 
-TFLOAT AAIPath::UnkStripped(TINT a_iUnk)
+TFLOAT AAIPath::UnkStripped(TINT a_iValue)
 {
-    switch (a_iUnk) {
+    switch (a_iValue) {
     case 0:
         return 0.0f;
     case 1:

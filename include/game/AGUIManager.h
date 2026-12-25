@@ -87,7 +87,7 @@ struct AGUIManagerData {
     TFLOAT m_fCursorDelay;          // 0x670: how long each is shown
     const TCHAR *m_aszLevelPictures[10]; // 0x674: the levels' pictures
     const TCHAR *m_szEmptySlotPicture;   // 0x69C: an empty slot
-    const TCHAR *m_szOtherSlotPicture;   // 0x6A0
+    const TCHAR *m_szNoGamePicture;   // 0x6A0
     const TCHAR *m_aszMoreLevelPictures[3]; // 0x6A4: more levels' pictures
     TFLOAT m_fDoubleTextHeight;          // 0x6B0: the height of a value with two texts
     TVector2 m_vCheatTitle;        // 0x6B4: the cheat screen: where its title is,

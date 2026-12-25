@@ -71,9 +71,9 @@ public:
     // own. Kept in m_iAttackType with a_bSet.
     virtual TINT ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange);
     // Moves a_pPosition onto the ground below it (a_fDistance at most).
-    virtual TBOOL EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, ACollisionObject *a_pIgnore, TINT a_iUnk);
+    virtual TBOOL EntityGroundPosition(TVector4 *a_pPosition, TFLOAT a_fDistance, ACollisionObject *a_pIgnore, TINT a_iUnused);
     virtual void UpdateMemory(TFLOAT a_fDeltaTime);
-    virtual TBOOL CustomizedUpdateEnvironment(TINT a_iUnk) { return TFALSE; }
+    virtual TBOOL CustomizedUpdateEnvironment(TINT a_iUnused) { return TFALSE; }
     // Told of each known enemy that is in sight.
     virtual void OnEnemyInSight(Enemy *a_pEnemy) {}
     virtual void JustBeenAttacked(ABaseEntity *a_pAttacker);
@@ -110,7 +110,7 @@ public:
     TBOOL WithinAttackRange(const TVector4 &a_rcPosition, TINT a_iAttackType);
     // The same check with a given range (no range: both -1).
     TBOOL WithinRange(const TVector4 &a_rcPosition, TFLOAT a_fMin, TFLOAT a_fMax);
-    TBOOL FaceSelectedEnemy(TBOOL a_bUnk); // a_bUnk isn't used
+    TBOOL FaceSelectedEnemy(TBOOL a_bUnused); // a_bUnk isn't used
     // Turns the owner to a_pEntity: at once (the motor) or through the
     // navigator.
     TBOOL FaceEntity(ABaseEntity *a_pEntity, TBOOL a_bInstant);

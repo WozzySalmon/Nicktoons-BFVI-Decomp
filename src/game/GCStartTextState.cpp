@@ -8,12 +8,12 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 
-GCStartTextState::GCStartTextState(TINT a_iText, TINT a_iUnk, TFLOAT a_fTime, TFLOAT a_fTime2)
+GCStartTextState::GCStartTextState(TINT a_iText, TINT a_iAlign, TFLOAT a_fTime, TFLOAT a_fTime2)
 {
     m_fTime = a_fTime;
     m_fTime2 = a_fTime2;
     m_bWaiting = TFALSE;
-    m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(a_iText), 0.0f, a_iUnk);
+    m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(a_iText), 0.0f, a_iAlign);
     m_oButtons.AddMapping(1, 0, -1.0f);
 }
 

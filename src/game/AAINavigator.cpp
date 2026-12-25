@@ -193,7 +193,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
 
 void AAINavigator::Unk7F146AAC() {}
 void AAINavigator::Unk7F146AB0() {}
-void AAINavigator::Unk7F146AB4(const TVector4 &a_rvGoal, TINT a_iUnk) {}
+void AAINavigator::Unk7F146AB4(const TVector4 &a_rvGoal, TINT a_iUnused) {}
 
 void AAINavigator::ClearGoal(TBOOL a_bStopMotor)
 {
@@ -332,10 +332,10 @@ TBOOL AAINavigator::GetEndGoal(TVector4 &a_rvOutGoal)
     return TTRUE;
 }
 
-ABuildPathJob *AAINavigator::BuildPath(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnk,
+ABuildPathJob *AAINavigator::BuildPath(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TFLOAT a_fRadius, TBOOL a_bUnused,
                               const TVector4 *a_pFacing, TINT a_eGroundGoal, TINT a_eDoubleBuffer)
 {
-    return ABuildPathJobQueue::GetBuildPathJobQueue()->AddNewJob(this, a_rvStart, a_rvGoal, a_fRadius, a_bUnk, a_pFacing, a_eGroundGoal, a_eDoubleBuffer);
+    return ABuildPathJobQueue::GetBuildPathJobQueue()->AddNewJob(this, a_rvStart, a_rvGoal, a_fRadius, a_bUnused, a_pFacing, a_eGroundGoal, a_eDoubleBuffer);
 }
 
 void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, AAIPath *a_pPath, const TVector4 *a_pFacing)

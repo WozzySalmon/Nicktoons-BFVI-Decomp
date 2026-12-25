@@ -96,8 +96,8 @@ TBOOL AProjectileGroundEruption::FollowGround(TFLOAT a_fDeltaTime)
     ACollisionManager2 *pWorld = TSingleton<ACollisionManager2>::ms_pSingleton;
     TFLOAT fDistance = fMaxDistance;
     TVector4 vNormal;
-    TFLOAT fUnk;
-    if (pWorld->CollideSweptAABB(GetPosition(), s_vHalfSize, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fUnk,
+    TFLOAT fStep;
+    if (pWorld->CollideSweptAABB(GetPosition(), s_vHalfSize, TVector4::VEC_POSY, fDistance, vNormal, 0.0f, fStep,
                                   (m_pOwner)->GetCollisionObject(), 0, 0, 64, 39) &&
         vNormal.y <= -g_fGroundCos) {
         TVector4 vVelocity = m_vVelocity;

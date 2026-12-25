@@ -21,7 +21,7 @@ ARockMonster::ARockMonster()
 {
 }
 
-void ARockMonster::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
+void ARockMonster::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
 {
     AEnemy::SetActive(a_bActive, TFALSE);
     m_iNumBadJumps = 0;

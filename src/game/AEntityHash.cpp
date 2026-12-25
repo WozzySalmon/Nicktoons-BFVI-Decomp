@@ -60,7 +60,7 @@ static inline TINT RoundDown(TFLOAT a_fValue)
     return (TINT)a_fValue;
 }
 
-AEntityHashRef *AEntityHash::Add(ABaseEntity *a_pEntity, TINT a_iUnk)
+AEntityHashRef *AEntityHash::Add(ABaseEntity *a_pEntity, TINT a_iUnused)
 {
     Remove(a_pEntity);
     TVector4 vPosition;
@@ -107,7 +107,7 @@ AEntityHashRef *AEntityHash::Add(ABaseEntity *a_pEntity, TINT a_iUnk)
 }
 
 AEntityHashResult *AEntityHash::Query(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
-                                              AEntityHashFilter *a_pFilter, TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2,
+                                              AEntityHashFilter *a_pFilter, TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnused,
                                               TBOOL a_bSkipOthers)
 {
     // DEADLOCAL: 16 bytes at 0x8 of the frame that nothing touches. The type and

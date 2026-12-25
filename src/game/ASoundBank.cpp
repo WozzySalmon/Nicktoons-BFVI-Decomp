@@ -37,14 +37,14 @@ TString8 ASoundBank::ms_strExtension;
 ASoundBank::BankMap ASoundBank::ms_oBanks(&g_oGlobalAllocator);
 ASoundBank::BankNameMap ASoundBank::ms_oBankNames(&g_oGlobalAllocator);
 
-ASoundBank *ASoundBank::LoadBank(TINT a_iBank, TBOOL a_bUnk)
+ASoundBank *ASoundBank::LoadBank(TINT a_iBank, TBOOL a_bUnused)
 {
     ASoundBank *pBank = TNULL;
     const ASoundBankDef &rBank = ASoundManager::ms_pSingleton->m_oData.GetBank(a_iBank);
     if (rBank.m_iNumSounds != 0) {
         pBank = Create(a_iBank, rBank.m_szLibrary, rBank.m_szType, rBank.m_szPath);
         pBank->m_strExtension = rBank.m_szExtension;
-        pBank->ReadEntries(a_iBank, a_bUnk);
+        pBank->ReadEntries(a_iBank, a_bUnused);
     }
     return pBank;
 }
@@ -87,10 +87,10 @@ TINT ASoundBank::GetRawHandle(TINT a_iIndex)
     return m_pEntries[a_iIndex].m_iHandle;
 }
 
-TINT ASoundBank::LoadHandle(TINT a_iIndex, TINT a_iUnk)
+TINT ASoundBank::LoadHandle(TINT a_iIndex, TINT a_iUnused)
 {
     if (m_pEntries[a_iIndex].m_iHandle == 0)
-        m_pEntries[a_iIndex].m_iHandle = GetHandle(a_iIndex, a_iUnk);
+        m_pEntries[a_iIndex].m_iHandle = GetHandle(a_iIndex, a_iUnused);
     return m_pEntries[a_iIndex].m_iHandle;
 }
 
@@ -99,7 +99,7 @@ TINT ASoundBank::GetIndex(TINT a_iIndex)
     return m_pEntries[a_iIndex].m_iIndex;
 }
 
-TINT ASoundBank::GetHandle(TINT a_iIndex, TINT a_iUnk)
+TINT ASoundBank::GetHandle(TINT a_iIndex, TINT a_iUnused)
 {
     return m_pEntries[a_iIndex].m_iHandle;
 }
@@ -137,7 +137,7 @@ ASoundBank *ASoundBank::Create(TINT a_iBank, const TCHAR *a_szLibrary, const TCH
     return pBank;
 }
 
-void ASoundBank::ReadEntries(TINT a_iBank, TBOOL a_bUnk)
+void ASoundBank::ReadEntries(TINT a_iBank, TBOOL a_bUnused)
 {
     const ASoundBankDef &rBank = ASoundManager::ms_pSingleton->m_oData.GetBank(a_iBank);
     TINT iNumSounds = rBank.m_iNumSounds;

@@ -38,14 +38,14 @@ public:
     ASoundBank(TINT a_iBank, const TCHAR *a_szPath, TINT a_iStream);
     virtual TINT LoadSounds(const TCHAR *a_szPath);
     virtual TINT UnloadSounds();
-    virtual TINT GetHandle(TINT a_iIndex, TINT a_iUnk);
+    virtual TINT GetHandle(TINT a_iIndex, TINT a_iUnused);
     virtual void Release(TINT a_iIndex) {}
     // Called while the bank loads.
     virtual void UpdateLoad();
     virtual ~ASoundBank();
 
     // Creates the bank a_iBank of the sound data (without loading it).
-    static ASoundBank *LoadBank(TINT a_iBank, TBOOL a_bUnk);
+    static ASoundBank *LoadBank(TINT a_iBank, TBOOL a_bUnused);
     static void Destroy(ASoundBank *a_pBank);
     static void DestroyAll();
     static ASoundBank *Find(const TCHAR *a_szName);
@@ -54,12 +54,12 @@ public:
 
     TINT GetRawHandle(TINT a_iIndex);
     // The handle, from the virtual GetHandle when there is none.
-    TINT LoadHandle(TINT a_iIndex, TINT a_iUnk);
+    TINT LoadHandle(TINT a_iIndex, TINT a_iUnused);
     TINT GetIndex(TINT a_iIndex);
     void SetMemory(TINT a_iIndex);
     void SetStream(TINT a_iIndex);
     ASoundBankEntry &GetEntry(TINT a_iIndex);
-    void ReadEntries(TINT a_iBank, TBOOL a_bUnk);
+    void ReadEntries(TINT a_iBank, TBOOL a_bUnused);
     TString8 GetPath() const;
     const TCHAR *GetName(TINT a_iIndex);
 

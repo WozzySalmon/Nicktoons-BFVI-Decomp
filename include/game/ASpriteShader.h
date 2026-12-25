@@ -55,21 +55,21 @@ public:
     virtual TBOOL Create();
 
     virtual TMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
-    virtual ASpriteMesh *CreateMesh(TINT a_iUnk) = 0;
+    virtual ASpriteMesh *CreateMesh(TINT a_iUnused) = 0;
     virtual ASpriteMesh *CreateMeshPool(TINT a_iNumMeshes, TUINT32 *a_puiStride) = 0;
-    virtual void Unk7F036B5C(TINT a_iUnk) = 0;
-    virtual void Unk7F036B60(TINT a_iUnk) = 0;
-    virtual void Unk7F036B64(TINT a_iUnk) = 0;
-    virtual void Unk7F036B68(TINT a_iUnk) = 0;
-    virtual void Unk7F036B6C(TINT a_iUnk) = 0;
+    virtual void Unk7F036B5C(TINT a_iUnused) = 0;
+    virtual void Unk7F036B60(TINT a_iUnused) = 0;
+    virtual void Unk7F036B64(TINT a_iUnused) = 0;
+    virtual void Unk7F036B68(TINT a_iUnused) = 0;
+    virtual void Unk7F036B6C(TINT a_iUnused) = 0;
 
     virtual void SetTransformEnabled(TINT a_iEnable);
 
-    virtual void Unk7F036B70(TINT a_iUnk, TINT a_iUnk2) = 0;
-    virtual void Unk7F036B74(TINT a_iUnk, TINT a_iUnk2) = 0;
-    virtual void Unk7F036B78(TINT a_iUnk) = 0;
-    virtual void Unk7F036BA4(TINT a_iUnk) = 0;
-    virtual void Unk7F036B7C(TINT a_iUnk) = 0;
+    virtual void Unk7F036B70(TINT a_iUnused1, TINT a_iUnused2) = 0;
+    virtual void Unk7F036B74(TINT a_iUnused1, TINT a_iUnused2) = 0;
+    virtual void Unk7F036B78(TINT a_iUnused) = 0;
+    virtual void Unk7F036BA4(TINT a_iUnused) = 0;
+    virtual void Unk7F036B7C(TINT a_iUnused) = 0;
 
     virtual void SetMaterial(ASpriteMaterial *a_pMaterial);
     virtual void SetColour(TINT a_uiColour) { m_uiColour = a_uiColour; }

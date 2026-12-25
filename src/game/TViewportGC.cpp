@@ -23,8 +23,8 @@ void GXGetProjectionv(TFLOAT *a_pProjection) __asm__("GXGetProjectionv");
 void GXSetProjectionv(const TFLOAT *a_pProjection) __asm__("GXSetProjectionv");
 void GXSetProjection(const TMatrix44 &a_rcMatrix, TINT a_eType) __asm__("GXSetProjection");
 void PSMTXIdentity(GXMatrix *a_pMatrix) __asm__("PSMTXIdentity");
-void GXSetAlphaUpdate(TINT a_i0) __asm__("GXSetAlphaUpdate");
-void GXSetDstAlpha(TINT a_i0, TINT a_i1) __asm__("GXSetDstAlpha");
+void GXSetAlphaUpdate(TINT a_iEnable) __asm__("GXSetAlphaUpdate");
+void GXSetDstAlpha(TINT a_iEnable, TINT a_iAlpha) __asm__("GXSetDstAlpha");
 
 void TViewport::InitialiseSKU()
 {

@@ -160,7 +160,7 @@ void APropWindZone::SetWindOn(TBOOL a_bOn)
     }
 }
 
-TVector4 APropWindZone::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 APropWindZone::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity)
 {
     if ((a_pEntity->GetFlags() & 0x10) && m_bWindOn == TTRUE && m_bBlowing == TTRUE) {
         Victim *pVictim = TNULL;
@@ -211,10 +211,10 @@ TVector4 APropWindZone::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
 
 TINT APropWindZone::GetWindType(APlayerEntity *a_pPlayer)
 {
-    TBOOL bUnk = TTRUE;
+    TBOOL bFlag1000 = TTRUE;
     if (!(a_pPlayer->m_uiPlayerFlags & 0x1000))
-        bUnk = TFALSE;
-    if (bUnk)
+        bFlag1000 = TFALSE;
+    if (bFlag1000)
         return 1;
     return m_iType;
 }

@@ -137,9 +137,9 @@ void *ASubtitleManager::Alloc(TUINT32 a_uiSize)
     return pMem;
 }
 
-void *ASubtitleManager::TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+void *ASubtitleManager::TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData)
 {
     return static_cast<ASubtitleManager *>(a_pUserData)->Alloc(a_uiSize);
 }
 
-void ASubtitleManager::TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData) {}
+void ASubtitleManager::TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData) {}

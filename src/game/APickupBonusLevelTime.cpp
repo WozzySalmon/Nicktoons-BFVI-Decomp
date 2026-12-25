@@ -20,7 +20,7 @@ public:
     virtual ~APickupBonusLevelTime();
 
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void OnLODChanging(TINT a_iLOD);
     virtual void SetVisible(TBOOL a_bValue);
     virtual void Hide();
     virtual void ProcessParams(AEntityParams *a_pProperties);
@@ -121,10 +121,10 @@ void APickupBonusLevelTime::OnCollected()
     ABonusGame::ms_pSingleton->AddTime(m_fTimeChange);
 }
 
-void APickupBonusLevelTime::OnLODChanging(TINT a_iUnk)
+void APickupBonusLevelTime::OnLODChanging(TINT a_iLOD)
 {
-    APickup::OnLODChanging(a_iUnk);
-    if (a_iUnk == 0x200 || a_iUnk == 0x400) {
+    APickup::OnLODChanging(a_iLOD);
+    if (a_iLOD == 0x200 || a_iLOD == 0x400) {
         if (!m_oEffect.IsFinished())
             m_oEffect.StopInstant();
     }

@@ -41,7 +41,7 @@ public:
     virtual void SetVisible(TBOOL a_bVisible);
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
-    virtual TVector4 GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity);
+    virtual TVector4 GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity);
     virtual TINT IsTargetable() { return TTRUE; }
 
     // Puts it back as at the start.

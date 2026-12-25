@@ -19,7 +19,7 @@ TDEFINE_CLASS_NORUNTIME(ASpriteMesh, TMesh, 0x10000, 1);
 ASpriteShader::ASpriteShader()
     : m_bTransformChanged(TFALSE), m_itCurrentMesh(TNULL)
 {
-    TVector2 vUnk;
+    TVector2 vUninitialised;
     m_iNumIndices = 0;
     m_iNumVertices = 0;
     m_pLineMaterial = TNULL;
@@ -37,8 +37,8 @@ ASpriteShader::ASpriteShader()
     m_uiUnused24 = 0;
     m_pMaterial = TNULL;
     m_uiColour = 0xFFFFFFFF;
-    m_vUnused34 = vUnk;
-    m_vUnused3C = vUnk;
+    m_vUnused34 = vUninitialised;
+    m_vUnused3C = vUninitialised;
     m_mTransform = TMatrix44::IDENTITY;
 }
 

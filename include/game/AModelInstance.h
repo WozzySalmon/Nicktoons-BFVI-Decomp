@@ -53,7 +53,7 @@ public:
     void SetLightDirection(const TVector4 &a_rcDirection);
     void SetLightColour(TUINT32 a_uiColour);
     void SetAmbientColour(TUINT32 a_uiColour);
-    TBOOL CullAndRender(TModelSceneObject *a_pUnk);
+    TBOOL CullAndRender(TModelSceneObject *a_pSceneObject);
     // Give the renderer the model's own light, or the world's.
     void ApplyOwnLight();
     void ApplyWorldLight();

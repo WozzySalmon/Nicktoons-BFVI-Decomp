@@ -78,7 +78,7 @@ public:
     virtual void Invalidate();
 
     virtual TBOOL CreatePools(FLAGS a_eFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices);
-    virtual TBOOL Create(void *a_pUnk, const TCHAR *a_szSomeString);
+    virtual TBOOL Create(void *a_pUnused, const TCHAR *a_szSomeString);
     virtual TBOOL Lock(LockBuffer &a_rLockBuffer);
     virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices);
     virtual TVertexPoolResourceInterface *GetVertexPool();

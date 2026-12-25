@@ -57,19 +57,19 @@ void ASandMonster::Create()
     GetPathfinding()->m_fJumpSpeed = 0.0f;
 }
 
-void ASandMonster::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
+void ASandMonster::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
 {
     if (a_bActive == TTRUE) {
         SetStunned(TFALSE);
         m_bAttackFailed = m_bBlocking = m_iInvulnerable = TFALSE;
-        if (a_bUnk) {
+        if (a_bHidden) {
             m_bHidden = a_bActive;
             GetSchedule()->StartSchedule(31);
         }
     } else {
         m_pBreath->Stop();
     }
-    AEnemy::SetActive(a_bActive, a_bUnk);
+    AEnemy::SetActive(a_bActive, a_bHidden);
 }
 
 void ASandMonster::CreateBehaviour() { m_pBehaviour = new ASandMonsterBehaviour(this); }

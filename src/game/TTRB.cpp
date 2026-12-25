@@ -18,9 +18,9 @@ static inline const TINT &MinRef(const TINT &a_rA, const TINT &a_rB)
     return a_rA > a_rB ? a_rB : a_rA;
 }
 
-void *TTRB_DefAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
+void *TTRB_DefAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData);
 
-void TTRB_DefDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
+void TTRB_DefDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData);
 
 TTRB::t_MemoryFuncAlloc TTRB::s_cbDefAllocator = TTRB_DefAllocator;
 
@@ -294,12 +294,12 @@ void TTRB::SetMemoryFunctions(t_MemoryFuncAlloc a_fnAlloc, t_MemoryFuncDealloc a
     m_pMemUserData = a_pUserData;
 }
 
-void *TTRB_DefAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+void *TTRB_DefAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData)
 {
     return TMemalign(a_iAlignment, a_uiSize, TNULL);
 }
 
-void TTRB_DefDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+void TTRB_DefDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData)
 {
     TFree(a_pMem);
 }

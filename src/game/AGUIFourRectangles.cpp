@@ -8,7 +8,7 @@ inline T2GUIRectangle &GetElement(T2GUIRectangle *a_pElements, TINT a_iIndex) { 
 class AGUIFourRectangles : public T2GUIElement {
 public:
     virtual ~AGUIFourRectangles();
-    TFLOAT UnkStripped(TBOOL a_bUnk) TSTRIPPED; // removed by the linker; its constants are left
+    TFLOAT UnkStripped(TBOOL a_bValue) TSTRIPPED; // removed by the linker; its constants are left
 
     T2GUIRectangle m_aElements[4]; // 0x54
 };
@@ -20,9 +20,9 @@ struct AUnsetIndex {
 
 AUnsetIndex g_oUnsetIndex;
 
-TFLOAT AGUIFourRectangles::UnkStripped(TBOOL a_bUnk)
+TFLOAT AGUIFourRectangles::UnkStripped(TBOOL a_bValue)
 {
-    if (a_bUnk)
+    if (a_bValue)
         return 8.0f;
     return 4.0f;
 }

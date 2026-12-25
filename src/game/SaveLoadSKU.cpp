@@ -31,7 +31,7 @@ const TCHAR *SaveLoadSKU::ms_szFileName = "NToons06";
 void *SaveLoadSKU::ms_pIcon = TNULL;
 void *SaveLoadSKU::ms_pBanner = TNULL;
 
-SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnk) : m_iMode(MODE_None), m_pJob(TNULL)
+SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnused) : m_iMode(MODE_None), m_pJob(TNULL)
 {
     m_fTextTime = 0.0f;
     m_iFileNo = -1;
@@ -200,7 +200,7 @@ TBOOL SaveLoadSKU::OnUpdate(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-void SaveLoadSKU::ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iUnk)
+void SaveLoadSKU::ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iAlign)
 {
     if (!a_wszText) {
         m_oText.Hide();
@@ -210,7 +210,7 @@ void SaveLoadSKU::ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iUnk)
     m_oText.SetText(a_wszText);
     m_oText.Show();
     m_oText.SetState(2);
-    m_oText.SetTextAlign(a_iUnk);
+    m_oText.SetTextAlign(a_iAlign);
     m_fTextTime = a_fTime;
 }
 

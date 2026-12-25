@@ -64,7 +64,7 @@ public:
     APlayerEntity *GetCharacterAt(TINT a_iIndex);
     // The two players' entities, TNULL for one that isn't playing.
     void GetPlayerEntities(APlayerEntity **a_ppOut);
-    void SetTrapped(TINT a_iUnk);
+    void SetTrapped(TINT a_iTrapped);
     // A player closer to a_rcPosition than a_fRange (the last in the list).
     APlayerEntity *GetCharacterInRange(const TVector4 &a_rcPosition, TFLOAT a_fRange, TBOOL a_bHuman);
     TVector4 GetFollowPosition(APlayerEntity *a_pPlayer, APlayerEntity *a_pFollower);

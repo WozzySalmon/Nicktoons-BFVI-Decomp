@@ -44,7 +44,7 @@ extern T2GlobalAllocator g_oGlobalAllocator;
 TINT GetPickupType(const TCHAR *a_szName);
 
 // A random speed for a thing that is dropped (game/RandomVelocity.cpp).
-TVector4 RandomVelocityAlong(TVector4 a_vDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk1, TINT a_iUnk2) __asm__("RandomVelocityAlong__FR8TVector4PC8TVector4iiff");
+TVector4 RandomVelocityAlong(TVector4 a_vDirection, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMinDivisor, TINT a_iMaxDivisor) __asm__("RandomVelocityAlong__FR8TVector4PC8TVector4iiff");
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
 

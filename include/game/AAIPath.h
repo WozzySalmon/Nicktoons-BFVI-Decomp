@@ -29,7 +29,7 @@ public:
     TBOOL CanOptimise(AAIWaypoint *a_pWaypoint) const;
     AAIWaypoint *OptimisePath(AAIWaypoint *a_pStartWaypoint);
     // The linker left it out; only its constants are there.
-    static TFLOAT UnkStripped(TINT a_iUnk) TSTRIPPED;
+    static TFLOAT UnkStripped(TINT a_iValue) TSTRIPPED;
 
     static OptimiseParams ms_oOptimiseParams;
 

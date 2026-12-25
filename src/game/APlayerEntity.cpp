@@ -242,7 +242,7 @@ const ACharEntity::TurnSettings *APlayerEntity::GetTurnSettings()
     return &s_oTurnSettings;
 }
 
-void APlayerEntity::SetPlayer(APlayer *a_pEntry, TBOOL a_bUnk)
+void APlayerEntity::SetPlayer(APlayer *a_pEntry, TBOOL a_bEndSuit)
 {
     m_pEntry = a_pEntry;
     m_pTarget = TNULL;

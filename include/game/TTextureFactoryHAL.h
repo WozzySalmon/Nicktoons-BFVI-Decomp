@@ -10,7 +10,7 @@ public:
     TTextureFactoryHAL();
     ~TTextureFactoryHAL();
     TTextureResourceHAL *CreateTexture(TUINT a_uiFormat, TUINT a_uiPaletteFormat, TUINT a_uiWidth, TUINT a_uiHeight, TUINT a_uiFlags,
-                              TUINT a_uiNumMipLevels, void *a_pData, void *a_pUnk0, void *a_pUnk1);
+                              TUINT a_uiNumMipLevels, void *a_pData, void *a_pPalette1, void *a_pPalette2);
 
     TUINT8 *m_pUnused00;           // 0x0
     TTextureResourceHAL *m_pWhite;     // 0x4

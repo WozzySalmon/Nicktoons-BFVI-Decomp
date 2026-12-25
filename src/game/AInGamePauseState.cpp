@@ -222,8 +222,8 @@ void AInGamePauseState::InitQuitOption()
 
 void AInGamePauseState::InitBaseCampOption()
 {
-    AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
-    m_bBaseCamp = (!pUnk->IsInBaseCamp() && pUnk->IsLevelOpen(TString8(pUnk->GetLevelFile(10)))) || pUnk->IsInBonusLevel();
+    AGameEventManager *pGameEvents = AGameEventManager::ms_pSingleton;
+    m_bBaseCamp = (!pGameEvents->IsInBaseCamp() && pGameEvents->IsLevelOpen(TString8(pGameEvents->GetLevelFile(10)))) || pGameEvents->IsInBonusLevel();
 }
 
 void AInGamePauseState::AddBelow(T2GUIElement *a_pElement, T2GUIElement *a_pParent)

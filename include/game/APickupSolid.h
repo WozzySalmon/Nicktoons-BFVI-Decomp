@@ -14,7 +14,7 @@ public:
         SOLIDFLAG_Opaque = 0x4
     };
 
-    APickupSolid(TINT a_iPickupType, TINT a_iUnk, TFLOAT a_fUnk);
+    APickupSolid(TINT a_iPickupType, TINT a_iShadow, TFLOAT a_fUnused);
     virtual ~APickupSolid() {}
 
     virtual void Tick(TFLOAT a_fDeltaTime);

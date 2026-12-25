@@ -20,7 +20,7 @@ ADamnBird::ADamnBird()
 
 ADamnBird::~ADamnBird() { delete m_pEgg; }
 
-void ADamnBird::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
+void ADamnBird::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
 {
     AEnemy::SetActive(a_bActive, TFALSE);
     m_pEgg->SetState(ADamnBirdEgg::STATE_None);

@@ -22,7 +22,7 @@ AProjectileGenOoze::AProjectileGenOoze()
 
 AProjectileGenOoze::~AProjectileGenOoze() {}
 
-void AProjectileGenOoze::OnHitWorld(AProjectileHit *a_pUnk)
+void AProjectileGenOoze::OnHitWorld(AProjectileHit *a_pHit)
 {
     TVector4 vTarget = m_vTarget;
     ((APropGenerator *)m_pOwner)->m_pTrigger->OnLanded(vTarget);

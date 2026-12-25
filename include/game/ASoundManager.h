@@ -28,7 +28,7 @@ typedef T2Vector<TINT, 12> TSoundIntArray;
 // Four words the play functions pass by value: the first is unused, the other
 // three go to the voice.
 struct TSoundExtra {
-    TSoundExtra() : m_i0(0), m_iStartTime(-1), m_iSample(-2), m_iChannel(-1) {}
+    TSoundExtra() : m_iUnused0(0), m_iStartTime(-1), m_iSample(-2), m_iChannel(-1) {}
 
     // The music plays set the words through these (direct stores give the
     // original's copy a different order).
@@ -36,7 +36,7 @@ struct TSoundExtra {
     void SetStartTime(TINT a_iStartTime) { m_iStartTime = a_iStartTime; }
     void SetSample(TINT a_iSample) { m_iSample = a_iSample; }
 
-    TINT m_i0;
+    TINT m_iUnused0;
     TINT m_iStartTime;
     TINT m_iSample;
     TINT m_iChannel;
@@ -397,13 +397,13 @@ public:
     // return the voice, or -1.
     TINT PlayCue(TINT a_iSound, TINT a_iTrack);
     TINT PlayCue(TINT a_iSound, TSoundExtra a_oExtra);
-    TINT PlayCueEx(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fDelay);
-    TINT PlayCueEx(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay, TINT a_i1, TINT a_i2, TINT a_i3,
+    TINT PlayCueEx(TINT a_iSound, TINT a_iPaused, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fDelay);
+    TINT PlayCueEx(TINT a_iSound, TFLOAT a_fVolume, TINT a_iPaused, TFLOAT a_fDelay, TINT a_iStartTime, TINT a_iStartSample, TINT a_iReservedChannel,
                      TINT a_iTrack);
     // At a position, unless the camera is further away than a_fDistanceSq
     // (squared; -1: always).
     TINT PlayCueAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fDistanceSq, TINT a_iTrack);
-    TINT PlayCueAtPositionEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fDelay,
+    TINT PlayCueAtPositionEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fVolume, TINT a_iPaused, TFLOAT a_fDelay,
                      TFLOAT a_fDistanceSq, TINT a_iTrack);
 
     // Stops a voice, fading it out.
@@ -473,15 +473,15 @@ public:
     void DelayCommands(ASoundVoice *a_pVoice, TFLOAT a_fTime);
     // Queue the samples of a track, and one sample.
     void CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,
-                     TFLOAT a_fDelay, TINT a_iUnk);
+                     TFLOAT a_fDelay, TINT a_iFirstTime);
     void QueueSample(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd,
-                     TUINT32 a_uiFlags, TFLOAT a_fDelay, TINT a_iUnk);
+                     TUINT32 a_uiFlags, TFLOAT a_fDelay, TINT a_iFirstTime);
 
-    void SetMasterVolume(TINT a_iUnk);
+    void SetMasterVolume(TINT a_iVolume);
     // Play music (the three differ in the extra words).
     TINT PlayMusic(TINT a_iSound);
     TINT PlaySpeech(TINT a_iSound);
-    TINT PlayMusicFrom(TINT a_iSound, TINT a_i1, TINT a_i2);
+    TINT PlayMusicFrom(TINT a_iSound, TINT a_iStartTime, TINT a_iSample);
     // Where a streamed voice is, and which sound of its bank it plays.
     TINT GetStreamCueTime(TINT a_iVoice);
     TINT GetStreamCueSample(TINT a_iVoice);
@@ -494,7 +494,7 @@ public:
     TBOOL StartLevelLoad(TINT a_iLevel);
     TBOOL UnloadLevel();
     TBOOL UnloadLevel(TINT a_iLevel);
-    void SetReverb(TINT a_iUnk1, TINT a_iUnk2);
+    void SetReverb(TINT a_iOn, TINT a_iPreset);
     void UpdateLevelLoad();
 
     ASoundVoice *GetVoice(TINT a_iVoice)

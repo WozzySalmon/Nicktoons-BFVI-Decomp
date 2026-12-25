@@ -7,8 +7,8 @@
 #include "game/AGUIManager.h"
 
 
-ATextMovieState::ATextMovieState(TINT a_iText, const TCHAR *a_szName, TINT a_iArg1, TINT a_iArg2, AGameState *a_pNext)
-    : AMovieState(a_szName, a_iArg1, a_iArg2, a_pNext)
+ATextMovieState::ATextMovieState(TINT a_iText, const TCHAR *a_szName, TINT a_iSound, TINT a_iOfLanguage, AGameState *a_pNext)
+    : AMovieState(a_szName, a_iSound, a_iOfLanguage, a_pNext)
 {
     SetText(a_iText);
 }

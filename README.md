@@ -23,7 +23,7 @@ No game files are included. You need your own copy of the game.
   strict mode (1,577,636 bytes), and all 689 units are linked from source.
 - 9,877 of the 9,975 functions that the developers wrote have a name. The other 98 (nearly all
   are empty or return a constant), a class and 2 source files keep an address or a number. So do
-  5 class variables; about 200 more are called `Unused` because nothing reads them. The
+  5 class variables and about 25 flags; about 200 variables are called `Unused` because nothing reads them. The
   library functions that the game calls have Nintendo's, FMOD's and Bink's names
   (`docs/toshi_engine.md` says where all these come from). Many names
   only describe what the code does: the developers' own aren't on the disc.

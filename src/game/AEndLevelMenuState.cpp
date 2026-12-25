@@ -74,15 +74,15 @@ TBOOL AEndLevelMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AEndLevelMenuState::OnInsertion()
 {
-    AGUIManager *pUnk = AGUIManager::ms_pSingleton;
-    pUnk->LoadLibrary(2);
-    pUnk->LoadLibrary(4);
-    pUnk->LoadLibrary(3);
+    AGUIManager *pGUI = AGUIManager::ms_pSingleton;
+    pGUI->LoadLibrary(2);
+    pGUI->LoadLibrary(4);
+    pGUI->LoadLibrary(3);
     m_iState = STATE_Loading;
 
     TFLOAT fWidth;
     TFLOAT fHeight;
-    pUnk->GetSafeArea()->GetDimensions(fWidth, fHeight);
+    pGUI->GetSafeArea()->GetDimensions(fWidth, fHeight);
     m_oRoot.T2GUIElement::SetDimensions(fWidth, fHeight);
     AGameState::OnInsertion();
 }

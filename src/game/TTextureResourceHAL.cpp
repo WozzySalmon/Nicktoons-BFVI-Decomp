@@ -9,24 +9,24 @@
 #include "game/TTextureFactoryHAL.h"
 
 // Nintendo's GX library and the data cache functions.
-void GXLoadTexObj(void *a_pObj, TINT a_iUnk) __asm__("GXLoadTexObj");
-void GXLoadTlut(void *a_pObj, TUINT a_uiUnk) __asm__("GXLoadTlut");
+void GXLoadTexObj(void *a_pObj, TINT a_iMap) __asm__("GXLoadTexObj");
+void GXLoadTlut(void *a_pObj, TUINT a_uiTlut) __asm__("GXLoadTlut");
 void GXInitTexObjCI(void *a_pObj, void *a_pData, TUINT a_uiW, TUINT a_uiH, TUINT a_uiFmt,
-                 TUINT a_ui78, TUINT a_ui7C, TINT a_iBit, TUINT a_uiColor) __asm__("GXInitTexObjCI");
-void GXSetTevSwapMode(TINT a_i0, TINT a_i1, TINT a_i2) __asm__("GXSetTevSwapMode");
-void GXSetNumTevStages(TINT a_i0) __asm__("GXSetNumTevStages");
+                 TUINT a_uiWrapS, TUINT a_ui7C, TINT a_iBit, TUINT a_uiColor) __asm__("GXInitTexObjCI");
+void GXSetTevSwapMode(TINT a_iStage, TINT a_iRasSel, TINT a_iTexSel) __asm__("GXSetTevSwapMode");
+void GXSetNumTevStages(TINT a_iNumStages) __asm__("GXSetNumTevStages");
 void GXInitTexObj(void *a_pObj, void *a_pData, TUINT a_uiW, TUINT a_uiH, TUINT a_uiFmt,
-                 TUINT a_ui78, TUINT a_ui7C, TINT a_iBit) __asm__("GXInitTexObj");
-void GXInitTlutObj(void *a_pObj, void *a_pData, TUINT a_ui74, TUINT a_ui6C) __asm__("GXInitTlutObj");
-void GXInitTexObjLOD(void *a_pObj, TUINT a_ui88, TUINT a_ui84, TFLOAT a_f8C, TFLOAT a_f90,
-                 TFLOAT a_f94, TINT a_iBit0, TINT a_iBit1, TUINT a_ui80) __asm__("GXInitTexObjLOD");
-void GXSetTevColor(TINT a_i0, GXColor a_oColor) __asm__("GXSetTevColor");
-void GXSetTevSwapModeTable(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("GXSetTevSwapModeTable");
-void GXSetTevColorIn(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("GXSetTevColorIn");
-void GXSetTevColorOp(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("GXSetTevColorOp");
-void GXSetTevOrder(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("GXSetTevOrder");
-void GXSetTevAlphaIn(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("GXSetTevAlphaIn");
-void GXSetTevAlphaOp(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("GXSetTevAlphaOp");
+                 TUINT a_uiWrapS, TUINT a_ui7C, TINT a_iBit) __asm__("GXInitTexObj");
+void GXInitTlutObj(void *a_pObj, void *a_pData, TUINT a_uiFormat, TUINT a_ui6C) __asm__("GXInitTlutObj");
+void GXInitTexObjLOD(void *a_pObj, TUINT a_uiMinFilter, TUINT a_uiMagFilter, TFLOAT a_f8C, TFLOAT a_fMaxLOD,
+                 TFLOAT a_fLODBias, TINT a_iBit0, TINT a_iBit1, TUINT a_uiMaxAniso) __asm__("GXInitTexObjLOD");
+void GXSetTevColor(TINT a_iId, GXColor a_oColor) __asm__("GXSetTevColor");
+void GXSetTevSwapModeTable(TINT a_iTable, TINT a_iRed, TINT a_iGreen, TINT a_iBlue, TINT a_iAlpha) __asm__("GXSetTevSwapModeTable");
+void GXSetTevColorIn(TINT a_iStage, TINT a_iA, TINT a_iB, TINT a_iC, TINT a_iD) __asm__("GXSetTevColorIn");
+void GXSetTevColorOp(TINT a_iStage, TINT a_iOp, TINT a_iBias, TINT a_iScale, TINT a_iClamp, TINT a_iOutReg) __asm__("GXSetTevColorOp");
+void GXSetTevOrder(TINT a_iStage, TINT a_iCoord, TINT a_iMap, TINT a_iColor) __asm__("GXSetTevOrder");
+void GXSetTevAlphaIn(TINT a_iStage, TINT a_iA, TINT a_iB, TINT a_iC, TINT a_iD) __asm__("GXSetTevAlphaIn");
+void GXSetTevAlphaOp(TINT a_iStage, TINT a_iOp, TINT a_iBias, TINT a_iScale, TINT a_iClamp, TINT a_iOutReg) __asm__("GXSetTevAlphaOp");
 void DCFlushRange(void *a_pData, TUINT a_uiSize) __asm__("DCFlushRange");
 void DCInvalidateRange(void *a_pData, TUINT a_uiSize) __asm__("DCInvalidateRange");
 
@@ -49,17 +49,17 @@ void TTextureResourceHAL::Delete()
     delete this;
 }
 
-void TTextureResourceHAL::SetWrap(TUINT a_ui0, TUINT a_ui1)
+void TTextureResourceHAL::SetWrap(TUINT a_uiWrapS, TUINT a_uiWrapT)
 {
-    m_uiWrapS = a_ui0;
-    m_uiWrapT = a_ui1;
+    m_uiWrapS = a_uiWrapS;
+    m_uiWrapT = a_uiWrapT;
     InitTexObjects();
 }
 
-void TTextureResourceHAL::SetFilter(TUINT a_ui0, TUINT a_ui1)
+void TTextureResourceHAL::SetFilter(TUINT a_uiMagFilter, TUINT a_uiMinFilter)
 {
-    m_uiMagFilter = a_ui0;
-    m_uiMinFilter = a_ui1;
+    m_uiMagFilter = a_uiMagFilter;
+    m_uiMinFilter = a_uiMinFilter;
     InitTexObjects();
 }
 
@@ -189,7 +189,7 @@ void TTextureResourceHAL::AlignToTile(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
     }
 }
 
-TINT TTextureResourceHAL::Bind(TINT a_iUnk0, TINT a_iUnk1)
+TINT TTextureResourceHAL::Bind(TINT a_iMap, TINT a_iDualMode)
 {
     TINT iResult = 1;
     GXSetNumTevStages(1);
@@ -205,39 +205,39 @@ TINT TTextureResourceHAL::Bind(TINT a_iUnk0, TINT a_iUnk1)
         }
     }
     if (m_uiFlags & 0x10) {
-        GXLoadTexObj(this, a_iUnk0);
+        GXLoadTexObj(this, a_iMap);
         iResult = 2;
         GXLoadTexObj(m_aObj20, 1);
-        SetupDualStages(a_iUnk1);
+        SetupDualStages(a_iDualMode);
     } else {
-        GXLoadTexObj(this, a_iUnk0);
+        GXLoadTexObj(this, a_iMap);
     }
     return iResult;
 }
 
-void TTextureResourceHAL::BindDual(TINT a_iUnk0)
+void TTextureResourceHAL::BindDual(TINT a_iMap)
 {
-    if ((TINT8)a_iUnk0 != (TINT)m_uiTlut) {
-        m_uiTlut = (TINT8)a_iUnk0;
+    if ((TINT8)a_iMap != (TINT)m_uiTlut) {
+        m_uiTlut = (TINT8)a_iMap;
         GXInitTexObjCI(this, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT, 0,
-                    (TINT8)a_iUnk0);
+                    (TINT8)a_iMap);
         GXInitTexObjCI(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT, 0,
                     m_uiTlut + 1);
     }
     GXLoadTlut(m_aObj48, m_uiTlut);
     GXLoadTlut(m_aObj54, m_uiTlut + 1);
-    GXLoadTexObj(this, a_iUnk0);
-    GXLoadTexObj(m_aObj20, a_iUnk0 + 1);
+    GXLoadTexObj(this, a_iMap);
+    GXLoadTexObj(m_aObj20, a_iMap + 1);
 }
 
-void TTextureResourceHAL::BindToMap(TINT a_iUnk0)
+void TTextureResourceHAL::BindToMap(TINT a_iMap)
 {
     if (m_uiFlags & 0x20000000)
         GXLoadTlut(m_aObj48, m_uiTlut);
-    GXLoadTexObj(this, a_iUnk0);
+    GXLoadTexObj(this, a_iMap);
 }
 
-void TTextureResourceHAL::SetupDualStages(TUINT a_ui0)
+void TTextureResourceHAL::SetupDualStages(TUINT a_uiMode)
 {
     GXColor aColor0 = { 0xFF, 0xFF, 0, 0 };
     GXColor aColor1 = { 0, 0, 0xFF, 0xFF };
@@ -256,7 +256,7 @@ void TTextureResourceHAL::SetupDualStages(TUINT a_ui0)
     GXSetTevAlphaIn(1, 7, 6, 4, 7);
     GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
     GXSetTevOrder(1, 0, 1, 4);
-    if (a_ui0 == 0) {
+    if (a_uiMode == 0) {
         GXSetNumTevStages(3);
         GXSetTevColorIn(2, 0xF, 0xA, 0, 0xF);
         GXSetTevColorOp(2, 0, 0, 0, 1, 0);

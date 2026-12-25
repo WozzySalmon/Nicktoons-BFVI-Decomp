@@ -93,9 +93,9 @@ public:
     virtual void ConnectDefaultViewportHandlers(void *a_pViewport); // 0xD8
     // Three ways to make a model (0xE0, 0xE8, 0xF0): from a name, from
     // loaded data and from a TRB file.
-    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) = 0;
-    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) = 0;
-    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk) = 0;
+    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iLoadImmediately) = 0;
+    virtual TModel *CreateModel2(void *a_pTTMD, TINT a_iLoadImmediately) = 0;
+    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iLoadImmediately) = 0;
 #ifdef TRENDERINTERFACE_DEFINE_INLINES
     virtual void OnInitializationFailureDevice() {}
     virtual void OnInitializationFailureDisplay() {}

@@ -105,17 +105,17 @@ void ABaseMenuState::GoBack()
         EnterParentMenuState(m_iMenuID);
 }
 
-void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk) ;
+void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iInBackground) ;
 void HideBackgroundPicture() ;
 void PlayMenuMusic() ;
 
 // Shows a picture behind the menu.
-void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iUnk)
+void ShowBackgroundPicture(const TCHAR *a_szName, TINT a_iInBackground)
 {
     T2GUIElement *pRoot = g_pGUI->GetRootElement();
     pRoot->AddChildHead(&g_oMenuPicture);
     if (g_bNoMenuPicture == TTRUE) {
-        g_oMenuPicture.SetPicture(a_szName, a_iUnk);
+        g_oMenuPicture.SetPicture(a_szName, a_iInBackground);
         g_bNoMenuPicture = TFALSE;
     }
     TFLOAT fWidth;
@@ -132,12 +132,12 @@ void HideBackgroundPicture()
     g_bNoMenuPicture = TTRUE;
 }
 
-void ABaseMenuState::ShowButtonPrompts(TBOOL a_bUnk)
+void ABaseMenuState::ShowButtonPrompts(TBOOL a_bHasBack)
 {
     TFLOAT fX;
     TFLOAT fY;
     m_oPrompts.Dismiss();
-    m_oPrompts.ShowPrompts(a_bUnk);
+    m_oPrompts.ShowPrompts(a_bHasBack);
     m_oPrompts.GetTransform().SetIdentity();
     m_oPrompts.SetAnchors(7, 7);
     m_oPrompts.GetTransform().GetTranslation(fX, fY);
@@ -146,10 +146,10 @@ void ABaseMenuState::ShowButtonPrompts(TBOOL a_bUnk)
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPrompts);
 }
 
-void ABaseMenuState::PlaceButtonPrompts(TINT a_iArg1, TINT a_iArg2, TFLOAT a_fArg3, TFLOAT a_fArg4)
+void ABaseMenuState::PlaceButtonPrompts(TINT a_iSet, TINT a_iAnchor, TFLOAT a_fArg3, TFLOAT a_fArg4)
 {
-    m_oPrompts.ShowPrompts(a_iArg1);
-    m_oPrompts.SetAnchors(a_iArg2, a_iArg2);
+    m_oPrompts.ShowPrompts(a_iSet);
+    m_oPrompts.SetAnchors(a_iAnchor, a_iAnchor);
     m_oPrompts.SetTransform(a_fArg3, a_fArg4, 0.0f);
 }
 

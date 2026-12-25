@@ -14,7 +14,7 @@
 #include "toshi/TMemory.h"
 
 // A random speed for something that is dropped (game/RandomVelocity.cpp).
-TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
+TVector4 RandomVelocity(TINT a_iMinDivisor, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMaxDivisor) __asm__("RandomVelocity__Fiffi");
 
 TDEFINE_CLASS(AWildBoar, AEnemy, 0x10000, 16);
 
@@ -34,7 +34,7 @@ AWildBoar::~AWildBoar() {}
 
 void AWildBoar::Create() { AEnemy::Create(); }
 
-void AWildBoar::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
+void AWildBoar::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
 {
     AEnemy::SetActive(a_bActive, TFALSE);
     if (a_bActive) {

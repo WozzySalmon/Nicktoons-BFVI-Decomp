@@ -61,7 +61,7 @@ public:
     void Stop();
     void Update(TFLOAT a_fDeltaTime);
     // A player reaches the end.
-    void EndRound(ABaseEntity *a_pEntity, TINT a_iUnk);
+    void EndRound(ABaseEntity *a_pEntity, TINT a_iMessage);
     // Goes on after a round, with the next player or round or to the results.
     void Next();
     void NextPlayer();

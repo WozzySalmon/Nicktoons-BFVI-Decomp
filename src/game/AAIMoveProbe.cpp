@@ -36,7 +36,7 @@ public:
     {
         return -a_rcNormal.y > g_fGroundCos;
     }
-    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk) { m_strGroupName = a_rcGroupName; }
+    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iGroupMask) { m_strGroupName = a_rcGroupName; }
 
     TString8 m_strGroupName; // 0x4
 };
@@ -151,21 +151,21 @@ TINT AAIMoveProbe::CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal
 // Stand-ins for functions the linker removed (TSTRIPPED): their constants
 // and their functors' tables and functions are left. The real ones are
 // OpenToshi's TestGroundStep and ProbeGround.
-static TSTRIPPED TFLOAT AAIMoveProbe_StrippedTestGroundStep(TFLOAT a_fUnk)
+static TSTRIPPED TFLOAT AAIMoveProbe_StrippedTestGroundStep(TFLOAT a_fValue)
 {
     StepFilter oFilter;
-    a_fUnk *= 0.5f;
-    if (a_fUnk == -1.0f)
+    a_fValue *= 0.5f;
+    if (a_fValue == -1.0f)
         return 0.0f;
-    return a_fUnk;
+    return a_fValue;
 }
 
-static TSTRIPPED TFLOAT AAIMoveProbe_StrippedProbeGround(TFLOAT a_fUnk)
+static TSTRIPPED TFLOAT AAIMoveProbe_StrippedProbeGround(TFLOAT a_fValue)
 {
     GroundProbeCollideFunctor oFunctor;
-    if (a_fUnk == 0.0f)
+    if (a_fValue == 0.0f)
         return 1.0f;
-    return a_fUnk > 2.0f ? 2.0f : a_fUnk;
+    return a_fValue > 2.0f ? 2.0f : a_fValue;
 }
 
 static inline void SetPlane(TPlane &a_rPlane, const TVector4 &a_rcNormal, const TVector4 &a_rcPoint)
@@ -174,8 +174,8 @@ static inline void SetPlane(TPlane &a_rPlane, const TVector4 &a_rcNormal, const 
     a_rPlane.m_fDistance = TVector4::DotProduct3(a_rcNormal, a_rcPoint);
 }
 
-TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TFLOAT a_fUnk, TFLOAT a_fStepHeight,
-                                     TFLOAT a_fUnk2, TUINT a_uiFlags)
+TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TFLOAT a_fUnused1, TFLOAT a_fStepHeight,
+                                     TFLOAT a_fUnused2, TUINT a_uiFlags)
 {
     ResetObstruction();
 
@@ -367,24 +367,24 @@ static TSTRIPPED TFLOAT AAIMoveProbe_Stripped1()
     return 0.0f;
 }
 
-static TSTRIPPED TFLOAT AAIMoveProbe_Stripped2(TBOOL a_bUnk)
+static TSTRIPPED TFLOAT AAIMoveProbe_Stripped2(TBOOL a_bValue)
 {
-    return a_bUnk ? 0.0f : 1.0f;
+    return a_bValue ? 0.0f : 1.0f;
 }
 
-static TSTRIPPED TFLOAT AAIMoveProbe_Stripped3(TBOOL a_bUnk)
+static TSTRIPPED TFLOAT AAIMoveProbe_Stripped3(TBOOL a_bValue)
 {
-    return a_bUnk ? 0.0f : 1.0f;
+    return a_bValue ? 0.0f : 1.0f;
 }
 
-static TSTRIPPED TFLOAT AAIMoveProbe_StrippedIsStandablePosition(TFLOAT a_fUnk)
+static TSTRIPPED TFLOAT AAIMoveProbe_StrippedIsStandablePosition(TFLOAT a_fValue)
 {
     StandablePosCollideFunctor2 oFunctor;
-    if (a_fUnk == 0.0f)
+    if (a_fValue == 0.0f)
         return 1.0f;
-    if (a_fUnk > 0.2f)
+    if (a_fValue > 0.2f)
         return 0.2f * 0.2f;
-    return a_fUnk;
+    return a_fValue;
 }
 
 TINT AAIMoveProbe::CheckClimbMove(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TUINT a_uiFlags)

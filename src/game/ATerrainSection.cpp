@@ -298,8 +298,8 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
         a_pModel->m_oModel.Create(a_szFileName);
 
     TModelSceneObject *pSceneObject = a_pModel->m_oModel.CreateSceneObject("terrain");
-    TVector3 vUnk1(1.0f, 0.0f, 0.0f);
-    TVector3 vUnk2(256.0f, -20.0f, 256.0f);
+    TVector3 vUnused1(1.0f, 0.0f, 0.0f);
+    TVector3 vUnused2(256.0f, -20.0f, 256.0f);
     a_pModel->m_pSceneObject = pSceneObject;
     pSceneObject->m_TransformObject.SetTranslate(TVector3::VEC_ZERO);
     pSceneObject->SetOpacity(1.0f);
@@ -379,7 +379,7 @@ ATerrainSection *ATerrainInterface::CreateModelInstance(ATerrainSection *a_pMode
 }
 
 // A removed function; only its numbers are left.
-static TSTRIPPED TFLOAT ATerrainInterface_Stripped1(TFLOAT a_fUnk) { return a_fUnk > 0.0f ? 1.0f : 0.25f; }
+static TSTRIPPED TFLOAT ATerrainInterface_Stripped1(TFLOAT a_fValue) { return a_fValue > 0.0f ? 1.0f : 0.25f; }
 
 TBOOL ATerrainInterface::HasAnyLODsQueued()
 {

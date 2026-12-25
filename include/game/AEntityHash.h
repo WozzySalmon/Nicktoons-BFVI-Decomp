@@ -119,12 +119,12 @@ public:
     void Remove(ABaseEntity *a_pEntity);
     void Init(AEntityFactory *a_pSystem, TFLOAT a_fMinX, TFLOAT a_fMinZ, TFLOAT a_fMaxX, TFLOAT a_fMaxZ, TINT a_iCellsX,
                      TINT a_iCellsZ);
-    AEntityHashRef *Add(ABaseEntity *a_pEntity, TINT a_iUnk);
+    AEntityHashRef *Add(ABaseEntity *a_pEntity, TINT a_iUnused);
     // The entities within a_fRadius of a_rcPosition. The height counts with
     // a_bHeight; without a_bSkipOthers it also looks at the ones with flag
     // 0x20000.
     AEntityHashResult *Query(const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount, AEntityHashFilter *a_pFilter,
-                                    TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnk2, TBOOL a_bSkipOthers);
+                                    TBOOL a_bHeight, TUINT32 a_uiMax, TINT a_iUnused, TBOOL a_bSkipOthers);
     // TFALSE when there are a_uiMax results.
     TBOOL QueryList(AEntityHashRef *a_pList, const TVector4 &a_rcPosition, TFLOAT a_fRadius, TUINT32 *a_puiCount,
                       TUINT32 a_uiMax, TBOOL a_bHeight, AEntityHashFilter *a_pFilter);

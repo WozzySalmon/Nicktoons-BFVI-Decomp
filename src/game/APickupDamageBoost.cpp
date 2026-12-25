@@ -90,11 +90,11 @@ void APickupDamageBoost::SetVisible(TBOOL a_bValue)
     }
 }
 
-void APickupDamageBoost::OnLODChanging(TINT a_iUnk)
+void APickupDamageBoost::OnLODChanging(TINT a_iLOD)
 {
-    if (a_iUnk != 0x800) {
+    if (a_iLOD != 0x800) {
         if (!m_oEffect.IsFinished())
             m_oEffect.StopInstant();
     }
-    APickup::OnLODChanging(a_iUnk);
+    APickup::OnLODChanging(a_iLOD);
 }

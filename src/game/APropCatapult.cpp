@@ -428,7 +428,7 @@ void APropCatapult::PlayExplosion()
         m_oExplosionFX.TriggerEffect(oMatrix);
 }
 
-TVector4 APropCatapult::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
+TVector4 APropCatapult::GetReactionForce(void *a_pUnused, ABaseEntity *a_pEntity)
 {
     TVector4 vForce = a_pEntity->GetPosition() - GetPosition();
     vForce.NormaliseXZ();

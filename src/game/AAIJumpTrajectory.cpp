@@ -44,18 +44,18 @@ AAIJumpTrajectory::AAIJumpTrajectory()
 
 // Stand-ins for the functions the linker removed (TSTRIPPED): OpenToshi's
 // second constructor and Create. Only their constants are left.
-static TSTRIPPED TFLOAT AAIJumpTrajectory_StrippedConstructor(TFLOAT a_fUnk)
+static TSTRIPPED TFLOAT AAIJumpTrajectory_StrippedConstructor(TFLOAT a_fValue)
 {
-    if (a_fUnk == 0.0f)
+    if (a_fValue == 0.0f)
         return 1.0f;
-    return a_fUnk == -1.0f ? a_fUnk : -1.0f;
+    return a_fValue == -1.0f ? a_fValue : -1.0f;
 }
 
-static TSTRIPPED TFLOAT AAIJumpTrajectory_StrippedCreate(TFLOAT a_fUnk)
+static TSTRIPPED TFLOAT AAIJumpTrajectory_StrippedCreate(TFLOAT a_fValue)
 {
-    if (a_fUnk == 0.0f)
+    if (a_fValue == 0.0f)
         return 1.0f;
-    return a_fUnk * -2.0f;
+    return a_fValue * -2.0f;
 }
 
 AAIJumpTrajectory::~AAIJumpTrajectory()
@@ -353,9 +353,9 @@ TBOOL AAIJumpTrajectory::CheckFullJumpCollision(TUINT a_uiFlags, APathfindingCom
             break;
 
         vDirection /= fLength;
-        TFLOAT fUnk;
+        TFLOAT fStep;
         ACollisionObject *pHit = CollideSweptAABBWithHits(vPrevious, rcHalfSize, vDirection, fDistance, a_pHits, TNULL, vNormal, 0.0f,
-                                         a_uiFlags, fUnk);
+                                         a_uiFlags, fStep);
 
         // Only landing at the end of the jump on standable ground is fine.
         if (pHit != TNULL && (m_fTime < m_oTrajectory.m_fTotalTime * 0.98f || fDistance <= fLength * 0.5f ||

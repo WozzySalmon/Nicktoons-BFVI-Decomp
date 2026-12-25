@@ -36,7 +36,7 @@ public:
 };
 
 // What the pickups that are dropped by enemies get (game/RandomVelocity.cpp).
-TVector4 RandomVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2) __asm__("RandomVelocity__Fiffi");
+TVector4 RandomVelocity(TINT a_iMinDivisor, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMaxDivisor) __asm__("RandomVelocity__Fiffi");
 
 TDEFINE_CLASS_NORUNTIME(AEnemy, ACharEntity, 0x10000, 1);
 
@@ -72,7 +72,7 @@ void AEnemy::ReleaseToWrapper()
     AEnemyManager::ms_pSingleton->ReleaseEnemy(this);
 }
 
-void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
+void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
 {
     SetEnemyFlag(ENEMYFLAG_Active, a_bActive);
     SetHash(a_bActive);
@@ -268,7 +268,7 @@ TBOOL AEnemy::UpdateKnock(TFLOAT a_fDeltaTime)
     return TFALSE;
 }
 
-TBOOL AEnemy::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
+TBOOL AEnemy::StartJump(const TVector4 &a_rcTarget, TBOOL a_bNoMotor)
 {
     AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)GetBehaviour();
     TVector4 vDirection;
@@ -313,14 +313,14 @@ TBOOL AEnemy::StartJump(const TVector4 &a_rcTarget, TBOOL a_bUnk)
     }
     m_vJump = vDirection * GetJumpSpeed();
     m_fJumpTime = fDistance / GetJumpSpeed();
-    LaunchJump(a_bUnk);
+    LaunchJump(a_bNoMotor);
     ResetBadJumps();
     return TTRUE;
 }
 
 TBOOL AEnemy::UpdateJump(TFLOAT a_fDeltaTime)
 {
-    if (!HasEnemyFlag(ENEMYFLAG_Unk2)) {
+    if (!HasEnemyFlag(ENEMYFLAG_NoMotorJump)) {
         CheckAttackCollision();
         m_fJumpTime -= a_fDeltaTime;
         if (m_fJumpTime <= 0.0f) {
@@ -331,10 +331,10 @@ TBOOL AEnemy::UpdateJump(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-void AEnemy::LaunchJump(TBOOL a_bUnk)
+void AEnemy::LaunchJump(TBOOL a_bNoMotor)
 {
-    SetEnemyFlag(ENEMYFLAG_Unk2, a_bUnk);
-    if (!HasEnemyFlag(ENEMYFLAG_Unk2))
+    SetEnemyFlag(ENEMYFLAG_NoMotorJump, a_bNoMotor);
+    if (!HasEnemyFlag(ENEMYFLAG_NoMotorJump))
         GetMotor()->Launch(m_vJump, m_fJumpTime, 0.0f, TTRUE);
 }
 

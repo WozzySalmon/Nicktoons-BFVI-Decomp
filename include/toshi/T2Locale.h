@@ -28,9 +28,9 @@ public:
     // Hands out the next a_uiSize bytes of the buffer (the TRB's allocator).
     void *TRBAlloc(TUINT32 a_uiSize);
 
-    static void *TRBAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk,
+    static void *TRBAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused,
                               void *a_pUserData);
-    static void TRBDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,
+    static void TRBDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused,
                                void *a_pUserData);
 
     static T2Locale *ms_pSingleton;

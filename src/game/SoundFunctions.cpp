@@ -48,9 +48,9 @@ TINT PlaySound(TINT a_iSound, TINT a_iTrack)
     return ASoundManager::GetSingleton()->PlayCue(a_iSound, a_iTrack);
 }
 
-TINT PlaySoundEx(TINT a_iSound, TINT a_i0, TFLOAT a_fVolume, TFLOAT a_fDelay)
+TINT PlaySoundEx(TINT a_iSound, TINT a_iPaused, TFLOAT a_fVolume, TFLOAT a_fDelay)
 {
-    return ASoundManager::GetSingleton()->PlayCueEx(a_iSound, a_fVolume, a_i0, a_fDelay, -1, -2, -1, -1);
+    return ASoundManager::GetSingleton()->PlayCueEx(a_iSound, a_fVolume, a_iPaused, a_fDelay, -1, -2, -1, -1);
 }
 
 TINT PlayMusic(TINT a_iSound)
@@ -58,9 +58,9 @@ TINT PlayMusic(TINT a_iSound)
     return ASoundManager::GetSingleton()->PlayMusic(a_iSound);
 }
 
-TINT PlayMusicFrom(TINT a_iSound, TINT a_i1, TINT a_i2)
+TINT PlayMusicFrom(TINT a_iSound, TINT a_iStartTime, TINT a_iSample)
 {
-    return ASoundManager::GetSingleton()->PlayMusicFrom(a_iSound, a_i1, a_i2);
+    return ASoundManager::GetSingleton()->PlayMusicFrom(a_iSound, a_iStartTime, a_iSample);
 }
 
 void StopSound(TINT a_iVoice, TFLOAT a_fTime)
@@ -73,9 +73,9 @@ void PauseSoundCategory(TINT a_iGroup, TINT a_bPause)
     ASoundManager::GetSingleton()->PauseCategory(a_iGroup, a_bPause);
 }
 
-void SetMasterVolume(TINT a_iUnk)
+void SetMasterVolume(TINT a_iVolume)
 {
-    ASoundManager::GetSingleton()->SetMasterVolume(a_iUnk);
+    ASoundManager::GetSingleton()->SetMasterVolume(a_iVolume);
 }
 
 // The volumes of the options menu: the music's...
@@ -123,9 +123,9 @@ TBOOL UnloadLevelSounds()
     return ASoundManager::GetSingleton()->UnloadLevel();
 }
 
-void SetSoundReverb(TINT a_iUnk1, TINT a_iUnk2)
+void SetSoundReverb(TINT a_iOn, TINT a_iPreset)
 {
-    ASoundManager::GetSingleton()->SetReverb(a_iUnk1, a_iUnk2);
+    ASoundManager::GetSingleton()->SetReverb(a_iOn, a_iPreset);
 }
 
 TINT GetSoundReverb()

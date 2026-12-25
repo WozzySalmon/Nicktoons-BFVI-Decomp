@@ -69,14 +69,14 @@ extern AMoviePlayer *g_pMoviePlayer __asm__("_t10TSingleton1Z12AMoviePlayer.ms_p
 
 void fn_7F0110B0() __asm__("fn_7F0110B0");
 void AStaticCVars_RegisterStaticCVars() __asm__("RegisterStaticCVars__12AStaticCVars");
-void StartLevelSoundLoad(TINT a_iUnk) __asm__("StartLevelSoundLoad__Fi");
+void StartLevelSoundLoad(TINT a_iLevel) __asm__("StartLevelSoundLoad__Fi");
 void UpdateLevelSoundLoad() __asm__("UpdateLevelSoundLoad__Fv");
 TINT IsLevelSoundLoading() __asm__("IsLevelSoundLoading__Fv");
-void SetMasterVolume(TINT a_iUnk) __asm__("SetMasterVolume__Fi");
-void SetMusicVolume(TFLOAT a_fUnk) __asm__("SetMusicVolume__Ff");
-void SetEffectsVolume(TFLOAT a_fUnk) __asm__("SetEffectsVolume__Ff");
-void SetSpeechVolume(TFLOAT a_fUnk) __asm__("SetSpeechVolume__Ff");
-void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__Fi");
+void SetMasterVolume(TINT a_iVolume) __asm__("SetMasterVolume__Fi");
+void SetMusicVolume(TFLOAT a_fVolume) __asm__("SetMusicVolume__Ff");
+void SetEffectsVolume(TFLOAT a_fVolume) __asm__("SetEffectsVolume__Ff");
+void SetSpeechVolume(TFLOAT a_fVolume) __asm__("SetSpeechVolume__Ff");
+void SetSpeakerMode(TINT a_iMode) __asm__("SetSpeakerMode__Fi");
 void ABINKMoviePlayer_Create() __asm__("Create__16ABINKMoviePlayer");
 
 TClass *AAppInitState::GetClass() const { return &ms_oClass; }
@@ -130,10 +130,10 @@ TBOOL AAppInitState::OnUpdate(TFLOAT a_fDeltaTime)
         ALocaleManager::Create();
         AStaticCVars_RegisterStaticCVars();
         new ASoundManager();
-        ASoundManager *pUnkD0 = ASoundManager::GetSingleton();
-        pUnkD0->OnCreate();
+        ASoundManager *pSoundManager = ASoundManager::GetSingleton();
+        pSoundManager->OnCreate();
         TResetMonitor::GetSingleton()->ExitOnReset(1);
-        pUnkD0->LoadData();
+        pSoundManager->LoadData();
         TResetMonitor::GetSingleton()->ExitOnReset(1);
         new AMusicManager();
         new ASimpleVOManager();

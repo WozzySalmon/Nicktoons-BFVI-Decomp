@@ -242,8 +242,8 @@ void AInGameState::OnRemoval()
 
     if (m_bEnd && !m_bToMainMenu && !ABonusGame::ms_pSingleton->m_bKeepRound) {
         pGame->SaveNextLevel();
-        TINT iUnk = pGame->GetSecretBonus();
-        if (TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled && !iUnk) {
+        TINT iSecretBonus = pGame->GetSecretBonus();
+        if (TSingleton<AAutosaveManager>::ms_pSingleton->m_bEnabled && !iSecretBonus) {
             if (!m_bLastMovie)
                 pGame->ShowEndLevelSave();
             else

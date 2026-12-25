@@ -109,7 +109,7 @@ APickup *APickupData::GetPickup(TINT a_iType)
     return TNULL;
 }
 
-APickup *APickupData::CreatePickup(TINT a_iType, TBOOL a_bUnk)
+APickup *APickupData::CreatePickup(TINT a_iType, TBOOL a_bUnused)
 {
     switch (a_iType) {
     case 0:

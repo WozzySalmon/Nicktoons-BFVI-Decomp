@@ -21,7 +21,7 @@ void FSOUND_Stream_Stop(TINT a_iFSB) __asm__("FSOUND_Stream_Stop");
 
 void FSOUND_Stream_Close(TINT a_iFSB) __asm__("FSOUND_Stream_Close");
 
-TINT FMOD_LoadBank(const TCHAR *a_szPath, TUINT a_uiOffset, TUINT a_uiLength, TUINT a_uiFlags, TINT a_iUnk5, TINT a_iUnk6) __asm__("fn_7F1AC90C");
+TINT FMOD_LoadBank(const TCHAR *a_szPath, TUINT a_uiOffset, TUINT a_uiLength, TUINT a_uiFlags, TINT a_iUnknown5, TINT a_iUnknown6) __asm__("fn_7F1AC90C");
 
 void FSOUND_GetMemoryStats(TINT *a_pValue1, TINT *a_pValue2) __asm__("FSOUND_GetMemoryStats");
 
@@ -96,8 +96,8 @@ void ASoundBankFile::UpdateLoad()
         return;
     }
     if (iStatus != 0) {
-        TINT iUnk18, iUnk1C;
-        FSOUND_GetMemoryStats(&iUnk18, &iUnk1C);
+        TINT iCurrent, iMax;
+        FSOUND_GetMemoryStats(&iCurrent, &iMax);
         TString8 strPath = GetPath();
     }
     if (m_iLoadingFSB != 0) {

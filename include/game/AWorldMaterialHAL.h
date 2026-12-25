@@ -19,7 +19,7 @@ public:
     virtual void SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage);
     virtual void DisableDepthTest(TINT a_iStage) { m_aiDepthTest[a_iStage] = 0; }
 
-    void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk);
+    void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnused);
     // The order table of a blended material, from its flags.
     void SetBlendOrderTable();
     void SetBlendOrderTable2();

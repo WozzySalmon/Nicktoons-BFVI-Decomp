@@ -83,7 +83,7 @@ void ACheatManager::Update()
         return;
 
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-    TBOOL bUnk = TFALSE;
+    TBOOL bAlwaysFalse = TFALSE;
     TBOOL bPressed = TFALSE;
     TINT iNumControllers = pInput->GetConnectedDeviceCount();
     for (TINT i = 0; i < iNumControllers; i++) {
@@ -104,7 +104,7 @@ void ACheatManager::Update()
             }
         }
     }
-    if (bPressed || bUnk) {
+    if (bPressed || bAlwaysFalse) {
         CheckCodes(m_aiKeys1, m_iPos1, 0);
         CheckCodes(m_aiKeys2, m_iPos2, 1);
     }
@@ -149,7 +149,7 @@ void ACheatManager::Clear()
 TBOOL ACheatManager::UpdateHoldButtons()
 {
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-    TBOOL bUnk = TFALSE;
+    TBOOL bAlwaysFalse = TFALSE;
     TINT iNumControllers = pInput->GetConnectedDeviceCount();
     for (TINT i = 0; i < iNumControllers; i++) {
         m_abHeld[i] = TTRUE;
@@ -164,7 +164,7 @@ TBOOL ACheatManager::UpdateHoldButtons()
             }
         }
     }
-    return m_abHeld[0] || m_abHeld[1] || bUnk;
+    return m_abHeld[0] || m_abHeld[1] || bAlwaysFalse;
 }
 
 void ACheatManager::InitCheats()

@@ -145,7 +145,7 @@ public:
         }
         return TFALSE;
     }
-    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iUnk) { strcpy(m_szGroup, a_rcGroupName.m_pBuffer); }
+    virtual void HitGroup(const TString8 &a_rcGroupName, TINT a_iGroupMask) { strcpy(m_szGroup, a_rcGroupName.m_pBuffer); }
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pObject)
     {
         if (m_pTouched)

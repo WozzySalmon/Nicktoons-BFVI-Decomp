@@ -63,12 +63,12 @@ public:
     void ClearQueue() ;
     // Plays a track, with a fade in of a_fUnk1. When it has ended it starts
     // again after a random pause of up to a_fUnk2.
-    void QueuePlay(TINT a_iId, TFLOAT a_fUnk1, TFLOAT a_fMaxPause) ;
-    void QueuePlay(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fUnk1, TFLOAT a_fMaxPause) ;
+    void QueuePlay(TINT a_iId, TFLOAT a_fDuration, TFLOAT a_fMaxPause) ;
+    void QueuePlay(TINT a_iTrack, TINT a_iSample, TINT a_iStartTime, TFLOAT a_fDuration, TFLOAT a_fMaxPause) ;
     void QueueFadeOut(TFLOAT a_fDuration) ;
     void QueuePause(TBOOL a_bPause, TFLOAT a_fDuration) ;
     // Pauses (or resumes) the music with a fade.
-    void QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iArg3) ;
+    void QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iDontLock) ;
     TBOOL CanQueuePause(T2SList<AMusicCommand> &a_rList, TBOOL a_bPause) ;
     TBOOL IsPaused();
     void Stop();
@@ -77,7 +77,7 @@ public:
     void SetVolume(TFLOAT a_fVolume);
     TBOOL IsPlaying();
     void SetPaused(TBOOL a_bPause);
-    void PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2);
+    void PlayStreamed(TINT a_iTrack, TINT a_iStartTime, TINT a_iSample);
     // Keeps which track plays (if a_bOnlyTrack, only if it is a_iTrack).
     void SavePosition(TBOOL a_bOnlyTrack, TINT a_iTrack) ;
     // Plays the track that SavePosition kept.

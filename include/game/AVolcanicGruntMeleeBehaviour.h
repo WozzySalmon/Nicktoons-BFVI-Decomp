@@ -30,7 +30,7 @@ public:
     virtual TINT GetIdleType();
     virtual TINT GetAttackType();
     virtual TINT GetAttackedType();
-    virtual void GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT *a_pUnk3, TFLOAT *a_pUnk4, TFLOAT *a_pUnk5, TFLOAT *a_pUnk6);
+    virtual void GetThreatFactors(TFLOAT *a_pHitFactor, TFLOAT *a_pHumanFactor, TFLOAT *a_pHealthFactor, TFLOAT *a_pDistanceFactor, TFLOAT *a_pFrustrationFactor, TFLOAT *a_pTargetFactor);
     virtual TINT GetMaxMobSquadSize();
     virtual TINT GetMobBehaviourType();
 

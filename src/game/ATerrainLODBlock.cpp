@@ -117,7 +117,7 @@ void ATerrainLODBlock::SetupTRB(TTRB *a_pTRB, TRBContext *a_pContext)
     a_pTRB->SetMemoryFunctions(TRBAlloc, TRBFree, a_pContext);
 }
 
-void *ATerrainLODBlock::TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+void *ATerrainLODBlock::TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData)
 {
     TRBContext *pContext = (TRBContext *)a_pUserData;
     if (pContext->m_puiAllocatedSize)
@@ -125,7 +125,7 @@ void *ATerrainLODBlock::TRBAlloc(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT
     return TMemalign(0x80, a_uiSize, pContext->m_pBlock->m_pMemBlock);
 }
 
-void ATerrainLODBlock::TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+void ATerrainLODBlock::TRBFree(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnused, void *a_pUserData)
 {
     TFree(a_pMem);
 }

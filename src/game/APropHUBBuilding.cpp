@@ -50,7 +50,7 @@ public:
     APropHUBBuilding();
     virtual ~APropHUBBuilding();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void OnLODChanging(TINT a_iUnk);
+    virtual void OnLODChanging(TINT a_iLOD);
     virtual void PostCreate();
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
@@ -216,7 +216,7 @@ void APropHUBBuilding::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropHUBBuilding::OnLODChanging(TINT a_iUnk) {}
+void APropHUBBuilding::OnLODChanging(TINT a_iLOD) {}
 
 // Left out by the linker; its constant is still there.
 static TSTRIPPED TFLOAT APropHUBBuilding_Stripped() { return -1.0f; }

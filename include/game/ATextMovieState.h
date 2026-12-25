@@ -7,7 +7,7 @@
 // Plays a movie with a text over it (0x7F0 bytes).
 class ATextMovieState : public AMovieState {
 public:
-    ATextMovieState(TINT a_iText, const TCHAR *a_szName, TINT a_iArg1, TINT a_iArg2, AGameState *a_pNext);
+    ATextMovieState(TINT a_iText, const TCHAR *a_szName, TINT a_iSound, TINT a_iOfLanguage, AGameState *a_pNext);
     virtual ~ATextMovieState();
     virtual void PlayMovie(TINT a_iFlags);
 

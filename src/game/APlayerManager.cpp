@@ -308,12 +308,12 @@ void APlayerManager::GetCharacters(APlayerEntity **a_ppOut)
     }
 }
 
-void APlayerManager::SetTrapped(TINT a_iUnk)
+void APlayerManager::SetTrapped(TINT a_iTrapped)
 {
     for (TINT i = 0; i < m_oCharacters.Size(); i++) {
         APlayerEntity *pCharacter = m_oCharacters.At(i);
         if (pCharacter != TNULL)
-            pCharacter->SetTrapped(a_iUnk);
+            pCharacter->SetTrapped(a_iTrapped);
     }
 }
 

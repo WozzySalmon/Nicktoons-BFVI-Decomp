@@ -14,9 +14,9 @@ public:
     TResetMonitor(void (*a_fnExit)());
     ~TResetMonitor();
     // Calls the exit function if a reset was seen; the argument is unused.
-    void ExitOnReset(TINT a_iUnk);
+    void ExitOnReset(TINT a_iUnused);
     // Whether a reset was seen. Its callers pass 1, which it doesn't use.
-    TBOOL IsReset(TINT a_iUnk);
+    TBOOL IsReset(TINT a_iUnused);
 
     void (*m_fnExit)();       // 0x4
     TResetThread *m_pThread;  // 0x8

@@ -12,7 +12,7 @@
 
 extern void *g_pMenuBackground __asm__("_t10TSingleton1Z15AMenuBackground.ms_pSingleton");
 
-void AMenuBackground_SetEndLevel(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("SetEndLevel__15AMenuBackgroundii");
+void AMenuBackground_SetEndLevel(void *a_pBackground, TINT a_iShow, TINT a_iNext) __asm__("SetEndLevel__15AMenuBackgroundii");
 
 extern AGameEventManager *g_pGameEventManager __asm__("_17AGameEventManager.ms_pSingleton");
 extern AInputManager2 *g_pInputManager2 __asm__("_14AInputManager2.ms_pSingleton");
@@ -51,11 +51,11 @@ void AInGameQuitState::OnRemoval()
     switch (m_iChosen) {
     case 0: {
         g_pInputManager2->m_oActiveDevice = AInputDeviceHandle();
-        AGameEventManager *pUnk = g_pGameEventManager;
-        if (pUnk->IsInBaseCamp() == 0 && pUnk->IsInBonusLevel() == 0)
+        AGameEventManager *pGame = g_pGameEventManager;
+        if (pGame->IsInBaseCamp() == 0 && pGame->IsInBonusLevel() == 0)
             AMenuBackground_SetEndLevel(g_pMenuBackground, 1, 0);
-        pUnk->SaveSubQuests(TNULL);
-        pUnk->LeaveLevel();
+        pGame->SaveSubQuests(TNULL);
+        pGame->LeaveLevel();
         ABaseMenuState::OnRemoval();
         AGameStateController::ms_pSingleton->PopCurrentState();
         g_pGameEventManager->m_iPaused = 0;

@@ -80,16 +80,16 @@ void AEndLevelWaitState::OnDeactivate()
 
 void AEndLevelWaitState::OnRemoval()
 {
-    AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
+    AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     switch (m_iAction) {
     case ACTION_EndLevel:
-        pUnk->EndLevel(m_pEvent);
+        pGame->EndLevel(m_pEvent);
         break;
     case ACTION_EnterLevel:
-        pUnk->EnterLevel(m_oEnterLevel.m_szName, m_oEnterLevel.m_bQuiet);
+        pGame->EnterLevel(m_oEnterLevel.m_szName, m_oEnterLevel.m_bQuiet);
         break;
     case ACTION_LoadNextLevel:
-        pUnk->LoadNextLevel(m_oLoadNextLevel.m_pEvent, m_oLoadNextLevel.m_bQuiet);
+        pGame->LoadNextLevel(m_oLoadNextLevel.m_pEvent, m_oLoadNextLevel.m_bQuiet);
         break;
     }
     AGameState::OnRemoval();
