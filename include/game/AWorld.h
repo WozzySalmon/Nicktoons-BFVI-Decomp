@@ -95,7 +95,7 @@ struct CellSphereTreeBranchNode {
 
 // An opening in a cell and the cells behind it.
 struct CellPortal {
-    TINT m_iUnk0;
+    TINT m_iUnused0;
     TINT m_iNumCells;     // 0x4
     TINT *m_piCells;      // 0x8
     TVector3 m_vNormal;   // 0xC

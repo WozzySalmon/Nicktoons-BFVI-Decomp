@@ -11,35 +11,34 @@ class AEntityHashFilter;
 
 class ACollisionHitPool;
 
-// A search for what a box touches (TUnk801958E8BoxQuery in Nicktoons
-// Unite!), 0x60 bytes.
+// A search for what a box touches, 0x60 bytes.
 struct ACollisionManager2BoxQuery {
     ACollisionManager2BoxQuery()
     {
-        m_iUnk00 = 2;
+        m_iUnused00 = 2;
         m_iFlags = 0;
         m_iMask = -1;
-        m_iUnk38 = 0x27;
+        m_iUnused38 = 0x27;
         m_pIgnored = TNULL;
         m_pFilter = TNULL;
-        m_iUnk44 = 0;
-        m_fUnk48 = -1.0f;
-        m_fUnk4C = -1.0f;
-        m_vUnk50 = TVector4::VEC_ZERO;
+        m_iUnused44 = 0;
+        m_fUnused48 = -1.0f;
+        m_fUnused4C = -1.0f;
+        m_vUnused50 = TVector4::VEC_ZERO;
     }
 
-    TINT m_iUnk00;                                    // 0x0
+    TINT m_iUnused00;                                    // 0x0
     TVector4 m_vCentre;  // 0x10
     TVector4 m_vExtents;                              // 0x20
     TINT m_iFlags;                                    // 0x30
     TINT m_iMask;                                     // 0x34
-    TINT m_iUnk38;                                    // 0x38
+    TINT m_iUnused38;                                    // 0x38
     ACollisionObject *m_pIgnored;                         // 0x3C
     AEntityHashFilter *m_pFilter;                                   // 0x40
-    TINT m_iUnk44;                                    // 0x44
-    TFLOAT m_fUnk48;                                  // 0x48
-    TFLOAT m_fUnk4C;                                  // 0x4C
-    TVector4 m_vUnk50;                                // 0x50
+    TINT m_iUnused44;                                    // 0x44
+    TFLOAT m_fUnused48;                                  // 0x48
+    TFLOAT m_fUnused4C;                                  // 0x4C
+    TVector4 m_vUnused50;                                // 0x50
 };
 
 class ACollisionManager2;

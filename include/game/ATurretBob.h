@@ -10,15 +10,15 @@ class ABubbleStreams;
 // The data of ATurretBob.
 struct ATurretBobData {
     TUINT8 m_aUnk00[0x4];
-    TFLOAT m_fUnk04;       // 0x04: for its bubbles, like the ones at 0x8, 0x20 and 0x24
-    TFLOAT m_fUnk08;       // 0x08
+    TFLOAT m_fBubbleSpeed;       // 0x04: for its bubbles, like the ones at 0x8, 0x20 and 0x24
+    TFLOAT m_fBubbleGravity;       // 0x08
     TFLOAT m_fMaxTurnSpeed; // 0x0C
     TFLOAT m_fMinTurnSpeed; // 0x10
     TFLOAT m_fMinAngle;    // 0x14: below it, it doesn't turn
     TFLOAT m_fAcceleration; // 0x18
     TFLOAT m_fDeceleration; // 0x1C
-    TINT m_iUnk20;         // 0x20
-    TINT m_iUnk24;         // 0x24
+    TINT m_iBubbleDamage;         // 0x20
+    TINT m_iBubbleRecoil;         // 0x24
 };
 
 // What packet 28 tells it.

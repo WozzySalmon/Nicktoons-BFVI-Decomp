@@ -128,7 +128,7 @@ protected:
     TBOOL IsFlagged(TUINT a_uiFlag) const TSTRIPPED;
 
     TFLOAT m_fScheduleTimer;       // 0x0C
-    TUINT m_uiUnk10;               // 0x10
+    TUINT m_uiConditions;               // 0x10
     TUINT m_uiFlags;               // 0x14
     EnemyList m_oEnemies;          // 0x18
     ABaseEntity *m_pSelectedEnemy; // 0x20

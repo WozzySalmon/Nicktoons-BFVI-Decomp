@@ -39,7 +39,7 @@ public:
     TFLOAT m_fCentreY;                  // 0x18
     TTransformObject m_TransformObject; // 0x20..0xCF
     TBOOL m_bEnabled;                   // 0xD0
-    TFLOAT m_fUnkD4;                    // 0xD4
+    TFLOAT m_fUnusedD4;                    // 0xD4
 };
 
 #endif

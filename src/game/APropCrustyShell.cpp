@@ -151,7 +151,7 @@ void APropCrustyShell::Tick(TFLOAT a_fDeltaTime)
             m_fThrowTime += a_fDeltaTime;
             TFLOAT fAngle = TMath::Abs(a_fDeltaTime / m_fRiseTime) * g_fPi;
             TMatrix44 oMatrix = GetTransform();
-            oMatrix.Unk7F293358(fAngle);
+            oMatrix.RotateZ2(fAngle);
             SetMatrix(oMatrix);
         }
         TFLOAT fDistance = 0.2f;
@@ -217,7 +217,7 @@ void APropCrustyShell::OnEnterState(TINT a_iState)
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), m_fExplosionRadius, &uiCount, TNULL, TTRUE, 500, 0, TTRUE);
         for (TUINT32 i = 0; i < uiCount; i++) {
-            ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+            ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
             if (pEntity->IsA(&APlayerEntity::ms_oClass)) {
                 TVector4 vDirection = pEntity->GetPosition() - GetPosition();
                 vDirection.Normalise();

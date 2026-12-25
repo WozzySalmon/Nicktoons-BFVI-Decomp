@@ -17,7 +17,7 @@
 TDEFINE_CLASS_NORUNTIME(ABonusLevelPlayerReadyState, ABaseMenuState, 0x10000, 1);
 
 ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_iPlayer)
-    : m_oPrompt(&AGUIManager::ms_pSingleton->m_pData->m_oUnkAC)
+    : m_oPrompt(&AGUIManager::ms_pSingleton->m_pData->m_oPromptText)
 {
     m_iNoBack = 1;
     AInputManager2::ms_pSingleton->SetContext(0);
@@ -36,8 +36,8 @@ ABonusLevelPlayerReadyState::~ABonusLevelPlayerReadyState()
 
 void ABonusLevelPlayerReadyState::OnInsertion()
 {
-    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
-    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oUnk5B0;
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
+    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oBonusLevelMenu;
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, pBox);
     m_oMenu.Layout(0);
     TFLOAT fHalfHeight = pBox->m_fBottom * 0.5f;
@@ -57,7 +57,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oPrompt.ShowText(T2Locale::ms_pSingleton->GetString(127), TTRUE);
     m_oPrompt.SetAnchors(1, 7);
-    m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fUnk8E4);
+    m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fReadyPromptY);
     ABaseMenuState::OnInsertion();
 }
 

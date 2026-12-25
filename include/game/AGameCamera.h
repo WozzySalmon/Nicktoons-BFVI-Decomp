@@ -40,7 +40,7 @@ public:
         TVector3 m_vAt2;     // 0x28
         TFLOAT m_fFOV;       // 0x34
         TINT m_iRegion;      // 0x38
-        TINT m_iUnk3C;
+        TINT m_iUnused3C;
     };
 
     // A box where the camera looks from the side (0x20 bytes).
@@ -48,14 +48,14 @@ public:
         TVector4 *m_pCentre;    // 0x0
         TVector4 *m_apAxes[3];  // 0x4
         TFLOAT m_afHalfSize[3]; // 0x10
-        TINT m_iUnk1C;
+        TINT m_iUnused1C;
     };
 
     // A cylinder: the camera goes around it (0x28 bytes).
     struct Cylinder {
         const TVector4 &GetPosition() const { return *(const TVector4 *)&m_vPosition; }
 
-        TINT m_iUnk0;
+        TINT m_iUnused0;
         TFLOAT m_fRadius;     // 0x4
         TFLOAT m_fHeight;     // 0x8
         TFLOAT m_fFOV;        // 0xC

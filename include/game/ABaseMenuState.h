@@ -14,7 +14,7 @@ class ABaseMenuState : public AGameState {
 public:
     ABaseMenuState();
     virtual ~ABaseMenuState();
-    virtual void Unk7F045AF8();
+    virtual void OnRender();
     virtual TBOOL WasControllerRemoved() { return TTRUE; }
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();

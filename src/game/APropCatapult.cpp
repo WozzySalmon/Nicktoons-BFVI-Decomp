@@ -233,8 +233,8 @@ void APropCatapult::UpdateAim(TFLOAT a_fDeltaTime)
     else if (m_fVerticalAngle < m_fVerticalRangeMin)
         m_fVerticalAngle = m_fVerticalRangeMin;
     TMatrix44 oMatrix = m_oStartMatrix;
-    oMatrix.Unk7F2932B8(m_fHorizontalAngle);
-    oMatrix.Unk7F293218(m_fVerticalAngle);
+    oMatrix.RotateY2(m_fHorizontalAngle);
+    oMatrix.RotateX2(m_fVerticalAngle);
     SetMatrix(oMatrix);
 }
 

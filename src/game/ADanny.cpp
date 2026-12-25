@@ -302,8 +302,8 @@ const APlayerEntity::ClimbStates ADanny::ms_oClimbStates = {
 const APlayerEntity::ClimbStates *ADanny::GetClimbStates() { return &ms_oClimbStates; }
 
 const TCHAR *ADanny::GetIconSection() { return GetData()->m_szIcon; }
-TINT ADanny::Unk86() { return GetData()->m_bUnk80 != TFALSE; }
-TINT ADanny::Unk85() { return GetData()->m_bUnk84 != TFALSE; }
+TINT ADanny::Unk86() { return GetData()->m_bAIBlocks != TFALSE; }
+TINT ADanny::Unk85() { return GetData()->m_bAIFightsBack != TFALSE; }
 TFLOAT ADanny::GetTargetRange() { return GetData()->m_fTargetRange; }
 TFLOAT ADanny::GetTargetMinDot() { return GetData()->m_fTargetMinDot; }
 TFLOAT ADanny::GetSpecialRange() { return GetData()->m_fSpecialRange; }

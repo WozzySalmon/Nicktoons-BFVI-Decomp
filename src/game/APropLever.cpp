@@ -31,14 +31,14 @@ public:
 
     // Its type's data.
     struct Data {
-        TINT m_iUnk0;
-        TFLOAT m_fUnk4;     // 0x4
+        TINT m_iUnused0;
+        TFLOAT m_fInteractionRadius;     // 0x4
         TFLOAT m_fDistance; // 0x8: how far from it the character stands
     };
 
     // Where the character has to go, and the way to look (packet 19).
     struct PullPlace {
-        TVector4 m_avUnk[2];
+        TVector4 m_avPositionAndForward[2];
     };
 
     TBOOL m_bTriggerOnce;      // 0x140
@@ -46,7 +46,7 @@ public:
     TINT16 m_iIdleAnim;        // 0x148
     TINT16 m_iPullAnim;        // 0x14A
     TBOOL m_bPulling;          // 0x14C
-    TBOOL m_bUnk150;           // 0x150: set by packets 8 and 9
+    TBOOL m_bPulledByEvent;           // 0x150: set by packets 8 and 9
     AUsePrompt *m_pTarget;   // 0x154
 };
 
@@ -60,7 +60,7 @@ TClass APropLever::ms_oClass("APropLever", &AProp::ms_oClass, APropLever::Create
                        sizeof(APropLever), 16);
 
 APropLever::APropLever()
-    : m_bTriggerOnce(TFALSE), m_iPulls(0), m_iIdleAnim(-1), m_iPullAnim(-1), m_bPulling(TFALSE), m_bUnk150(TFALSE), m_pTarget(TNULL)
+    : m_bTriggerOnce(TFALSE), m_iPulls(0), m_iIdleAnim(-1), m_iPullAnim(-1), m_bPulling(TFALSE), m_bPulledByEvent(TFALSE), m_pTarget(TNULL)
 {
 }
 
@@ -100,7 +100,7 @@ void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
     case 1:
         if (!m_bPulling) {
             m_iPulls++;
-            if (!m_bUnk150 && HasUnlockEvent())
+            if (!m_bPulledByEvent && HasUnlockEvent())
                 DoLevelEvent();
             else
                 Pull();
@@ -109,8 +109,8 @@ void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
     case 2:
         if (!m_bPulling && (!m_bTriggerOnce || !m_iPulls)) {
             PullPlace oPlace;
-            oPlace.m_avUnk[1] = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
-            oPlace.m_avUnk[0] = GetPosition() - oPlace.m_avUnk[1] * ((Data *)GetTypeData())->m_fDistance;
+            oPlace.m_avPositionAndForward[1] = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
+            oPlace.m_avPositionAndForward[0] = GetPosition() - oPlace.m_avPositionAndForward[1] * ((Data *)GetTypeData())->m_fDistance;
             AEntityIOPacket oPacket;
             oPacket.m_iMessage = 0x13;
             oPacket.m_pData = &oPlace;
@@ -118,26 +118,26 @@ void APropLever::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
         }
         break;
     case 9:
-        if (m_bUnk150)
+        if (m_bPulledByEvent)
             break;
         // fall through
     case 8:
         Pull();
-        m_bUnk150 = TTRUE;
+        m_bPulledByEvent = TTRUE;
         break;
     case 10:
         if (m_bPulling == TTRUE) {
             m_bPulling = TFALSE;
             AddManualAnimation(m_iIdleAnim, 0.0f, 0.15f, 1.0f, 1.0f);
-        } else if (m_bUnk150) {
-            m_bUnk150 = TFALSE;
-            Unk7F0CBC24(this);
+        } else if (m_bPulledByEvent) {
+            m_bPulledByEvent = TFALSE;
+            SendMessage10(this);
         }
         break;
     }
 }
 
-TFLOAT APropLever::GetInteractionRadius() { return ((Data *)GetTypeData())->m_fUnk4; }
+TFLOAT APropLever::GetInteractionRadius() { return ((Data *)GetTypeData())->m_fInteractionRadius; }
 
 void APropLever::SetTargetable(TBOOL a_bTargetable)
 {

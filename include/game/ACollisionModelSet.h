@@ -30,7 +30,7 @@ struct ACollisionRayHit {
 
 typedef T2Vector<ACollisionRayHit, 256> ACollisionRayHits;
 
-// One collision mesh of a model (0x30 bytes; TUnk7F06741C in Nicktoons
+// One collision mesh of a model (0x30 bytes; ACollisionModelView in Nicktoons
 // Unite!). Its tests take the list (ACollisionModelInstance) of the instance they are for.
 // Code in game/ACollisionModel.cpp.
 class ACollisionModel {
@@ -84,7 +84,7 @@ public:
     virtual ~ACollisionModel(); // the vtable pointer is at 0x24
 };
 
-// The collision meshes of a model (0x94 bytes; TUnk7F067434 in Unite).
+// The collision meshes of a model (0x94 bytes).
 class ACollisionModelSet : public T2Vector<ACollisionModel *, 32> {
 public:
     ACollisionModelSet();

@@ -15,7 +15,7 @@
 #include "game/GXDraw.h"
 
 // The scene events carry no data the listeners use.
-struct TUnk7F18524CEvent {
+struct TRenderSceneEvent {
     TUINT8 m_aUnk[8];
 };
 
@@ -94,7 +94,7 @@ TINT TRenderGCInterface::BeginScene()
     if (TRenderInterface::BeginScene() == TTRUE) {
         m_bInScene = TTRUE;
         g_iClearWithCopy = 1;
-        TUnk7F18524CEvent oEvent;
+        TRenderSceneEvent oEvent;
         m_BeginSceneEmitter.Throw(&oEvent);
         fn_8004256C();
     }
@@ -103,7 +103,7 @@ TINT TRenderGCInterface::BeginScene()
 
 TINT TRenderGCInterface::EndScene()
 {
-    TUnk7F18524CEvent oEvent;
+    TRenderSceneEvent oEvent;
     m_EndSceneEmitter.Throw(&oEvent);
     fn_80042684();
     m_bInScene = TFALSE;

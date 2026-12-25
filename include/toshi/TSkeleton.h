@@ -163,7 +163,7 @@ public:
 struct TSkeletonBoneState {
     TQuaternion m_Rotation; // 0x0
     TVector3 m_Position;    // 0x10
-    TINT m_iUnk1C;          // 0x1C
+    TINT m_iUnused1C;          // 0x1C
 };
 
 class TAnimation : public TQList<TAnimation>::TNode {
@@ -208,7 +208,7 @@ public:
     TSkeletonInstance *m_pSkeletonInstance; // 0x8
     TINT16 m_iSeqID;                        // 0xC
     TUINT16 m_eFlags;                       // 0xE
-    TINT16 m_iUnk3;                         // 0x10
+    TINT16 m_iUnused10;                         // 0x10
     TINT m_eState;                          // 0x14
     TFLOAT m_fSpeed;                        // 0x18
     TFLOAT m_fWeight;                       // 0x1C
@@ -261,7 +261,7 @@ public:
     TFLOAT m_fTotalWeight;                  // 0x30
     TINT m_iLastUpdateTimeFrame;            // 0x34
     TINT m_iLastUpdateStateFrame;           // 0x38
-    TINT m_iUnk3C;                          // 0x3C
+    TINT m_iUnused3C;                          // 0x3C
 };
 
 inline TFLOAT TAnimation::GetDuration() const

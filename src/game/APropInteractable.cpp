@@ -64,11 +64,11 @@ TDEFINE_CLASS(APropInteractable, AProp, 0x10000, 16);
 static TSTRIPPED TFLOAT APropInteractable_Stripped1() { return 0.0f; }
 
 APropInteractable::APropInteractable()
-    : m_iState(STATE_Idle), m_iIdleAnim(-1), m_iInteractAnim(-1), m_iDestroyAnim(-1), m_iPickupType(23), m_iPickupCount(0), m_iUnk160(0),
+    : m_iState(STATE_Idle), m_iIdleAnim(-1), m_iInteractAnim(-1), m_iDestroyAnim(-1), m_iPickupType(23), m_iPickupCount(0), m_iUnused160(0),
       m_pCaller(TNULL), m_bSpawnPickups(TFALSE), m_iMaxHitPoints(-1), m_iHitPoints(-1), m_fTimer(0.0f), m_fDestructionDelay(0.0f),
       m_fRespawnDelay(5.0f), m_fDamageRadius(2.0f), m_iDamage(0), m_iRecoil(0), m_fTimeoutTime(0.0f), m_fTimeout(0.0f),
       m_fFadeOutTime(0.0f), m_fFadeInTime(0.0f), m_fSpawnPickupsDelay(0.0f), m_fSpawnPickupsTime(0.0f), m_pPickupable(TNULL),
-      m_pShaker(TNULL), m_oUnk3A0(&g_oGlobalAllocator, 0, 2), m_bDone(TFALSE), m_bUnlocked(TFALSE), m_iImpactSound(-1),
+      m_pShaker(TNULL), m_oUnused3A0(&g_oGlobalAllocator, 0, 2), m_bDone(TFALSE), m_bUnlocked(TFALSE), m_iImpactSound(-1),
       m_iExplosionSound(-1), m_pShadow(TNULL), m_pIcon(TNULL)
 {
     m_pFlags->m_uFlags |= 0x40;
@@ -245,7 +245,7 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
         }
         m_bDone = TFALSE;
         m_iHitPoints = m_iMaxHitPoints;
-        Unk7F0CBC24(this);
+        SendMessage10(this);
     } else if (!m_bDone && HasUnlockEvent()) {
         switch (a_rcPacket.m_iMessage) {
             case 3:

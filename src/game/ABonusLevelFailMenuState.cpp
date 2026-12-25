@@ -36,8 +36,8 @@ ABonusLevelFailMenuState::~ABonusLevelFailMenuState()
 
 void ABonusLevelFailMenuState::OnInsertion()
 {
-    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
-    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oUnk5B0;
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
+    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oBonusLevelMenu;
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, pBox);
     m_oMenu.Layout(0);
     TFLOAT fHalfHeight = pBox->m_fBottom * 0.5f;

@@ -13,7 +13,7 @@
 extern const TFLOAT g_fOnGroundTime;
 
 // Which of some numbers these are is unknown.
-TBOOL Unk7F163754(TINT a_iUnk)
+TBOOL IsBlockedByShell(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 2:
@@ -128,7 +128,7 @@ void ASandBreath::CatchPlayers(const TVector4 &a_rcPosition, TFLOAT a_fRadius)
             Victim *pVictim = GetFreeVictim();
             if (pVictim) {
                 pVictim->m_pPlayer = apPlayers[i];
-                pVictim->m_fTime = m_pOwner->GetUnkB4();
+                pVictim->m_fTime = m_pOwner->GetTrapTime();
                 if (pVictim->m_oPile.IsFinished())
                     pVictim->m_oPile.TriggerEffect(pVictim->m_pPlayer->GetTransform());
             }
@@ -192,8 +192,8 @@ void ASandBreath::UpdateVictims(TFLOAT a_fDeltaTime)
                     oTransform.Translate(0.0f, -0.5f, 0.0f);
                     rVictim.m_oShake.TriggerEffect(oTransform);
                 }
-                rVictim.m_fTime -= m_pOwner->GetUnkB8();
-                rVictim.m_fShakeTime = m_pOwner->GetUnkBC();
+                rVictim.m_fTime -= m_pOwner->GetShakeOffTime();
+                rVictim.m_fShakeTime = m_pOwner->GetShakeDelay();
             }
             rVictim.m_fTime -= a_fDeltaTime;
             if (rVictim.m_fTime <= 0.0f || !rVictim.m_pPlayer->IsTrapped()) {

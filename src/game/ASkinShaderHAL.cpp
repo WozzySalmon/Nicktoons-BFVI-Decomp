@@ -65,11 +65,11 @@ TBOOL ASkinShaderHAL::Create()
     m_aTables[1].Create(this, 4100);
     m_aTables[2].Create(this, 5100);
     m_oTable4.Create(this, -400);
-    m_iUnk88 = 0;
+    m_iUnused88 = 0;
     Validate();
     TShader::Create();
-    m_pUnk8C = CreateMaterial("no_mat");
-    m_pUnk8C->Create(0);
+    m_pNoMaterial = CreateMaterial("no_mat");
+    m_pNoMaterial->Create(0);
     return TTRUE;
 }
 
@@ -417,7 +417,7 @@ TBOOL ASkinMeshHAL::Render()
     pPacket->SetLightColour(pRenderer->m_LightColour.AsBasisVector3(BASISVECTOR_RIGHT));
     pPacket->SetLightDirection(pRenderer->m_LightDirection.AsBasisVector3(BASISVECTOR_RIGHT));
     pPacket->SetAlpha(pContext->m_fAlphaBlend);
-    pPacket->SetUnk7D(pContext->m_fShadeCoefficient);
+    pPacket->SetShadeCoefficient(pContext->m_fShadeCoefficient);
     s_oSkinMatrix = pContext->m_oWorldViewMatrix;
     return TTRUE;
 }

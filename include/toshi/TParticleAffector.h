@@ -24,7 +24,7 @@ public:
     };
 
     struct TRBHeader {
-        TUINT32 m_uiUnk0; // 0x0
+        TUINT32 m_uiUnused0; // 0x0
         TUINT32 m_eType;  // 0x4
         TUINT32 m_uiSize; // 0x8 (with the data that follows)
     };

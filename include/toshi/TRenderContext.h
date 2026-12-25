@@ -73,7 +73,7 @@ public:
             m_Proj.x = fProj;
             m_Proj.y = fProj;
             m_Centre.y = fHalfHeight;
-            m_fUnk18 = 1.0f;
+            m_fUnused18 = 1.0f;
         }
 
         // Two floats each, not TVector2s (OpenBarnyard's): a local
@@ -90,7 +90,7 @@ public:
         FLOATPAIR m_Proj;   // 0x8
         TFLOAT m_fNearClip; // 0x10
         TFLOAT m_fFarClip;  // 0x14
-        TFLOAT m_fUnk18;    // 0x18
+        TFLOAT m_fUnused18;    // 0x18
     };
 
     TRenderContext(TRenderInterface *a_pRenderer);
@@ -122,7 +122,7 @@ public:
     // The inverse of the model view matrix.
     const TMatrix44 &GetViewModelMatrix();
     // Makes the colour at 0x3C0 opaque white.
-    void Unk7F17E59C();
+    void ResetColour();
     static void ComputePerspectiveProjection(TMatrix44 &a_rOut, const VIEWPORTPARAMS &a_rcViewport,
                                              const PROJECTIONPARAMS &a_rcProjection);
 
@@ -142,15 +142,15 @@ public:
     {
         m_AmbientColor.Set(a_fRed, a_fGreen, a_fBlue, 0.0f);
     }
-    void SetUnk180(const TVector4 &a_rcValue) { m_vUnk180 = a_rcValue; }
-    void SetUnk190(const TVector3 &a_rcValue) { m_vUnk190 = a_rcValue; }
-    void SetUnk19C(const TVector2 &a_rcValue) { m_vUnk19C = a_rcValue; }
+    void SetLighting1(const TVector4 &a_rcValue) { m_vLighting1 = a_rcValue; }
+    void SetLighting2(const TVector3 &a_rcValue) { m_vLighting2 = a_rcValue; }
+    void SetLighting3(const TVector2 &a_rcValue) { m_vLighting3 = a_rcValue; }
 #endif
 
     TRenderInterface *m_pRenderer;            // 0x0
     TUINT32 m_eFlags;                         // 0x4
     TUINT32 m_uiClipFlags;                    // 0x8
-    TINT m_iUnkClip;                          // 0xC: the guard flags
+    TINT m_iGuardClipFlags;                          // 0xC: the guard flags
     TINT m_eCameraMode;                       // 0x10
     VIEWPORTPARAMS m_oParams;                 // 0x14
     PROJECTIONPARAMS m_ProjParams;            // 0x2C
@@ -162,10 +162,10 @@ public:
     TMatrix44 m_oViewWorldMatrix;             // 0x110
     TVector4 m_AmbientColor;                  // 0x150
     TVector4 m_FogColor;                      // 0x160
-    TVector4 m_vUnk170;                       // 0x170: w is a distance fade
-    TVector4 m_vUnk180;                       // 0x180
-    TVector3 m_vUnk190;                       // 0x190
-    TVector2 m_vUnk19C;                       // 0x19C: copied as a pair (TLightingNode)
+    TVector4 m_vFade;                       // 0x170: w is a distance fade
+    TVector4 m_vLighting1;                       // 0x180
+    TVector3 m_vLighting2;                       // 0x190
+    TVector2 m_vLighting3;                       // 0x19C: copied as a pair (TLightingNode)
     TFLOAT m_fFogDistanceStart;               // 0x1A4
     TFLOAT m_fFogDistanceEnd;                 // 0x1A8
     TUINT8 m_aUnk1AC[4];                      // 0x1AC
@@ -178,7 +178,7 @@ public:
     TFLOAT m_fAlphaBlend;                         // 0x3B0: the alpha blend
     TFLOAT m_fDistanceFade;                         // 0x3B4: a distance fade
     TFLOAT m_fShadeCoefficient;                         // 0x3B8: the shade coefficient
-    TBOOL m_bUnk3BC;                          // 0x3BC
+    TBOOL m_bUnused3BC;                          // 0x3BC
     TUINT8 m_aColour[4];                      // 0x3C0: a colour
     TCameraObject *m_pCamera;                 // 0x3C4
 };

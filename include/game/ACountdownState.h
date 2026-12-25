@@ -22,8 +22,8 @@ public:
     virtual TINT CheckForControllerRemoval();
 
     void ShowCount();
-    AAnimatedValueSettings Unk7F049744() __asm__("fn_7F049744");
-    AAnimatedValueSettings Unk7F04981C() __asm__("fn_7F04981C");
+    AAnimatedValueSettings GetScaleSettings();
+    AAnimatedValueSettings GetFadeSettings();
 
     TFLOAT m_fTime;  // 0x2c
     TINT m_iCount;   // 0x30

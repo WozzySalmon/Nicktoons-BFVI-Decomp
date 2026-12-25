@@ -394,7 +394,7 @@ static void SetMaterialTexture(TMaterial *a_pMaterial, const TCHAR *a_szTexture,
     TTextureResourceHAL *pTexture;
     AT2TextureNode *pNode = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szTexture);
     if (pNode == TNULL || (pTexture = pNode->m_pTexture) == TNULL) {
-        ATextureLibraryManager::ms_pSingleton->Unk7F0317F8();
+        ATextureLibraryManager::ms_pSingleton->WalkTextures();
         pTexture = g_pTextureFactory->m_pChecker;
     }
     if (a_pMaterial->IsA(&ASkinMaterial::ms_oClass) || a_pMaterial->IsA(&AWorldMaterial::ms_oClass))

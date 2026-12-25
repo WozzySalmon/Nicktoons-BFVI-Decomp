@@ -44,7 +44,7 @@ public:
     TINT m_iNumPages;                  // 0x2F4
     TINT m_iPage;                      // 0x2F8
     TINT m_iState;                     // 0x2FC
-    TFLOAT m_fUnk300;                  // 0x300
+    TFLOAT m_fUnused300;                  // 0x300
     TBOOL m_bClosed;                   // 0x304
     AInputHelper m_oInput;             // 0x308
     AAnimatedValue m_oSlide;             // 0x328

@@ -8,24 +8,15 @@
 #include "game/APickupData.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
-
-// The type's data (APickup::GetTypeData).
-struct TPickupData {
-    TINT m_iUnk00;
-    const TCHAR *m_szModel;
-    TINT m_iUnk08;
-    TFLOAT m_fUnk0C;
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-};
+#include "game/APickupTypeData.h"
 
 
-inline TINT APickupDamageBoost::GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
-inline TINT APickupDamageBoost::GetFadeTime() { return ((TPickupData *)GetTypeData())->m_iUnk14; }
+inline TINT APickupDamageBoost::GetAmount() { return ((APickupTypeData *)GetTypeData())->m_iAmount; }
+inline TINT APickupDamageBoost::GetFadeTime() { return ((APickupTypeData *)GetTypeData())->m_iFadeTime; }
 inline TFLOAT APickupDamageBoost::GetFactor() { return APickupData::ms_pSingleton->m_pData->m_fDamageFactor; }
-inline const TCHAR *APickupDamageBoost::GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
-inline TFLOAT APickupDamageBoost::GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
-inline TINT APickupDamageBoost::GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
+inline const TCHAR *APickupDamageBoost::GetModelName() { return ((APickupTypeData *)GetTypeData())->m_szModel; }
+inline TFLOAT APickupDamageBoost::GetDyingTime() { return ((APickupTypeData *)GetTypeData())->m_fDyingTime; }
+inline TINT APickupDamageBoost::GetNumFlashes() { return ((APickupTypeData *)GetTypeData())->m_iNumFlashes; }
 
 TClass *APickupDamageBoost::GetClass() const { return &ms_oClass; }
 TObject *APickupDamageBoost::CreateTObject() { return (TObject *)(ABaseEntity *)new APickupDamageBoost(); }

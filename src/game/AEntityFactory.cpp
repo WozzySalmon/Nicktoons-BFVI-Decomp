@@ -61,7 +61,7 @@ void AEntityFactory::AddEntity(ABaseEntity *a_pEntity)
     TBOOL bFound = TFALSE;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
         if (m_pFlags[i].m_pOwner == a_pEntity) {
-            m_pFlags[i].m_iUnk08 = TTRUE;
+            m_pFlags[i].m_iUsed = TTRUE;
             bFound = TTRUE;
             break;
         }
@@ -77,7 +77,7 @@ void AEntityFactory::RemoveEntity(ABaseEntity *a_pEntity)
     TBOOL bFound = TFALSE;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
         if (m_pFlags[i].m_pOwner == a_pEntity) {
-            m_pFlags[i].m_iUnk08 = TFALSE;
+            m_pFlags[i].m_iUsed = TFALSE;
             bFound = TTRUE;
             break;
         }
@@ -103,8 +103,8 @@ void AEntityFactory::Tick(TFLOAT a_fDelta, TUINT a_uiFlags)
     AEntityFramework::PreTick();
     AEntityHash *pGrid = AEntityHash::ms_pSingleton;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
-        AEntityFlags &rFlags = TUnk7F0CFlagsAt(m_pFlags, i);
-        if (!rFlags.m_iUnk08)
+        AEntityFlags &rFlags = GetEntityFlags(m_pFlags, i);
+        if (!rFlags.m_iUsed)
             continue;
         ABaseEntity *pEntity = rFlags.m_pOwner;
         if ((a_uiFlags & 1) && !(rFlags.m_uFlags & 0x20000))
@@ -129,7 +129,7 @@ void AEntityFactory::PreRenderUpdate()
 {
     AEntityFlags *pFlags = m_pFlags;
     for (TINT i = 0; i < m_iFlagsCount; i++) {
-        if (pFlags[i].m_iUnk08) {
+        if (pFlags[i].m_iUsed) {
             if (pFlags[i].m_uFlags & 0x800)
                 pFlags[i].m_pOwner->PreRenderUpdate();
             if (pFlags[i].m_uFlags & 0x8000)
@@ -167,7 +167,7 @@ void AEntityFactory::SetAllUnitTimeStamps(TUINT a_uiSearch)
         it->m_uiSearch = a_uiSearch;
 }
 
-void AEntityFactory::Unk7F0C5920()
+void AEntityFactory::SendMessage10()
 {
     T2DList<ABaseEntity>::Iterator it = m_oEntities.Begin();
     T2DList<ABaseEntity>::Iterator itEnd = m_oEntities.End();
@@ -222,7 +222,7 @@ void AEntityFactory::UpdateEntitiesLOD()
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vCentre, 32.0f, &uiCount, TNULL, TTRUE, 500, 0, TFALSE);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (pEntity->IsFlagged(0x1000))
             continue;
         TVector4 vPosition = pEntity->GetBasePosition();

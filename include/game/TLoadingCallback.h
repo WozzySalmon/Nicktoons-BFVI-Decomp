@@ -16,7 +16,7 @@ public:
     static TLoadingCallback *ms_pInstance;
 
     // The empty first word (what it is for is unknown).
-    TINT m_iUnk00;           // 0x0
+    TINT m_iUnused00;           // 0x0
     t_Callback m_fnCallback; // 0x4
 };
 

@@ -86,7 +86,7 @@ static void RenderWorldVis(TModelInstance *a_pInstance, void *a_pSection)
 
 static void RenderCellMesh(CellMeshSphere *a_pMeshSphere, RenderData *a_pRenderData)
 {
-    a_pMeshSphere->m_pCellMesh->m_pMesh->m_uiUnk1C |= 8;
+    a_pMeshSphere->m_pCellMesh->m_pMesh->m_uiFlags |= 8;
 }
 
 ATerrainInterface::ATerrainInterface(TINT a_iStartGroup)
@@ -435,7 +435,7 @@ void ATerrainInterface::Update(TFLOAT a_fDeltaTime)
     if (m_iCurrentGroup >= 0 && m_iPreviousGroup != m_iCurrentGroup) {
         // Going back and forth between two groups doesn't load them each time.
         if (m_iGroupBefore == m_iCurrentGroup && m_fTimeBack < 0.5f && IsCreated(AGameEventManager::ms_pSingleton) &&
-            !AGameEventManager::ms_pSingleton->Unk7F089F78()) {
+            !AGameEventManager::ms_pSingleton->IsInSpecialLevel()) {
             m_fTimeBack += a_fDeltaTime;
         } else {
             m_fTimeBack = 0.0f;

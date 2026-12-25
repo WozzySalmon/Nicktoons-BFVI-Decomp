@@ -38,8 +38,8 @@ struct AModelFileHeader {
 
 // The start of the "Materials" symbol of a model file; its entries follow.
 struct AModelFileMaterials {
-    TUINT32 m_uiUnk00;    // 0x0
-    TUINT32 m_uiUnk04;    // 0x4
+    TUINT32 m_uiUnused00;    // 0x0
+    TUINT32 m_uiUnused04;    // 0x4
     TINT m_iNumEntries;   // 0x8
     TUINT32 m_uiSize;     // 0xC
 };

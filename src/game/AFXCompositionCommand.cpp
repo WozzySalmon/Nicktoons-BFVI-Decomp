@@ -138,11 +138,11 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
         return TFALSE;                                                                                           \
     }
     case TYPE_ROTATEX:
-        EXECUTE_ROTATE_AXIS(Unk7F293218)
+        EXECUTE_ROTATE_AXIS(RotateX2)
     case TYPE_ROTATEY:
-        EXECUTE_ROTATE_AXIS(Unk7F2932B8)
+        EXECUTE_ROTATE_AXIS(RotateY2)
     case TYPE_ROTATEZ:
-        EXECUTE_ROTATE_AXIS(Unk7F293358)
+        EXECUTE_ROTATE_AXIS(RotateZ2)
     case TYPE_ALPHA: {
         if (a_fTime > m_oBlendParams.m_fDuration + m_fTime) {
             SetModelOpacity(a_rInstance.m_apModels[m_oBlendParams.m_iModel], m_oBlendParams.m_fTo);
@@ -255,11 +255,11 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
         return TFALSE;                                                                                                          \
     }
     case TYPE_ROTATEXLOOP:
-        EXECUTE_ROTATE_LOOP(TYPE_ROTATEXLOOP, Unk7F293218)
+        EXECUTE_ROTATE_LOOP(TYPE_ROTATEXLOOP, RotateX2)
     case TYPE_ROTATEYLOOP:
-        EXECUTE_ROTATE_LOOP(TYPE_ROTATEYLOOP, Unk7F2932B8)
+        EXECUTE_ROTATE_LOOP(TYPE_ROTATEYLOOP, RotateY2)
     case TYPE_ROTATEZLOOP:
-        EXECUTE_ROTATE_LOOP(TYPE_ROTATEZLOOP, Unk7F293358)
+        EXECUTE_ROTATE_LOOP(TYPE_ROTATEZLOOP, RotateZ2)
     case TYPE_TRIGGERPARTICLELOOP: {
         AFXCompositionInstance::ParticleEffect &rEffect = a_rInstance.m_aParticleEffects[m_oParticleParams.m_iParticle];
         if (rEffect.m_pEffect == TNULL && rEffect.m_iEffect >= 0 && AStaticCVars::cvEnableParticles.GetBool() == TTRUE) {
@@ -339,11 +339,11 @@ TBOOL AFXCompositionCommand::Execute(TFLOAT a_fTime, TFLOAT a_fDeltaTime, AFXCom
         break;                                                                                                                                \
     }
     case TYPE_SETROTATIONX:
-        EXECUTE_SET_ROTATION(Unk7F293218)
+        EXECUTE_SET_ROTATION(RotateX2)
     case TYPE_SETROTATIONY:
-        EXECUTE_SET_ROTATION(Unk7F2932B8)
+        EXECUTE_SET_ROTATION(RotateY2)
     case TYPE_SETROTATIONZ:
-        EXECUTE_SET_ROTATION(Unk7F293358)
+        EXECUTE_SET_ROTATION(RotateZ2)
     }
     return TTRUE;
 }

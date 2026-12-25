@@ -35,7 +35,7 @@ ATestLevelSelectState::~ATestLevelSelectState() {}
 
 void ATestLevelSelectState::OnInsertion()
 {
-    m_oMenu.AddText(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000t\000a\000t\000e\000"), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(TS16_LITERAL("\000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000 \000S\000t\000a\000t\000e\000"), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(TS16_LITERAL("\000O\000l\000d\000 \000T\000e\000s\000t\000 \000L\000e\000v\000e\000l\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(TS16_LITERAL("\0000\0001\000 \000-\000 \000T\000r\000e\000v\000'\000s\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(TS16_LITERAL("\0000\0002\000 \000-\000 \000O\000l\000l\000i\000e\000'\000s\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);

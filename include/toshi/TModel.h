@@ -230,7 +230,7 @@ public:
     t_CustomRenderCB m_fnCustomRenderCb;    // 0xC
     void *m_pCustomRenderCbUserData;        // 0x10
     TINT m_iCurrentLOD;                     // 0x14
-    TINT m_iUnk18;                          // 0x18
+    TINT m_iUnused18;                          // 0x18
 };
 
 #endif

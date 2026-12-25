@@ -132,8 +132,8 @@ public:
         TFLOAT m_fSpecialRange;    // 0xC8
         TFLOAT m_fSpecialMinDot;   // 0xCC
         TFLOAT m_fSpecialAngle;    // 0xD0
-        TBOOL m_bUnkD4;            // 0xD4
-        TBOOL m_bUnkD8;            // 0xD8
+        TBOOL m_bAIBlocks;            // 0xD4
+        TBOOL m_bAIFightsBack;            // 0xD8
     };
 
     APatrick();
@@ -185,7 +185,7 @@ public:
     static const States ms_oStates;
     static const ClimbStates ms_oClimbStates;
 
-    TFLOAT m_fUnk4E0;           // 0x4E0
+    TFLOAT m_fUnused4E0;           // 0x4E0
     TVector4 m_vSlideDirection; // 0x4F0
     TFLOAT m_fTilt;             // 0x500
 };

@@ -114,7 +114,7 @@ TScheduleEntry *ASandGruntSchedule::TranslateSchedule(TINT a_eSchedule)
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F0DA93C_Stripped()
+static TSTRIPPED TFLOAT ASandGruntSchedule_Stripped()
 {
     return -1.0f;
 }

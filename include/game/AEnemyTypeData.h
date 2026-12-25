@@ -20,7 +20,7 @@ struct AEnemyTypeData {
     TFLOAT m_fBeenAttackedTime; // 0x2C
     TFLOAT m_fGotoAttackTimeLimit;  // 0x30
     TFLOAT m_fGotoAttackTimeUpdate; // 0x34
-    TFLOAT m_fUnk38;
+    TFLOAT m_fUnused38;
     TFLOAT m_fLeaderRange;          // 0x3C
     TINT m_iSelectEnemyType;    // 0x40
     TINT m_iMaxMobSquadSize;    // 0x44

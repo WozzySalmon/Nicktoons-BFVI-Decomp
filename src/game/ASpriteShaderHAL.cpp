@@ -155,7 +155,7 @@ void ASpriteShaderHAL::Flush() {}
 ASpriteMaterialHAL::ASpriteMaterialHAL()
 {
     for (TUINT32 i = 0; i < 1; i++)
-        m_auiUnk48[i] = 0;
+        m_auiUnused48[i] = 0;
 }
 
 ASpriteMaterialHAL::~ASpriteMaterialHAL() {}
@@ -166,7 +166,7 @@ ASpriteMeshHAL::~ASpriteMeshHAL() {}
 
 TBOOL ASpriteMeshHAL::Create(TUINT32 a_uiFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices)
 {
-    m_iUnk10 = a_uiFlags;
+    m_uiFlags = a_uiFlags;
     m_State |= State_Created;
     return TTRUE;
 }

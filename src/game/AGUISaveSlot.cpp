@@ -61,7 +61,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     // The slot's number.
     TStringManager::String16Format(m_aTexts[TEXT_Number].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(0x6A), a_iNumber);
     m_aTexts[TEXT_Number].m_oText.ShowText(m_aTexts[TEXT_Number].m_awText, TTRUE);
-    m_aTexts[TEXT_Number].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_aTexts[TEXT_Number].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     TFLOAT fNumberWidth, fNumberHeight;
     m_aTexts[TEXT_Number].m_oText.GetDimensions(fNumberWidth, fNumberHeight);
     m_aTexts[TEXT_Number].m_oText.GetTransform().Scale(pData->m_fSlotNumberScale, pData->m_fSlotNumberScale);
@@ -139,7 +139,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     else if (a_bUnk == TTRUE)
         pPicture = T2GUITextureSectionManager::GetTextureSection(pData->m_szEmptySlotPicture);
     else
-        pPicture = T2GUITextureSectionManager::GetTextureSection(pData->m_szUnk6A0);
+        pPicture = T2GUITextureSectionManager::GetTextureSection(pData->m_szOtherSlotPicture);
     SetPictureSection(&m_oPicture, pPicture);
     m_oPicture.SetAnchors(3, 3);
     TFLOAT fPictureWidth, fPictureHeight;

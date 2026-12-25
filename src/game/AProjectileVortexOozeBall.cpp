@@ -34,7 +34,7 @@ void AProjectileVortexOozeBall::OnHitWorld(AProjectileHit *a_pHit)
         m_vPosition, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() == TNULL)
             continue;
         TUINT uiFlags = pEntity->GetFlags();
@@ -63,7 +63,7 @@ void AProjectileVortexOozeBall::OnHitPlayer(AProjectileHit *a_pHit)
         m_vPosition, 1.5f, &uiCount, TNULL, 1, 0x1f4, 0, 1);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() == TNULL)
             continue;
         TUINT uiFlags = pEntity->GetFlags();

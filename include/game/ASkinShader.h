@@ -39,10 +39,10 @@ public:
     virtual void SetPointLights(TBOOL a_bEnable);
     virtual TBOOL IsPointLightsEnabled();
 
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-    TFLOAT m_fUnk18;
-    TINT m_iUnk1C;
+    TINT m_iUnused10;
+    TINT m_iUnused14;
+    TFLOAT m_fUnused18;
+    TINT m_iUnused1C;
 };
 
 class ASkinMaterial : public TMaterial {
@@ -62,7 +62,7 @@ public:
     virtual void EnableEnvMap(TINT a_iUnk, TINT a_iIndex);
 
     BLENDMODE m_eBlendMode;
-    TINT m_iUnk50;
+    TINT m_iUnused50;
 };
 
 class ASkinMesh : public TMesh {
@@ -73,7 +73,7 @@ public:
     virtual ~ASkinMesh();
     virtual void OnDestroy();
 
-    TUINT32 m_uiUnk10;
+    TUINT32 m_uiUnused10;
     TMaterial *m_pOwnMaterial;
 };
 

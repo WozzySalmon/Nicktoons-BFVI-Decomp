@@ -18,7 +18,7 @@ struct TParticleEffectSystem {
     TBOOL HasFlag(TUINT32 a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
 
     TMatrix44 *m_pTransform;            // 0x0
-    TUINT32 m_uiUnk4;                   // 0x4
+    TUINT32 m_uiUnused4;                   // 0x4
     TParticleKeyframeTimeline *m_pKeys; // 0x8
     TUINT32 m_uiFlags;                  // 0xC
 };

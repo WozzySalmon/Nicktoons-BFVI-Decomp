@@ -46,8 +46,8 @@ public:
     TINT *m_piLinks;  // 0x1c
 
     struct TPair {
-        TINT m_iUnk0;
-        TINT m_iUnk4;
+        TINT m_iPath;
+        TINT m_iPoint;
     };
 
     TINT m_iPairCount;  // 0x20

@@ -210,9 +210,9 @@ void AGreatCarapaceBack::UpdateShaking(TFLOAT a_fDeltaTime)
     if (fTarget < 0.0f)
         fAngle = -fAngle;
     if (m_aShakes[m_iShake].m_iDirection == 0 || m_aShakes[m_iShake].m_iDirection == 1)
-        oMatrix.Unk7F293358(fAngle);
+        oMatrix.RotateZ2(fAngle);
     else
-        oMatrix.Unk7F293218(fAngle);
+        oMatrix.RotateX2(fAngle);
     SetMatrix(oMatrix);
     m_fShakeAngle += fAngle;
     if ((fAngle < 0.0f && m_fShakeAngle <= fTarget) || (fAngle >= 0.0f && m_fShakeAngle >= fTarget)) {

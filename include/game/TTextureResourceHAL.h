@@ -65,7 +65,7 @@ public:
     TFLOAT m_fMaxLOD;       // 0x90
     TFLOAT m_fLODBias;       // 0x94
     union {
-        TUINT32 m_uiUnk98;      // 0x98
+        TUINT32 m_uiUnused98;      // 0x98
         TUINT16 m_auiSize98[2]; // 0x98
     };
     TUINT32 m_uiNumMipLevels; // 0x9C

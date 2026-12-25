@@ -13,7 +13,7 @@ struct AIMoveGoal_t {
 
     TVector4 m_vGoal;       // 0x00
     TVector4 m_vFacing;     // 0x10
-    TINT m_iUnk20;          // 0x20
+    TINT m_iUnused20;          // 0x20
     TINT m_eMoveType;       // 0x24
     TFLOAT m_fRadius;       // 0x28
 };

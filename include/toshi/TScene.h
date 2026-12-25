@@ -19,10 +19,10 @@ public:
 
     TBOOL m_bInScene;                    // 0x2C
     TUINT m_uiSceneStamp;                // 0x30
-    TUINT m_uiUnk34;                     // 0x34
-    TUINT m_uiUnk38;                     // 0x38
-    TUINT m_uiUnk3C;                     // 0x3C
-    TUINT m_uiUnk40;                     // 0x40
+    TUINT m_uiUnused34;                     // 0x34
+    TUINT m_uiUnused38;                     // 0x38
+    TUINT m_uiUnused3C;                     // 0x3C
+    TUINT m_uiUnused40;                     // 0x40
     TFLOAT m_fDeltaTime;                 // 0x44
     TFLOAT m_fAbsTime;                   // 0x48
     TMatrixStack m_oRenderMatrix;        // 0x50

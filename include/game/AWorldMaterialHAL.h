@@ -17,7 +17,7 @@ public:
     virtual void PreRender();
     virtual void PostRender();
     virtual void SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage);
-    virtual void Unk7F039FC4(TINT a_iStage) { m_aiUnk8C[a_iStage] = 0; }
+    virtual void DisableDepthTest(TINT a_iStage) { m_aiDepthTest[a_iStage] = 0; }
 
     void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk);
     // The order table of a blended material, from its flags.
@@ -34,7 +34,7 @@ public:
     TUINT8 m_uiAlphaReference;  // 0x78
     TUINT8 m_uiDepthFlags;      // 0x79: 1 tests the depth, 2 writes it
     TINT m_aiStageModes[4];          // 0x7C: how each stage is mixed
-    TINT m_aiUnk8C[4];          // 0x8C
+    TINT m_aiDepthTest[4];          // 0x8C
 };
 
 inline TBOOL AWorldMaterialHAL::IsFlag(TUINT32 a_uiFlag) const { return (m_eFlags & a_uiFlag) != 0; }

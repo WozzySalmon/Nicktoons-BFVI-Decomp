@@ -220,7 +220,7 @@ public:
     // 0x0 is TSingleton (an empty base takes a word here).
     T2SList<AAILink> *m_pLinks;          // 0x0004
     T2SList<AAINode> *m_pNodes;          // 0x0008
-    TINT m_iUnk0C;                       // 0x000C
+    TINT m_iKeepArrays;                       // 0x000C
     TUINT16 m_uiNextNodeID;              // 0x0010
     T2DList<AStarNode> m_oAStarPool;     // 0x0014
     AAINodeHash *m_pNodeHash;            // 0x001C

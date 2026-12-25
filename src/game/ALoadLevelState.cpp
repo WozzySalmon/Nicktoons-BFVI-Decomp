@@ -395,7 +395,7 @@ void ALoadLevelState::OnRemoval()
     } else if (AGameEventManager::ms_pSingleton->m_iContinuing == 1) {
         AGameState *pState = (AGameState *)new (g_apPoolBlocks[0]) AInGameState();
         AGameStateController::ms_pSingleton->PushState(pState);
-        AGameEventManager::ms_pSingleton->Unk7F08A2F8();
+        AGameEventManager::ms_pSingleton->RestoreAfterLoad();
     } else {
         AGameEventManager::ms_pSingleton->StartLevel();
     }
@@ -694,7 +694,7 @@ void ALoadLevelState::PlayAnimation(const TCHAR *a_szName)
     pAnimation->m_eState = 0;
 }
 
-void ALoadLevelState::Unk7F045AF8() {}
+void ALoadLevelState::OnRender() {}
 
 // A removed function; only its number is left.
 static TSTRIPPED TFLOAT ALoadLevelState_Stripped() { return -1.0f; }

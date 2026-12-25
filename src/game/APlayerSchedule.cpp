@@ -163,7 +163,7 @@ void APlayerSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
         if (m_pGroundGoalJob) {
             if (m_pGroundGoalJob->IsReady()) {
                 TBOOL bSuccessful = m_pGroundGoalJob->IsSuccessful();
-                m_pPlayerBehaviour->m_iUnk1100 = m_pGroundGoalJob->m_eResult;
+                m_pPlayerBehaviour->m_iGroundGoalResult = m_pGroundGoalJob->m_eResult;
                 CancelPathBuildJob();
                 if (!bSuccessful) {
                     OnTaskFailed(1);

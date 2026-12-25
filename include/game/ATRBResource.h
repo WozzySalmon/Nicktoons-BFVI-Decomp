@@ -44,10 +44,10 @@ public:
     TTRB m_oTRB;        // 0x1C
     TBOOL m_bLoaded;    // 0x15C
     void *m_pMain;      // 0x160: the "Main" symbol
-    TINT m_iUnk164;     // 0x164
+    TINT m_iUnused164;     // 0x164
 };
 
-inline ATRBResource::ATRBResource(const TCHAR *a_szName, const TCHAR *a_szPath) : m_strName(a_szName), m_strPath(a_szPath), m_bLoaded(TFALSE), m_pMain(TNULL), m_iUnk164(0) {}
+inline ATRBResource::ATRBResource(const TCHAR *a_szName, const TCHAR *a_szPath) : m_strName(a_szName), m_strPath(a_szPath), m_bLoaded(TFALSE), m_pMain(TNULL), m_iUnused164(0) {}
 
 inline ATRBResource::~ATRBResource()
 {

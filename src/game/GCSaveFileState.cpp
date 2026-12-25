@@ -22,7 +22,7 @@ GCSaveFileState::GCSaveFileState(TINT a_iUnk)
 {
     m_iStep = 0;
     m_iFileNo = -1;
-    m_iUnk13DC = a_iUnk;
+    m_iShowSaved = a_iUnk;
     m_fTime = 0.0f;
     if (m_pSKU->m_iMode != SaveLoadSKU::MODE_Autosave) {
         if (m_pSKU->m_iFileNo >= 0 && a_iUnk)
@@ -94,7 +94,7 @@ GCSaveLoadState *GCSaveFileState::Run(TFLOAT a_fDeltaTime)
                 m_pSKU->m_iResult = -5;
             delete this;
             return TNULL;
-        case SaveLoadSKU::MODE_Unk6:
+        case SaveLoadSKU::MODE_HeaderSave:
             switch (m_pSKU->m_iCardResult) {
             case -5:
                 m_pSKU->m_iResult = -1;
@@ -103,13 +103,13 @@ GCSaveLoadState *GCSaveFileState::Run(TFLOAT a_fDeltaTime)
             case 0:
                 m_pSKU->m_iResult = 1;
                 delete this;
-                return new GCSaveFinishedState(1, m_iUnk13DC);
+                return new GCSaveFinishedState(1, m_iShowSaved);
             default:
                 m_pSKU->m_iResult = -5;
                 delete this;
                 return new GCSaveFinishedState(0, 1);
             }
-        case SaveLoadSKU::MODE_Unk3:
+        case SaveLoadSKU::MODE_NewGameSave:
             switch (m_pSKU->m_iCardResult) {
             case -5:
                 m_pSKU->m_iResult = -1;
@@ -118,13 +118,13 @@ GCSaveLoadState *GCSaveFileState::Run(TFLOAT a_fDeltaTime)
             case 0:
                 m_pSKU->m_iResult = 1;
                 delete this;
-                return new GCSaveFinishedState(1, m_iUnk13DC);
+                return new GCSaveFinishedState(1, m_iShowSaved);
             default:
                 m_pSKU->m_iResult = -1;
                 delete this;
                 return new GCSaveFinishedState(0, 1);
             }
-        case SaveLoadSKU::MODE_Unk4:
+        case SaveLoadSKU::MODE_SettingsSave:
             switch (m_pSKU->m_iCardResult) {
             case -5:
                 m_pSKU->m_iResult = -1;
@@ -133,7 +133,7 @@ GCSaveLoadState *GCSaveFileState::Run(TFLOAT a_fDeltaTime)
             case 0:
                 m_pSKU->m_iResult = 1;
                 delete this;
-                return new GCSaveFinishedState(1, m_iUnk13DC);
+                return new GCSaveFinishedState(1, m_iShowSaved);
             default:
                 m_pSKU->m_iResult = -1;
                 delete this;
@@ -148,7 +148,7 @@ GCSaveLoadState *GCSaveFileState::Run(TFLOAT a_fDeltaTime)
             case 0:
                 m_pSKU->m_iResult = 1;
                 delete this;
-                return new GCSaveFinishedState(1, m_iUnk13DC);
+                return new GCSaveFinishedState(1, m_iShowSaved);
             default:
                 m_pSKU->m_iResult = -5;
                 delete this;

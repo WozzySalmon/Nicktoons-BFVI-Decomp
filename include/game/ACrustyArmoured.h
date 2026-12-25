@@ -105,7 +105,7 @@ public:
 
     TINT m_iShellHealth;                    // 0x1F0
     TBOOL m_bHiding;                        // 0x1F4: it waits under its shell
-    TINT m_iUnk1F8;                         // 0x1F8
+    TINT m_iUnused1F8;                         // 0x1F8
     APropCrustyShell *m_pShell;             // 0x1FC: the one it wears
     APropCrustyShell *m_pTargetShell;       // 0x200: the one it goes to
     TBOOL m_bLostShell;                     // 0x204: it charges

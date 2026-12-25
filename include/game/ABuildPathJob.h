@@ -33,7 +33,7 @@ public:
     AAINavigator *m_pNavigator;                      // 0x10
     TVector4 m_vGoal;   // 0x20
     TFLOAT m_fRadius;                                // 0x30
-    TBOOL m_bUnk34;                                  // 0x34
+    TBOOL m_bUnused34;                                  // 0x34
     TINT m_eGroundGoal;                              // 0x38
     TBOOL m_bHasFacing;                              // 0x3C
     TINT m_eDoubleBuffer;                            // 0x40
@@ -52,7 +52,7 @@ inline void ABuildPathJob::Init(AAINavigator *a_pNavigator, const TVector4 &a_rv
     m_oState.m_vStart = a_rvStart;
     m_vGoal = a_rvGoal;
     m_fRadius = a_fRadius;
-    m_bUnk34 = a_bUnk;
+    m_bUnused34 = a_bUnk;
     m_eGroundGoal = a_eGroundGoal;
     m_bHasFacing = a_pFacing != TNULL;
     m_eDoubleBuffer = a_eDoubleBuffer;

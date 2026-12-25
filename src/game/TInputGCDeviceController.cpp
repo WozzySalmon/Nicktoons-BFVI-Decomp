@@ -11,7 +11,7 @@ TUINT TInputGCDeviceController::ms_uiResetMask = 0;
 
 TInputGCDeviceController::TInputGCDeviceController()
 {
-    m_fUnk94 = 0.0f;
+    m_fUnused94 = 0.0f;
 }
 
 TInputGCDeviceController::~TInputGCDeviceController()

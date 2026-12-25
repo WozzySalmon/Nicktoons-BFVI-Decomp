@@ -17,7 +17,7 @@ AGUIFrame::AGUIFrame(TBOOL a_bSlanted, TBOOL a_bFillParent, const AGUIFrameStyle
     m_bFillParent = a_bFillParent;
     m_pStyle = a_pStyle;
     m_fSlant = 1.0f;
-    m_iUnkC4 = 0;
+    m_iUnusedC4 = 0;
     m_bFrameShown = TTRUE;
     m_bUseSmallSections = TFALSE;
     m_bSmallSections = TFALSE;

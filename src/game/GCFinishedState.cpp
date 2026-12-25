@@ -20,10 +20,10 @@ GCFinishedState::GCFinishedState(TBOOL a_bSucceeded, TBOOL a_bMessage)
     } else {
         m_pSKU->ShowText(TNULL, 5.0f);
         switch (m_pSKU->m_iMode) {
-        case SaveLoadSKU::MODE_Unk1:
+        case SaveLoadSKU::MODE_NewGameLoad:
             Ask3(0x1DE, 0x5F, 0x61, 0x61, 0x5F, -1, -1, 0x66, 0x61);
             break;
-        case SaveLoadSKU::MODE_Unk9:
+        case SaveLoadSKU::MODE_ChangedCardLoad:
             Ask2(0x1DE, 0x5F, 0x66, 0x5F, -1, -1, -1);
             break;
         default:
@@ -63,7 +63,7 @@ GCSaveLoadState *GCFinishedState::Run(TFLOAT a_fDeltaTime)
         delete this;
         return new GCCheckCardState();
     case 2:
-        if (m_pSKU->m_iResult == -1 && (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1 || m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk9))
+        if (m_pSKU->m_iResult == -1 && (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad || m_pSKU->m_iMode == SaveLoadSKU::MODE_ChangedCardLoad))
             m_pSKU->m_iResult = 0;
         if (m_bMessage) {
             delete this;

@@ -134,7 +134,7 @@ void AVegieBrute::ThrowProjectile()
     m_pProjectile->m_iAttackType = 41;
     m_pProjectile->m_iRecoil = GetData()->m_iProjectileRecoil;
     m_pProjectile->m_fBurstRadius = GetData()->m_fSeedPodRadius;
-    m_pProjectile->m_fRadius = GetData()->m_fUnkB8;
+    m_pProjectile->m_fRadius = GetData()->m_fProjectileRadius;
     m_pProjectile = TNULL;
 }
 

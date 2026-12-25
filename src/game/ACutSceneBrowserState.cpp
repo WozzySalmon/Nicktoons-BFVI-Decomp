@@ -62,8 +62,8 @@ void ACutSceneBrowserState::FreeData()
 void ACutSceneBrowserState::OnInsertion()
 {
     T2Locale *pLocale = T2Locale::ms_pSingleton;
-    m_oMenu.AddText(pLocale->GetString(0x98), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
-    m_pList = m_oMenu.AddList(TNULL, 4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk2A4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
+    m_oMenu.AddText(pLocale->GetString(0x98), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
+    m_pList = m_oMenu.AddList(TNULL, 4, &AGUIManager::ms_pSingleton->m_pData->m_oCutsceneList, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
 
     for (TINT i = 0; i < g_pCutsceneData->m_iCount; i++) {
         TINT iMovie = GetMovie(i);

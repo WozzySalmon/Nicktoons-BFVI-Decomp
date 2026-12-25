@@ -75,10 +75,10 @@ public:
         TINT m_iShellRun;        // 0xC4
         TINT m_iShellThrow;      // 0xC8
         TINT m_iShellDrop;       // 0xCC
-        TINT m_iUnkD0;           // 0xD0
+        TINT m_iVibrate;           // 0xD0
         TINT m_iUse;             // 0xD4: a switch or a lever
-        TINT m_iUnkD8;           // 0xD8
-        TINT m_iUnkDC;           // 0xDC
+        TINT m_iUnusedD8;           // 0xD8
+        TINT m_iUnusedDC;           // 0xDC
         TINT m_iCelebrate;       // 0xE0
     };
 

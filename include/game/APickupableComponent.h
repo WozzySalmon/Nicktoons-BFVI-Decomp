@@ -22,7 +22,7 @@ public:
 
     // The global data (data/entities/GlobalData/APickupableComponentData.trb).
     struct Data {
-        TFLOAT m_fUnk00;
+        TFLOAT m_fUnused00;
         TFLOAT m_fGravity;    // 0x4
         TFLOAT m_fThrowSpeed; // 0x8
         TFLOAT m_fThrowAngle; // 0xC: the throw goes up by it

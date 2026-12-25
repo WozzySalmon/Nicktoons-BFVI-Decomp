@@ -7,7 +7,7 @@
 class T2GUIMaterial;
 
 // A GUI element that draws a textured polygon (a triangle strip) from a list of
-// points (0x68 bytes; TUnk7F2AE338 in Nicktoons Unite!). Code in
+// points (0x68 bytes). Code in
 // game/T2GUIPolygon.cpp.
 class T2GUIPolygon : public T2GUIElement {
 public:

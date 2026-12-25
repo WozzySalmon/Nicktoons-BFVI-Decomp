@@ -1,6 +1,6 @@
 // Unit 0x7F07DE98-0x7F081E20: the collision meshes of a model
 // (include/game/ACollisionModelSet.h) and the queries against them, which OPCODE
-// does (game/Unk7F064A8C.cpp in Nicktoons Unite!).
+// does (game/ACollisionModel.cpp in Nicktoons Unite!).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ACollisionFunctor.h"
@@ -85,7 +85,7 @@ struct ATriangleHit {
 
     TINT m_iGroup;                                   // 0x0
     TVector4 m_vNormal; // 0x10
-    TFLOAT m_fUnk20;                                 // 0x20
+    TFLOAT m_fFacing;                                 // 0x20
     const TVector4 *m_apVertices[3];                 // 0x24
 };
 
@@ -93,9 +93,9 @@ struct ATriangleHit {
 struct ATriangleHitSort {
     TINT operator()(const ATriangleHit &a_rcRecord1, const ATriangleHit &a_rcRecord2) const
     {
-        if (a_rcRecord2.m_fUnk20 < a_rcRecord1.m_fUnk20)
+        if (a_rcRecord2.m_fFacing < a_rcRecord1.m_fFacing)
             return 1;
-        if (a_rcRecord2.m_fUnk20 > a_rcRecord1.m_fUnk20)
+        if (a_rcRecord2.m_fFacing > a_rcRecord1.m_fFacing)
             return -1;
         return 0;
     }
@@ -498,7 +498,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, const TVe
                 if (a_pFunctor->PreFilterSpherePoly(vWorld))
                     continue;
             }
-            oHit.m_fUnk20 = 1.0f;
+            oHit.m_fFacing = 1.0f;
             oHits.Push(oHit);
         }
     }
@@ -582,7 +582,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, const TVector
                 pItem->m_vCenter.Normalise();
                 if (bTurned || bMoved) {
                     TMatrix44::TransformVectorBatched(&pItem->m_vHalfSize, rMatrix, pItem->m_apVertices, 3);
-                    TMatrix44::Unk7F16D3AC(pItem->m_vCenter, rMatrix, pItem->m_vCenter);
+                    TMatrix44::RotateVector2(pItem->m_vCenter, rMatrix, pItem->m_vCenter);
                     pItem->m_uiInWorld = 0;
                 } else {
                     pItem->m_uiInWorld = 1;
@@ -810,10 +810,10 @@ TBOOL ACollisionModel::CollideSweptAABB(ACollisionModelInstance *a_pList, const 
                 vSide2.Substract(*aRecords[i].m_apVertices[2], *aRecords[i].m_apVertices[0]);
                 aRecords[i].m_vNormal.CrossProduct(vSide1, vSide2);
                 aRecords[i].m_vNormal.Normalise();
-                aRecords[i].m_fUnk20 = TVector4::DotProduct3(aRecords[i].m_vNormal, vDirection);
+                aRecords[i].m_fFacing = TVector4::DotProduct3(aRecords[i].m_vNormal, vDirection);
             }
             for (TINT j = 0; j < iNumFaces; j++) {
-                if (aRecords[j].m_iGroup < 0 || aRecords[j].m_fUnk20 >= 0.0f)
+                if (aRecords[j].m_iGroup < 0 || aRecords[j].m_fFacing >= 0.0f)
                     continue;
                 if (a_pFunctor) {
                     TVector4 avCorners[3];

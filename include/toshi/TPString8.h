@@ -66,7 +66,7 @@ public:
     explicit TPString8(TPooledString8 *a_pPooled) : m_oRef(a_pPooled) {}
     TPString8(TPString8Pool *a_pPool, const TCHAR *a_szString);
     // Creates a string from a pool (the one in the game's string manager,
-    // TUnk80196050::GetTPString8Pool(), in most calls). They return the
+    // TStringPools::GetTPString8Pool(), in most calls). They return the
     // string by value: the caller passes the address of the result as a
     // hidden first argument (r3, then the pool in r4), and the result is
     // built there, so TPString8 x = Create(...) and a temporary passed on

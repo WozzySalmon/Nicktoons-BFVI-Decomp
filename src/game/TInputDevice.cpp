@@ -7,7 +7,7 @@ TDEFINE_CLASS_NORUNTIME(TInputDevice, TObject, 0x10000, 1);
 TInputDevice::TInputDevice()
     : m_Repeats(0, 16), m_Array2(0, 16)
 {
-    m_bUnknown = TFALSE;
+    m_bUnused34 = TFALSE;
     m_bIsAcquired = TFALSE;
     m_pInputInterface = TNULL;
 }

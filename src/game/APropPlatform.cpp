@@ -157,8 +157,8 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     }
     m_iAnimIdle = CreateManualAnimation("anim_idle");
     if (a_pProperties->m_iPairCount > 0) {
-        m_pPath = &g_pWaypointData->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
-        m_iStartPoint = m_iPoint = a_pProperties->m_pPairs[0].m_iUnk4;
+        m_pPath = &g_pWaypointData->GetPath(a_pProperties->m_pPairs[0].m_iPath);
+        m_iStartPoint = m_iPoint = a_pProperties->m_pPairs[0].m_iPoint;
         PlanForward(m_iPoint, m_iPoint, m_oCurve, m_aiNext);
         SetPlatformFlag(PLATFORMFLAG_Branch, m_pPath->GetPoint(m_iPoint).IsMarked());
         m_fLongest = GetLongestDistance();
@@ -439,10 +439,10 @@ AWaypointDataPoint *APropPlatform::GetNextPoint(TINT a_iPoint, TBOOL a_bReverse,
         if ((rPoint.m_pNext[i].m_iFlags & 1) ? !a_bReverse : a_bReverse) {
             if (!pFirst) {
                 iFirst = rPoint.m_pNext[i].m_iPoint;
-                pFirst = m_pPath->Unk7F126654(iFirst);
+                pFirst = m_pPath->GetPointPointer(iFirst);
             } else if (!pSecond) {
                 iSecond = rPoint.m_pNext[i].m_iPoint;
-                pSecond = m_pPath->Unk7F126654(iSecond);
+                pSecond = m_pPath->GetPointPointer(iSecond);
             }
         }
     }
@@ -505,7 +505,7 @@ TFLOAT APropPlatform::GetLongestDistance()
         const TVector4 &rcPosition = rPoint.m_pNode->m_vPosition;
         for (TINT j = 0; j < rPoint.m_iNumNext; j++) {
             if (rPoint.m_pNext[j].m_iFlags & 1) {
-                TFLOAT fDistance = TVector4::Distance(rcPosition, m_pPath->Unk7F126654(rPoint.m_pNext[j].m_iPoint)->m_pNode->m_vPosition);
+                TFLOAT fDistance = TVector4::Distance(rcPosition, m_pPath->GetPointPointer(rPoint.m_pNext[j].m_iPoint)->m_pNode->m_vPosition);
                 fLongest = TMath::Max(fDistance, fLongest);
             }
         }
@@ -599,7 +599,7 @@ TFLOAT APlatformOscillator::Update(TFLOAT a_fDeltaTime)
     return 0.0f;
 }
 
-inline AWaypointDataPoint *AWaypointDataPath::Unk7F126654(TINT a_iIndex)
+inline AWaypointDataPoint *AWaypointDataPath::GetPointPointer(TINT a_iIndex)
 {
     return &m_pPoints[a_iIndex];
 }

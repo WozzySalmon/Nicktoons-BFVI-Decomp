@@ -14,17 +14,17 @@ struct TTextureDescription {
     const TCHAR *m_szName;  // 0x4
     TUINT m_uiWidth;        // 0x8
     TUINT m_uiHeight;       // 0xC
-    TINT m_iUnk10;
+    TINT m_iUnused10;
     void *m_pData;          // 0x14
-    TINT m_iUnk18;
+    TINT m_iUnused18;
     void *m_pUnk1C;         // 0x1C
     void *m_pUnk20;         // 0x20
     TUINT8 m_aUnk24[8];
     TUINT m_uiUnk2C;        // 0x2C
-    TINT m_iUnk30;
+    TINT m_iUnused30;
 };
 
-// A texture made from a texture file's description (Unite's TUnk7F060D94).
+// A texture made from a texture file's description (Unite's ATexture).
 // Code in game/AMaterialLibrary.cpp.
 class ATextureData {
 public:
@@ -36,7 +36,7 @@ public:
     // Frees it.
     void Destroy();
 
-    TINT m_iUnk00;            // 0x0
+    TINT m_iUnused00;            // 0x0
     TTextureResourceHAL *m_pTexture; // 0x4
 };
 
@@ -73,7 +73,7 @@ public:
     TString8 m_oStr08;                // 0x8
     ATexture *m_pBlock;    // 0x14: the array with its count in front
     ATextureArray m_oTextures; // 0x18
-    TTRB m_oUnk20;                    // 0x20
+    TTRB m_oUnused20;                    // 0x20
 };
 
 // The loaded texture files (0xC bytes). Code in game/AMaterialLibraryManagerList.cpp.
@@ -93,7 +93,7 @@ public:
 
     static AMaterialLibraryManagerList *ms_pSingleton;
     // 1: a file's textures that an earlier one has are skipped.
-    static TINT ms_iUnk801352BC __asm__("lbl_801352BC");
+    static TINT ms_iSkipLoadedTextures;
 
     T2DList<AMaterialLibrary> m_oFiles; // 0x4
 };

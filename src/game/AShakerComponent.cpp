@@ -122,9 +122,9 @@ void AShakerComponent::Tick(TFLOAT a_fDeltaTime)
         if (fTarget < 0.0f)
             fAngle = -fAngle;
         if (m_aSwings[m_iSwing].m_iDirection == 0 || m_aSwings[m_iSwing].m_iDirection == 1)
-            oMatrix.Unk7F293358(fAngle);
+            oMatrix.RotateZ2(fAngle);
         else
-            oMatrix.Unk7F293218(fAngle);
+            oMatrix.RotateX2(fAngle);
         m_pOwner->SetMatrix(oMatrix);
         m_fAngle += fAngle;
         if ((fAngle < 0.0f && m_fAngle <= fTarget) || (fAngle >= 0.0f && m_fAngle >= fTarget)) {

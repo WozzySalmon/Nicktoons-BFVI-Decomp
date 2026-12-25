@@ -138,7 +138,7 @@ TBOOL TModelSceneObject::RenderIfVisible()
             return TFALSE;
         if (iClipFlags != 0) {
             iClipFlags = TRenderContext::CullSphereToFrustum(oBounding, pContext->GetUnkPlanes(), iClipFlags,
-                                                             pContext->m_iUnkClip);
+                                                             pContext->m_iGuardClipFlags);
             if (iClipFlags < 0)
                 return TFALSE;
         }
@@ -183,7 +183,7 @@ TBOOL TModelSceneObject::RenderIfVisible()
     if (iLOD >= pModel->m_iNumLODs)
         iLOD = pModel->m_iNumLODs - 1;
 
-    SetFade(pContext, 0x400, pContext->m_vUnk170.w, fDistance, s_fContextFade1Start, s_fContextFade1End);
+    SetFade(pContext, 0x400, pContext->m_vFade.w, fDistance, s_fContextFade1Start, s_fContextFade1End);
     SetFade(pContext, 0x800, pContext->m_fDistanceFade, fDistance, s_fContextFade2Start, s_fContextFade2End);
 
     m_pModelInstance->SetLOD(iLOD);

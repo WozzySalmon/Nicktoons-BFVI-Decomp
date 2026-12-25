@@ -24,7 +24,7 @@ struct ARockMonsterData {
     TFLOAT m_fAttackedTimeOut; // 0x38
     TFLOAT m_fBeenAttackedTime; // 0x3C
     TUINT8 m_aUnk40[0x8];
-    TFLOAT m_fUnk48; // 0x48
+    TFLOAT m_fTask9Time; // 0x48
     TINT m_iSelectEnemyType; // 0x4C
     TINT m_iMobBehaviourType; // 0x50
     TFLOAT m_afThreat[6]; // 0x54
@@ -51,7 +51,7 @@ struct ARockMonsterData {
     TFLOAT m_fAttackRange2Max; // 0xC0
     TFLOAT m_fAttackRangeOptimal2; // 0xC4
     TFLOAT m_fJumpExtra; // 0xC8
-    TFLOAT m_fUnkCC;
+    TFLOAT m_fUnusedCC;
     TFLOAT m_fAttackJumpSpeed; // 0xD0
 };
 

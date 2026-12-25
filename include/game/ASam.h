@@ -135,8 +135,8 @@ public:
         TINT m_iPeelerDamage;         // 0x78
         TFLOAT m_fSpecialCost;        // 0x7C
         TINT m_iPeelerRecoil;         // 0x80
-        TBOOL m_bUnk84;               // 0x84
-        TBOOL m_bUnk88;               // 0x88
+        TBOOL m_bAIBlocks;               // 0x84
+        TBOOL m_bAIFightsBack;               // 0x88
     };
 
     ASam();

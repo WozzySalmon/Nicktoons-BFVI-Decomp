@@ -20,7 +20,7 @@ public:
 
     AGameState();
     virtual ~AGameState();
-    virtual void Unk7F045AF8() {}
+    virtual void OnRender() {}
     virtual TBOOL WasControllerRemoved() { return TFALSE; }
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
@@ -46,7 +46,7 @@ public:
 
     T2DList<AGameState> m_ChildStates; // 0xC
     AInputButtons m_oInputButtons;             // 0x14: the keyboard key it watches
-    TINT m_iUnk24;                     // 0x24
+    TINT m_iUnused24;                     // 0x24
     TUINT8 m_uiStateFlags;                   // 0x28
 };
 

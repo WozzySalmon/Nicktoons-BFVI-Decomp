@@ -50,9 +50,9 @@ GCSaveLoadState *GCSaveFinishedState::Run(TFLOAT a_fDeltaTime)
         return new GCCheckCardState();
     case 2:
         switch (m_pSKU->m_iMode) {
-        case SaveLoadSKU::MODE_Unk3:
-        case SaveLoadSKU::MODE_Unk5:
-        case SaveLoadSKU::MODE_Unk6:
+        case SaveLoadSKU::MODE_NewGameSave:
+        case SaveLoadSKU::MODE_EndLevelSave:
+        case SaveLoadSKU::MODE_HeaderSave:
             delete this;
             AAutosaveManager::GetSingleton()->m_bEnabled = 0;
             return new GCMessageState(0x1CF);

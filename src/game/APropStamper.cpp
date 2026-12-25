@@ -108,7 +108,7 @@ void APropStamper::Stamp()
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), GetHalfSize().Magnitude(), &uiCount, TNULL,
                                                                             TFALSE, 500, 0, TTRUE);
     for (TUINT i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
             GetCollisionObject()->CollideAABB(pEntity->GetCollisionObject()->m_vCenter, pEntity->GetCollisionObject()->GetHalfSize(), 1, TNULL) == TTRUE) {
             TVector4 vDirection;

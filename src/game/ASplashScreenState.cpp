@@ -47,7 +47,7 @@ void ASplashScreenState::OnInsertion()
     m_oText.SetEnabled(TTRUE);
     m_oText.Select();
     m_oText.SetAnchors(7, 7);
-    m_oText.m_oTransform.SetTranslation(pData->m_fUnkA08, -pData->m_fUnkA0C);
+    m_oText.m_oTransform.SetTranslation(pData->m_fSplashTextX, -pData->m_fSplashTextY);
     ABaseMenuState::OnInsertion();
     PlaceButtonPrompts(13, 7, 0.0f, 0.0f);
     PlayMenuMusic();

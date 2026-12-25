@@ -26,7 +26,7 @@ TINT ASandGruntBehaviour::SelectAttackSchedule()
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.
-static TSTRIPPED TFLOAT TUnk7F0DA858_Stripped()
+static TSTRIPPED TFLOAT ASandGruntBehaviour_Stripped()
 {
     return -1.0f;
 }

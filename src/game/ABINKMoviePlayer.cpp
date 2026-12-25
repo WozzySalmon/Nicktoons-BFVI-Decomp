@@ -276,7 +276,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
             fn_8003BD50(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight - MOVIE_HEIGHT_SUBTITLES);
             g_oVideoState.m_iFrameBufferOffset = ((g_oVideoState.m_oMode.m_uiWidth + 15) & 0xFFF0) * MOVIE_HEIGHT_SUBTITLES * 2;
         } else {
-            g_oVideoState.m_bUnk54 = TFALSE;
+            g_oVideoState.m_bCopiesDisplay = TFALSE;
         }
         AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pElement);
     }
@@ -331,7 +331,7 @@ void ABINKMoviePlayer::ResetDisplayCopy()
     fn_8003BCD4(0, 0, g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
     fn_8003BD50(g_oVideoState.m_oMode.m_uiWidth, g_oVideoState.m_oMode.m_uiHeight);
     g_oVideoState.m_iFrameBufferOffset = 0;
-    g_oVideoState.m_bUnk54 = TTRUE;
+    g_oVideoState.m_bCopiesDisplay = TTRUE;
 }
 
 void ABINKMoviePlayer::CloseMovie()

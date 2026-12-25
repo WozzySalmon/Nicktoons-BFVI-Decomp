@@ -28,7 +28,7 @@ struct AVegieBruteData {
     TINT m_iIdleType; // 0x6C
     TINT m_iAttackType; // 0x70
     TINT m_iAttackedType; // 0x74
-    TFLOAT m_fUnk78;
+    TFLOAT m_fUnused78;
     TINT m_iAttackDamage; // 0x7C
     TINT m_iAttackRecoil; // 0x80
     TFLOAT m_fChooseAttackRange0Min; // 0x84
@@ -44,14 +44,14 @@ struct AVegieBruteData {
     TFLOAT m_fAttackRange1Max; // 0xAC
     TFLOAT m_fAttackRangeOptimal1; // 0xB0
     TFLOAT m_fAttackRecoverTime1; // 0xB4
-    TFLOAT m_fUnkB8;
+    TFLOAT m_fProjectileRadius;
     TFLOAT m_fProjectileSpeed; // 0xBC
     TINT m_iProjectileDamage; // 0xC0
     TINT m_iProjectileRecoil; // 0xC4
     TFLOAT m_fSeedPodRadius; // 0xC8
     TINT m_iCounterDamage; // 0xCC
     TINT m_iCounterRecoil; // 0xD0
-    TFLOAT m_fUnkD4;
+    TFLOAT m_fUnusedD4;
     TFLOAT m_fCounterRange; // 0xD8
     TFLOAT m_fAttackRecoverTime2; // 0xDC
     TFLOAT m_fCounterMinDot; // 0xE0

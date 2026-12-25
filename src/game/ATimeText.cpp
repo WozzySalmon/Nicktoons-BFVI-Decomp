@@ -9,7 +9,7 @@
 #include "game/AGUIManager.h"
 
 ATimeText::Part::Part()
-    : m_oText(&AGUIManager::ms_pSingleton->m_pData->m_oUnkC4), m_strText(TS16_LITERAL("\000")), m_fScale(1.0f), m_fGap(0.0f)
+    : m_oText(&AGUIManager::ms_pSingleton->m_pData->m_oTimeText), m_strText(TS16_LITERAL("\000")), m_fScale(1.0f), m_fGap(0.0f)
 {
 }
 

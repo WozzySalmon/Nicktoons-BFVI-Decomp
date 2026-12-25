@@ -39,8 +39,8 @@ struct AInputDeviceHandle {
 extern AInputDeviceHandle g_oNoController;
 
 // The controllers that somebody has taken.
-typedef T2Vector<AInputDeviceHandle, 2> TUnk801350A0;
-template <> TBOOL TUnk801350A0::IsEmpty() const;
+typedef T2Vector<AInputDeviceHandle, 2> AInputDeviceList;
+template <> TBOOL AInputDeviceList::IsEmpty() const;
 
 // The input manager (0x154 bytes), kept in AInputManager2::ms_pSingleton: it has the pads and
 // the control modes. Code in game/AInputManager2.cpp and game/AInputManager2GC.cpp.
@@ -96,7 +96,7 @@ public:
     static AInputManager2 *ms_pSingleton;
 
     AInputDeviceHandle m_aControllers[NUM_CONTROLLERS]; // 0x4
-    TUnk801350A0 m_oInGameControllers;                     // 0x14
+    AInputDeviceList m_oInGameControllers;                     // 0x14
     AInputMap m_oActions;                   // 0x28
     TINT m_iContext;                            // 0x134: the control mode
     AInputDeviceHandle m_oActiveDevice;                         // 0x138: the only one that counts, if any

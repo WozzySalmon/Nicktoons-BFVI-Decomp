@@ -13,7 +13,7 @@ struct ADamnBirdData : public AEnemyTypeData {
     TFLOAT m_fAttackRangeMin; // 0x8C
     TFLOAT m_fAttackRangeMax; // 0x90
     TFLOAT m_fAttackRangeOptimal; // 0x94
-    TFLOAT m_fUnk98;
+    TFLOAT m_fUnused98;
     TFLOAT m_fPeckMinDot; // 0x9C
 };
 

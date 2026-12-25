@@ -117,7 +117,7 @@ void SaveLoadSKU::StartSettingsSave()
     FillFileHeader();
     m_pSaveData->ResetHeader();
     m_pSaveData->UpdateChecksum();
-    m_iMode = MODE_Unk4;
+    m_iMode = MODE_SettingsSave;
     m_pJob = new GCCheckCardState();
 }
 
@@ -126,7 +126,7 @@ void SaveLoadSKU::StartEndLevelSave()
     FillFileHeader();
     m_pSaveData->ResetHeader();
     m_pSaveData->UpdateChecksum();
-    m_iMode = MODE_Unk5;
+    m_iMode = MODE_EndLevelSave;
     m_pJob = new GCCheckCardState();
 }
 
@@ -135,7 +135,7 @@ void SaveLoadSKU::Unk19()
     FillFileHeader();
     m_pSaveData->ResetHeader();
     m_pSaveData->UpdateChecksum();
-    m_iMode = MODE_Unk6;
+    m_iMode = MODE_HeaderSave;
     m_pJob = new GCCheckCardState();
 }
 
@@ -150,7 +150,7 @@ void SaveLoadSKU::StartAutosave()
 
 void SaveLoadSKU::StartAutosaveCheck()
 {
-    m_iMode = MODE_Unk8;
+    m_iMode = MODE_AutosaveCheck;
     m_pJob = new GCCheckCardState();
 }
 
@@ -159,25 +159,25 @@ void SaveLoadSKU::StartNewGameSave()
     FillFileHeader();
     m_pSaveData->ResetHeader();
     m_pSaveData->UpdateChecksum();
-    m_iMode = MODE_Unk3;
+    m_iMode = MODE_NewGameSave;
     m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::StartLoadGameLoad()
 {
-    m_iMode = MODE_Unk2;
+    m_iMode = MODE_LoadGameLoad;
     m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::StartNewGameLoad()
 {
-    m_iMode = MODE_Unk1;
+    m_iMode = MODE_NewGameLoad;
     m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::Unk25()
 {
-    m_iMode = MODE_Unk9;
+    m_iMode = MODE_ChangedCardLoad;
     m_pJob = new GCCheckCardState();
 }
 

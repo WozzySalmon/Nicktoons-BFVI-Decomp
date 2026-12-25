@@ -13,6 +13,6 @@ void AVortexLookAt::ProcessParams(AEntityParams *a_pParams)
 {
     AInvisibleEntity::ProcessParams(a_pParams);
     ATriggerUtil::ProcessParams(a_pParams);
-    m_iPath = a_pParams->m_pPairs->m_iUnk0;
-    m_iPoint = a_pParams->m_pPairs->m_iUnk4;
+    m_iPath = a_pParams->m_pPairs->m_iPath;
+    m_iPoint = a_pParams->m_pPairs->m_iPoint;
 }

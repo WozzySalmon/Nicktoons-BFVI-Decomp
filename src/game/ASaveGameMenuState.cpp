@@ -35,7 +35,7 @@ ASaveGameMenuState::~ASaveGameMenuState() {}
 
 void ASaveGameMenuState::OnInsertion()
 {
-    m_oMenu.AddText(TS16_LITERAL("\000S\000a\000v\000e\000 \000G\000a\000m\000e\000"), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(TS16_LITERAL("\000S\000a\000v\000e\000 \000G\000a\000m\000e\000"), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(TS16_LITERAL("\000S\000l\000o\000t\000 \0001\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(TS16_LITERAL("\000S\000l\000o\000t\000 \0002\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(TS16_LITERAL("\000S\000l\000o\000t\000 \0003\000"), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);

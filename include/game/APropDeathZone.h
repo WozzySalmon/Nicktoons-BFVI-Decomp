@@ -36,7 +36,7 @@ public:
 
     // Its type's data.
     struct Data {
-        TINT m_iUnk0;
+        TINT m_iUnused0;
         TFLOAT m_fRespawnTime; // 0x4
         TFLOAT m_fForgetTime;  // 0x8
     };

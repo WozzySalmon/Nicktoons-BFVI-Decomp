@@ -46,7 +46,7 @@ TMemory::TMemory()
         m_aBlockSlots[i].m_pPtr = TNULL;
         m_FreeBlocks.InsertTail(&m_aBlockSlots[i]);
     }
-    TUtil::MemSet(m_auiUnk248, 0, sizeof(m_auiUnk248));
+    TUtil::MemSet(m_auiUnused248, 0, sizeof(m_auiUnused248));
     m_bFlag1 = TFALSE;
     m_bFlag2 = TTRUE;
 }
@@ -64,7 +64,7 @@ TBOOL TMemory::Initialise(TUINT a_uiHeapSize, TUINT a_uiReservedSize, TUINT a_ui
     pMemory->m_pMemory = TNULL;
     pMemory->m_pGlobalBlock = TNULL;
     pMemory->m_uiGlobalFlags = 0;
-    pMemory->m_uiUnk23C = 0;
+    pMemory->m_uiUnused23C = 0;
     ms_pGlobalMutex = (TMutex *)SysAlloc(sizeof(TMutex));
     ms_pGlobalMutex->Create();
     pMemory->m_uiReservedSize = a_uiReservedSize;
@@ -404,8 +404,8 @@ void TMemory::GetMemInfo(MemInfo &a_rMemInfo, MemBlock *a_pMemBlock)
     if (!a_pMemBlock)
         a_pMemBlock = GetSingleton()->m_pGlobalBlock;
 
-    a_rMemInfo.m_uiUnk3 = 28;
-    a_rMemInfo.m_uiUnk4 = 28;
+    a_rMemInfo.m_uiOverhead = 28;
+    a_rMemInfo.m_uiFixedOverhead = 28;
     a_rMemInfo.m_uiTotalSize = 0;
     a_rMemInfo.m_uiLogicTotalSize = 0;
     a_rMemInfo.m_uiLargestHole = 0;
@@ -421,19 +421,19 @@ void TMemory::GetMemInfo(MemInfo &a_rMemInfo, MemBlock *a_pMemBlock)
     MemNode *pHole = a_pMemBlock->m_pFirstHole;
     TUINT uiTotalSize = a_pMemBlock->m_uiTotalSize1;
     TUINT uiUnk = (TUINT)pHole - (TUINT)a_pMemBlock - 88;
-    a_rMemInfo.m_uiUnk3 = uiUnk;
+    a_rMemInfo.m_uiOverhead = uiUnk;
     a_rMemInfo.m_uiTotalSize = uiTotalSize;
     a_rMemInfo.m_uiLogicTotalSize = uiTotalSize;
     a_rMemInfo.m_uiSmallestProcess = (TUINT)-1;
     a_rMemInfo.m_uiSmallestHole = (TUINT)-1;
-    a_rMemInfo.m_uiUnk4 = uiUnk;
+    a_rMemInfo.m_uiFixedOverhead = uiUnk;
     a_rMemInfo.m_uiLargestProcess = 0;
     a_rMemInfo.m_uiLargestHole = 0;
 
     TUINT uiNodeSize = pHole->uiSize;
 
     while ((uiNodeSize & ~3) != 0) {
-        a_rMemInfo.m_uiUnk3 += sizeof(MemNode) - 4;
+        a_rMemInfo.m_uiOverhead += sizeof(MemNode) - 4;
         TUINT uiHoleSize = pHole->uiSize & ~3;
 
         if (IsProcess(pHole)) {
@@ -458,7 +458,7 @@ void TMemory::GetMemInfo(MemInfo &a_rMemInfo, MemBlock *a_pMemBlock)
         uiNodeSize = pHole->uiSize;
     }
 
-    a_rMemInfo.m_uiLogicTotalUsed += a_rMemInfo.m_uiTotalUsed + a_rMemInfo.m_uiUnk4;
+    a_rMemInfo.m_uiLogicTotalUsed += a_rMemInfo.m_uiTotalUsed + a_rMemInfo.m_uiFixedOverhead;
     a_rMemInfo.m_uiLogicTotalFree = a_rMemInfo.m_uiTotalFree;
 
     if (a_rMemInfo.m_uiSmallestHole == (TUINT)-1)

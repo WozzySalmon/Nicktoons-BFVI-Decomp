@@ -13,7 +13,7 @@ TDEFINE_CLASS_NORUNTIME(AWorldMaterial, TMaterial, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(AWorldMesh, AMesh, 0x10000, 1);
 
 AWorldShader::AWorldShader()
-    : m_fUnk14(0.5f), m_uiUnk18(0)
+    : m_fUnused14(0.5f), m_uiUnused18(0)
 {
 }
 

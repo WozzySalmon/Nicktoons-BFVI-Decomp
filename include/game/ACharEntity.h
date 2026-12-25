@@ -40,14 +40,14 @@ public:
         struct Recoil {
             TFLOAT m_fForce;  // 0x0
             TFLOAT m_fLift;   // 0x4
-            TFLOAT m_fUnk08;
-            TFLOAT m_fUnk0C;
+            TFLOAT m_fTime;
+            TFLOAT m_fDrag;
         };
 
-        TFLOAT m_fUnk00;
+        TFLOAT m_fUnused00;
         TFLOAT m_fForce1; // 0x4: recoil 1, without a lift
-        TFLOAT m_fUnk08;
-        TFLOAT m_fUnk0C;
+        TFLOAT m_fTime1;
+        TFLOAT m_fDrag1;
         Recoil m_aRecoils[4]; // 0x10: recoils 2 to 5
     };
 

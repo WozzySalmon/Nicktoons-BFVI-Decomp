@@ -49,7 +49,7 @@ TGCSingleBuffer::TGCSingleBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bF
 {
     TUINT uiSize = (a_uiSize + 0x1F) & ~0x1F;
     m_pData = (TUINT8 *)TMemalign((a_uiAlignment + 0x1F) & ~0x1F, uiSize, TNULL);
-    m_uiUnk0C = 0;
+    m_uiUnused0C = 0;
     m_uiSize = uiSize;
     m_uiFlags = a_bFlag;
 }
@@ -81,7 +81,7 @@ TGCDoubleBuffer::TGCDoubleBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bF
     m_uiNumBuffers = 2;
     m_uiCurrent = 0;
     TUINT8 *pData = (TUINT8 *)TMemalign((uiAlignment + 0x1F) & ~0x1F, ((uiStride << 1) + 0x1F) & ~0x1F, TNULL);
-    m_uiUnk0C = 0;
+    m_uiUnused0C = 0;
     m_uiSize = uiSize;
     m_uiFlags = a_bFlag;
     m_pData = pData;
@@ -117,17 +117,17 @@ void *TGCDoubleBuffer::GetData() { return m_aBuffers[m_uiCurrent].m_pData; }
 void TGCDoubleBuffer::Unk28()
 {
     TGCBuffer::Unk28();
-    m_aBuffers[m_uiCurrent].m_uiPad = m_uiUnk0C;
+    m_aBuffers[m_uiCurrent].m_uiPad = m_uiUnused0C;
 }
 
 TGCImmediateBuffer::TGCImmediateBuffer(TUINT a_uiSize, TUINT a_uiAlignment, TBOOL a_bFlag)
 {
     TUINT uiSize = (a_uiSize + 0x1F) & ~0x1F;
     m_uiFlags = a_bFlag;
-    m_uiUnk1C = a_uiAlignment;
+    m_uiAlignment = a_uiAlignment;
     m_pData = TNULL;
-    m_uiUnk0C = 0;
-    m_uiUnk20 = 0;
+    m_uiUnused0C = 0;
+    m_uiUnused20 = 0;
     m_uiSize = uiSize;
     m_pData = (TUINT8 *)TMemalign((a_uiAlignment + 0x1F) & ~0x1F, uiSize, TNULL);
 }

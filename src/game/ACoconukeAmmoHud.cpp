@@ -8,9 +8,9 @@ class ACoconukeAmmoHud : public T2GUIElement {
 public:
     virtual ~ACoconukeAmmoHud();
 
-    AGUIPicture m_oUnk54;  // 0x54
-    AGUIPicture m_oUnk1C0; // 0x1C0
-    AGUIPolygon m_oUnk32C; // 0x32C
+    AGUIPicture m_oPicture1;  // 0x54
+    AGUIPicture m_oPicture2; // 0x1C0
+    AGUIPolygon m_oPolygon; // 0x32C
 };
 
 // The linker left these functions out; only their constants are left of them.
@@ -32,7 +32,7 @@ static TSTRIPPED void ACoconukeAmmoHud_Stripped2(TFLOAT *a_pOut, TINT a_iValue)
 
 ACoconukeAmmoHud::~ACoconukeAmmoHud()
 {
-    m_oUnk1C0.RemoveSelf();
-    m_oUnk32C.RemoveSelf();
-    m_oUnk54.RemoveSelf();
+    m_oPicture2.RemoveSelf();
+    m_oPolygon.RemoveSelf();
+    m_oPicture1.RemoveSelf();
 }

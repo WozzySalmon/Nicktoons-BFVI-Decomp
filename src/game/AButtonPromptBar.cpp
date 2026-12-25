@@ -8,7 +8,7 @@
 #include "game/AButtonPromptManager.h"
 
 AButtonPromptBar::AButtonPromptBar()
-    : m_iSet(AButtonPromptManager::SET_None), m_iUnk1304(0), m_iNumPrompts(0)
+    : m_iSet(AButtonPromptManager::SET_None), m_iUnused1304(0), m_iNumPrompts(0)
 {
 }
 

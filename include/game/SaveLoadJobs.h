@@ -64,7 +64,7 @@ public:
     void SetStep(TINT a_iStep);
 
     TINT m_iStep;     // 0x1354: 5 when the reset button was pressed
-    TINT m_iUnk1358;  // 0x1358: 1: the result of a "no" is -3
+    TINT m_iNoIsMinus3;  // 0x1358: 1: the result of a "no" is -3
     TBOOL m_bMessage; // 0x135C: say that autosave is off after a "no"
 };
 
@@ -129,9 +129,9 @@ public:
     virtual ~GCQuestionState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 
-    TINT m_iUnk1354;  // 0x1354: a_iUnk2: the first answer's result is -6
+    TINT m_iFirstIsMinus6;  // 0x1354: a_iUnk2: the first answer's result is -6
     TBOOL m_bCanQuit; // 0x1358: the third answer quits to the console's menu
-    TINT m_iUnk135C;  // 0x135C: a_iUnk3: the second answer ends the operation, the third retries
+    TINT m_iCanRetry;  // 0x135C: a_iUnk3: the second answer ends the operation, the third retries
     TBOOL m_bMessage; // 0x1360: say that autosave is off
 };
 
@@ -161,7 +161,7 @@ public:
     TINT m_iFileNo;       // 0x1358
     CARDFileInfo m_oFile; // 0x135C
     CARDStat m_oStat; // 0x1370
-    TINT m_iUnk13DC;      // 0x13DC: a_iUnk
+    TINT m_iShowSaved;      // 0x13DC: a_iUnk
     TFLOAT m_fTime;       // 0x13E0: the time since the save began
 };
 

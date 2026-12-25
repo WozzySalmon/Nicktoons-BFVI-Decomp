@@ -21,7 +21,7 @@ public:
     const TString8 &GetFileName() const;
 
     TString8 m_oFileName; // 0x0
-    TINT m_iUnk0C;        // 0xC
+    TINT m_iUnused0C;        // 0xC
 };
 
 class TKernelInterfaceDLL : public TDLL, public TNodeList<TKernelInterfaceDLL>::TNode {
@@ -46,12 +46,12 @@ public:
     TGenericEmitter m_oEmitter;                   // 0x4
     TScheduler *m_pScheduler;                     // 0x10
     TNodeList<TKernelInterfaceDLL> m_Interfaces;  // 0x14
-    TINT m_iUnk24;                                // 0x24
+    TINT m_iSkipUpdate;                                // 0x24
     THPTimer m_oSysTimer;                         // 0x28
     TFLOAT m_fDeltaTime;                          // 0x38
     TFLOAT m_fAvgFPS;                             // 0x3C
     TUINT m_uiNumFrames;                          // 0x40
-    TINT m_iUnk44;                                // 0x44
+    TINT m_iUnused44;                                // 0x44
 };
 
 #endif

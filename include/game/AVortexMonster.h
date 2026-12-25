@@ -90,8 +90,8 @@ public:
     typedef T2DynamicStack<TString8> StringStack;
 
     struct Ball {
-        TINT m_iUnk0;
-        TINT m_iUnk4;
+        TINT m_iUnused0;
+        TINT m_iUnused4;
     };
 
     AVortexMonster();
@@ -173,7 +173,7 @@ public:
     AFXCompositionInstance m_oVomitFX; // 0xC30
     AFXCompositionInstance m_oTailFX;  // 0xD00
     TINT m_iNumThrown;          // 0xDD0
-    TFLOAT m_afUnkDD4[3];       // 0xDD4
+    TFLOAT m_afUnusedDD4[3];       // 0xDD4
     Ball m_aBalls[MAX_BALLS];   // 0xDE0
     TFLOAT m_fNoFlinchTime;     // 0xDF8
 };

@@ -21,7 +21,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket);
 
-    TINT m_iUnkA0;                  // 0xA0
+    TINT m_iUnusedA0;                  // 0xA0
     TINT m_iCount;                  // 0xA4: how many it takes
     TINT m_iNumTriggers;            // 0xA8
     TBOOL m_bActive;                // 0xAC
@@ -38,7 +38,7 @@ void ACounter::InitialiseClass() {}
 void ACounter::DeinitialiseClass() {}
 
 ACounter::ACounter()
-    : m_iUnkA0(-1), m_iCount(0), m_iNumTriggers(0), m_bActive(TFALSE), m_oSeen(&g_oGlobalAllocator, 5, 5)
+    : m_iUnusedA0(-1), m_iCount(0), m_iNumTriggers(0), m_bActive(TFALSE), m_oSeen(&g_oGlobalAllocator, 5, 5)
 {
 }
 

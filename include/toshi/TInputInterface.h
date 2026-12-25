@@ -142,7 +142,7 @@ public:
     TUINT m_uiDeviceIndex;                 // 0x10
     TArray<RepeatInfo> m_Repeats;          // 0x14
     TArray<void *> m_Array2;               // 0x24
-    TBOOL m_bUnknown;                      // 0x34
+    TBOOL m_bUnused34;                      // 0x34
     TBOOL m_bIsAcquired;                   // 0x38
     TInputInterface *m_pInputInterface;    // 0x3C
 };

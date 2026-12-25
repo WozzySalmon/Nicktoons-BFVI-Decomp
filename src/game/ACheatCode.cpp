@@ -45,8 +45,8 @@ void ACheatCode::Init()
         SetDigitText(i, TS16_LITERAL("\000?\000"));
         TStringManager::String16Copy(m_aLines[i].m_awText, TS16_LITERAL("\000_\000"), -1);
         m_aLines[i].m_oText.ShowText(m_aLines[i].m_awText, TTRUE);
-        m_aDigits[i].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
-        m_aLines[i].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+        m_aDigits[i].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
+        m_aLines[i].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
         m_oDigits.AddElement(&m_aDigits[i].m_oText, 0, i);
         m_oLines.AddElement(&m_aLines[i].m_oText, 0, i);
     }

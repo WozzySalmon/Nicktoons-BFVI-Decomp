@@ -237,7 +237,7 @@ void AModelFXBreakpointComponent::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
         vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
         vNormal.Normalise();
         a_rMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
-        a_rMatrix.Unk7F293218(-g_fHalfPi);
+        a_rMatrix.RotateX2(-g_fHalfPi);
     } else
         a_rMatrix.Identity();
     a_rMatrix.SetTranslation(vPosition);

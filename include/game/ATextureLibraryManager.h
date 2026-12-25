@@ -38,7 +38,7 @@ public:
     TBOOL m_bShared;                                 // 0x30: a AMaterialLibrary
 };
 
-// The texture libraries (0x20 bytes; TUnk7F05A498 in Nicktoons Unite!), kept
+// The texture libraries (0x20 bytes), kept
 // in ATextureLibraryManager::ms_pSingleton. The class's name is from its message. Code in
 // game/ATextureLibraryManager.cpp.
 class ATextureLibraryManager : public TStaticSingleton<ATextureLibraryManager> {
@@ -48,7 +48,7 @@ public:
 
     // The texture of that name, or whose name ends with it.
     AT2TextureNode *FindTexture(const TCHAR *a_szName);
-    ATextureLibrary *Unk7F0313AC(TTRB *a_pTRB);
+    ATextureLibrary *CreateLibraryFromTRB(TTRB *a_pTRB);
     ATextureLibrary *LoadLibrary(const TCHAR *a_szPath);
     // The textures of a texture file.
     ATextureLibrary *AddLibrary(AMaterialLibrary *a_pTextures);
@@ -57,7 +57,7 @@ public:
     // Makes the unused textures.
     void Create();
     void Destroy();
-    void Unk7F0317F8();
+    void WalkTextures();
     // Puts the prefix in front of a symbol's name.
     static const TCHAR *GetSymbolName(const TCHAR *a_szName);
 
@@ -67,7 +67,7 @@ public:
     T2DList<AT2TextureNode> m_lTextures;   // 0x4
     T2DList<AT2TextureNode> m_lFree;       // 0xC
     T2DList<ATextureLibrary> m_lLibraries; // 0x14
-    TBOOL m_bUnk1C;                        // 0x1C
+    TBOOL m_bUnused1C;                        // 0x1C
 };
 
 #endif

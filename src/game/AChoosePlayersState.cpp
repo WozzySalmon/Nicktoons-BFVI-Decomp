@@ -49,7 +49,7 @@ void AChoosePlayersState::OnInsertion()
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x44);
     const TWCHAR *pOne = T2Locale::ms_pSingleton->GetString(0x45);
     const TWCHAR *pTwo = T2Locale::ms_pSingleton->GetString(0x46);
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pOne = m_oMenu.AddButton(pOne, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_pTwo = m_oMenu.AddButton(pTwo, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);

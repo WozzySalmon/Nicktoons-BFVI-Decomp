@@ -43,10 +43,10 @@ public:
     };
 
     struct Unk34 {
-        Unk34() : m_iUnk0(0), m_iUnk4(0) {}
+        Unk34() : m_iUnused0(0), m_iUnused4(0) {}
 
-        TINT m_iUnk0;
-        TINT m_iUnk4;
+        TINT m_iUnused0;
+        TINT m_iUnused4;
     };
 
     ASandBreath(ASandMonster *a_pOwner);
@@ -71,9 +71,9 @@ public:
 
     ASandMonster *m_pOwner;         // 0xC
     TVector4 m_vPosition;           // 0x10
-    TVector4 m_vUnk20;              // 0x20
+    TVector4 m_vUnused20;              // 0x20
     TINT m_eState;                  // 0x30
-    Unk34 m_oUnk34;                 // 0x34
+    Unk34 m_oUnused34;                 // 0x34
     Victim m_aVictims[MAX_VICTIMS]; // 0x40
     AAttackMessage m_oCatch;        // 0xA40
     AAttackMessage m_oRelease;      // 0xA90

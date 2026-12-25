@@ -19,7 +19,7 @@
 #include "game/ACameraManager.h"
 
 AModelViewerState::AModelViewerState()
-    : m_iUnk2C(0), m_bLoaded(TFALSE), m_iSequence(-1)
+    : m_iUnused2C(0), m_bLoaded(TFALSE), m_iSequence(-1)
 {
     AInputManager2::ms_pSingleton->SetContext(0);
 }

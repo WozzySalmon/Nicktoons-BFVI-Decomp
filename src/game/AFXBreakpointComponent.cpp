@@ -82,7 +82,7 @@ void AFXBreakpointComponent::Tick(TFLOAT a_fDeltaTime)
     }
     TINT iSurface = -1;
     if (m_pOwner->IsA(&ACharEntity::ms_oClass) == TTRUE)
-        iSurface = ((ACharEntity *)m_pOwner)->GetMotor()->m_pSurface->m_iUnk00;
+        iSurface = ((ACharEntity *)m_pOwner)->GetMotor()->m_pSurface->m_iSurface;
 
     TModelAnimInterface *pAnimInterface = m_pOwner->GetModelComponent()->m_pModelInstance->m_pAnimInterface;
     for (TINT i = 0; i < m_pData->m_iNumFX; i++) {
@@ -231,7 +231,7 @@ void AFXBreakpointComponent::ComputeDecalMatrix(TMatrix44 &a_rMatrix)
         vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
         vNormal.Normalise();
         a_rMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
-        a_rMatrix.Unk7F293218(-g_fHalfPi);
+        a_rMatrix.RotateX2(-g_fHalfPi);
     } else
         a_rMatrix.Identity();
     a_rMatrix.SetTranslation(vPosition);

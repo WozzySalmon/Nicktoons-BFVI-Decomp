@@ -154,7 +154,7 @@ TBOOL AProjectileSavageCabbage::PlaceShadow(ACollisionObject *a_pGround, TFLOAT 
         vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - s_fMaxShadowSlope));
         vNormal.Normalise();
         oTransform.LookAtDirection(vNormal, TVector4::VEC_NEGY);
-        oTransform.Unk7F293218(-g_fHalfPi);
+        oTransform.RotateX2(-g_fHalfPi);
         m_pShadow->SetMatrix(oTransform);
         TVector4 vPosition = m_vShadow + TVector4::VEC_POSY * (a_fDistance - 0.1f);
         vPosition.y += -0.02f;

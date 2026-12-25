@@ -68,7 +68,7 @@ void ACheatKey::UpdateSize()
 }
 
 ACheatKeypad::ACheatKeypad()
-    : m_oTable(NUM_ROWS, NUM_COLUMNS, AGUIManager::ms_pSingleton->m_pData->m_fCheatKeyGap, AGUIManager::ms_pSingleton->m_pData->m_fUnk6E8)
+    : m_oTable(NUM_ROWS, NUM_COLUMNS, AGUIManager::ms_pSingleton->m_pData->m_fCheatKeyGap, AGUIManager::ms_pSingleton->m_pData->m_fCheatKeyColumnGap)
 {
     Reset();
     Init();
@@ -170,7 +170,7 @@ void ACheatKeypad::UpdatePosition()
     TFLOAT fKeyWidth, fKeyHeight;
     m_aKeys[0].m_oButton.GetDimensions(fKeyWidth, fKeyHeight);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
-    TFLOAT fX = -fWidth * 0.5f + fKeyWidth * 0.5f + pData->m_fUnk6E8 * 0.5f;
+    TFLOAT fX = -fWidth * 0.5f + fKeyWidth * 0.5f + pData->m_fCheatKeyColumnGap * 0.5f;
     TFLOAT fY = -fHeight * 0.5f + fKeyHeight * 0.5f + pData->m_fCheatKeyGap * 0.5f;
     m_oTable.m_oTransform.SetTranslation(fX, fY);
 }

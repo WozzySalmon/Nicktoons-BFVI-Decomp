@@ -52,7 +52,7 @@ TParticleSystem::ACreateData::ACreateData()
 }
 
 TParticleSystem::TParticleSystem(const ACreateData &a_rcCreateData)
-    : m_pTRB(TNULL), m_pTexturesTRB(TNULL), m_pAllocedParticleNodes(TNULL), m_pLockedMeshes(TNULL), m_piMaterialParticles(TNULL), m_piMaterialVerts(TNULL), m_piUnk16C(TNULL), m_piUnk170(TNULL)
+    : m_pTRB(TNULL), m_pTexturesTRB(TNULL), m_pAllocedParticleNodes(TNULL), m_pLockedMeshes(TNULL), m_piMaterialParticles(TNULL), m_piMaterialVerts(TNULL), m_piUnusedPerModel(TNULL), m_piUnusedPair(TNULL)
 {
     s_pSingleton = this;
     m_iDetail = -1;
@@ -116,14 +116,14 @@ void TParticleSystem::Destroy()
     }
     delete[] m_piMaterialParticles;
     delete[] m_piMaterialVerts;
-    delete[] m_piUnk16C;
+    delete[] m_piUnusedPerModel;
     delete[] m_pLockedMeshes;
-    delete[] m_piUnk170;
+    delete[] m_piUnusedPair;
     m_piMaterialParticles = TNULL;
     m_piMaterialVerts = TNULL;
-    m_piUnk16C = TNULL;
+    m_piUnusedPerModel = TNULL;
     m_pLockedMeshes = TNULL;
-    m_piUnk170 = TNULL;
+    m_piUnusedPair = TNULL;
     m_pEffectManager->ClearInstanceLists();
     if (m_pMaterialManager)
         m_pMaterialManager->Destroy();
@@ -337,9 +337,9 @@ void TParticleSystem::LoadTRB(TTRB *a_pTRB, TTRB *a_pTexturesTRB, const TCHAR *a
         m_piMaterialParticles = new TINT[iNumMaterials];
         m_piMaterialVerts = new TINT[iNumMaterials];
         if (iNumModels > 0)
-            m_piUnk16C = new TINT[iNumModels];
+            m_piUnusedPerModel = new TINT[iNumModels];
         m_pLockedMeshes = new TParticleMesh[iNumMaterials];
-        m_piUnk170 = new TINT[2];
+        m_piUnusedPair = new TINT[2];
     }
 }
 

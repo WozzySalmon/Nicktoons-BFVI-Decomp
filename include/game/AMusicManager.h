@@ -44,7 +44,7 @@ struct AMusicPosition {
 };
 
 // The music (0x54 bytes): it plays one track at a time through the sound
-// manager and runs a queue of fade commands. TUnk80195710 in Nicktoons
+// manager and runs a queue of fade commands. AMusicManager in Nicktoons
 // Unite!.
 class AMusicManager : public TStaticSingleton<AMusicManager> {
 public:
@@ -86,7 +86,7 @@ public:
     TBOOL IsTrackPlaying(TINT a_iTrack) ;
     void StopAll() ;
     void PauseNow() __asm__("PauseNow__13AMusicManager");
-    void Unk7F012938(TINT a_iUnk) __asm__("fn_7F012938");
+    void SetPausedFlag(TINT a_iUnk);
     // Whether the current command is of this type.
     TBOOL IsCurrentCommand(TINT a_iType) ;
 
@@ -94,7 +94,7 @@ public:
 
     TINT m_iVoice;                          // 0x4: the voice, or -1
     TINT m_iTrack;                          // 0x8: the track
-    TINT m_iUnk0C;                          // 0xC
+    TINT m_iUnused0C;                          // 0xC
     TFLOAT m_fRestartTime;                        // 0x10: time until the track starts again
     TFLOAT m_fMaxPause;                        // 0x14: the longest pause
     TINT m_iState;                          // 0x18: 0: nothing, 1: playing, 2: waiting, 3: paused
@@ -105,7 +105,7 @@ public:
     AMusicPosition m_oSaved;            // 0x2C
     TINT m_iLoops;                          // 0x44: 1: the track starts again
     TINT m_iPaused;                          // 0x48
-    TINT m_iUnk4C;                          // 0x4C
+    TINT m_iUnused4C;                          // 0x4C
     TINT m_iPauseLocked;                          // 0x50
 };
 

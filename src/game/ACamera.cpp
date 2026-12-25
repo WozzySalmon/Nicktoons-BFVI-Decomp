@@ -204,9 +204,9 @@ void ACamera::UpdateShake()
         vShake.x = rRandom.GetFloatMinMax(-1.0f, 1.0f) * fTotal * 0.2f;
         vShake.y = rRandom.GetFloatMinMax(-1.0f, 1.0f) * fTotal * 0.2f;
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-        oMatrix.Unk7F293218(vShake.x);
-        oMatrix.Unk7F293358(vShake.y);
-        oMatrix.Unk7F2932B8(-vShake.z);
+        oMatrix.RotateX2(vShake.x);
+        oMatrix.RotateZ2(vShake.y);
+        oMatrix.RotateY2(-vShake.z);
         SetShakeMatrix(oMatrix);
     }
 }

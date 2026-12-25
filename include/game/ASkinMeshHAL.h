@@ -11,7 +11,7 @@ struct ASkinMeshBones {
 };
 
 struct ASkinMeshBoneTable {
-    TINT16 m_iUnk0;          // 0x0
+    TINT16 m_iUnused0;          // 0x0
     TINT16 m_iCount;         // 0x2
     ASkinMeshBones *m_pBones; // 0x4
 };
@@ -55,7 +55,7 @@ public:
     TBOOL SetData(void *a_pData);
 
     ASkinMeshData *m_pData;
-    TUINT32 m_iUnk1C;
+    TUINT32 m_iUnused1C;
 };
 
 #endif

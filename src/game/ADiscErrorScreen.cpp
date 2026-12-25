@@ -1,4 +1,4 @@
-// The disc error screen (Unite's game/Unk7F246108.cpp).
+// The disc error screen (Unite's game/ADiscErrorScreen.cpp).
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "game/ADiscErrorScreen.h"

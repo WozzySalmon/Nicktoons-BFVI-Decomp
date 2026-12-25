@@ -162,7 +162,7 @@ public:
     void SetTrigger(APropTriggerEnemyGroup *a_pTrigger);
 
     TUINT m_uiEnemyFlags;                // 0x170
-    TFLOAT m_fUnk174;
+    TFLOAT m_fFidgetTimer;
     ABaseEntity *m_pSpawner;              // 0x178: what it comes out of
     TVector4 m_vJump;                    // 0x180: the speed of its jump
     TFLOAT m_fJumpTime;                  // 0x190

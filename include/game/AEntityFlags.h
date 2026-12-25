@@ -9,10 +9,10 @@ class ABaseEntity;
 struct AEntityFlags {
     TUINT32 m_uFlags;
     ABaseEntity *m_pOwner;
-    TINT m_iUnk08;
+    TINT m_iUsed;
 };
 
-inline AEntityFlags &TUnk7F0CFlagsAt(AEntityFlags *a_pFlags, TINT a_iIndex)
+inline AEntityFlags &GetEntityFlags(AEntityFlags *a_pFlags, TINT a_iIndex)
 {
     return *(AEntityFlags *)(a_iIndex * sizeof(AEntityFlags) + (TUINT)a_pFlags);
 }

@@ -1,5 +1,5 @@
 // Unit 0x7F0785C0-0x7F078F7C: the location icon
-// (include/game/ALocationIcon.h), from Nicktoons Unite!'s game/Unk7F21B410.cpp.
+// (include/game/ALocationIcon.h), from Nicktoons Unite!'s game/ALocationIcon.cpp.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ALocationIcon.h"
@@ -23,7 +23,7 @@ ALocationIcon::ALocationIcon()
     m_pOwner = TNULL;
     m_bCanBeSeen = TFALSE;
     m_fScale = 1.0f;
-    m_fUnk70 = 0.1f;
+    m_fUnused70 = 0.1f;
     m_iGroups = 1;
 
     m_pArrow = new T2GUIPolygon();

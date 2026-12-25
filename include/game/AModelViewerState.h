@@ -21,7 +21,7 @@ public:
 
     void PlayNext();
 
-    TINT m_iUnk2C;                    // 0x2C
+    TINT m_iUnused2C;                    // 0x2C
     TBOOL m_bLoaded;                  // 0x30
     AKeyframeLibLoaderJob *m_pKeyframesJob; // 0x34
     AMatLibLoaderJob *m_pTexturesJob; // 0x38

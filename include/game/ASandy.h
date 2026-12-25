@@ -135,8 +135,8 @@ public:
         TINT m_iStarDamage;         // 0x80
         TFLOAT m_fSpecialCost;      // 0x84
         TINT m_iStarRecoil;         // 0x88
-        TBOOL m_bUnk8C;             // 0x8C
-        TBOOL m_bUnk90;             // 0x90
+        TBOOL m_bAIBlocks;             // 0x8C
+        TBOOL m_bAIFightsBack;             // 0x90
     };
 
     ASandy();

@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F06147C_H
-#define GAME_TUNK7F06147C_H
+#ifndef GAME_AMEDALDISPLAY_H
+#define GAME_AMEDALDISPLAY_H
 
 #include "game/AFindPicture.h"
 #include "game/AGUITable.h"
@@ -10,14 +10,14 @@
 // Classes of which only the destructor is left in the game.
 
 // Two elements that it deletes and a string (0x68 bytes). Code in
-// game/Unk7F06147C.cpp.
-class TUnk7F06147C : public T2GUIElement {
+// game/AMedalDisplay.cpp.
+class AMedalDisplay : public T2GUIElement {
 public:
-    virtual ~TUnk7F06147C();
+    virtual ~AMedalDisplay();
 
-    T2GUIElement *m_pUnk54; // 0x54
-    T2GUIElement *m_pUnk58; // 0x58
-    TString16 m_strUnk5C;   // 0x5C
+    T2GUIElement *m_pPicture; // 0x54
+    T2GUIElement *m_pText; // 0x58
+    TString16 m_strText;   // 0x5C
 };
 
 // A box with what a level has. Code in game/ALevelFindsBox.cpp.
@@ -29,7 +29,7 @@ public:
     AGUITable m_oTable;    // 0xD8
     AGUIText m_oText;     // 0x14C
     AFindTable m_oPlaces;   // 0x2C0
-    TUnk7F06147C m_oUnk364;   // 0x364
+    AMedalDisplay m_oMedal;   // 0x364
 };
 
 #endif

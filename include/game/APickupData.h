@@ -27,10 +27,10 @@ public:
             TINT m_aiPrices[3];          // 0x8
         };
 
-        TFLOAT m_fUnk00;
+        TFLOAT m_fUnused00;
         TFLOAT m_fRange;            // 0x4: how near a player has to come
         TFLOAT m_fAcceleration;     // 0x8
-        TFLOAT m_fUnk0C;
+        TFLOAT m_fUnused0C;
         Currency m_aCurrencies[6];  // 0x10
         TINT m_aiFeatherPrices[3];  // 0x88
         TFLOAT m_fDamageFactor;

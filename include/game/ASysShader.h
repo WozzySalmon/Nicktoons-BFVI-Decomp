@@ -43,11 +43,11 @@ public:
     virtual void SetBlendMode(BLENDMODE a_eBlendMode);
 
     TTexture *m_pTexture;   // 0x4C
-    TUINT m_uiUnk50;        // 0x50
-    TUINT m_uiUnk54;        // 0x54
-    TUINT m_uiUnk58;        // 0x58
+    TUINT m_uiUnused50;        // 0x50
+    TUINT m_uiUnused54;        // 0x54
+    TUINT m_uiUnused58;        // 0x58
     BLENDMODE m_eBlendMode; // 0x5C
-    TVector4 m_vUnk60;      // 0x60
+    TVector4 m_vUnused60;      // 0x60
 };
 
 class ASysMesh : public TMesh {

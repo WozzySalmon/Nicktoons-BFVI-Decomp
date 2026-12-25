@@ -147,8 +147,8 @@ public:
         TFLOAT m_fThrownRiseSpeed;    // 0x90
         TFLOAT m_fThrownTime;         // 0x94
         TFLOAT m_fThrownDrag;         // 0x98
-        TBOOL m_bUnk9C;               // 0x9C
-        TBOOL m_bUnkA0;               // 0xA0
+        TBOOL m_bAIBlocks;               // 0x9C
+        TBOOL m_bAIFightsBack;               // 0xA0
     };
 
     ABob();

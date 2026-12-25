@@ -45,7 +45,7 @@ struct TSoundExtra {
 // A sound of a bank in Banks.trb (0x10 bytes).
 struct ASoundBankSoundDef {
     const TCHAR *m_szName; // 0x0
-    TINT m_iUnk4;          // 0x4
+    TINT m_iUnused4;          // 0x4
     TINT m_iFrequency;     // 0x8
     TFLOAT m_fLength;      // 0xC
 };
@@ -53,7 +53,7 @@ struct ASoundBankSoundDef {
 // A bank in Banks.trb (0x24 bytes).
 struct ASoundBankDef {
     const TCHAR *m_szName;        // 0x0
-    TINT m_iUnk4;                 // 0x4
+    TINT m_iUnused4;                 // 0x4
     const TCHAR *m_szLibrary;     // 0x8
     const TCHAR *m_szType;        // 0xC
     const TCHAR *m_szPath;        // 0x10
@@ -81,8 +81,8 @@ struct ASoundDef {
     TINT GetRandomSampleWeighted(TINT a_iTrack, TINT a_iStart, TINT a_iEnd);
 
     const TCHAR *m_szName;  // 0x0
-    TINT m_iUnk04;          // 0x4
-    TINT m_iUnk08;          // 0x8
+    TINT m_iUnused04;          // 0x4
+    TINT m_iUnused08;          // 0x8
     TINT m_iGroup;          // 0xC
     TUINT32 m_uiFlags;      // 0x10 (4: positional, 8: one sample, 0x10: streamed, 0x20: plays, 0x80: weights)
     TFLOAT m_fMinDistance;  // 0x14
@@ -111,7 +111,7 @@ struct ASoundDefs {
 
 // The banks a level loads, in LevelFSBData.trb (0x10 bytes).
 struct ASoundLevelDef {
-    TINT m_iUnk0;              // 0x0
+    TINT m_iUnused0;              // 0x0
     TINT m_iNumBanks;          // 0x4
     const TCHAR **m_pBankNames; // 0x8
     TINT *m_pBankTypes;        // 0xC (1: the speech)
@@ -181,11 +181,11 @@ struct ASoundVoice;
 
 // A group of sounds, with its volume (0x1C bytes).
 struct ASoundGroup {
-    ASoundGroup() : m_iPauses(1), m_iUnk4(1), m_iUnk8(0), m_fVolume(1.0f) {}
+    ASoundGroup() : m_iPauses(1), m_iUnused4(1), m_iUnused8(0), m_fVolume(1.0f) {}
 
     TINT m_iPauses;                   // 0x0: 1 if it pauses
-    TINT m_iUnk4;                   // 0x4
-    TINT m_iUnk8;                   // 0x8
+    TINT m_iUnused4;                   // 0x4
+    TINT m_iUnused8;                   // 0x8
     TFLOAT m_fVolume;               // 0xC
     TFLOAT m_fOldVolume;                // 0x10
     T2DList<ASoundVoice> m_oVoices; // 0x14, its playing voices
@@ -218,11 +218,11 @@ struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
 
 // A streamed voice part waiting for its stream to start (0x14 bytes).
 struct ASoundStream : public T2DList<ASoundStream>::Node {
-    ASoundStream() : m_pPart(TNULL), m_pVoice(TNULL), m_iUnk10(-1) {}
+    ASoundStream() : m_pPart(TNULL), m_pVoice(TNULL), m_iUnused10(-1) {}
 
     ASoundVoicePart *m_pPart; // 0x8
     ASoundVoice *m_pVoice;    // 0xC
-    TINT m_iUnk10;            // 0x10
+    TINT m_iUnused10;            // 0x10
 };
 
 // A timed change to a voice (0x30 bytes): m_iType is one of
@@ -310,8 +310,8 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
 
     // 0x0: the node in its group's list of voices
     TINT m_iUsed;                      // 0x8, 1 while the voice is in use
-    TINT m_iUnkC;                      // 0xC
-    TINT m_iUnk10;                     // 0x10
+    TINT m_iFadingIn;                      // 0xC
+    TINT m_iFadingOut;                     // 0x10
     TFLOAT m_fStartTime;                   // 0x14, the start time
     ASoundDef *m_pSound;               // 0x18
     TFLOAT m_fPauseTime;                   // 0x1C, when it was paused
@@ -413,7 +413,7 @@ public:
     void StopAllCues();
     void StopVoice(ASoundVoice *a_pVoice);
     // A voice's volume.
-    void Unk7F01751C(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime);
+    void SetSoundVolume(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime);
     void SetCueVolume(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime);
     void UpdateChannelVolume(ASoundVoice *a_pVoice, const TINT &a_rcSample, TFLOAT a_fVolume, ASoundVoicePart *a_pPart);
     // A group's volume.
@@ -422,7 +422,7 @@ public:
     // A part's frequency, by its pitch.
     void UpdateChannelFrequency(ASoundVoice *a_pVoice, TFLOAT a_fPitch, ASoundVoicePart *a_pPart);
     // A voice's position.
-    void Unk7F01798C(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime);
+    void SetSoundPosition(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime);
     void SetCuePosition(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime);
     void UpdateChannelPosition(ASoundVoice *a_pVoice, const TVector3 &a_rcPosition, ASoundVoicePart *a_pPart);
     // Pauses (1) or unpauses (0) a voice, a group and everything.
@@ -465,8 +465,8 @@ public:
     void ShutdownFMOD();
 
     TBOOL IsStreamCueActive(TINT a_iVoice);
-    TINT Unk7F01A3A8(TINT a_iVoice);
-    TINT Unk7F01A3C8(TINT a_iVoice);
+    TINT IsCueFadingIn(TINT a_iVoice);
+    TINT IsCueFadingOut(TINT a_iVoice);
     // Remove a voice's commands of a type, set their value, move them on.
     void CancelCueEvents(ASoundVoice *a_pVoice, TINT a_iType);
     void SetCommandValues(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue);
@@ -523,13 +523,13 @@ public:
     TFLOAT m_fTime;                         // 0x7A94
     CommandHandlers m_oHandlers;            // 0x7A98
     TINT m_iMute;                           // 0x7AD8: 1 plays channels silent
-    TINT m_iUnk7ADC;                        // 0x7ADC
-    TINT m_iUnk7AE0;                        // 0x7AE0
-    TINT m_iUnk7AE4;                        // 0x7AE4
-    TINT m_iUnk7AE8;                        // 0x7AE8
+    TINT m_iUnused7ADC;                        // 0x7ADC
+    TINT m_iUnused7AE0;                        // 0x7AE0
+    TINT m_iUnused7AE4;                        // 0x7AE4
+    TINT m_iUnusedSampleRate;                        // 0x7AE8
     TINT m_iSpeakerMode;                    // 0x7AEC (2: mono, 4: stereo)
-    TSoundExtra m_oUnk7AF0;                 // 0x7AF0
-    TINT m_iUnk7B00;                        // 0x7B00
+    TSoundExtra m_oUnused7AF0;                 // 0x7AF0
+    TINT m_iUnused7B00;                        // 0x7B00
     ASoundData m_oData;                   // 0x7B04
     TGenericListener m_oListener;           // 0x7F00
     TINT m_iLevel;                          // 0x7F14: whose banks are loaded, or -1

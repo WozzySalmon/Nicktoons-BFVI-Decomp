@@ -126,7 +126,7 @@ void APlayer::Update(TFLOAT a_fDeltaTime)
 
     m_oFollowPositions.Update();
     m_oTrail.Update(a_fDeltaTime);
-    if (m_pPlayer && !APlayerManager::ms_pSingleton->Unk7F10EC08())
+    if (m_pPlayer && !APlayerManager::ms_pSingleton->IsAnyPlayerCelebrating())
         UpdatePickups(a_fDeltaTime);
     if (m_fUnlimitedEnergyTime > 0.0f)
         m_fEnergy = GetMaxEnergy();

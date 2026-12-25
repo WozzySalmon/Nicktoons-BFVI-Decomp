@@ -99,7 +99,7 @@ public:
     TBOOL IsGroupLoading(TINT a_eLODType) const TSTRIPPED;
 
     TRBContext m_oContext;          // 0x0
-    TRBContext m_oUnk8;             // 0x8
+    TRBContext m_oTRBContext;             // 0x8
     ATerrainVISGroup *m_pGroup;     // 0x10
     TINT m_eLODType;                // 0x14
     TFLOAT m_fLastAccessTime;       // 0x18

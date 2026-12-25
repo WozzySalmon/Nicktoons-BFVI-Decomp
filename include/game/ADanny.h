@@ -130,8 +130,8 @@ public:
         TINT m_iBoltRecoil;        // 0x74
         const TCHAR *m_szModel;    // 0x78
         const TCHAR *m_szIcon;     // 0x7C
-        TBOOL m_bUnk80;            // 0x80
-        TBOOL m_bUnk84;            // 0x84
+        TBOOL m_bAIBlocks;            // 0x80
+        TBOOL m_bAIFightsBack;            // 0x84
     };
 
     ADanny();

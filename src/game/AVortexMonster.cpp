@@ -74,12 +74,12 @@ AVortexMonster::AVortexMonster()
     SetState(STATE_StartThrow);
     m_pFlags->m_uFlags |= 0x40;
     m_pFlags->m_uFlags |= 0x4000;
-    m_afUnkDD4[0] = 2.0f;
-    m_afUnkDD4[1] = 4.0f;
-    m_afUnkDD4[2] = 6.0f;
+    m_afUnusedDD4[0] = 2.0f;
+    m_afUnusedDD4[1] = 4.0f;
+    m_afUnusedDD4[2] = 6.0f;
     for (TINT n = 0; n < MAX_BALLS; n++) {
-        m_aBalls[n].m_iUnk0 = -1;
-        m_aBalls[n].m_iUnk4 = -1;
+        m_aBalls[n].m_iUnused0 = -1;
+        m_aBalls[n].m_iUnused4 = -1;
     }
 }
 
@@ -123,7 +123,7 @@ void AVortexMonster::ProcessParams(AEntityParams *a_pParams)
     m_iRightHandNode = pInstance->GetNode("ch_locator_rh");
     m_iTrailNode = pInstance->GetNode("ch_trail");
     if (a_pParams->m_iPairCount > 0) {
-        m_iPath = a_pParams->m_pPairs->m_iUnk0;
+        m_iPath = a_pParams->m_pPairs->m_iPath;
         m_pPath = &g_pWaypointData->GetPath(m_iPath);
     }
 
@@ -686,8 +686,8 @@ void AVortexMonster::ThrowBalls()
         }
     }
     for (TINT n = 0; n < MAX_BALLS; n++) {
-        m_aBalls[n].m_iUnk0 = -1;
-        m_aBalls[n].m_iUnk4 = -1;
+        m_aBalls[n].m_iUnused0 = -1;
+        m_aBalls[n].m_iUnused4 = -1;
     }
     m_iNumThrown++;
 }
@@ -787,7 +787,7 @@ void AVortexMonster::HitFists()
     AEntityHashResult *pResults =
         AEntityHash::ms_pSingleton->Query(vCenter, GetData()->m_fFistRange, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (pEntity == this)
             continue;
         TUINT uiFlags = pEntity->GetFlags();

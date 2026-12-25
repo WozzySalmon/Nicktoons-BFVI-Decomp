@@ -42,7 +42,7 @@ ASysShader::~ASysShader()
 }
 
 ASysMaterial::ASysMaterial()
-    : m_eBlendMode(BLENDMODE_DEFAULT), m_vUnk60(1.0f, 1.0f, 1.0f, 1.0f)
+    : m_eBlendMode(BLENDMODE_DEFAULT), m_vUnused60(1.0f, 1.0f, 1.0f, 1.0f)
 {
 }
 

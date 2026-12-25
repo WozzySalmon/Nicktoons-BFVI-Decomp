@@ -1,4 +1,4 @@
-// The names of the texts (Unite's game/Unk7F245558.cpp).
+// The names of the texts (Unite's game/ALocaleEnumMap.cpp).
 #include <new>
 #include "toshi/TTRB.h"
 #include "toshi/TMemory.h"

@@ -6,23 +6,14 @@
 #include "game/APlayerEntity.h"
 #include "game/APickupData.h"
 #include "game/APlayerManager.h"
-
-// The type's data (APickup::GetTypeData).
-struct TPickupData {
-    TINT m_iUnk00;
-    const TCHAR *m_szModel;
-    TINT m_iUnk08;
-    TFLOAT m_fUnk0C;
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-};
+#include "game/APickupTypeData.h"
 
 
-inline TINT APickupSamPowerSuit::GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
+inline TINT APickupSamPowerSuit::GetAmount() { return ((APickupTypeData *)GetTypeData())->m_iAmount; }
 inline TFLOAT APickupSamPowerSuit::GetFactor() { return APickupData::ms_pSingleton->m_pData->m_fDamageFactor; }
-inline const TCHAR *APickupSamPowerSuit::GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
-inline TFLOAT APickupSamPowerSuit::GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
-inline TINT APickupSamPowerSuit::GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
+inline const TCHAR *APickupSamPowerSuit::GetModelName() { return ((APickupTypeData *)GetTypeData())->m_szModel; }
+inline TFLOAT APickupSamPowerSuit::GetDyingTime() { return ((APickupTypeData *)GetTypeData())->m_fDyingTime; }
+inline TINT APickupSamPowerSuit::GetNumFlashes() { return ((APickupTypeData *)GetTypeData())->m_iNumFlashes; }
 
 TClass *APickupSamPowerSuit::GetClass() const { return &ms_oClass; }
 TObject *APickupSamPowerSuit::CreateTObject() { return (TObject *)(ABaseEntity *)new APickupSamPowerSuit(); }

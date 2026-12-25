@@ -11,9 +11,9 @@
 
 GCQuestionState::GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3, TBOOL a_bMessage)
 {
-    m_iUnk1354 = a_iUnk2;
+    m_iFirstIsMinus6 = a_iUnk2;
     m_bCanQuit = a_bCanQuit;
-    m_iUnk135C = a_iUnk3;
+    m_iCanRetry = a_iUnk3;
     m_bMessage = a_bMessage;
     m_pSKU->ShowText(TNULL, 5.0f);
     if (a_bCanQuit)
@@ -38,19 +38,19 @@ GCSaveLoadState *GCQuestionState::Run(TFLOAT a_fDeltaTime)
         return this;
     switch (m_iChoice) {
     case 1:
-        if (m_bMessage && !m_iUnk135C) {
+        if (m_bMessage && !m_iCanRetry) {
             delete this;
             AAutosaveManager::GetSingleton()->m_bEnabled = 0;
             return new GCMessageState(0x1CF);
         }
-        if (m_iUnk1354 || m_iUnk135C || m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk8)
+        if (m_iFirstIsMinus6 || m_iCanRetry || m_pSKU->m_iMode == SaveLoadSKU::MODE_AutosaveCheck)
             m_pSKU->m_iResult = -6;
         else
             m_pSKU->m_iResult = 1;
         delete this;
         return TNULL;
     case 2:
-        if (m_iUnk135C) {
+        if (m_iCanRetry) {
             if (m_bMessage) {
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
@@ -66,7 +66,7 @@ GCSaveLoadState *GCQuestionState::Run(TFLOAT a_fDeltaTime)
     case 3:
         if (m_bCanQuit) {
             g_oTheApp.Exit(TTRUE);
-        } else if (m_iUnk135C) {
+        } else if (m_iCanRetry) {
             m_pSKU->UnmountIfNeeded();
             delete this;
             return new GCCheckCardState();

@@ -19,9 +19,9 @@ APickupManager::APickupManager()
     TFLOAT fAngle = 0.0f;
     for (TINT i = 0; i < ROTATION_COUNT; i++) {
         m_aRotations[i] = TMatrix44::IDENTITY;
-        m_aRotations[i].Unk7F2932B8(fAngle);
+        m_aRotations[i].RotateY2(fAngle);
         m_aRotations2[i] = TMatrix44::IDENTITY;
-        m_aRotations2[i].Unk7F2932B8(fAngle);
+        m_aRotations2[i].RotateY2(fAngle);
         fAngle += fStep;
     }
     ClearCounts();
@@ -136,8 +136,8 @@ void APickupManager::Update(TFLOAT a_fDeltaTime)
 void APickupManager::UpdateRotations(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < ROTATION_COUNT; i++) {
-        m_aRotations[i].Unk7F2932B8(a_fDeltaTime);
-        m_aRotations2[i].Unk7F2932B8(-a_fDeltaTime);
+        m_aRotations[i].RotateY2(a_fDeltaTime);
+        m_aRotations2[i].RotateY2(-a_fDeltaTime);
     }
 }
 

@@ -17,7 +17,7 @@ TFreeList::TFreeList(TUINT a_uiItemSize, TINT a_iInitialSize, TINT a_iGrowSize, 
     m_iCapacity = 0;
     m_pFreeHead = TNULL;
     m_pBlocks = TNULL;
-    m_iUnk18 = 0;
+    m_iUnused18 = 0;
     m_iGrowSize = a_iGrowSize;
     if (m_iGrowSize < 0)
         m_iGrowSize = 8;

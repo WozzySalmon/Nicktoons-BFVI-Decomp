@@ -9,7 +9,7 @@
 // data/entities/Players/data.trb (APlayerEntity::InitialiseStatic).
 class APlayerSettings {
 public:
-    TINT m_iUnk00;
+    TINT m_iUnused00;
     TINT m_iMaxHealth;
     TFLOAT m_fSwapRange; // 0x8: how far away a character can be to change to it
     TFLOAT m_fSwapDistanceWeight; // 0xC: how much its distance counts, not the angle to it
@@ -44,8 +44,8 @@ public:
     ACharEntity::TurnSettings m_oWindTurn; // 0xA0: how it turns in the wind
     TFLOAT m_fTargetMinDot; // 0xB4: the cosine of how far off its target it may face
     TUINT8 m_aUnkB8[0x4];
-    TFLOAT m_fFidgetTime; // 0xBC: how long it stands still before it fidgets
-    TFLOAT m_fUnkC0;
+    TFLOAT m_fMinFidgetTime; // 0xBC: how long it stands still before it fidgets
+    TFLOAT m_fMaxFidgetTime;
     TFLOAT m_fPoundMaxStartSpeed; // 0xC4: the most it rises or falls when it starts the ground attack
     TFLOAT m_fPoundGravity; // 0xC8: the gravity of the ground attack
     TUINT8 m_aUnkCC[0x4];

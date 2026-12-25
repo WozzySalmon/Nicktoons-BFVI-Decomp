@@ -1,4 +1,4 @@
-// The textures of a ".ttl" file (Unite's game/Unk7F060D94.cpp).
+// The textures of a ".ttl" file (Unite's game/AMaterialLibrary.cpp).
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "toshi/TRenderGCInterface.h"
@@ -14,7 +14,7 @@ struct TTL {
 
 ATextureData::ATextureData()
 {
-    m_iUnk00 = 0;
+    m_iUnused00 = 0;
     m_pTexture = TNULL;
 }
 
@@ -94,7 +94,7 @@ TBOOL AMaterialLibrary::LoadTTLData(void *a_pTextures)
     TINT iCount = 0;
     DestroyTextures();
     ATextureArray *pArray;
-    if (AMaterialLibraryManagerList::ms_iUnk801352BC == 1) {
+    if (AMaterialLibraryManagerList::ms_iSkipLoadedTextures == 1) {
         TINT i = 0;
         AMaterialLibraryManagerList *pLoader = AMaterialLibraryManagerList::ms_pSingleton;
         pArray = &m_oTextures;
@@ -116,7 +116,7 @@ TBOOL AMaterialLibrary::LoadTTLData(void *a_pTextures)
     TINT iTexture = -1;
     for (TINT j = 0; j < pTextures->m_iNum; j++) {
         TTextureDescription *pDesc = &pTextures->m_pItems[j];
-        if (AMaterialLibraryManagerList::ms_iUnk801352BC == 0 || AMaterialLibraryManagerList::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
+        if (AMaterialLibraryManagerList::ms_iSkipLoadedTextures == 0 || AMaterialLibraryManagerList::ms_pSingleton->FindTexture(pDesc->m_szName, TNULL, TNULL) == TNULL) {
             ATexture *pTexture = &m_oTextures.m_pData[++iTexture];
             pTexture->m_oName = pDesc->m_szName;
             pTexture->m_oData.Create(pDesc);

@@ -35,7 +35,7 @@ APlayerBehaviour::APlayerBehaviour(ABaseEntity *a_pEntity)
     : AAIBehaviour(a_pEntity), m_pSchedule(TNULL), m_eAttacker(ATTACKER_None), m_pAttacker(TNULL), m_eForced(FORCED_None),
       m_vFollowedPosition(TVector4::VEC_ZERO)
 {
-    m_iUnk1100 = 0;
+    m_iGroundGoalResult = 0;
     m_pHint = TNULL;
 }
 
@@ -61,18 +61,18 @@ void APlayerBehaviour::Tick(TFLOAT a_fDeltaTime)
 void APlayerBehaviour::UpdateEnvironment()
 {
     if (TSingleton<ACameraManager>::ms_pSingleton->m_iCurrentCamera == 1) {
-        m_uiUnk10 &= ~1;
+        m_uiConditions &= ~1;
         return;
     }
     if (!IsPlaying(GetPlayer())) {
-        m_uiUnk10 |= 1;
+        m_uiConditions |= 1;
         SetSelectedEnemy(TNULL);
         return;
     }
 
     APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetClosestCharacter(GetEntity()->GetPosition(), TTRUE);
     if (pPlayer == TNULL) {
-        m_uiUnk10 &= ~1;
+        m_uiConditions &= ~1;
         return;
     }
 
@@ -90,9 +90,9 @@ void APlayerBehaviour::UpdateEnvironment()
         }
     }
     if (bFollow)
-        m_uiUnk10 |= 1;
+        m_uiConditions |= 1;
     else
-        m_uiUnk10 &= ~1;
+        m_uiConditions &= ~1;
 }
 
 TBOOL APlayerBehaviour::TryTeleport()

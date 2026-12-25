@@ -178,7 +178,7 @@ void APropDecoration::ShowMessage()
         TString16 strLevel(T2Locale::ms_pSingleton->GetString(iText));
         strMessage.Concat(TString16(" "));
         strMessage.Concat(strLevel);
-        AMessageBox::ms_pSingleton->ShowText(strMessage.GetString(), AGUIManager::ms_pSingleton->m_pData->m_fUnk894);
+        AMessageBox::ms_pSingleton->ShowText(strMessage.GetString(), AGUIManager::ms_pSingleton->m_pData->m_fDecorationMessageTime);
     }
 }
 

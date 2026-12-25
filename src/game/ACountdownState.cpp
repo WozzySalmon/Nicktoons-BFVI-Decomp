@@ -15,7 +15,7 @@ TINT fn_7F169F80(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 TDEFINE_CLASS_NORUNTIME(ACountdownState, AGameState, 0x10000, 1);
 
 ACountdownState::ACountdownState(TFLOAT a_fTime)
-    : m_fTime(a_fTime), m_iCount(-1), m_iState(0), m_oText(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34)
+    : m_fTime(a_fTime), m_iCount(-1), m_iState(0), m_oText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText)
 {
 }
 
@@ -23,8 +23,8 @@ ACountdownState::~ACountdownState() {}
 
 void ACountdownState::OnInsertion()
 {
-    AAnimatedValueSettings oAnim1 = Unk7F049744();
-    AAnimatedValueSettings oAnim2 = Unk7F04981C();
+    AAnimatedValueSettings oAnim1 = GetScaleSettings();
+    AAnimatedValueSettings oAnim2 = GetFadeSettings();
     GetText().StartScaling(oAnim1, &m_oText);
     GetText().StartFade(oAnim2, &m_oText);
     GetText().SetFlag170(AGUIText::FLAG170_Scales, TTRUE);
@@ -93,7 +93,7 @@ void ACountdownState::ShowCount()
     m_iState = 1;
 }
 
-AAnimatedValueSettings ACountdownState::Unk7F049744()
+AAnimatedValueSettings ACountdownState::GetScaleSettings()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oAnim;
@@ -108,7 +108,7 @@ AAnimatedValueSettings ACountdownState::Unk7F049744()
     return oAnim;
 }
 
-AAnimatedValueSettings ACountdownState::Unk7F04981C()
+AAnimatedValueSettings ACountdownState::GetFadeSettings()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oAnim;

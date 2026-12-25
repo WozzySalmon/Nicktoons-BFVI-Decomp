@@ -81,7 +81,7 @@ public:
     void Kill();
     ARockMonsterData *GetData() const TSTRIPPED;
 
-    TINT m_iUnk1F0;
+    TINT m_iUnused1F0;
     // Its collision masks while it is in the air.
     TINT m_iOldCollisionMask;  // 0x1F4
     TINT m_iOldCollisionGroup; // 0x1F8

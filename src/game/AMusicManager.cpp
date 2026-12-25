@@ -1,5 +1,4 @@
-// Unit 0x7F011A28-0x7F012FF8: AMusicManager, the music (TUnk80195710 in
-// Nicktoons Unite!).
+// Unit 0x7F011A28-0x7F012FF8: AMusicManager, the music.
 #include <new>
 #include "game/ARandom.h"
 #include "game/ASimpleVOManager.h"
@@ -175,10 +174,10 @@ public:
     {
         m_pManager = a_pManager;
         m_iTrack = a_iTrack;
-        m_iUnk10 = a_iUnk10;
+        m_iStreamArgument2 = a_iUnk10;
         m_fElapsed = 0.0f;
         m_fDuration = a_fDuration;
-        m_iUnk1C = a_iUnk1C;
+        m_iStreamArgument1 = a_iUnk1C;
     }
     virtual ~AMusicStreamCommand() {}
     virtual TINT GetType() { return 4; }
@@ -186,7 +185,7 @@ public:
     virtual void Start()
     {
         m_pManager->Stop();
-        m_pManager->PlayStreamed(m_iTrack, m_iUnk1C, m_iUnk10);
+        m_pManager->PlayStreamed(m_iTrack, m_iStreamArgument1, m_iStreamArgument2);
         if (m_fDuration <= 0.0f) {
             m_pManager->SetVolume(1.0f);
             return;
@@ -211,19 +210,19 @@ public:
     }
 
     TINT m_iTrack;      // 0xC
-    TINT m_iUnk10;      // 0x10
+    TINT m_iStreamArgument2;      // 0x10
     TFLOAT m_fElapsed;  // 0x14
     TFLOAT m_fDuration; // 0x18
-    TINT m_iUnk1C;      // 0x1C
+    TINT m_iStreamArgument1;      // 0x1C
 };
 
 AMusicManager::AMusicManager()
-    : m_iVoice(-1), m_iTrack(-1), m_iUnk0C(-1), m_fRestartTime(0.0f), m_fMaxPause(0.0f), m_iState(0), m_pCommand(TNULL), m_iHold(0)
+    : m_iVoice(-1), m_iTrack(-1), m_iUnused0C(-1), m_fRestartTime(0.0f), m_fMaxPause(0.0f), m_iState(0), m_pCommand(TNULL), m_iHold(0)
 {
     m_oSaved.Reset();
     m_iLoops = 1;
     m_iPaused = 0;
-    m_iUnk4C = 0;
+    m_iUnused4C = 0;
     m_iPauseLocked = 0;
 }
 
@@ -543,7 +542,7 @@ void AMusicManager::PauseNow()
     fn_7F1ADDA8();
 }
 
-void AMusicManager::Unk7F012938(TINT a_iUnk)
+void AMusicManager::SetPausedFlag(TINT a_iUnk)
 {
     m_iPaused = a_iUnk;
     if (ASimpleVOManager::IsSingletonCreated() == TTRUE)

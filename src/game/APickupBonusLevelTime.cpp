@@ -10,16 +10,7 @@
 #include "game/ABonusGame.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
-
-// The type's data (APickup::GetTypeData).
-struct TPickupData {
-    TINT m_iUnk00;
-    const TCHAR *m_szModel;
-    TINT m_iUnk08;
-    TFLOAT m_fUnk0C;
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-};
+#include "game/APickupTypeData.h"
 
 class APickupBonusLevelTime : public APickupSolid {
     TDECLARE_CLASS();
@@ -34,7 +25,7 @@ public:
     virtual void Hide();
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void OnCollected();
-    virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
+    virtual const TCHAR *GetModelName() { return ((APickupTypeData *)GetTypeData())->m_szModel; }
 
     AFXCompositionInstance m_oEffect; // 0x140
     TFLOAT m_fTimeChange;   // 0x210

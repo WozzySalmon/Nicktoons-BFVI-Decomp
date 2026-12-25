@@ -33,7 +33,7 @@ public:
     T2DList<AMainThreadJob> m_oJobs;                                // 0x4
     AMainThreadJob *m_pCurrentJob;                                  // 0xC
     TFileStream m_oFileStream;                                      // 0x10
-    void *m_pUnk408;                                                // 0x408
+    void *m_pBuffer;                                                // 0x408
     TBOOL m_bFlag;                                                  // 0x40C
     TBOOL m_bMusicHeld;                                             // 0x410
     T2DList<AMainThreadJob> m_aFreeJobs[AMainThreadJob::NUM_TYPES]; // 0x414

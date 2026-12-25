@@ -42,7 +42,7 @@ AAINetwork::AAINetwork()
 
     m_pLinks = new T2SList<AAILink>;
     m_pNodes = new T2SList<AAINode>;
-    m_iUnk0C = 0;
+    m_iKeepArrays = 0;
 }
 
 AAINetwork::~AAINetwork()
@@ -58,7 +58,7 @@ AAINetwork::~AAINetwork()
     if (m_pNodeHash)
         delete m_pNodeHash;
 
-    if (m_iUnk0C == 0) {
+    if (m_iKeepArrays == 0) {
         if (m_pLinks)
             delete m_pLinks;
         if (m_pNodes)
@@ -68,7 +68,7 @@ AAINetwork::~AAINetwork()
 
 void AAINetwork::Clear()
 {
-    if (m_iUnk0C == 0) {
+    if (m_iKeepArrays == 0) {
         while (!m_pLinks->IsEmpty()) {
             TResetMonitor::ms_pSingleton->ExitOnReset(1);
             FreeLink((AAILink *)m_pLinks->PopBack());
@@ -763,7 +763,7 @@ public:
     AAIMoveProbe *m_pMoveProbe;            // 0xA0
     APathfindingComponent *m_pPathfinding; // 0xA4
     AGndMotorComponent *m_pMotor;                // 0xA8
-    TINT m_iUnkAC;                         // 0xAC: not set or read here
+    TINT m_iUnusedAC;                         // 0xAC: not set or read here
 };
 
 inline void AAINetworkProbeEntity::LoadPlayerData()

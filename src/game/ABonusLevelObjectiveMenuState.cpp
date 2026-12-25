@@ -17,8 +17,8 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
 
-    ABaseMenuState *m_pUnk15CC; // 0x15CC: the state to enter after this one
-    TINT m_iUnk15D0;            // 0x15D0: its number
+    ABaseMenuState *m_pNextState; // 0x15CC: the state to enter after this one
+    TINT m_iNextStateArgument;            // 0x15D0: its number
 };
 
 
@@ -33,15 +33,15 @@ TClass ABonusLevelObjectiveMenuState::ms_oClass("ABonusLevelObjectiveMenuState",
 
 ABonusLevelObjectiveMenuState::ABonusLevelObjectiveMenuState()
 {
-    m_pUnk15CC = TNULL;
-    m_iUnk15D0 = -1;
+    m_pNextState = TNULL;
+    m_iNextStateArgument = -1;
 }
 
 ABonusLevelObjectiveMenuState::~ABonusLevelObjectiveMenuState() {}
 
 void ABonusLevelObjectiveMenuState::OnInsertion()
 {
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x7f), &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x7f), &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     m_oMenu.AddButton(T2Locale::ms_pSingleton->GetString(0x80), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
@@ -57,6 +57,6 @@ void ABonusLevelObjectiveMenuState::OnActivate()
 void ABonusLevelObjectiveMenuState::OnRemoval()
 {
     ABaseMenuState::OnRemoval();
-    if (m_pUnk15CC)
-        m_pUnk15CC->Enter(m_iUnk15D0);
+    if (m_pNextState)
+        m_pNextState->Enter(m_iNextStateArgument);
 }

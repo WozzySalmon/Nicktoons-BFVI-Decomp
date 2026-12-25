@@ -7,8 +7,7 @@
 
 class TModelSceneObject;
 
-// The collision meshes of one model instance in the world (0x50 bytes;
-// TUnk7F067DE0 in Nicktoons Unite!). Code in game/ACollisionModelInstance.cpp.
+// The collision meshes of one model instance in the world (0x50 bytes). Code in game/ACollisionModelInstance.cpp.
 class ACollisionModelInstance : public T2DList<ACollisionModelInstance>::Node {
 public:
     ACollisionModelInstance();

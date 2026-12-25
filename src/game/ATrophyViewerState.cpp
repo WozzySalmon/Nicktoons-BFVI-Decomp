@@ -71,7 +71,7 @@ void ATrophyViewerState::OnInsertion()
     m_pFrame->SetDimensions(610.0f, 410.0f);
     m_pFrame->m_bClipContent = TTRUE;
 
-    m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(m_aPages[0].m_iTitle), TTRUE);
     m_pTitle->SetWidth(610.0f);
     m_pTitle->SetAlign(1);

@@ -231,7 +231,7 @@ void TMatrix44::RotateZ(TFLOAT a_fAngle)
     m_f23 = f13 * -fSin + f23 * fCos;
 }
 
-void TMatrix44::Unk7F293218(TFLOAT a_fAngle)
+void TMatrix44::RotateX2(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
     TMath::SinCos(a_fAngle, fSin, fCos);
@@ -245,7 +245,7 @@ void TMatrix44::Unk7F293218(TFLOAT a_fAngle)
     m_f33 = f23 * -fSin + f33 * fCos;
 }
 
-void TMatrix44::Unk7F2932B8(TFLOAT a_fAngle)
+void TMatrix44::RotateY2(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
     TMath::SinCos(a_fAngle, fSin, fCos);
@@ -259,7 +259,7 @@ void TMatrix44::Unk7F2932B8(TFLOAT a_fAngle)
     m_f33 = f13 * fSin + f33 * fCos;
 }
 
-void TMatrix44::Unk7F293358(TFLOAT a_fAngle)
+void TMatrix44::RotateZ2(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
     TMath::SinCos(a_fAngle, fSin, fCos);
@@ -338,7 +338,7 @@ void TMatrix44::TransformVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, c
 }
 
 // The same code as the RotateVector below it.
-void TMatrix44::Unk7F16D3AC(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
+void TMatrix44::RotateVector2(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
 {
     TFLOAT fX = a_rcMatrix.m_f11 * a_rcVector.x + a_rcMatrix.m_f21 * a_rcVector.y + a_rcMatrix.m_f31 * a_rcVector.z;
     TFLOAT fY = a_rcMatrix.m_f12 * a_rcVector.x + a_rcMatrix.m_f22 * a_rcVector.y + a_rcMatrix.m_f32 * a_rcVector.z;

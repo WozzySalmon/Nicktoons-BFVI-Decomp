@@ -17,7 +17,7 @@ TDEFINE_CLASS(ARockMonster, AEnemy, 0x10000, 16);
 static ACharEntity::TurnSettings s_oTurnSettings = { 0.05f, g_fPi, 0.1f, 4.0f, 4.0f };
 
 ARockMonster::ARockMonster()
-    : m_iUnk1F0(0), m_iOldCollisionMask(0), m_iOldCollisionGroup(0), m_iNumBadJumps(0), m_fBadJumpTimer(0.0f)
+    : m_iUnused1F0(0), m_iOldCollisionMask(0), m_iOldCollisionGroup(0), m_iNumBadJumps(0), m_fBadJumpTimer(0.0f)
 {
 }
 

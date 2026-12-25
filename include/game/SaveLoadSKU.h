@@ -18,15 +18,15 @@ public:
     // m_iMode, by the function that starts it
     enum MODE {
         MODE_Load = 0,       // StartLoad
-        MODE_Unk1 = 1,       // StartNewGameLoad
-        MODE_Unk2 = 2,       // StartLoadGameLoad
-        MODE_Unk3 = 3,       // StartNewGameSave
-        MODE_Unk4 = 4,       // StartSettingsSave
-        MODE_Unk5 = 5,       // StartEndLevelSave
-        MODE_Unk6 = 6,       // Unk19
+        MODE_NewGameLoad = 1,       // StartNewGameLoad
+        MODE_LoadGameLoad = 2,       // StartLoadGameLoad
+        MODE_NewGameSave = 3,       // StartNewGameSave
+        MODE_SettingsSave = 4,       // StartSettingsSave
+        MODE_EndLevelSave = 5,       // StartEndLevelSave
+        MODE_HeaderSave = 6,       // Unk19
         MODE_Autosave = 7,   // StartAutosave: shows nothing
-        MODE_Unk8 = 8,       // StartAutosaveCheck
-        MODE_Unk9 = 9,       // Unk25
+        MODE_AutosaveCheck = 8,       // StartAutosaveCheck
+        MODE_ChangedCardLoad = 9,       // Unk25
         MODE_None = 10
     };
 

@@ -1,4 +1,4 @@
-// The texture libraries (Unite's game/TUnk7F05A498.cpp).
+// The texture libraries (Unite's game/ATextureLibraryManager.cpp).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ATextureLibraryManager.h"
@@ -41,7 +41,7 @@ inline ATextureLibrary::ATextureLibrary() : m_oTextures(&g_oGlobalAllocator, 0x4
 {
 }
 
-ATextureLibraryManager::ATextureLibraryManager() : m_bUnk1C(TFALSE)
+ATextureLibraryManager::ATextureLibraryManager() : m_bUnused1C(TFALSE)
 {
 }
 
@@ -76,7 +76,7 @@ AT2TextureNode *ATextureLibraryManager::FindTexture(const TCHAR *a_szName)
     return TNULL;
 }
 
-ATextureLibrary *ATextureLibraryManager::Unk7F0313AC(TTRB *a_pTRB)
+ATextureLibrary *ATextureLibraryManager::CreateLibraryFromTRB(TTRB *a_pTRB)
 {
     return CreateLibrary(a_pTRB);
 }
@@ -153,7 +153,7 @@ void ATextureLibraryManager::Destroy()
 }
 
 // Goes through the textures and does nothing (it wrote them out once).
-void ATextureLibraryManager::Unk7F0317F8()
+void ATextureLibraryManager::WalkTextures()
 {
     T2DList<AT2TextureNode>::Iterator it;
     for (it = m_lTextures.Begin(); it != m_lTextures.End(); ++it) {

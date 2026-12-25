@@ -150,7 +150,7 @@ TBOOL IsStreamSoundActive(TINT a_iVoice)
 
 void SetSoundVolume(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime)
 {
-    ASoundManager::GetSingleton()->Unk7F01751C(a_iVoice, a_fVolume, a_fTime);
+    ASoundManager::GetSingleton()->SetSoundVolume(a_iVoice, a_fVolume, a_fTime);
 }
 
 void PauseSound(TINT a_iVoice, TINT a_bPause)
@@ -160,7 +160,7 @@ void PauseSound(TINT a_iVoice, TINT a_bPause)
 
 void SetSoundPosition(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime)
 {
-    ASoundManager::GetSingleton()->Unk7F01798C(a_iVoice, a_rcPosition, a_fTime);
+    ASoundManager::GetSingleton()->SetSoundPosition(a_iVoice, a_rcPosition, a_fTime);
 }
 
 TFLOAT GetSoundCategoryVolume(TINT a_iGroup)

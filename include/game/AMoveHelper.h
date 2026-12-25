@@ -20,7 +20,7 @@ struct AMoveHelperObjectTouched {
 // The first five of them.
 class AMoveHelperTouchList : public T2Vector<AMoveHelperObjectTouched, 5> {
 public:
-    // By the item's address (as TUnk7F0C4B38ResultAt).
+    // By the item's address (as GetHashResult).
     AMoveHelperObjectTouched &GetItem(TINT a_iIndex)
     {
         AMoveHelperObjectTouched *pItems = m_aItems;

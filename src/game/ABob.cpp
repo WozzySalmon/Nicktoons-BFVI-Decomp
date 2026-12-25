@@ -345,16 +345,16 @@ void ABob::UpdateGloves()
     oMatrix = GetTransform();
     oMatrix.Multiply(s_oBobRotateY180);
     oMatrix.Multiply(oBone);
-    oMatrix.Unk7F293218(g_fPi * -0.5f);
-    oMatrix.Unk7F293358(g_fPi);
+    oMatrix.RotateX2(g_fPi * -0.5f);
+    oMatrix.RotateZ2(g_fPi);
     m_pLeftGlove->SetMatrix(oMatrix);
 
     GetModelComponent()->m_pModelInstance->GetScaledBoneTransform(m_iRightHandNode, &oBone);
     oMatrix = GetTransform();
     oMatrix.Multiply(s_oBobRotateY180);
     oMatrix.Multiply(oBone);
-    oMatrix.Unk7F293218(g_fPi * -0.5f);
-    oMatrix.Unk7F293358(g_fPi);
+    oMatrix.RotateX2(g_fPi * -0.5f);
+    oMatrix.RotateZ2(g_fPi);
     m_pRightGlove->SetMatrix(oMatrix);
 }
 
@@ -540,8 +540,8 @@ const APlayerEntity::ClimbStates ABob::ms_oClimbStates = {
 const APlayerEntity::ClimbStates *ABob::GetClimbStates() { return &ms_oClimbStates; }
 
 const TCHAR *ABob::GetIconSection() { return GetData()->m_szIcon; }
-TINT ABob::Unk86() { return GetData()->m_bUnk9C != TFALSE; }
-TINT ABob::Unk85() { return GetData()->m_bUnkA0 != TFALSE; }
+TINT ABob::Unk86() { return GetData()->m_bAIBlocks != TFALSE; }
+TINT ABob::Unk85() { return GetData()->m_bAIFightsBack != TFALSE; }
 TFLOAT ABob::GetTargetRange() { return GetData()->m_fTargetRange; }
 TFLOAT ABob::GetTargetMinDot() { return GetData()->m_fTargetMinDot; }
 TFLOAT ABob::GetSpecialRange() { return GetData()->m_fSpecialRange; }

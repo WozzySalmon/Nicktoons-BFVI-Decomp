@@ -35,7 +35,7 @@ void AConfirmLoadLevelState::OnInsertion()
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x10);
     const TWCHAR *wszYes = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *wszNo = T2Locale::ms_pSingleton->GetString(0x32);
-    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(wszYes, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(wszNo, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
@@ -54,7 +54,7 @@ void AConfirmLoadLevelState::OnRemoval()
 
         AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
         if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel())
-            TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(1, 0);
+            TSingleton<AMenuBackground>::ms_pSingleton->SetEndLevel(1, 0);
         pUnk->SaveSubQuests(0);
         pUnk->LeaveLevel();
 

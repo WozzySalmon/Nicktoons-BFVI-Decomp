@@ -27,8 +27,7 @@ public:
     void PopBack();
 };
 
-// A stack of fixed-size items that takes its memory in blocks (0x24 bytes;
-// TUnk7F299EC0 in Nicktoons Unite!). Code in game/T2DynamicStack.cpp.
+// A stack of fixed-size items that takes its memory in blocks (0x24 bytes). Code in game/T2DynamicStack.cpp.
 class T2GenericDynamicStack {
 public:
     T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);

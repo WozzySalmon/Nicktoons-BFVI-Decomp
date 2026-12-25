@@ -21,8 +21,8 @@ public:
     TINT m_eFormat;  // 0x8
     TINT m_iWidth;   // 0xC
     TINT m_iHeight;  // 0x10
-    TINT m_iUnk14;   // 0x14
-    TINT m_iUnk18;   // 0x18
+    TINT m_iUnused14;   // 0x14
+    TINT m_iUnused18;   // 0x18
 };
 
 #endif

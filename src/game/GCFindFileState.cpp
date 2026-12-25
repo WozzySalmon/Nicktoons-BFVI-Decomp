@@ -28,20 +28,20 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
     if (m_pSKU->m_iCardResult != 0 && m_pSKU->m_iCardResult != -4) {
         switch (m_pSKU->m_iMode) {
         case SaveLoadSKU::MODE_Load:
-        case SaveLoadSKU::MODE_Unk1:
-        case SaveLoadSKU::MODE_Unk2:
-        case SaveLoadSKU::MODE_Unk9:
+        case SaveLoadSKU::MODE_NewGameLoad:
+        case SaveLoadSKU::MODE_LoadGameLoad:
+        case SaveLoadSKU::MODE_ChangedCardLoad:
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCFinishedState(0, 0);
-        case SaveLoadSKU::MODE_Unk3:
-        case SaveLoadSKU::MODE_Unk4:
-        case SaveLoadSKU::MODE_Unk5:
-        case SaveLoadSKU::MODE_Unk6:
+        case SaveLoadSKU::MODE_NewGameSave:
+        case SaveLoadSKU::MODE_SettingsSave:
+        case SaveLoadSKU::MODE_EndLevelSave:
+        case SaveLoadSKU::MODE_HeaderSave:
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCSaveFinishedState(0, 1);
-        case SaveLoadSKU::MODE_Unk8:
+        case SaveLoadSKU::MODE_AutosaveCheck:
             m_pSKU->m_iResult = -5;
             delete this;
             return new GCQuestionState(0x1E3, 0, 0, 0, 0);
@@ -74,9 +74,9 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             delete this;
             return TNULL;
         }
-    case SaveLoadSKU::MODE_Unk3:
-    case SaveLoadSKU::MODE_Unk4:
-    case SaveLoadSKU::MODE_Unk5:
+    case SaveLoadSKU::MODE_NewGameSave:
+    case SaveLoadSKU::MODE_SettingsSave:
+    case SaveLoadSKU::MODE_EndLevelSave:
         if (m_pSKU->m_iCardResult != 0) {
             m_pSKU->m_iResult = -5;
             delete this;
@@ -92,7 +92,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             delete this;
             return new GCSaveFileState(1);
         }
-    case SaveLoadSKU::MODE_Unk8:
+    case SaveLoadSKU::MODE_AutosaveCheck:
         if (m_pSKU->m_iCardResult != 0) {
             m_pSKU->m_iResult = -5;
             delete this;
@@ -110,7 +110,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             delete this;
             return TNULL;
         }
-    case SaveLoadSKU::MODE_Unk6:
+    case SaveLoadSKU::MODE_HeaderSave:
         if (m_pSKU->m_iCardResult != 0) {
             m_pSKU->m_iResult = -5;
             delete this;
@@ -143,7 +143,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             delete this;
             return TNULL;
         }
-    case SaveLoadSKU::MODE_Unk1:
+    case SaveLoadSKU::MODE_NewGameLoad:
         if (m_pSKU->m_iCardResult != 0) {
             m_pSKU->m_iResult = -5;
             delete this;
@@ -160,7 +160,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             delete this;
             return TNULL;
         }
-    case SaveLoadSKU::MODE_Unk9:
+    case SaveLoadSKU::MODE_ChangedCardLoad:
         if (m_pSKU->m_iCardResult != 0) {
             m_pSKU->m_iResult = -5;
             delete this;
@@ -177,7 +177,7 @@ GCSaveLoadState *GCFindFileState::Run(TFLOAT a_fDeltaTime)
             delete this;
             return TNULL;
         }
-    case SaveLoadSKU::MODE_Unk2:
+    case SaveLoadSKU::MODE_LoadGameLoad:
         if (m_pSKU->m_iCardResult != 0) {
             m_pSKU->m_iResult = -5;
             delete this;

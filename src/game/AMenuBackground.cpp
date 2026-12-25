@@ -74,10 +74,10 @@ extern AMoviePlayer *g_pMoviePlayer __asm__("_t10TSingleton1Z12AMoviePlayer.ms_p
 inline TSingleton<AMenuBackground>::TSingleton() { ms_pSingleton = static_cast<AMenuBackground *>(this); }
 inline TSingleton<AMenuBackground>::~TSingleton() { ms_pSingleton = TNULL; }
 
-TUnk7F050228::TUnk7F050228()
+AEndLevelRequest::AEndLevelRequest()
 {
-    m_iUnk4 = 0;
-    m_iUnk8 = 2;
+    m_iShow = 0;
+    m_iNext = 2;
 }
 
 AMenuBackground::AMenuBackground()
@@ -86,7 +86,7 @@ AMenuBackground::AMenuBackground()
     m_iType = Type_None;
     m_bShown = TFALSE;
     m_pVortex = TNULL;
-    m_iUnk98 = 0;
+    m_iShowsType1 = 0;
     LoadData();
 }
 
@@ -444,28 +444,28 @@ void ABaseMenuState::Enter(TINT a_iUnk)
     AGameStateController::ms_pSingleton->PushState(this);
 }
 
-void AMenuBackground::Unk7F050D14(TINT a_iUnk4, TINT a_iUnk8)
+void AMenuBackground::SetEndLevel(TINT a_iUnk4, TINT a_iUnk8)
 {
-    m_oUnk04.m_iUnk4 = a_iUnk4;
-    m_oUnk04.m_iUnk8 = a_iUnk8;
+    m_oEndLevel.m_iShow = a_iUnk4;
+    m_oEndLevel.m_iNext = a_iUnk8;
 }
 
-void AMenuBackground::Unk7F050D20(TINT a_iUnk4)
+void AMenuBackground::SetShowEndLevel(TINT a_iUnk4)
 {
-    m_oUnk04.m_iUnk4 = a_iUnk4;
+    m_oEndLevel.m_iShow = a_iUnk4;
 }
 
 void AMenuBackground::ShowType1()
 {
     m_bShown = TTRUE;
-    m_iUnk98 = 1;
+    m_iShowsType1 = 1;
     m_pVortex->m_bShown = 1;
 }
 
 void AMenuBackground::HideType1()
 {
     m_bShown = TFALSE;
-    m_iUnk98 = 0;
+    m_iShowsType1 = 0;
     m_pVortex->m_bShown = 0;
 }
 
@@ -532,14 +532,14 @@ void AMenuBackground::Create()
     g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
-    m_oUnk14.Create(fWidth, fHeight);
-    m_oUnk14.SetColour(((TINT)(pData->m_afColour[0] * 255.0f) << 24) | ((TINT)(pData->m_afColour[1] * 255.0f) << 16) |
+    m_oBackdrop.Create(fWidth, fHeight);
+    m_oBackdrop.SetColour(((TINT)(pData->m_afColour[0] * 255.0f) << 24) | ((TINT)(pData->m_afColour[1] * 255.0f) << 16) |
                        ((TINT)(pData->m_afColour[2] * 255.0f) << 8) | 0xFF);
     m_pVortex = new AMenuVortex();
     m_pVortex->Load();
 }
 
-void AMenuBackground::Unk7F05100C()
+void AMenuBackground::OnRender()
 {
 }
 

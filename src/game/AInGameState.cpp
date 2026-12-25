@@ -59,7 +59,7 @@
 TDEFINE_CLASS(AInGameState, AGameState, 0x0, 16);
 
 AInGameState::AInGameState()
-    : m_bEnd(TFALSE), m_iUnk30(0), m_iUnk34(0), m_iState(STATE_Start), m_strLevel(AGameEventManager::ms_pSingleton->GetCurrentLevelName()), m_bHasTarget(TFALSE),
+    : m_bEnd(TFALSE), m_iUnused30(0), m_iUnused34(0), m_iState(STATE_Start), m_strLevel(AGameEventManager::ms_pSingleton->GetCurrentLevelName()), m_bHasTarget(TFALSE),
       m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bLastMovie(TFALSE), m_bFadedIn(TFALSE)
 {
     AInputManager2::ms_pSingleton->SetContext(2);
@@ -165,7 +165,7 @@ void AInGameState::OnInsertion()
     ABonusGame::ms_pSingleton->Start(1);
     new AMessageBox();
     APickupManager::ms_pSingleton->ClearLevelCounts();
-    AGameEventManager::ms_pSingleton->Unk7F088530();
+    AGameEventManager::ms_pSingleton->WalkEvents();
     if (AGameEventManager::ms_pSingleton->IsInBonusLevel() == TTRUE) {
         AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
         m_bWaiting = TFALSE;
@@ -229,10 +229,10 @@ void AInGameState::OnRemoval()
     if (pGame->PlayLastMovie()) {
         ARenderer::ms_pSingleton->m_bSkipFrame = TTRUE;
         m_bLastMovie = TTRUE;
-    } else if (TSingleton<AMenuBackground>::ms_pSingleton->m_oUnk04.m_iUnk4 == 1) {
+    } else if (TSingleton<AMenuBackground>::ms_pSingleton->m_oEndLevel.m_iShow == 1) {
         AEndLevelMenuState *pState = new (g_apPoolBlocks[0]) AEndLevelMenuState(m_strLevel);
         if (m_bToMainMenu == TTRUE)
-            pState->Unk7F04C818();
+            pState->SetToMainMenu();
         AGameStateController::ms_pSingleton->PushState(pState);
     } else if (!pGame->DoLastEvent()) {
         m_bToMainMenu = TTRUE;

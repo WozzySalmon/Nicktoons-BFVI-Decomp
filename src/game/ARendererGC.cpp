@@ -28,11 +28,11 @@ TBOOL ARenderer::CreateTRenderResources()
     pRender->SetResourceExplicit(pResource, 1);
     oFormat.SetNumStreams(3);
     oFormat.GetStreamFormat(0)->m_uiVertexSize = 0xC;
-    oFormat.GetStreamFormat(0)->m_Unk = 0;
+    oFormat.GetStreamFormat(0)->m_uiUnused4 = 0;
     oFormat.GetStreamFormat(1)->m_uiVertexSize = 4;
-    oFormat.GetStreamFormat(1)->m_Unk = 0;
+    oFormat.GetStreamFormat(1)->m_uiUnused4 = 0;
     oFormat.GetStreamFormat(2)->m_uiVertexSize = 8;
-    oFormat.GetStreamFormat(2)->m_Unk = 0;
+    oFormat.GetStreamFormat(2)->m_uiUnused4 = 0;
     static_cast<TVertexFactoryResourceInterface *>(pResource)->Create(&oFormat, 10000, 0);
     pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "Shaders", TNULL), 0xB);
     pResource = pRender->CreateResource(&TNullResource::ms_oClass, "IFactories", TNULL);

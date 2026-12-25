@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/TUnk7F06147C.h"
+#include "game/AMedalDisplay.h"
 
 // The removed constructor; only its strings and numbers are left.
 static TSTRIPPED void ALevelFindsBox_Stripped(TFLOAT *a_pfOut)
@@ -17,6 +17,6 @@ ALevelFindsBox::~ALevelFindsBox()
 {
     m_oTable.RemoveElement(&m_oText);
     m_oTable.RemoveElement(&m_oPlaces);
-    m_oTable.RemoveElement(&m_oUnk364);
+    m_oTable.RemoveElement(&m_oMedal);
     m_oTable.RemoveSelf();
 }

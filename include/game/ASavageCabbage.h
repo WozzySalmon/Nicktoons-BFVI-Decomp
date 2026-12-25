@@ -144,10 +144,10 @@ private:
     void HitAllAround(TFLOAT a_fRadius) TSTRIPPED;
 
 public:
-    TBOOL m_bUnk90;
+    TBOOL m_bConstructed;
     TINT m_iStage;                  // 0x94: the head it fights with
     TINT m_iHead;                   // 0x98: the head that is shown
-    TINT m_iUnk9C;
+    TINT m_iUnused9C;
     TBOOL m_bAllDead;               // 0xA0: the players, in the last frame
     TFLOAT m_fWaitTime;             // 0xA4
     APlayerEntity *m_pCaught;       // 0xA8
@@ -192,7 +192,7 @@ public:
     TINT m_iSpitNode;               // 0x498
     TINT m_iVomitNode;              // 0x49C
     TFLOAT m_fVomitTurnSpeed;       // 0x4A0
-    TINT m_iUnk4A4;
+    TINT m_iUnused4A4;
     TFLOAT m_fSpitRadius;           // 0x4A8
     TINT m_iSpitUpCount;            // 0x4AC
     TINT m_iSpitForwardCount;       // 0x4B0

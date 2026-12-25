@@ -76,7 +76,7 @@ void AAIHint::ProcessParams(AEntityParams *a_pProps)
         m_uiFlags |= Flag_UseOnce;
 
     if (a_pProps->m_iPairCount > 0)
-        m_pPath = &g_pWaypointData->m_pFile->m_pPaths[a_pProps->m_pPairs[0].m_iUnk0];
+        m_pPath = &g_pWaypointData->m_pFile->m_pPaths[a_pProps->m_pPairs[0].m_iPath];
 }
 
 const TCHAR *AAIHint::GetAnimation() const

@@ -37,7 +37,7 @@ public:
     };
 
     struct TRBHeader {
-        TUINT32 m_uiUnk0;    // 0x0
+        TUINT32 m_uiUnused0;    // 0x0
         TUINT16 m_uiEasing;  // 0x4
         TUINT16 m_uiLoopType; // 0x6
         TUINT32 m_eType;     // 0x8
@@ -45,7 +45,7 @@ public:
         TUINT32 m_uiSize;    // 0x10
     };
     struct ColourData : TRBHeader {
-        TUINT32 m_uiUnk14;  // 0x14
+        TUINT32 m_uiUnused14;  // 0x14
         TUINT32 m_uiColour; // 0x18
     };
     struct FloatData : TRBHeader {

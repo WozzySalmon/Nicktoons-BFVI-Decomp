@@ -50,7 +50,7 @@ public:
 
     // The ground's surface (OpenToshi's TCollisionSurface).
     struct Surface {
-        TINT m_iUnk00;         // 0x0
+        TINT m_iSurface;         // 0x0
         TINT m_iType;          // 0x4
         const TCHAR *m_szName; // 0x8
     };
@@ -58,7 +58,7 @@ public:
     // What all motors share
     // (data/entities/GlobalData/AMovementComponentData.trb).
     struct Data {
-        TFLOAT m_fUnk00;
+        TFLOAT m_fUnused00;
         TFLOAT m_fGravity;            // 0x4
         TVector4 *m_pvGroundTraction; // 0x8
         TVector4 *m_pvAirTraction;    // 0xC

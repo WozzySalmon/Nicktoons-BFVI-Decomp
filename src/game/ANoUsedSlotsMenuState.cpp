@@ -27,7 +27,7 @@ void ANoUsedSlotsMenuState::OnInsertion()
 {
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1da);
     const TWCHAR *pBack = T2Locale::ms_pSingleton->GetString(0x64);
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     m_oMenu.AddButton(pBack, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);

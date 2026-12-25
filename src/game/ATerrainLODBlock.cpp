@@ -82,7 +82,7 @@ ATerrainLODBlock::~ATerrainLODBlock()
     m_pMemBlock = Unk7F175EFC();
     m_oAllocator.m_pMemBlock = TNULL;
     m_oContext.m_puiAllocatedSize = &s_uiAllocatedSize;
-    m_oUnk8.m_puiAllocatedSize = &s_uiUnk;
+    m_oTRBContext.m_puiAllocatedSize = &s_uiUnk;
 }
 
 void ATerrainLODBlock::Assign(ATerrainVISGroup *a_pGroup, TINT a_eLODType)

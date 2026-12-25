@@ -27,18 +27,18 @@ ASpriteShader::ASpriteShader()
     m_uiMaxVertices = 0x28;
     m_uiMeshFlags = 100;
     m_uiMaxIndices = 0x28;
-    m_fUnk18 = 1.0f;
+    m_fUnused18 = 1.0f;
     m_uiFlags = ((m_uiFlags & 0x7FFFFFFF) | 0x70000000) & 0xF3FFFFFF | 0x02000000;
     m_pInitialMeshAllocation = TNULL;
-    m_uiUnk14 = 4;
-    m_uiUnk1C = 4;
-    m_uiUnk28 = 4;
-    m_uiUnk20 = 5;
-    m_uiUnk24 = 0;
+    m_uiUnused14 = 4;
+    m_uiUnused1C = 4;
+    m_uiUnused28 = 4;
+    m_uiUnused20 = 5;
+    m_uiUnused24 = 0;
     m_pMaterial = TNULL;
     m_uiColour = 0xFFFFFFFF;
-    m_vUnk34 = vUnk;
-    m_vUnk3C = vUnk;
+    m_vUnused34 = vUnk;
+    m_vUnused3C = vUnk;
     m_mTransform = TMatrix44::IDENTITY;
 }
 
@@ -431,7 +431,7 @@ void ASpriteMaterial::SetPrimitiveType(TINT a_ePrimitiveType)
 }
 
 ASpriteMesh::ASpriteMesh()
-    : m_iUnk10(0), m_uiNumVertices(0), m_uiNumIndices(0), m_pVertexPool(TNULL), m_pIndexPool(TNULL)
+    : m_uiFlags(0), m_uiNumVertices(0), m_uiNumIndices(0), m_pVertexPool(TNULL), m_pIndexPool(TNULL)
 {
 }
 

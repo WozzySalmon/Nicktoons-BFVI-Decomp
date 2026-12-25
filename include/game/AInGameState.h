@@ -38,8 +38,8 @@ public:
     void UpdateMouseClick();
 
     TBOOL m_bEnd;             // 0x2C
-    TINT m_iUnk30;            // 0x30
-    TINT m_iUnk34;            // 0x34
+    TINT m_iUnused30;            // 0x30
+    TINT m_iUnused34;            // 0x34
     TINT m_iState;            // 0x38
     ALevelInput m_oButtons;  // 0x3C
     APlayerDebugDisplay *m_pPlayerDebug;   // 0x60

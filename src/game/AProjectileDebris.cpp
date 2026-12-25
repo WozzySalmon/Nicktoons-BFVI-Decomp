@@ -19,11 +19,11 @@ TClass AProjectileDebris::ms_oClass("AProjectileDebris", &AGenericProjectile::ms
 AProjectileDebris::AProjectileDebris()
     : AGenericProjectile(7, new AProjectileSphereCollision(this, 0.3f, -0xB1, 1))
 {
-    m_iUnk2E0 = 0;
-    m_fUnk2E4 = 0.0f;
-    m_fUnk2E8 = 0.0f;
-    m_fUnk2EC = 0.0f;
-    m_fUnk2F0 = 1.0f;
+    m_iNumBounces = 0;
+    m_fUnused2E4 = 0.0f;
+    m_fUnused2E8 = 0.0f;
+    m_fUnused2EC = 0.0f;
+    m_fUnused2F0 = 1.0f;
 }
 
 AProjectileDebris::~AProjectileDebris() {}
@@ -31,11 +31,11 @@ AProjectileDebris::~AProjectileDebris() {}
 void AProjectileDebris::Activate(ABaseEntity *a_pUnk)
 {
     AGenericProjectile::Activate(a_pUnk);
-    m_iUnk2E0 = 0;
-    m_fUnk2E4 = 0.0f;
-    m_fUnk2E8 = 0.0f;
-    m_fUnk2EC = 0.0f;
-    m_fUnk2F0 = 1.0f;
+    m_iNumBounces = 0;
+    m_fUnused2E4 = 0.0f;
+    m_fUnused2E8 = 0.0f;
+    m_fUnused2EC = 0.0f;
+    m_fUnused2F0 = 1.0f;
 }
 
 void AProjectileDebris::Unk7F157AA0(TINT a_iUnk)
@@ -55,11 +55,11 @@ void AProjectileDebris::Tick(TFLOAT a_fDeltaTime)
 
 void AProjectileDebris::OnHitWorld(AProjectileHit *a_pUnk)
 {
-    if (m_iUnk2E0 <= 1) {
+    if (m_iNumBounces <= 1) {
         TVector4 vDirection = m_vVelocity;
         vDirection.y *= -0.25f;
         m_vVelocity = vDirection;
-        m_iUnk2E0++;
+        m_iNumBounces++;
     } else {
         Disappear();
     }

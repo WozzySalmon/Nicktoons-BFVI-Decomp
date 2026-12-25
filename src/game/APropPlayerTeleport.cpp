@@ -44,7 +44,7 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
 {
     APropTrigger::ProcessParams(a_pProperties);
 
-    AWaypointDataPath &rPath = g_pWaypointData->m_pFile->m_pPaths[a_pProperties->m_pPairs[0].m_iUnk0];
+    AWaypointDataPath &rPath = g_pWaypointData->m_pFile->m_pPaths[a_pProperties->m_pPairs[0].m_iPath];
     TINT iPoint = rPath.FindStart();
     AWaypointDataPoint &rPoint = rPath.GetPoint(iPoint);
     iPoint = rPoint.m_pNext[0].m_iPoint;

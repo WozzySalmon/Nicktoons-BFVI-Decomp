@@ -36,7 +36,7 @@ struct AWaypointDataPath {
     TINT FindStart() const TSTRIPPED;
     AWaypointDataPoint &GetPoint(TINT a_iIndex) const TSTRIPPED;
     // The same, but never inlined: its one copy is in game/APropPlatform.cpp.
-    AWaypointDataPoint *Unk7F126654(TINT a_iIndex);
+    AWaypointDataPoint *GetPointPointer(TINT a_iIndex);
 
     TINT m_iCount;
     AWaypointDataPoint *m_pPoints;

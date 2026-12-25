@@ -82,7 +82,7 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
             } else if (m_pSKU->m_iCardResult != 0) {
                 m_pSKU->m_iResult = -5;
                 delete this;
-                if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1)
+                if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad)
                     return new GCFinishedState(0, 1);
                 return new GCFinishedState(0, 0);
             } else if (m_pSKU->m_pSaveData->IsValid()) {

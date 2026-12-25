@@ -32,9 +32,9 @@ public:
 };
 
 struct ASpriteShaderFlags {
-    TUINT32 m_uiUnk0 : 5;
+    TUINT32 m_uiLowBits : 5;
     TUINT32 m_bTransformEnabled : 1;
-    TUINT32 m_uiUnk6 : 26;
+    TUINT32 m_uiHighBits : 26;
 };
 
 // Both pools' lock buffers in one.
@@ -103,16 +103,16 @@ public:
     ASpriteMesh *GetCurrentMesh();
 
     TUINT32 m_uiFlags;                                    // 0x10
-    TUINT32 m_uiUnk14;                                    // 0x14
-    TFLOAT m_fUnk18;                                      // 0x18
-    TUINT32 m_uiUnk1C;                                    // 0x1C
-    TUINT32 m_uiUnk20;                                    // 0x20
-    TUINT32 m_uiUnk24;                                    // 0x24
-    TUINT32 m_uiUnk28;                                    // 0x28
+    TUINT32 m_uiUnused14;                                    // 0x14
+    TFLOAT m_fUnused18;                                      // 0x18
+    TUINT32 m_uiUnused1C;                                    // 0x1C
+    TUINT32 m_uiUnused20;                                    // 0x20
+    TUINT32 m_uiUnused24;                                    // 0x24
+    TUINT32 m_uiUnused28;                                    // 0x28
     ASpriteMaterial *m_pMaterial;                         // 0x2C
     TUINT32 m_uiColour;                                   // 0x30
-    TVector2 m_vUnk34;                                    // 0x34
-    TVector2 m_vUnk3C;                                    // 0x3C
+    TVector2 m_vUnused34;                                    // 0x34
+    TVector2 m_vUnused3C;                                    // 0x3C
     TMatrix44 m_mTransform;                               // 0x50
     TBOOL m_bTransformChanged;                            // 0x90
     TNodeList<ASpriteMeshNode> m_lMeshes;                 // 0x94
@@ -147,7 +147,7 @@ public:
     virtual void SetBlendMode(TINT a_eBlendMode);
     virtual void SetPrimitiveType(TINT a_ePrimitiveType);
 
-    TUINT32 m_auiUnk48[1];    // 0x4C
+    TUINT32 m_auiUnused48[1];    // 0x4C
     TINT m_ePrimitiveType;    // 0x50
     TINT m_eBlendMode;        // 0x54
 };
@@ -165,7 +165,7 @@ public:
     virtual TBOOL Lock(void *a_pLockBuffer);
     virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices);
 
-    TUINT32 m_iUnk10;                            // 0x10
+    TUINT32 m_uiFlags;                            // 0x10
     TUINT16 m_uiNumVertices;                     // 0x14
     TUINT16 m_uiNumIndices;                      // 0x16
     TVertexPoolResourceInterface *m_pVertexPool; // 0x18

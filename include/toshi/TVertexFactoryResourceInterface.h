@@ -7,10 +7,10 @@ class TVertexPoolResourceInterface;
 
 // One vertex stream of a factory's format.
 struct TVertexStreamFormat {
-    TVertexStreamFormat() { TUINT32 uiZero = 0; m_uiVertexSize = uiZero; m_Unk = uiZero; }
+    TVertexStreamFormat() { TUINT32 uiZero = 0; m_uiVertexSize = uiZero; m_uiUnused4 = uiZero; }
 
     TUINT16 m_uiVertexSize; // 0x0
-    TUINT32 m_Unk;          // 0x4
+    TUINT32 m_uiUnused4;          // 0x4
 };
 
 // What kind of vertices a factory makes (0x44 bytes).

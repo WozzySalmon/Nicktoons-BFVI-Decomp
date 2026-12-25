@@ -24,35 +24,35 @@ struct AGUIManagerData {
 
     AGUITextStyle m_oDefaultText;       // 0x4: the style texts have at first
     AGUITextStyle m_oPromptButtonText;       // 0x1C: a button in a prompt
-    AGUITextStyle m_oUnk34;       // 0x34
-    AGUITextStyle m_oUnk4C;       // 0x4C
+    AGUITextStyle m_oTitleText;       // 0x34
+    AGUITextStyle m_oMessageText;       // 0x4C
     AGUITextStyle m_oDeadPlayerText;       // 0x64: the text over a dead player
     AGUITextStyle m_oLevelNameText;       // 0x7C: the loading screen: the level's name,
     AGUITextStyle m_oHintText;       // 0x94: and the hint
-    AGUITextStyle m_oUnkAC;       // 0xAC
-    AGUITextStyle m_oUnkC4;       // 0xC4
+    AGUITextStyle m_oPromptText;       // 0xAC
+    AGUITextStyle m_oTimeText;       // 0xC4
     AGUITextStyle m_oBonusTimeText;       // 0xDC: the times of a bonus level
-    AGUITextStyle m_oUnkF4;       // 0xF4
+    AGUITextStyle m_oTimeToBeatText;       // 0xF4
     AGUIButtonStyle m_oButtonText;      // 0x10C: the text of a button
     AGUIButtonStyle m_oEditorButtonText;      // 0x148: the text of a button of the AI network editor
     TUINT8 m_aUnk184[0x1E4 - 0x184];
-    AGUIValueListStyle m_oUnk1E4;      // 0x1E4
-    AGUIValueListStyle m_oUnk244;      // 0x244
-    AGUIValueListStyle m_oUnk2A4;      // 0x2A4
+    AGUIValueListStyle m_oChoiceValues;      // 0x1E4
+    AGUIValueListStyle m_oCheatValues;      // 0x244
+    AGUIValueListStyle m_oCutsceneList;      // 0x2A4
     TUINT8 m_aUnk304[0x33C - 0x304];
-    AGUIMenuEntryStyle m_oUnk33C;      // 0x33C
+    AGUIMenuEntryStyle m_oChoiceEntry;      // 0x33C
     AGUIFrameStyle m_oMenuFrame;      // 0x374: the frame of a menu
     AGUIFrameStyle m_oButtonFrame;      // 0x3EC: a button's frame
-    AGUIFrameStyle m_oUnk464;      // 0x464
+    AGUIFrameStyle m_oMessageFrame;      // 0x464
     AGUIFrameStyle m_oCheatNameFrame;      // 0x4DC: the frame of a cheat's name
     TFLOAT m_fSmallFrameWidth;                // 0x554: a frame less wide than this uses the small pictures
-    AGUISliderStyle m_oUnk558;      // 0x558
-    AGUISliderStyle m_oUnk56C;      // 0x56C
+    AGUISliderStyle m_oDefaultSlider;      // 0x558
+    AGUISliderStyle m_oVolumeSlider;      // 0x56C
     AGUIMenuStyle m_oMenuStyle;      // 0x580
-    AGUIMenuStyle m_oUnk590;      // 0x590
+    AGUIMenuStyle m_oControllerHelpMenu;      // 0x590
     TUINT8 m_aUnk5A0[0x5B0 - 0x5A0];
-    AGUIMenuStyle m_oUnk5B0;      // 0x5B0
-    AGUIMenuSliderStyle m_oUnk5C0;      // 0x5C0
+    AGUIMenuStyle m_oBonusLevelMenu;      // 0x5B0
+    AGUIMenuSliderStyle m_oVolumeSliderEntry;      // 0x5C0
     TFLOAT m_fMenuOpenShort;                 // 0x5C8: a menu's animation when it opens: of the shorter side
     TFLOAT m_fMenuOpenShortMin;                 // 0x5CC
     TFLOAT m_fMenuOpenShortEnd;                 // 0x5D0
@@ -87,7 +87,7 @@ struct AGUIManagerData {
     TFLOAT m_fCursorDelay;          // 0x670: how long each is shown
     const TCHAR *m_aszLevelPictures[10]; // 0x674: the levels' pictures
     const TCHAR *m_szEmptySlotPicture;   // 0x69C: an empty slot
-    const TCHAR *m_szUnk6A0;   // 0x6A0
+    const TCHAR *m_szOtherSlotPicture;   // 0x6A0
     const TCHAR *m_aszMoreLevelPictures[3]; // 0x6A4: more levels' pictures
     TFLOAT m_fDoubleTextHeight;          // 0x6B0: the height of a value with two texts
     TVector2 m_vCheatTitle;        // 0x6B4: the cheat screen: where its title is,
@@ -97,7 +97,7 @@ struct AGUIManagerData {
     TVector2 m_vCheatBoxSize;        // 0x6D4: the size of the box
     TVector2 m_vCheatKeySize;        // 0x6DC: and of a key,
     TFLOAT m_fCheatKeyGap;          // 0x6E4: the gaps between the keys
-    TFLOAT m_fUnk6E8;          // 0x6E8
+    TFLOAT m_fCheatKeyColumnGap;          // 0x6E8
     TUINT8 m_aUnk6EC[0x6FC - 0x6EC];
     TFLOAT m_fCheatDigitGap;          // 0x6FC: and between the digits of the code,
     TVector2 m_vCheatDigits;        // 0x700: where the digits are,
@@ -109,7 +109,7 @@ struct AGUIManagerData {
     TFLOAT m_fCheatDigitScale;          // 0x74C: and the scales of the digits
     TFLOAT m_fCheatPromptScale;          // 0x750: and of the prompts
     TFLOAT m_fRotateSpeed;          // 0x754: how fast an element turns round
-    TFLOAT m_fUnk758;          // 0x758
+    TFLOAT m_fRotateUnused758;          // 0x758
     TBOOL m_bRotateBackwards;           // 0x75C: the other way round
     TFLOAT m_fMenuClosedTime;          // 0x760: how long a menu stays closed,
     TFLOAT m_fMenuOpenTime;          // 0x764: and open
@@ -148,26 +148,26 @@ struct AGUIManagerData {
     TFLOAT m_fCounterGap;          // 0x888: the gap between them
     TFLOAT m_fCounterWidth;          // 0x88C: and its width, a part of the screen's
     TFLOAT m_fCostMessageTime;          // 0x890: how long the message about a costume's price stays
-    TFLOAT m_fUnk894;          // 0x894
+    TFLOAT m_fDecorationMessageTime;          // 0x894
     TFLOAT m_fEndLevelFrameSize;          // 0x898: the end of a level: the size of its frame,
-    TFLOAT m_fUnk89C;          // 0x89C
+    TFLOAT m_fEndLevelFrameHeight;          // 0x89C
     TFLOAT m_fEndLevelTitleGap;          // 0x8A0: the gap below the title,
     TFLOAT m_fEndLevelPlayerSize;          // 0x8A4: the size of a player's part
-    TFLOAT m_fUnk8A8;          // 0x8A8
+    TFLOAT m_fEndLevelPlayerHeight;          // 0x8A8
     TFLOAT m_fEndLevelPlayerPosition;          // 0x8AC: and its position,
-    TFLOAT m_fUnk8B0;          // 0x8B0
+    TFLOAT m_fEndLevelPlayerY;          // 0x8B0
     TFLOAT m_fEndLevelFaceOffset;          // 0x8B4: how far the face is from that,
-    TINT m_iEndLevelFaceColour;            // 0x8B8: the colour behind it,
-    TINT m_iUnk8BC;            // 0x8BC
-    TINT m_iUnk8C0;            // 0x8C0
+    TINT m_iEndLevelFaceRed;            // 0x8B8: the colour behind it,
+    TINT m_iEndLevelFaceGreen;            // 0x8BC
+    TINT m_iEndLevelFaceBlue;            // 0x8C0
     TFLOAT m_fEndLevelFindGap;          // 0x8C4: and the gaps between what is found
-    TFLOAT m_fUnk8C8;          // 0x8C8
+    TFLOAT m_fEndLevelFindColumnGap;          // 0x8C8
     TFLOAT m_fCountdownFade;          // 0x8CC: the countdown: how long its number fades,
     TFLOAT m_fCountdownScaleTime;          // 0x8D0: how long it changes its size,
     TFLOAT m_fCountdownMaxScale;          // 0x8D4: its largest size,
     TFLOAT m_fCountdownEndScale;          // 0x8D8: and the one it stops at
     TVector2 m_vBonusTimer;        // 0x8DC: where the bonus timer is, from the player's corner
-    TFLOAT m_fUnk8E4;          // 0x8E4
+    TFLOAT m_fReadyPromptY;          // 0x8E4
     TFLOAT m_fTimeLastPartScale;          // 0x8E8: the scale of a time's last part
     TFLOAT m_fTimeLastPartGap;          // 0x8EC: and the gap before it
     TVector2 m_avBonusResultParts[7];    // 0x8F0: where the parts of the bonus levels' result
@@ -176,12 +176,12 @@ struct AGUIManagerData {
     TFLOAT m_fRoundWonEndScale;          // 0x930
     TFLOAT m_fRoundWonPeriod;          // 0x934
     TFLOAT m_fBonusResultBoxSize;          // 0x938: the size of the result screens' box
-    TFLOAT m_fUnk93C;          // 0x93C
-    TVector2 m_avUnk940[4];    // 0x940
+    TFLOAT m_fBonusResultBoxHeight;          // 0x93C
+    TVector2 m_avBonusResultPositions[4];    // 0x940
     const TCHAR *m_szRoundWonPicture;   // 0x960: the picture of a round that is won
     const TCHAR *m_szRoundLostPicture;   // 0x964: and of one that isn't
     TFLOAT m_fOnePlayerRounds;          // 0x968: where it goes with one player
-    TFLOAT m_fUnk96C;          // 0x96C
+    TFLOAT m_fOnePlayerRoundsY;          // 0x96C
     TFLOAT m_fBonusTimerScale;          // 0x970: the bonus timer's text scale
     TVector2 m_vBonusTimerText;        // 0x974: where it is,
     TFLOAT m_afBonusTimerColour[3];      // 0x97C: its colour,
@@ -196,8 +196,8 @@ struct AGUIManagerData {
     TFLOAT m_fAutosaveBottom;          // 0x9C8: from the bottom,
     TFLOAT m_fAutosaveHudBottom;          // 0x9CC: and from the bottom over the HUD
     ReadTime m_aReadTimes[7];  // 0x9D0: for each of the console's languages
-    TFLOAT m_fUnkA08;          // 0xA08
-    TFLOAT m_fUnkA0C;          // 0xA0C
+    TFLOAT m_fSplashTextX;          // 0xA08
+    TFLOAT m_fSplashTextY;          // 0xA0C
 };
 
 // The GUI's manager (0x60 bytes): the texture libraries of the GUI, the text

@@ -117,8 +117,8 @@ public:
     TParticleMesh *m_pLockedMeshes;               // 0x160: one of each material
     TINT *m_piMaterialParticles;                  // 0x164: how many each material has
     TINT *m_piMaterialVerts;                      // 0x168
-    TINT *m_piUnk16C;                             // 0x16C: one of each model
-    TINT *m_piUnk170;                             // 0x170: 2
+    TINT *m_piUnusedPerModel;                             // 0x16C: one of each model
+    TINT *m_piUnusedPair;                             // 0x170: 2
     TINT m_iDetail;                               // 0x174
     TFLOAT m_fLODStart;                           // 0x178
     TINT m_iMaxParticles;                         // 0x17C: the most vertices

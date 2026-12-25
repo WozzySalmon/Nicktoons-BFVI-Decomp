@@ -34,7 +34,7 @@ public:
         // Written through ==, as OpenBarnyard has it: a loop on `it != end`
         // then keeps its test at the bottom without a materialised TBOOL
         // (PProperties::Sort, TGUIWindow::DeserialiseStateSlaves). Both
-        // return a real bool: TUnk7F018898::OnDetach materialises the
+        // return a real bool: APictureHudElement::OnDetach materialises the
         // test with xori (the negation of a bool).
         bool operator!=(const Iterator &a_rIt) const { return !(*this == a_rIt); }
         bool operator==(const Iterator &a_rIt) const { return m_iIndex == a_rIt.m_iIndex; }
@@ -201,7 +201,7 @@ public:
     }
 
     // The element is stored through operator[] after the count has grown
-    // (TUnk7F018898::Unk7F0192B0).
+    // (APictureHudElement::Unk7F0192B0).
     void Push(const T &a_rElement)
     {
         GrowBy(1);

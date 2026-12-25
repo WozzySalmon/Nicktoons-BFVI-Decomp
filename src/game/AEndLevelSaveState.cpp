@@ -15,7 +15,7 @@
 TDEFINE_CLASS_NORUNTIME(AEndLevelSaveState, SaveLoadSKU, 0x10000, 1);
 
 AEndLevelSaveState::AEndLevelSaveState()
-    : SaveLoadSKU(g_oTheApp.m_pSaveFile, TTRUE), m_iUnk2D4(0)
+    : SaveLoadSKU(g_oTheApp.m_pSaveFile, TTRUE), m_iUnused2D4(0)
 {
 }
 

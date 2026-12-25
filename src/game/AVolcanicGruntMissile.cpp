@@ -13,7 +13,7 @@ TDEFINE_CLASS(AVolcanicGruntMissile, ASandGruntMissile, 0x10000, 16);
 
 AVolcanicGruntMissile::AVolcanicGruntMissile()
 {
-    m_iUnk210 = 0;
+    m_iUnused210 = 0;
 }
 
 AVolcanicGruntMissile::~AVolcanicGruntMissile() {}
@@ -50,7 +50,7 @@ TFLOAT AVolcanicGruntMissile::GetVisualRange() { return GetData()->m_fVisualRang
 TINT AVolcanicGruntMissile::GetMaxTasks() { return GetData()->m_iMaxTasks; }
 TFLOAT AVolcanicGruntMissile::GetWidthScale() { return GetData()->m_fWidthScale; }
 TFLOAT AVolcanicGruntMissile::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
-TINT AVolcanicGruntMissile::GetProjectileType() { return PROJECTILETYPE_Unk7F168878; }
+TINT AVolcanicGruntMissile::GetProjectileType() { return PROJECTILETYPE_Unused12; }
 TFLOAT AVolcanicGruntMissile::GetLeaderRange() { return GetData()->m_fLeaderRange * GetData()->m_fLeaderRange; }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant

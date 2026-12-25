@@ -207,7 +207,7 @@ void AModelInstance::FaceCamera()
         }
     }
     if (m_fFacingAngle != 0.0f)
-        oMatrix.Unk7F293358(m_fFacingAngle);
+        oMatrix.RotateZ2(m_fFacingAngle);
     GetPosition(oMatrix.GetTranslation());
     SetMatrix(oMatrix);
 }

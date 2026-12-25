@@ -62,7 +62,7 @@ TBOOL ACrustyArmouredSchedule::StartTask(TINT a_eTask)
             OnTaskFinished(9, TFALSE);
             return TTRUE;
         }
-        OverrideTaskTime(GetData()->m_fUnk3C);
+        OverrideTaskTime(GetData()->m_fTask9Time);
         return AEnemySchedule::StartTask(9);
     default:
         return AEnemySchedule::StartTask(a_eTask);

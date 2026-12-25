@@ -9,7 +9,7 @@
 extern const TFLOAT g_fPi;
 
 AGUIRotateAnimation::AGUIRotateAnimation()
-    : AGUIAnimation(TNULL), m_bForwards(TTRUE), m_bRemoveScale(TFALSE), m_fUnk80(1.0f), m_fUnk84(0.0f)
+    : AGUIAnimation(TNULL), m_bForwards(TTRUE), m_bRemoveScale(TFALSE), m_fUnused80(1.0f), m_fUnused84(0.0f)
 {
     Init();
 }
@@ -32,7 +32,7 @@ void AGUIRotateAnimation::Start(const AAnimatedValueSettings &a_rcSettings, T2GU
     m_oValue.SetSettings(a_rcSettings);
     AddElement(a_pElement);
     m_bForwards = a_bForwards;
-    m_fUnk80 = a_fUnk80;
+    m_fUnused80 = a_fUnk80;
     m_oValue.SetPlaying(TTRUE, TFALSE);
 }
 
@@ -67,12 +67,12 @@ void AGUIRotateAnimation::GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL
     a_rSettings.m_fStartValue = 0.0f;
     a_rSettings.m_fStopValue = 1.0f;
     a_rbForwards = AGUIManager::ms_pSingleton->m_pData->m_bRotateBackwards == TFALSE;
-    a_rfUnk80 = AGUIManager::ms_pSingleton->m_pData->m_fUnk758;
+    a_rfUnk80 = AGUIManager::ms_pSingleton->m_pData->m_fRotateUnused758;
 }
 
 void AGUIRotateAnimation::Reset()
 {
-    m_fUnk84 = 0.0f;
+    m_fUnused84 = 0.0f;
     m_oValue.Reset();
 }
 

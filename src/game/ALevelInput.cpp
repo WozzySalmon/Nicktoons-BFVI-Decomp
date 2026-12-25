@@ -28,7 +28,7 @@ TBOOL ALevelInput::Update(TFLOAT a_fDeltaTime)
     AInputHelperResult oPause = m_oInput.IsJustDownWithResult(6);
     if (oPause.m_iPressed == TTRUE) {
         APlayer *pPlayer = APlayerManager::ms_pSingleton->FindPlayer(&oPause.m_oController);
-        if (pPlayer && pPlayer->m_pPlayer->m_bHuman == TTRUE && !APlayerManager::ms_pSingleton->Unk7F10EC08()) {
+        if (pPlayer && pPlayer->m_pPlayer->m_bHuman == TTRUE && !APlayerManager::ms_pSingleton->IsAnyPlayerCelebrating()) {
             g_oTheApp.SetPaused(TTRUE);
             AInGamePauseState *pState = new (g_apPoolBlocks[0]) AInGamePauseState();
             pState->Enter(6);
@@ -54,7 +54,7 @@ void ALevelInput::Start()
 {
     m_oInput.AddMapping(6, TFALSE, -1.0f);
     m_oInput.AddMapping(7, TFALSE, -1.0f);
-    AGameEventManager::ms_pSingleton->Unk7F08BAA8();
+    AGameEventManager::ms_pSingleton->OnLevelInputStart();
 }
 
 // A removed function; only its number is left.
@@ -63,7 +63,7 @@ static TSTRIPPED TFLOAT ALevelInput_Stripped() { return -1.0f; }
 void ALevelInput::Stop()
 {
     m_oInput.Destroy();
-    AGameEventManager::ms_pSingleton->Unk7F08BAE8();
+    AGameEventManager::ms_pSingleton->OnLevelInputStop();
 }
 
 void ALevelInput::Reset()

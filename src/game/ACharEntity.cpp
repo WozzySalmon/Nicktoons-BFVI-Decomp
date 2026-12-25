@@ -388,32 +388,32 @@ void ACharEntity::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
         break;
     case 1:
         fForce = ms_pEntityData->m_fForce1;
-        fUnk0C = ms_pEntityData->m_fUnk0C;
-        fUnk08 = ms_pEntityData->m_fUnk08;
+        fUnk0C = ms_pEntityData->m_fDrag1;
+        fUnk08 = ms_pEntityData->m_fTime1;
         break;
     case 2:
         fForce = ms_pEntityData->m_aRecoils[0].m_fForce;
-        fUnk0C = ms_pEntityData->m_aRecoils[0].m_fUnk0C;
+        fUnk0C = ms_pEntityData->m_aRecoils[0].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[0].m_fLift;
-        fUnk08 = ms_pEntityData->m_aRecoils[0].m_fUnk08;
+        fUnk08 = ms_pEntityData->m_aRecoils[0].m_fTime;
         break;
     case 3:
         fForce = ms_pEntityData->m_aRecoils[1].m_fForce;
-        fUnk0C = ms_pEntityData->m_aRecoils[1].m_fUnk0C;
+        fUnk0C = ms_pEntityData->m_aRecoils[1].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[1].m_fLift;
-        fUnk08 = ms_pEntityData->m_aRecoils[1].m_fUnk08;
+        fUnk08 = ms_pEntityData->m_aRecoils[1].m_fTime;
         break;
     case 4:
         fForce = ms_pEntityData->m_aRecoils[2].m_fForce;
-        fUnk0C = ms_pEntityData->m_aRecoils[2].m_fUnk0C;
+        fUnk0C = ms_pEntityData->m_aRecoils[2].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[2].m_fLift;
-        fUnk08 = ms_pEntityData->m_aRecoils[2].m_fUnk08;
+        fUnk08 = ms_pEntityData->m_aRecoils[2].m_fTime;
         break;
     case 5:
         fForce = ms_pEntityData->m_aRecoils[3].m_fForce;
-        fUnk0C = ms_pEntityData->m_aRecoils[3].m_fUnk0C;
+        fUnk0C = ms_pEntityData->m_aRecoils[3].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[3].m_fLift;
-        fUnk08 = ms_pEntityData->m_aRecoils[3].m_fUnk08;
+        fUnk08 = ms_pEntityData->m_aRecoils[3].m_fTime;
         break;
     }
     TVector4 vForce = a_rcDirection;

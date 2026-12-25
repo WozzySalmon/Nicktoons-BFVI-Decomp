@@ -14,7 +14,7 @@ public:
     virtual void OnRemoval();
     virtual void OnActivate();
 
-    TINT m_iUnk2D4; // 0x2D4
+    TINT m_iUnused2D4; // 0x2D4
 };
 
 #endif

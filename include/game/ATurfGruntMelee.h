@@ -42,11 +42,11 @@ public:
     virtual TBOOL UpdateAttackState(TFLOAT a_fDeltaTime);
     virtual void Attack();
 
-    TFLOAT Unk7F0DD5F8();
+    TFLOAT GetEruptionRange();
     ATurfGruntMeleeData *GetData() const TSTRIPPED;
 
     TINT m_iHandNode; // 0x200
-    TFLOAT m_fUnk204;
+    TFLOAT m_fUnused204;
 };
 
 inline ATurfGruntMeleeData *ATurfGruntMelee::GetData() const { return (ATurfGruntMeleeData *)GetTypeData(); }

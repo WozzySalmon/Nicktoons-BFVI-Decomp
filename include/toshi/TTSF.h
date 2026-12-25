@@ -23,7 +23,7 @@ inline TUINT32 SWAP32(TUINT32 a_uiValue)
 
 class TFORM {
 public:
-    TUINT32 m_uiUnk;
+    TUINT32 m_uiUnused0;
 };
 
 class TTSF {

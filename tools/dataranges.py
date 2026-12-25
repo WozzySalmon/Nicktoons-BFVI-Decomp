@@ -39,7 +39,7 @@ from nulib import (CONFIG, ROOT, all_units_ranges, bad_alloc_blocks, function_in
 DATA = (".rodata", ".data", ".bss", ".sdata", ".sbss", ".sdata2")
 CODE = ".vmtext"
 # Right by the votes, but ngcld exits 99 without a message when both this and
-# game/Unk7F090A98's .sbss are split out (each links fine alone).
+# game/AShadowModel's .sbss are split out (each links fine alone).
 SKIP = {("game/AGndMotorComponent", ".sbss")}
 
 

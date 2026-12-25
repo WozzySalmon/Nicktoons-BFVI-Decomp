@@ -25,9 +25,9 @@ public:
     TMatrix44 m_oLightDirection; // 0x30
     TMatrix44 m_oLightColour;    // 0x70
     TVector4 m_vAmbientColour;   // 0xb0
-    TVector4 m_vUnkC0;           // 0xc0
-    TVector3 m_vUnkD0;           // 0xd0
-    TVector2 m_vUnkDC;           // 0xdc
+    TVector4 m_vLighting1;           // 0xc0
+    TVector3 m_vLighting2;           // 0xd0
+    TVector2 m_vLighting3;           // 0xdc
 };
 
 TClass *TLightingNode::GetClass() const { return &ms_oClass; }
@@ -42,9 +42,9 @@ TClass TLightingNode::ms_oClass("TLightingNode", &TSceneObject::ms_oClass, TLigh
 TLightingNode::TLightingNode()
 {
     m_vAmbientColour.Set(0.0f, 0.0f, 0.0f, 1.0f);
-    m_vUnkC0.Set(0.5f, 0.5f, 0.5f, 1.0f);
-    m_vUnkD0.Set(1.0f, 1.0f, 1.0f);
-    m_vUnkDC.Set(0.6f, 0.4f);
+    m_vLighting1.Set(0.5f, 0.5f, 0.5f, 1.0f);
+    m_vLighting2.Set(1.0f, 1.0f, 1.0f);
+    m_vLighting3.Set(0.6f, 0.4f);
 }
 
 TLightingNode::~TLightingNode() {}
@@ -59,25 +59,25 @@ TBOOL TLightingNode::Render(TScene &a_rScene)
         oOldDirection = pRenderer->m_LightDirection;
         oOldColour = pRenderer->m_LightColour;
         TVector4 vOldAmbient = pContext->m_AmbientColor;
-        TVector4 vOld180 = pContext->m_vUnk180;
-        TVector3 vOld190 = pContext->m_vUnk190;
-        TVector2 vOld19C = pContext->m_vUnk19C;
+        TVector4 vOld1 = pContext->m_vLighting1;
+        TVector3 vOld2 = pContext->m_vLighting2;
+        TVector2 vOld3 = pContext->m_vLighting3;
 
         pRenderer->SetLightDirectionMatrix(m_oLightDirection);
         pRenderer->SetLightColourMatrix(m_oLightColour);
         pContext->SetAmbientColour(m_vAmbientColour);
-        pContext->SetUnk180(m_vUnkC0);
-        pContext->SetUnk190(m_vUnkD0);
-        pContext->SetUnk19C(m_vUnkDC);
+        pContext->SetLighting1(m_vLighting1);
+        pContext->SetLighting2(m_vLighting2);
+        pContext->SetLighting3(m_vLighting3);
 
         TBOOL bResult = TSceneObject::Render(a_rScene);
 
         pRenderer->SetLightDirectionMatrix(oOldDirection);
         pRenderer->SetLightColourMatrix(oOldColour);
         pContext->SetAmbientColour(vOldAmbient);
-        pContext->SetUnk180(vOld180);
-        pContext->SetUnk190(vOld190);
-        pContext->SetUnk19C(vOld19C);
+        pContext->SetLighting1(vOld1);
+        pContext->SetLighting2(vOld2);
+        pContext->SetLighting3(vOld3);
         return bResult;
     }
     return TTRUE;

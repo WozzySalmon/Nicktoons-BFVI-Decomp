@@ -48,7 +48,7 @@ APropTurret::APropTurret()
     : m_iState(-1), m_fVisualRange(0.0f), m_pBase(TNULL), m_iMissileNode(-1), m_fMissileLag(0.0f), m_vDirection(TVector4::VEC_ZERO),
       m_fTurnSpeed(0.0f), m_pTarget(TNULL), m_vTarget(TVector4::VEC_ZERO), m_fReloadTime(1.0f), m_fNoAttackTime(0.0f), m_iDamage(0),
       m_iRecoil(0), m_iBurstShots(1), m_iBurstCount(0), m_fBurstTiming(0.5f), m_fBurstTime(0.0f), m_fIdleTime(0.0f),
-      m_bUnk1E4(TFALSE), m_bUnk1E8(TFALSE), m_fDeathFlyDelay(-1.0f), m_fDeathYVelocity(-1.0f), m_oShadow(0, 1.0f)
+      m_bStaysWhenDestroyed(TFALSE), m_bStopped(TFALSE), m_fDeathFlyDelay(-1.0f), m_fDeathYVelocity(-1.0f), m_oShadow(0, 1.0f)
 {
     m_pFlags->m_uFlags |= 0x40;
 }
@@ -122,7 +122,7 @@ static TSTRIPPED TFLOAT APropTurret_Stripped1() { return 1.0f; }
 
 void APropTurret::Tick(TFLOAT a_fDeltaTime)
 {
-    if ((GetFlags() & 0xE00) != 0x800 || m_bUnk1E8 == TTRUE || m_iState == STATE_Hidden)
+    if ((GetFlags() & 0xE00) != 0x800 || m_bStopped == TTRUE || m_iState == STATE_Hidden)
         return;
     AProp::Tick(a_fDeltaTime);
     m_fNoAttackTime -= a_fDeltaTime;
@@ -219,7 +219,7 @@ void APropTurret::SetState(TINT a_iState)
         return;
     m_iState = a_iState;
     TINT iAnim = m_aiAnims[a_iState];
-    if (iAnim == -1 && !m_bUnk1E4) {
+    if (iAnim == -1 && !m_bStaysWhenDestroyed) {
         m_iState = STATE_Idle;
         iAnim = m_aiAnims[m_iState];
     }
@@ -234,7 +234,7 @@ void APropTurret::SetState(TINT a_iState)
             m_fIdleTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(4.0f, 7.0f);
             break;
         case STATE_Destroyed:
-            if (!m_bUnk1E4)
+            if (!m_bStaysWhenDestroyed)
                 SetHash(0);
             break;
     }

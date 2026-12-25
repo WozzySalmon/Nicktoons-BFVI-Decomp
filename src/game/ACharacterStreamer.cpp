@@ -18,7 +18,7 @@ extern "C" int fn_80007FF0(char *a_szBuffer, const char *a_szFormat, ...); // sp
 ACharacterStreamer *g_pLevelStreamer = TNULL;
 ACharacterStreamer *g_pCommonStreamer = TNULL;
 
-ACharacterStreamer::ACharacterStreamer(TBOOL a_bCommon) : m_pKeyLibraryJob(TNULL), m_pTRBJob(TNULL), m_iUnk8(-1)
+ACharacterStreamer::ACharacterStreamer(TBOOL a_bCommon) : m_pKeyLibraryJob(TNULL), m_pTRBJob(TNULL), m_iUnused8(-1)
 {
     m_iNumCharacters = 0;
     m_iCurrent = 0;
@@ -161,7 +161,7 @@ TBOOL ACharacterStreamer::UpdateLoading(TFLOAT a_fDeltaTime)
         break;
     case STATE_Create: {
         ATextureLibraryManager::ms_szPrefix = GetName(m_aCharacters[m_iCurrent].m_strTextures);
-        m_aCharacters[m_iCurrent].m_pTextures = ATextureLibraryManager::ms_pSingleton->Unk7F0313AC(m_aCharacters[m_iCurrent].m_pTRB);
+        m_aCharacters[m_iCurrent].m_pTextures = ATextureLibraryManager::ms_pSingleton->CreateLibraryFromTRB(m_aCharacters[m_iCurrent].m_pTRB);
         ATextureLibraryManager::ms_szPrefix = TNULL;
 
         TBOOL bPlayer = IsPlayerFile(m_aCharacters[m_iCurrent].m_strKeyLibrary);

@@ -224,7 +224,7 @@ TModelInstance::TModelInstance(TModel *a_pModel)
     m_fnCustomRenderCb = TNULL;
     m_pCustomRenderCbUserData = TNULL;
     m_iCurrentLOD = 0;
-    m_iUnk18 = 0;
+    m_iUnused18 = 0;
 }
 
 TModelInstance::~TModelInstance()

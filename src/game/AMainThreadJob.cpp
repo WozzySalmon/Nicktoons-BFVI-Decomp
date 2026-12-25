@@ -1,4 +1,4 @@
-// The jobs of AAssetStreaming (Unite's TUnk80195F10).
+// The jobs of AAssetStreaming (Unite's AAssetStreaming).
 #include <new>
 #pragma implementation "AMainThreadJob.h"
 #pragma implementation "AMainThreadJobBase.h"
@@ -105,7 +105,7 @@ TBOOL AMatLibLoaderJob::RunJob()
 {
     TTRBStreamJob *pJob = &m_oStreamJob;
     if (pJob->m_bIsProcessed) {
-        m_pLibrary = ATextureLibraryManager::ms_pSingleton->Unk7F0313AC(pJob->m_pTRB);
+        m_pLibrary = ATextureLibraryManager::ms_pSingleton->CreateLibraryFromTRB(pJob->m_pTRB);
         return TTRUE;
     }
     return TFALSE;
@@ -149,7 +149,7 @@ TBOOL AMatLibBlockLoaderJob::RunJob()
         TMemory *pMemory = TMemory::GetSingleton();
         TMemory::MemBlock *pOldBlock = pMemory->GetGlobalBlock();
         pMemory->SetGlobalBlock(m_pMemBlock);
-        m_pLibrary = ATextureLibraryManager::ms_pSingleton->Unk7F0313AC(pJob->m_pTRB);
+        m_pLibrary = ATextureLibraryManager::ms_pSingleton->CreateLibraryFromTRB(pJob->m_pTRB);
         if (m_ppLibrary)
             *m_ppLibrary = m_pLibrary;
         m_oFileName = "";

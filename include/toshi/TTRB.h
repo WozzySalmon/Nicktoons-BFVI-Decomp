@@ -85,7 +85,7 @@ public:
     static void *s_pDefAllocatorUserData;
 
     TTSFI m_oTTSFI;                       // 0x0
-    TUINT32 m_uiUnk;                      // 0x1A8
+    TUINT32 m_uiUnused1A8;                      // 0x1A8
     Header *m_pHeader;                    // 0x1AC
     SYMB *m_pSYMB;                        // 0x1B0
     t_MemoryFuncAlloc m_fnMemAllocator;   // 0x1B4

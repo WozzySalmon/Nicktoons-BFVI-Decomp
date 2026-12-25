@@ -241,7 +241,7 @@ void AGenericProjectile::DamageAround(const TVector4 &a_rcPosition)
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(a_rcPosition, m_fRadius, &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (m_pOwner == pEntity || !pEntity->GetCollisionObject())
             continue;
         if (!pEntity->GetCollisionObject()->IsInGroup(m_pOwner->GetCollisionMask()))

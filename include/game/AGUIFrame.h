@@ -8,7 +8,7 @@
 class T2GUIPolygon;
 struct T2GUITextureSection;
 
-// A box with a frame (0xD8 bytes; TUnk7F21A4EC in Nicktoons Unite!). Code in
+// A box with a frame (0xD8 bytes). Code in
 // game/AGUIFrame.cpp.
 class AGUIFrame : public T2GUIElement {
 public:
@@ -57,7 +57,7 @@ public:
     const AGUIFrameStyle *m_pStyle;               // 0xB8
     TFLOAT m_fSlant;                                 // 0xBC
     TBOOL m_bFrameShown;                             // 0xC0
-    TINT m_iUnkC4;                                   // 0xC4
+    TINT m_iUnusedC4;                                   // 0xC4
     TBOOL m_bEnabled;                                // 0xC8
     TBOOL m_bUseSmallSections;                       // 0xCC
     TBOOL m_bSmallSections;                          // 0xD0: they are shown now

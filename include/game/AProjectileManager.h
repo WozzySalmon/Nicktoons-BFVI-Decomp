@@ -23,7 +23,7 @@ enum PROJECTILETYPE {
     PROJECTILETYPE_Peeler,
     PROJECTILETYPE_ThrowingStar,
     PROJECTILETYPE_SeedPod,
-    PROJECTILETYPE_Unk7F168878,
+    PROJECTILETYPE_Unused12,
     PROJECTILETYPE_TurretFish,
     PROJECTILETYPE_TurretOoze,
     PROJECTILETYPE_TurretCrystal,
@@ -53,7 +53,7 @@ public:
             TINT m_iParticleEffect;          // 0x10: its number, set after loading
         };
 
-        TINT m_iUnk00;
+        TINT m_iUnused00;
         Type m_aTypes[PROJECTILETYPE_Count]; // 0x04
     };
 

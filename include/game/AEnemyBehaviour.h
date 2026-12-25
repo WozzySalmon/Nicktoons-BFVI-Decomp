@@ -98,7 +98,7 @@ public:
     void UpdateEnemyList(TFLOAT a_fDeltaTime);
     void ChooseLeader();
     void BeenHit(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
-    TBOOL Unk7F0CFFFC(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
+    TBOOL IsHitByType20Or31(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     void UpdateFrustration(TBOOL a_bReset);
     void ClearTasks();
     // How often a_eSchedule ran since it finished well; how many schedules
@@ -113,7 +113,7 @@ public:
     void SetLeader(ACharEntity *a_pLeader);
     TBOOL IsInLeaderRange();
     TBOOL IsNearLeader();
-    void Unk7F0D17C0(ACharEntity *a_pMember);
+    void SetSquadMember(ACharEntity *a_pMember);
     // Where the enemy (TNULL: the selected one) will be in a_fTime seconds,
     // from a_pFrom (TNULL: where it is).
     TVector4 GetEnemyPredictedPosition(ACharEntity *a_pEnemy, TFLOAT a_fTime, const TVector4 *a_pFrom);
@@ -127,7 +127,7 @@ public:
     TBOOL FaceEnemyPredictedPosition(TFLOAT a_fTime, TBOOL a_bInstant, ACharEntity *a_pEnemy);
     TBOOL CanSeeEnemy(ABaseEntity *a_pEnemy);
     AEnemy *GetEnemyOwner();
-    TBOOL Unk7F0D2718();
+    TBOOL IsSelectEnemyType1Or2();
     // Does nothing (it showed the points).
     void Unk7F0D2794(const TVector4 *a_pTarget, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2);
 

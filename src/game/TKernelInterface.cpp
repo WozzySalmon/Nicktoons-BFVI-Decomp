@@ -16,10 +16,10 @@ static inline void FormatTime(TCHAR *a_szString, TINT a_iHour, TINT a_iMinute, T
 }
 
 TKernelInterface::TKernelInterface()
-    : m_oEmitter(this), m_pScheduler(TNULL), m_iUnk24(0)
+    : m_oEmitter(this), m_pScheduler(TNULL), m_iSkipUpdate(0)
 {
     m_uiNumFrames = 0;
-    m_iUnk44 = 0;
+    m_iUnused44 = 0;
     m_fDeltaTime = 0.0f;
     m_fAvgFPS = 0.0f;
 }

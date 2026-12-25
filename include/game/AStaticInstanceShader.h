@@ -57,7 +57,7 @@ public:
     virtual ~AStaticInstanceMesh();
     virtual void OnDestroy();
 
-    TUINT32 m_uiUnk10;
+    TUINT32 m_uiUnused10;
 };
 
 #endif

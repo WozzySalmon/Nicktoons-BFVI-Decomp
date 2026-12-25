@@ -3,8 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// A view of a GameCube TPL file (pictures) held in memory (TUnk7F24547C in
-// Nicktoons Unite!): the save code reads the memory card file's icon and
+// A view of a GameCube TPL file (pictures) held in memory: the save code reads the memory card file's icon and
 // banner with it. The file has the offset of its image table at 8; the table
 // has 8 bytes per picture (the offsets of its header and its palette's), and
 // a picture's header has the offset of the data at 8. Code in

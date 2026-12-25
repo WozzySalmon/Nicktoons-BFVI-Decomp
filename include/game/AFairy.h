@@ -77,8 +77,8 @@ public:
         TFLOAT m_fTumbleDeceleration; // 0xB8
         TFLOAT m_fTumbleDistance;   // 0xBC: how near a fairy is to tumble when he is hit
         TFLOAT m_fSpinSpeed;        // 0xC0
-        TBOOL m_bUnkC4;             // 0xC4
-        TBOOL m_bUnkC8;             // 0xC8
+        TBOOL m_bAIBlocks;             // 0xC4
+        TBOOL m_bAIFightsBack;             // 0xC8
     };
 
     AFairy(TFLOAT a_fAngle);

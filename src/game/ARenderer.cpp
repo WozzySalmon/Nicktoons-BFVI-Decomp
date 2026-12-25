@@ -1,4 +1,4 @@
-// The game's renderer (OpenToshi's ARenderer; Unite's game/TUnk7F055728.cpp).
+// The game's renderer (OpenToshi's ARenderer; Unite's game/ARenderer.cpp).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/AApplication.h"
@@ -74,15 +74,15 @@ static inline void DestroyShader(T *a_pShader)
 }
 
 ARenderer::ARenderer()
-    : m_iUnk04(0), m_pViewport(TNULL), m_pViewportManager(TNULL), m_pMainViewport(TNULL), m_fFar(140.0f), m_iUnk18(0), m_iUnk1C(0),
-      m_iUnk20(0), m_iUnk24(0), m_iUnk30(0), m_oFrameEmitter(this)
+    : m_iUnused04(0), m_pViewport(TNULL), m_pViewportManager(TNULL), m_pMainViewport(TNULL), m_fFar(140.0f), m_iUnused18(0), m_iUnused1C(0),
+      m_iUnused20(0), m_iUnused24(0), m_iUnused30(0), m_oFrameEmitter(this)
 {
     m_bRenderGUI = TTRUE;
     m_uiBackgroundColour = 0xFF000000;
     m_bShowViewports = TFALSE;
     m_bIsLoadingScreen = TFALSE;
     m_oAmbientColour = s_oAmbientColour;
-    m_iUnk70 = 0;
+    m_iUnused70 = 0;
     m_bSkipFrame = TFALSE;
 }
 
@@ -122,7 +122,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
     pRender->BeginScene();
 
     if (bRenderMovie == TTRUE) {
-        if (m_bUnk54 == TTRUE) {
+        if (m_bWorldBehindMovie == TTRUE) {
             GetAppCamera();
             AGUIManager::ms_pSingleton->ShowViewportLines(m_bShowViewports);
             InitialiseViewPort();
@@ -343,7 +343,7 @@ void ARenderer::RenderLoadingScreen(TFLOAT a_fDeltaTime)
 
     AMaterialManager::ms_pSingleton->m_uiFrame = TKernelInterface::GetSingleton()->m_uiNumFrames;
     AMaterialManager::ms_pSingleton->m_fTime = a_fDeltaTime;
-    AGameStateController::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
+    AGameStateController::ms_pSingleton->GetCurrentState()->OnRender();
     if (AMenuVortex::ms_pSingleton)
         AMenuVortex::ms_pSingleton->Render(14.0f);
     if (IsCreated(AModelFactory::ms_pSingleton))
@@ -369,7 +369,7 @@ void ARenderer::MainScene(TFLOAT a_fDeltaTime)
             g_pDrawLaterModel = TNULL;
             AModelFactory::ms_pSingleton->Render();
         }
-        AGameStateController::ms_pSingleton->GetCurrentState()->Unk7F045AF8();
+        AGameStateController::ms_pSingleton->GetCurrentState()->OnRender();
         fn_7F0907A8();
         if (IsCreated(ATerrainInterface::ms_pSingleton))
             ATerrainInterface::ms_pSingleton->Render();
@@ -653,7 +653,7 @@ void ARenderer::CreateMainViewport()
 {
     TRenderInterface::DisplayParams *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     m_pViewport = new TViewport(TTRUE);
-    m_pViewport->Unk7F181EC4(g_apPoolBlocks[0]);
+    m_pViewport->SetMemBlock(g_apPoolBlocks[0]);
     m_pViewport->SetX(0.0f);
     m_pViewport->SetY(0.0f);
     m_pViewport->SetWidth((TFLOAT)pMode->m_iWidth);
@@ -662,7 +662,7 @@ void ARenderer::CreateMainViewport()
     m_pViewport->SetMaxZ(g_fViewportMaxZ);
     m_pViewport->AllowBackgroundClear(TTRUE);
     m_pViewport->AllowDepthClear(TTRUE);
-    m_pViewport->m_aUnk18 = TTRUE;
+    m_pViewport->m_bUnused18 = TTRUE;
     m_pViewport->EnableDefaultBeginRender(TTRUE);
     m_pViewport->SetBackgroundColor(0, 0, 0, 255);
 }

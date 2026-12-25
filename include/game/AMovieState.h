@@ -45,7 +45,7 @@ public:
     TINT m_iMovie;                 // 0x4C
     AGameState *m_pNext;           // 0x50
     TINT m_iState;                 // 0x54
-    T2GUIRectangle m_oUnk58;         // 0x58
+    T2GUIRectangle m_oUnused58;         // 0x58
     ASubtitle *m_pSubtitles;    // 0xD0
     TINT m_iOldMode;               // 0xD4: the control mode before
     AInputHelper m_oInput;         // 0xD8

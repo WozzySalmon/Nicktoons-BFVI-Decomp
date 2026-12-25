@@ -57,7 +57,7 @@ static TVector4 s_avSwallowedPositions[ASavageCabbage::MAX_PLAYERS] = {
 static TVector4 s_vSpitOutPosition(0.0f, -4.6f, -2.6f);
 
 ASavageCabbage::ASavageCabbage()
-    : m_bUnk90(TFALSE), m_iStage(0), m_iHead(0), m_bAllDead(TFALSE), m_fWaitTime(0.0f), m_pCaught(TNULL), m_pRoots(TNULL),
+    : m_bConstructed(TFALSE), m_iStage(0), m_iHead(0), m_bAllDead(TFALSE), m_fWaitTime(0.0f), m_pCaught(TNULL), m_pRoots(TNULL),
       m_oHeadFX1(this), m_oHeadFX2(this), m_oHeadFX3(this), m_pCollision(TNULL), m_iHits(0), m_fTurnSpeed(0.0f), m_pState(TNULL),
       m_fNoTentacleTime(0.0f), m_iNumSpits(0), m_iNumSpitUps(0), m_bInvulnerable(TFALSE), m_fNoHitTime(0.0f),
       m_cvSpitVelocity("cabbage_spit_vel", 9.5f), m_cvSpitDrop("cabbage_spit_drop", 5.0f), m_cvSpitMass("cabbage_spit_mass", 1.0f),
@@ -70,7 +70,7 @@ ASavageCabbage::ASavageCabbage()
       m_cvChewDecel("chew_decel", 7.5f), m_cvVomitRange("vomit_range", g_fHalfPi * 0.5f), m_bVomitTwoPlayers(TFALSE)
 {
     m_pFlags->m_uFlags |= 0x40;
-    m_bUnk90 = TTRUE;
+    m_bConstructed = TTRUE;
     m_apSwallowed[0] = TNULL;
     m_apSwallowed[1] = TNULL;
     m_apSwallowed[2] = TNULL;
@@ -147,7 +147,7 @@ void ASavageCabbage::Create()
     m_apHeads[2] = new AEntityModelComponent(this, "CabbageHead3.trb");
 
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
-    oMatrix.Unk7F2932B8(g_fPi);
+    oMatrix.RotateY2(g_fPi);
     m_apHeads[0]->SetTransform(oMatrix);
     m_apHeads[1]->SetTransform(oMatrix);
     m_apHeads[2]->SetTransform(oMatrix);
@@ -185,7 +185,7 @@ void ASavageCabbage::Create()
         m_apLeaves[i]->CreateRing(i);
         m_apLeaves[i]->PostCreate();
         TMatrix44 oLeavesMatrix = m_oMatrix;
-        oLeavesMatrix.Unk7F2932B8(g_fPi);
+        oLeavesMatrix.RotateY2(g_fPi);
         m_apLeaves[i]->SetMatrix(oLeavesMatrix);
         AEntityFactory::ms_pSingleton->AddEntity(m_apLeaves[i]);
     }
@@ -244,7 +244,7 @@ void ASavageCabbage::UpdateTentacles()
     for (TINT i = 0; i < NUM_TENTACLES; i++) {
         TMatrix44 oMatrix;
         m_pRoots->m_pModelInstance->GetBoneMatrix(m_aiTentacleNodes[i], &oMatrix);
-        oMatrix.Unk7F2932B8(g_fPi);
+        oMatrix.RotateY2(g_fPi);
         m_apTentacles[i]->SetTransform(oMatrix);
     }
 }
@@ -398,7 +398,7 @@ void ASavageCabbage::Tick(TFLOAT a_fDeltaTime)
     m_oHeadFX2.Tick(a_fDeltaTime);
     m_oHeadFX3.Tick(a_fDeltaTime);
     ABaseEntity::Tick(a_fDeltaTime);
-    if (!m_bUnk90)
+    if (!m_bConstructed)
         return;
 
     m_pRoots->Tick(a_fDeltaTime);

@@ -17,7 +17,7 @@ TBOOL ARockMonsterSchedule::StartTask(TINT a_eTask)
 {
     switch (a_eTask) {
     case 9:
-        OverrideTaskTime(GetData()->m_fUnk48);
+        OverrideTaskTime(GetData()->m_fTask9Time);
         break;
     case 2: {
         TVector4 vPoint;

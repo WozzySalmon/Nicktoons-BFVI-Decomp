@@ -21,8 +21,7 @@ public:
     static ARenderer *ms_pSingleton;
 };
 
-// The game's renderer (OpenToshi's ARenderer; TUnk7F055728 in Nicktoons
-// Unite!, 0x80 bytes). Code in game/ARenderer.cpp and game/ARendererGC.cpp.
+// The game's renderer (OpenToshi's ARenderer, 0x80 bytes). Code in game/ARenderer.cpp and game/ARendererGC.cpp.
 class ARenderer : public TSingleton<ARenderer> {
 public:
     typedef void (*MainSceneCallback)(TFLOAT a_fDeltaTime);
@@ -83,28 +82,28 @@ public:
 
     static TINT s_iCurrentCamera;
 
-    TINT m_iUnk04;                           // 0x4
+    TINT m_iUnused04;                           // 0x4
     TViewport *m_pViewport;                  // 0x8: the GUI's
     AXYZViewportManager *m_pViewportManager; // 0xC
     TViewport *m_pMainViewport;                     // 0x10
     TFLOAT m_fFar;                           // 0x14
-    TINT m_iUnk18;                           // 0x18
-    TINT m_iUnk1C;                           // 0x1C
-    TINT m_iUnk20;                           // 0x20
-    TINT m_iUnk24;                           // 0x24
-    TINT m_iUnk28;                           // 0x28
-    TINT m_iUnk2C;                           // 0x2C
-    TINT m_iUnk30;                           // 0x30
+    TINT m_iUnused18;                           // 0x18
+    TINT m_iUnused1C;                           // 0x1C
+    TINT m_iUnused20;                           // 0x20
+    TINT m_iUnused24;                           // 0x24
+    TINT m_iUnused28;                           // 0x28
+    TINT m_iUnused2C;                           // 0x2C
+    TINT m_iUnused30;                           // 0x30
     TGenericEmitter m_oFrameEmitter;         // 0x34
     TGenericDList m_oList;                   // 0x40
     TBOOL m_bRenderGUI;                      // 0x48
     TBOOL m_bShowViewports;                          // 0x4C
     TBOOL m_bIsLoadingScreen;                // 0x50
-    TBOOL m_bUnk54;                          // 0x54
+    TBOOL m_bWorldBehindMovie;                          // 0x54
     TUINT32 m_uiBackgroundColour;            // 0x58
-    TINT m_iUnk5C;                           // 0x5C
+    TINT m_iUnused5C;                           // 0x5C
     Colour m_oAmbientColour;                 // 0x60
-    TINT m_iUnk70;                           // 0x70
+    TINT m_iUnused70;                           // 0x70
     TBOOL m_bSkipFrame;                      // 0x74
     T2GUIRectangle *m_pRectangle;              // 0x78: black, for RenderFade
 };

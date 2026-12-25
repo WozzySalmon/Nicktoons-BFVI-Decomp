@@ -21,9 +21,9 @@ public:
 
 class APickupStatsViewer : public TSingleton<APickupStatsViewer> {
 public:
-    AInputHelper m_oUnk04; // 0x4
+    AInputHelper m_oInput; // 0x4
     TUINT8 m_aUnk24[0xC];
-    APickupStatsDisplay m_oUnk30; // 0x30
+    APickupStatsDisplay m_oDisplay; // 0x30
 
     virtual ~APickupStatsViewer();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left

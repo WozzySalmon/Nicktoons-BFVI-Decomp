@@ -35,7 +35,7 @@ TCameraObject::TCameraObject()
       m_fCentreX(0.5f), m_fCentreY(0.5f)
 {
     m_bEnabled = TTRUE;
-    m_fUnkD4 = 1.0f;
+    m_fUnusedD4 = 1.0f;
 }
 
 TCameraObject::~TCameraObject()
@@ -143,7 +143,7 @@ void TCameraObject::Render()
 
         oParams.m_fNearClip = GetNear();
         oParams.m_fFarClip = GetFar();
-        oParams.m_fUnk18 = m_fUnkD4;
+        oParams.m_fUnused18 = m_fUnusedD4;
         pContext->SetProjectionParams(oParams);
 
         if (m_eMode == 0)

@@ -31,7 +31,7 @@ void AInGameLeaveState::OnInsertion()
     const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x2e);
     const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(0x32);
-    m_oMenu.AddText(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pText3, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
@@ -50,7 +50,7 @@ void AInGameLeaveState::OnRemoval()
         pManager->RemovePlayer(pPlayer->m_pPlayer);
         AInputDeviceHandle oZero;
         pGlobal->m_oActiveDevice = oZero;
-        AGameEventManager::ms_pSingleton->m_iUnk494 = 0;
+        AGameEventManager::ms_pSingleton->m_iPaused = 0;
         break;
     }
     case 1:

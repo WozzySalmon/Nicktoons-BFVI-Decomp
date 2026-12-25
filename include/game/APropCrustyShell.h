@@ -55,7 +55,7 @@ public:
     TBOOL IsState8Or9() const TSTRIPPED;
 
     ACrustyArmoured *m_pOwner;        // 0x140: the crab that wears it, or TNULL
-    TINT m_iUnk144;                   // 0x144: not used
+    TINT m_iUnused144;                   // 0x144: not used
     APickupableComponent *m_pPickupable;       // 0x148
     ABaseEntity *m_pHitter;           // 0x14C
     TVector4 m_vVelocity;             // 0x150: while it is thrown

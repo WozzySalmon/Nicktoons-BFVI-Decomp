@@ -46,7 +46,7 @@ TBOOL TSceneObject::Render(TScene &a_rScene)
     return TTRUE;
 }
 
-TBOOL TSceneObject::CountResources(TUnk7F1800C4 *a_pUnk)
+TBOOL TSceneObject::CountResources(TResourceCount *a_pUnk)
 {
     TResource *pFirst = Child();
     TResource *pNext = TNULL;
@@ -57,12 +57,12 @@ TBOOL TSceneObject::CountResources(TUnk7F1800C4 *a_pUnk)
         if (p->m_eState & STATE_SCENEOBJECT)
             ((TSceneObject *)p)->CountResources(a_pUnk);
         else
-            a_pUnk->m_uiFlags += 1;
+            a_pUnk->m_uiCount += 1;
     }
     return TTRUE;
 }
 
-void TSceneObject::Unk7F18014C(TMatrix44 *a_pMatrix)
+void TSceneObject::GetIdentity(TMatrix44 *a_pMatrix)
 {
     a_pMatrix->Identity();
 }

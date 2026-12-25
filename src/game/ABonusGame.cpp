@@ -42,7 +42,7 @@ static TBOOL s_bStopTime = TFALSE;
 
 ABonusGame::ABonusGame()
     : m_pLoadJob(TNULL), m_pTRB(TNULL), m_pMain(TNULL), m_pLevel(TNULL), m_iRound(0), m_iFrames(0), m_bKeepRound(TFALSE), m_bRoundOver(TFALSE),
-      m_iPlayer(0), m_fTime(0.0f), m_fTimeLimit(0.0f), m_iUnk4C(0), m_iNumKills(0), m_eState(STATE_None)
+      m_iPlayer(0), m_fTime(0.0f), m_fTimeLimit(0.0f), m_iUnused4C(0), m_iNumKills(0), m_eState(STATE_None)
 {
     TFLOAT fWidth, fHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fWidth, fHeight);
@@ -106,7 +106,7 @@ void ABonusGame::SetLevel(TINT a_iLevel)
     m_iBonusLevel = AGameEventManager::ms_pSingleton->m_iLevel - 13;
     if (m_iBonusLevel >= 0) {
         ABonusLevelRecord &rBest = g_oTheApp.m_pCurrentGame->m_aoBonusRecords[m_iBonusLevel];
-        rBest.m_iUnk8 = 1;
+        rBest.m_iFound = 1;
     }
 }
 
@@ -117,7 +117,7 @@ void ABonusGame::Start(TBOOL a_bFirst)
     m_oTimer.SetGroups(1);
     m_oTimes.SetGroups(1);
     m_fTime = 0.0f;
-    m_iUnk4C = 0;
+    m_iUnused4C = 0;
     m_iNumKills = 0;
     m_bRoundOver = TFALSE;
     m_iPlayer = 0;
@@ -277,7 +277,7 @@ void ABonusGame::Next()
                 PushMenuState(new (g_apPoolBlocks[0]) ABonusLevelResultsMenuState(), 0x37);
             } else {
                 AGameEventManager::ms_pSingleton->SkipToEndLevel();
-                AMenuBackground::ms_pSingleton->Unk7F050D14(0, 1);
+                AMenuBackground::ms_pSingleton->SetEndLevel(0, 1);
             }
         }
     } else {
@@ -306,7 +306,7 @@ void ABonusGame::ResetRound()
         ((AGameCamera *)ACameraManager::ms_pSingleton->GetCurrentCamera())->m_bReset = TTRUE;
     AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
     ResetPlayers();
-    AEntityFactory::ms_pSingleton->Unk7F0C5920();
+    AEntityFactory::ms_pSingleton->SendMessage10();
     T2DList<ABaseEntity> &rEntities = AEntityFactory::ms_pSingleton->m_oEntities;
     for (T2DList<ABaseEntity>::Iterator it = rEntities.Begin(); it != rEntities.End(); it++) {
         ABaseEntity *pEntity = it;

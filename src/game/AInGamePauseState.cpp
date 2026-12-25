@@ -37,7 +37,7 @@ AInGamePauseState::~AInGamePauseState()
 
 void AInGamePauseState::OnInsertion()
 {
-    AGameEventManager::ms_pSingleton->m_iUnk494 = 1;
+    AGameEventManager::ms_pSingleton->m_iPaused = 1;
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x40);
     const TWCHAR *wszContinue = T2Locale::ms_pSingleton->GetString(0x29);
     const TWCHAR *wszBaseCamp = T2Locale::ms_pSingleton->GetString(0x28);
@@ -46,7 +46,7 @@ void AInGamePauseState::OnInsertion()
     const TWCHAR *wszAutosave = T2Locale::ms_pSingleton->GetString(0x2A);
     const TWCHAR *wszQuit = T2Locale::ms_pSingleton->GetString(0x2D);
     const TWCHAR *wszLeave = T2Locale::ms_pSingleton->GetString(0x43);
-    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(wszContinue, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(wszBaseCamp, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText)->SetEnabled(m_bBaseCamp);
     m_oMenu.AddButton(wszAudio, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -100,7 +100,7 @@ void AInGamePauseState::OnInsertion()
 
         m_oHint.SetAnchors(1, 7);
         m_oHint.m_oTransform.SetTranslation(0.0f, pData->m_fPauseTextTop);
-        m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnkAC);
+        m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oPromptText);
         m_oHint.SetAlpha(0.0f);
         m_oFade.AddElement(&m_oHint);
         if (pGame->IsInBaseCamp() == TTRUE) {
@@ -112,7 +112,7 @@ void AInGamePauseState::OnInsertion()
             if (iLevel >= 0 && iLevel < 10)
                 m_oHint.ShowText(T2Locale::ms_pSingleton->GetString(s_aiHints[iLevel]), TTRUE);
         }
-        m_oUnk1BC4.SetPlaying(TTRUE);
+        m_oPauseFade.SetPlaying(TTRUE);
         m_oFade.SetPlaying(TTRUE);
     }
     ABaseMenuState::OnInsertion();
@@ -154,7 +154,7 @@ void AInGamePauseState::OnRemoval()
         break;
     default:
         AInputManager2::ms_pSingleton->m_oActiveDevice = AInputDeviceHandle();
-        AGameEventManager::ms_pSingleton->m_iUnk494 = 0;
+        AGameEventManager::ms_pSingleton->m_iPaused = 0;
         break;
     }
     ABaseMenuState::OnRemoval();
@@ -203,12 +203,12 @@ void AInGamePauseState::ShowFinds(TBOOL a_bShow)
 TBOOL AInGamePauseState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_oMenu.m_iState == AGUIMenu::STATE_Open) {
-        m_oUnk1BC4.Update(a_fDeltaTime);
+        m_oPauseFade.Update(a_fDeltaTime);
         m_oFade.Update(a_fDeltaTime);
     }
     m_oInput.Update(a_fDeltaTime);
     if (m_oInput.IsJustDown(6) == 1) {
-        AGameEventManager::ms_pSingleton->m_iUnk494 = 0;
+        AGameEventManager::ms_pSingleton->m_iPaused = 0;
         return TTRUE;
     }
     return ABaseMenuState::OnUpdate(a_fDeltaTime);
@@ -256,5 +256,5 @@ void AInGamePauseState::StartFades()
     oParams.m_fStopValue = 1.0f;
     m_oFade.Start(oParams, TNULL);
     oParams.m_fStopValue = pData->m_fPauseFade;
-    m_oUnk1BC4.Start(oParams, TNULL);
+    m_oPauseFade.Start(oParams, TNULL);
 }

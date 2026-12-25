@@ -100,7 +100,7 @@ void ACostumeCostMessage::UpdateLayout()
     m_aRows[ROW_Both].GetDimensions(afWidths[0], afHeights[0]);
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(afWidths[1], afHeights[1]);
     SetDimensions(afWidths[1] * AGUIManager::ms_pSingleton->m_pData->m_fCounterWidth + rStyle.m_fMargin, afHeights[0] + rStyle.m_fBottom + rStyle.m_fTop);
-    SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnk464);
+    SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oMessageFrame);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(this);
 }
 

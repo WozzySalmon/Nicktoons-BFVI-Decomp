@@ -40,10 +40,10 @@ struct TBillboardQuadRenderSettings {
 
 // RENDERSTYLE_SPARKS (0x14 bytes)
 struct TSparkRenderSettings {
-    TFLOAT m_fUnk00;      // 0x0
+    TFLOAT m_fUnused00;      // 0x0
     TFLOAT m_fLength;     // 0x4: forwards
     TFLOAT m_fTailLength; // 0x8: backwards
-    TFLOAT m_fUnk0C;      // 0xC
+    TFLOAT m_fUnused0C;      // 0xC
     TFLOAT m_fWidth;      // 0x10
 };
 
@@ -58,11 +58,11 @@ struct TRibbonRenderSettings {
 // A constant (colour or size) that the vertices of all particles use, from the
 // start to the end of their life (0x24 bytes).
 struct TGenericParticlesConstant {
-    TUINT32 m_uiUnk00;     // 0x0
+    TUINT32 m_uiUnused00;     // 0x0
     TUINT32 m_uiStart;     // 0x4 (a colour, or a float for the size)
-    TUINT32 m_auiUnk08[3]; // 0x8
+    TUINT32 m_auiUnused08[3]; // 0x8
     TUINT32 m_uiEnd;       // 0x14
-    TUINT32 m_auiUnk18[3]; // 0x18
+    TUINT32 m_auiUnused18[3]; // 0x18
 };
 
 // The settings of generic particles (0x94 bytes), as in OpenToshi, where they
@@ -97,7 +97,7 @@ public:
     const TCHAR *m_szMaterial;              // 0x4
     const TCHAR *m_szModel;                 // 0x8 (RENDERSTYLE_MESH)
     TINT m_iNumParticles;                   // 0xC
-    TFLOAT m_fUnk10;                        // 0x10
+    TFLOAT m_fUnused10;                        // 0x10
     TFLOAT m_fLODDistance;                  // 0x14
     TINT16 m_iMinParticles;                 // 0x18
     TUINT8 m_bAveragePosition;              // 0x1A: the bounding sphere's centre is the particles' average position
@@ -106,7 +106,7 @@ public:
     TINT m_iMaterial;                       // 0x20
     TINT m_iModel;                          // 0x24: the number of the model
     TFLOAT m_fLightScale;                   // 0x28 (FLAGS_LIGHTING: the light colour's share)
-    TUINT32 m_auiUnk2C[2];                  // 0x2C
+    TUINT32 m_auiUnused2C[2];                  // 0x2C
     TUINT32 m_uiFlags;                      // 0x34
     TUINT32 m_uiBuffers;                    // 0x38: which buffers the particles have (TGenericParticles::FLAGS_*)
     TINT m_eRenderStyle;                    // 0x3C

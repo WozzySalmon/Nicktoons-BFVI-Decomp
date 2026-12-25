@@ -87,7 +87,7 @@ AXYZViewportManager::~AXYZViewportManager()
 TViewport *AXYZViewportManager::CreateViewport(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     TViewport *pViewport = new TViewport(TTRUE);
-    pViewport->Unk7F181EC4(g_apPoolBlocks[0]);
+    pViewport->SetMemBlock(g_apPoolBlocks[0]);
     pViewport->SetX(a_fX);
     pViewport->SetY(a_fY);
     pViewport->SetWidth(a_fWidth);
@@ -96,7 +96,7 @@ TViewport *AXYZViewportManager::CreateViewport(TFLOAT a_fX, TFLOAT a_fY, TFLOAT 
     pViewport->SetMaxZ(g_fViewportMaxZ);
     pViewport->AllowBackgroundClear(TTRUE);
     pViewport->AllowDepthClear(TTRUE);
-    pViewport->m_aUnk18 = TTRUE;
+    pViewport->m_bUnused18 = TTRUE;
     pViewport->EnableDefaultBeginRender(TTRUE);
     pViewport->SetBackgroundColor(0, 0, 0, 255);
     return pViewport;

@@ -58,7 +58,7 @@ private:
 
     AKeyLibLoaderJob *m_pKeyLibraryJob; // 0x0
     ATRBLoaderJob *m_pTRBJob;       // 0x4
-    TINT m_iUnk8;                   // 0x8
+    TINT m_iUnused8;                   // 0x8
     TUINT8 m_aUnkC[0x400];
     ACharacterStreamerFiles m_aCharacters[MAX_CHARACTERS]; // 0x40C
     TINT m_iNumCharacters;                               // 0x30E0C

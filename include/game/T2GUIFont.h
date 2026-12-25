@@ -8,8 +8,8 @@ class T2GUIMaterial;
 // A character of a font definition (0xC bytes; OpenBarnyard's
 // T2GUIFontDefCharacterData).
 struct T2GUIFontDefCharacterData {
-    TINT8 m_iUnk0;           // 0x0
-    TINT8 m_iUnk1;           // 0x1
+    TINT8 m_iUnused0;           // 0x0
+    TINT8 m_iUnused1;           // 0x1
     TUINT16 m_uiPosX;        // 0x2
     TUINT16 m_uiPosY;        // 0x4
     TUINT8 m_uiCharWidth;    // 0x6
@@ -17,21 +17,21 @@ struct T2GUIFontDefCharacterData {
     TINT8 m_iLeftPadding;    // 0x8
     TINT8 m_iRightPadding;   // 0x9
     TINT8 m_iYOffset;        // 0xA
-    TINT8 m_iUnkB;           // 0xB
+    TINT8 m_iUnusedB;           // 0xB
 };
 
 // A font definition as the font file has it (OpenBarnyard's T2GUIFontDef with
 // one texture name instead of a count of them).
 struct T2GUIFontDef {
-    void *m_pUnk0;                            // 0x0
+    void *m_pUnused0;                            // 0x0
     const TCHAR *m_szTextureName;             // 0x4
     TINT8 m_iLetterSpacing;                   // 0x8
     TINT8 m_iLinesMargin;                     // 0x9
     TUINT8 m_uiLineHeight;                    // 0xA
-    TUINT8 m_uiUnkB;                          // 0xB
+    TUINT8 m_uiUnusedB;                          // 0xB
     TUINT16 m_uiMaxCharacter;                 // 0xC
     TUINT16 m_uiMinCharacter;                 // 0xE
-    TINT32 m_iUnk10;                          // 0x10
+    TINT32 m_iUnused10;                          // 0x10
     TINT32 *m_pCharactersMap;                 // 0x14
     T2GUIFontDefCharacterData *m_pCharactersData; // 0x18
 };

@@ -6,7 +6,7 @@
 class TTRB;
 
 // The names of the texts ("data/locale/enumMap.trb", 0xC bytes; Unite's
-// TUnk80195F28), in the order of the locale files' texts. Code in
+// ALocaleEnumMap), in the order of the locale files' texts. Code in
 // game/ALocaleEnumMap.cpp.
 class ALocaleEnumMap {
 public:
@@ -23,7 +23,7 @@ public:
 
     static ALocaleEnumMap *ms_pSingleton;
 
-    void *m_pUnk00;  // 0x0
+    void *m_pUnused00;  // 0x0
     Names *m_pNames; // 0x4
     TTRB *m_pTRB;    // 0x8
 };

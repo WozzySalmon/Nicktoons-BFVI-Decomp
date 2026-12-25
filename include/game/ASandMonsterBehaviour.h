@@ -23,7 +23,7 @@ struct ASandMonsterData {
     TFLOAT m_fBeenAttackedTime; // 0x38
     TFLOAT m_fGotoAttackTimeLimit; // 0x3C
     TFLOAT m_fGotoAttackTimeUpdate; // 0x40
-    TFLOAT m_fUnk44; // 0x44
+    TFLOAT m_fTask9Time; // 0x44
     TINT m_iSelectEnemyType; // 0x48
     TINT m_iMobBehaviourType; // 0x4C
     TFLOAT m_afThreat[6]; // 0x50
@@ -47,9 +47,9 @@ struct ASandMonsterData {
     TFLOAT m_fJumpGravity; // 0xA8
     TFLOAT m_fJumpTimeScale; // 0xAC
     TFLOAT m_fJumpHeight; // 0xB0
-    TFLOAT m_fUnkB4; // 0xB4
-    TFLOAT m_fUnkB8; // 0xB8
-    TFLOAT m_fUnkBC; // 0xBC
+    TFLOAT m_fTrapTime; // 0xB4
+    TFLOAT m_fShakeOffTime; // 0xB8
+    TFLOAT m_fShakeDelay; // 0xBC
     TUINT8 m_aUnkC0[0x8];
     TFLOAT m_fChooseAttackRange1Min; // 0xC8
     TFLOAT m_fChooseAttackRange1Max; // 0xCC

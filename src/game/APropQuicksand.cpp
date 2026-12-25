@@ -84,7 +84,7 @@ void APropQuicksand::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacke
     if (pEntity->GetClass()->IsA(pSandClass)) {
         TFLOAT fScale = ((ASandMonster *)pEntity)->GetQuicksandScale();
         if (TryTrap(pEntity, fScale) == 1) {
-            ((ASandMonster *)pEntity)->Unk7F0D8BD4();
+            ((ASandMonster *)pEntity)->OnQuicksand();
         }
     } else {
         TClass *pRockClass = &ARockMonster::ms_oClass;

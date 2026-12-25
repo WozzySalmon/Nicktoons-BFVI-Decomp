@@ -5,7 +5,7 @@
 
 // The settings of one texture stage (0x28 bytes).
 struct TMaterialTableEntry {
-    TINT m_iUnk00;          // 0x0
+    TINT m_iUnused00;          // 0x0
     TINT m_eBlendMode;      // 0x4: names in AMaterialManager::GetBlendModeName
     const TCHAR *m_szTexture; // 0x8
     TINT m_eAnimation;      // 0xC: 1 moves, 2 and 3 go through pictures (3 at random)

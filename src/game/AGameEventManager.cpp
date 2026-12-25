@@ -112,7 +112,7 @@ void AGameEventManager::SubQuest::ClearEntities()
 
 AGameEventManager::AGameEventManager()
     : m_pGameData(TNULL), m_pLevelData(TNULL), m_pBonusTRB(TNULL), m_pBonusData(TNULL), m_iLevel(-1), m_bQuiet(TFALSE),
-      m_iUnk3E0(0), m_iContinuing(0), m_iSecretBonus(0), m_iInLevel(0), m_pLoadingText(TNULL), m_bShowLoading(TFALSE), m_iOldGroups(0)
+      m_iUnused3E0(0), m_iContinuing(0), m_iSecretBonus(0), m_iInLevel(0), m_pLoadingText(TNULL), m_bShowLoading(TFALSE), m_iOldGroups(0)
 {
     Load();
     AInputManager2::ms_pSingleton->SetContext(2);
@@ -129,7 +129,7 @@ AGameEventManager::~AGameEventManager()
 
 void AGameEventManager::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk494 != 0)
+    if (m_iPaused != 0)
         return;
     ShowOnlyLoading();
     if (m_strNextEvent.Length() <= 0)
@@ -274,7 +274,7 @@ void AGameEventManager::SetEventEntity(const TCHAR *a_szEvent, ABaseEntity *a_pE
 }
 
 // Only a loop is left of what it did (a print?).
-void AGameEventManager::Unk7F088530()
+void AGameEventManager::WalkEvents()
 {
     const TCHAR *szLevel = GetCurrentLevelName();
     if (IsInBaseCamp() || IsSubQuest(TString8(szLevel)) || !m_pLevelData)
@@ -788,7 +788,7 @@ TBOOL AGameEventManager::IsInBaseCamp()
 
 void AGameEventManager::SetSecretBonus(TINT a_iUnk) { m_iSecretBonus = a_iUnk; }
 
-TBOOL AGameEventManager::Unk7F089F78()
+TBOOL AGameEventManager::IsInSpecialLevel()
 {
     TBOOL bUnk = TFALSE;
     if (IsInBaseCamp() == TTRUE || IsInBonusLevel() == TTRUE || m_iLevel == 5)
@@ -833,7 +833,7 @@ TBOOL AGameEventManager::IsBaseCamp(TINT a_iLevel)
     return a_iLevel >= LEVEL_BaseCamp1 && a_iLevel <= LEVEL_BaseCamp3;
 }
 
-void AGameEventManager::Unk7F08A230()
+void AGameEventManager::RestoreAfterRestart()
 {
     RestoreSaved();
 }
@@ -862,7 +862,7 @@ TBOOL AGameEventManager::CanStartEvent(TINT a_iId)
     return TFALSE;
 }
 
-void AGameEventManager::Unk7F08A2F8()
+void AGameEventManager::RestoreAfterLoad()
 {
     RestoreSaved();
     m_iContinuing = 0;
@@ -1231,7 +1231,7 @@ TINT AGameEventManager::GetNumFound(const ASavedGame &a_rcGame)
 {
     TINT iNumFound = 0;
     for (TINT i = 0; i < 6; i++) {
-        if (a_rcGame.m_aoBonusRecords[i].m_iUnk8)
+        if (a_rcGame.m_aoBonusRecords[i].m_iFound)
             iNumFound++;
     }
     return iNumFound;
@@ -1242,7 +1242,7 @@ void AGameEventManager::UpdateBonusLevels()
     for (TINT i = 0; i < BonusData::NUM_LEVELS; i++) {
         if (IsBonusLevelOpen(i) == TTRUE) {
             ABonusLevelRecord &rBonus = g_oTheApp.m_pCurrentGame->m_aoBonusRecords[i];
-            rBonus.m_iUnk8 = TTRUE;
+            rBonus.m_iFound = TTRUE;
         }
     }
 }
@@ -1359,13 +1359,13 @@ static TSTRIPPED const TCHAR *AGameEventManager_Stripped3()
     return s_szSubQuest;
 }
 
-void AGameEventManager::Unk7F08BAA8()
+void AGameEventManager::OnLevelInputStart()
 {
     SetSecretBonus(IsInSecretBonusLevel());
     m_iInLevel = 1;
 }
 
-void AGameEventManager::Unk7F08BAE8()
+void AGameEventManager::OnLevelInputStop()
 {
     SetSecretBonus(0);
     m_iInLevel = 0;
@@ -1381,7 +1381,7 @@ void AGameEventManager::ShowEndLevelSave()
 void AGameEventManager::EndLevel(Event *a_pEvent)
 {
     if (AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&AInGameState::ms_oClass)) {
-        TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D20(1);
+        TSingleton<AMenuBackground>::ms_pSingleton->SetShowEndLevel(1);
         EndInGame();
     }
     TString8 strLevel(a_pEvent->m_szArgument);

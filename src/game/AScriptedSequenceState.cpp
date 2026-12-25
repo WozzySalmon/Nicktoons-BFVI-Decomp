@@ -21,13 +21,13 @@ public:
     virtual TINT CheckForControllerRemoval() { return 1; }
 
     TString8 m_oString; // 0x2c
-    TINT m_iUnk38;      // 0x38
+    TINT m_iUnused38;      // 0x38
 };
 
 TDEFINE_CLASS(AScriptedSequenceState, TObject, 0x10000, 4);
 
 AScriptedSequenceState::AScriptedSequenceState(const TCHAR *a_szName)
-    : AGameState(), m_oString(a_szName), m_iUnk38(0)
+    : AGameState(), m_oString(a_szName), m_iUnused38(0)
 {
 }
 

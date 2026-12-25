@@ -20,8 +20,8 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
     virtual TBOOL IsInteractable() { return TTRUE; }
 
-    TINT m_iUnk140;
-    TINT m_iUnk144;
+    TINT m_iTriggered;
+    TINT m_iTriggerOnce;
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
@@ -38,8 +38,8 @@ TClass APropSwitch::ms_oClass("APropSwitch", &AProp::ms_oClass, APropSwitch::Cre
 
 APropSwitch::APropSwitch()
 {
-    m_iUnk140 = 0;
-    m_iUnk144 = 0;
+    m_iTriggered = 0;
+    m_iTriggerOnce = 0;
 }
 
 APropSwitch::~APropSwitch() {}
@@ -47,25 +47,25 @@ APropSwitch::~APropSwitch() {}
 void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 {
     AProp::ProcessParams(a_pProperties);
-    GetBoolValue(a_pProperties, &m_iUnk144, "TriggerOnce");
+    GetBoolValue(a_pProperties, &m_iTriggerOnce, "TriggerOnce");
 }
 
 void APropSwitch::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     TINT iType = a_rPacket.m_iMessage;
     if (iType == 2) {
-        if (m_iUnk140 == 0 || m_iUnk144 == 0) {
+        if (m_iTriggered == 0 || m_iTriggerOnce == 0) {
             TBOOL bHasModel = (m_pUnlockEvent != TNULL);
             if (bHasModel) {
                 DoLevelEvent();
             } else {
-                m_iUnk140 = 1;
+                m_iTriggered = 1;
                 TriggerAllTargets(this);
             }
         }
     } else if (iType == 8) {
-        if (m_iUnk140 == 0 || m_iUnk144 == 0) {
-            m_iUnk140 = 1;
+        if (m_iTriggered == 0 || m_iTriggerOnce == 0) {
+            m_iTriggered = 1;
             TriggerAllTargets(this);
             DeleteLevelEvent();
         }

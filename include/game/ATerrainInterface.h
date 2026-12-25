@@ -144,7 +144,7 @@ public:
     JobList m_llFreeCollisionLoaderJobs;           // 0xC1D4
     TBOOL m_bIsLoaded;                             // 0xC1D8
     TTRB m_oVISTRB;                                // 0xC1DC
-    TTRB m_oUnkC31C;                               // 0xC31C
+    TTRB m_oUnusedC31C;                               // 0xC31C
     ATerrainVIS *m_pVIS;                           // 0xC45C
     ATerrainOrderDVIS *m_pOrderDVIS;               // 0xC460: TNULL if the file has none
     TTRB *m_pCollisionTRB;                         // 0xC464

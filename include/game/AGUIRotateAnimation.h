@@ -22,8 +22,8 @@ public:
     AAnimatedValue m_oValue;  // 0x34: in turns
     TBOOL m_bForwards;      // 0x78
     TBOOL m_bRemoveScale;   // 0x7C: makes the element's transform new each time
-    TFLOAT m_fUnk80;        // 0x80
-    TFLOAT m_fUnk84;        // 0x84
+    TFLOAT m_fUnused80;        // 0x80
+    TFLOAT m_fUnused84;        // 0x84
 };
 
 #endif

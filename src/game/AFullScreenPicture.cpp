@@ -39,10 +39,10 @@ void AFullScreenPicture::SetPicture(const TCHAR *a_szName, TBOOL a_bInBackground
     Unload();
     TStringManager::String8Copy(m_szName, a_szName, sizeof(m_szName));
     if (!a_bInBackground) {
-        ATextureLibraryManager::ms_pSingleton->m_bUnk1C = TFALSE;
+        ATextureLibraryManager::ms_pSingleton->m_bUnused1C = TFALSE;
         LoadLibrary(a_szName, TFALSE);
         CreatePictures();
-        ATextureLibraryManager::ms_pSingleton->m_bUnk1C = TTRUE;
+        ATextureLibraryManager::ms_pSingleton->m_bUnused1C = TTRUE;
         m_eState = STATE_Idle;
     } else {
         m_eState = STATE_Waiting;

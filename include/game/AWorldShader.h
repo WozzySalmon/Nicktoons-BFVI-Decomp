@@ -30,9 +30,9 @@ public:
     virtual AWorldMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual AWorldMesh *CreateMesh(const TCHAR *a_szName) = 0;
 
-    TUINT m_uiUnk10;
-    TFLOAT m_fUnk14;
-    TUINT m_uiUnk18;
+    TUINT m_uiUnused10;
+    TFLOAT m_fUnused14;
+    TUINT m_uiUnused18;
 };
 
 class AWorldMaterial : public TMaterial {
@@ -52,7 +52,7 @@ public:
         return TMaterial::Create();
     }
     virtual void SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage);
-    virtual void Unk7F039FC4(TINT a_iStage) {}
+    virtual void DisableDepthTest(TINT a_iStage) {}
     virtual TBOOL Create() { return TMaterial::Create(); }
 
     void SetTextureOffset(TINT a_iIndex, TFLOAT a_fUnk1, TFLOAT a_fUnk2);

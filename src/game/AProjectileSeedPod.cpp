@@ -32,7 +32,7 @@ void AProjectileSeedPod::OnHitWorld(AProjectileHit *a_pHit)
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(GetPosition(), m_fRadius, &uiCount, TNULL, 1, 500, 0, 1);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         ABaseEntity *pOwner = m_pOwner;
         if (pOwner == pEntity || pEntity->GetCollisionObject() == TNULL)
             continue;

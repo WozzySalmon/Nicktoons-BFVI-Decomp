@@ -70,13 +70,13 @@ void ACheatsMenuState::OnInsertion()
     const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
     const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
 
-    m_oMenu.AddText(pText0, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(pText0, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
 
     for (TINT i = 0; i < NUM_CHEATS; i++) {
         if (ACheatManager::ms_pSingleton->IsFound(i) == 1) {
             TINT iTextId = ACheatManager::ms_pSingleton->GetText(i);
             const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(iTextId);
-            m_apItems[i] = m_oMenu.AddChoice(pText, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk244, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
+            m_apItems[i] = m_oMenu.AddChoice(pText, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oCheatValues, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
             m_apItems[i]->AddValue(pText3, TTRUE);
             m_apItems[i]->AddValue(pText4, TTRUE);
             TINT iValue = GetChoice(ACheatManager::ms_pSingleton->GetValue(i));

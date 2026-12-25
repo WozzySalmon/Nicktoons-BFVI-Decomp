@@ -58,8 +58,8 @@ extern const TFLOAT g_fHalfPi;
 extern const TFLOAT g_fTwoPi;
 extern const TFLOAT g_fMaxFloat;
 
-void Unk7F08C204();
-TBOOL Unk7F163754(TINT a_iType);
+void AddLevelLoss();
+TBOOL IsBlockedByShell(TINT a_iType);
 
 // How it turns, from the settings: while it attacks, else, and in the wind.
 extern ACharEntity::TurnSettings s_oAttackTurnSettings;
@@ -156,7 +156,7 @@ APlayerEntity::APlayerEntity()
 {
     AddFlags(0x10);
     AddFlags(0x100);
-    m_fFidgetTime = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(ms_pData->m_fFidgetTime, ms_pData->m_fUnkC0);
+    m_fFidgetTime = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(ms_pData->m_fMinFidgetTime, ms_pData->m_fMaxFidgetTime);
     m_oTrapFX.Initialize("FXC_FuriousFlora_Trap");
     m_oSmallLeavesFX.Initialize("Dbr_Small_Leaf");
     m_oLargeLeavesFX.Initialize("Dbr_Large_Leaf");
@@ -512,7 +512,7 @@ TBOOL APlayerEntity::CanBeHit(TINT a_iType)
     if (IsRecoilState(iState) == TTRUE || IsDeadState(iState) == TTRUE)
         return TFALSE;
     iState = m_iEntityState;
-    if (IsShellState(GetStates(), iState) && m_pShell->IsA(&APropCrustyShell::ms_oClass) && Unk7F163754(a_iType))
+    if (IsShellState(GetStates(), iState) && m_pShell->IsA(&APropCrustyShell::ms_oClass) && IsBlockedByShell(a_iType))
         return TFALSE;
     return TTRUE;
 }
@@ -559,7 +559,7 @@ void APlayerEntity::OnEnterState(TINT a_iState)
         GetMotor()->SetCustomTraction(*ms_pData->m_pvWindTraction);
         m_vTilt = TVector2::VEC_ZERO;
         m_fBobTime = 0.0f;
-    } else if (a_iState == pStates->m_iUnkD0) {
+    } else if (a_iState == pStates->m_iVibrate) {
         Vibrate(4);
     } else if (a_iState == pStates->m_iBounce || a_iState == pStates->m_iBounceFall || a_iState == pStates->m_iRunBounce ||
                a_iState == pStates->m_iRunBounceFall) {
@@ -1499,7 +1499,7 @@ void APlayerEntity::FindUsable()
         return;
     TFLOAT fBest = g_fMaxFloat;
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         TVector4 vTo = pEntity->GetPosition() - GetPosition();
         TFLOAT fDistance = vTo.NormaliseMag();
         if (pEntity->IsFlagged(0x200000)) {
@@ -1556,9 +1556,9 @@ void APlayerEntity::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
     // Off the wall.
     GetMotor()->SetFacing(m_vClimbNormal * -1.0f);
     TFLOAT fForce = ms_pEntityData->m_aRecoils[2].m_fForce;
-    TFLOAT fDrag = ms_pEntityData->m_aRecoils[2].m_fUnk0C;
+    TFLOAT fDrag = ms_pEntityData->m_aRecoils[2].m_fDrag;
     TFLOAT fLift = ms_pEntityData->m_aRecoils[2].m_fLift;
-    TFLOAT fTime = ms_pEntityData->m_aRecoils[2].m_fUnk08;
+    TFLOAT fTime = ms_pEntityData->m_aRecoils[2].m_fTime;
     TVector4 vVelocity = m_vClimbNormal;
     vVelocity.Multiply(fForce * GetRecoilFactor() + ms_pData->m_fWallJumpSpeed);
     vVelocity.y = -fLift * GetRecoilFactor();
@@ -1691,7 +1691,7 @@ TBOOL APlayerEntity::CanSwap()
 {
     if (GetBehaviour()->IsEnabled())
         return TFALSE;
-    if (APlayerManager::ms_pSingleton->Unk7F10EC08())
+    if (APlayerManager::ms_pSingleton->IsAnyPlayerCelebrating())
         return TFALSE;
     if (IsMoveState(m_iEntityState))
         return TTRUE;
@@ -1723,7 +1723,7 @@ APlayerEntity *APlayerEntity::FindOtherCharacter()
     TFLOAT fBest = g_fMaxFloat;
     for (TUINT32 i = 0; i < uiCount; i++) {
         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
-        if (pPlayer->m_bHuman == TTRUE || ((APlayerBehaviour *)pPlayer->GetBehaviour())->m_eForced == 3)
+        if (pPlayer->m_bHuman == TTRUE || ((APlayerBehaviour *)pPlayer->GetBehaviour())->m_eForced == APlayerBehaviour::FORCED_Celebrate)
             continue;
         TVector4 vTo = pPlayer->GetPosition() - GetPosition();
         TFLOAT fDistance = vTo.NormaliseMag();
@@ -1954,7 +1954,7 @@ void APlayerEntity::UpdateFidget(TFLOAT a_fDeltaTime)
             SetState(iIdle);
     } else if (m_iEntityState == iIdle && m_fStateTime > m_fFidgetTime) {
         TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
-        m_fFidgetTime = rRandom.GetFloatMinMax(ms_pData->m_fFidgetTime, ms_pData->m_fUnkC0);
+        m_fFidgetTime = rRandom.GetFloatMinMax(ms_pData->m_fMinFidgetTime, ms_pData->m_fMaxFidgetTime);
         TINT iFidget = rRandom.GetInt(GetNumFidgets());
         TINT iState = GetFidgetState(iFidget);
         SetState(iState);
@@ -2070,7 +2070,7 @@ TBOOL APlayerEntity::UpdateUseState()
 
 void APlayerEntity::Restart()
 {
-    Unk7F08C204();
+    AddLevelLoss();
     m_pEntry->Refill();
     SetState(GetStates()->m_iRestart);
 }
@@ -2090,7 +2090,7 @@ TBOOL APlayerEntity::HasBlownUpEnemy(TFLOAT a_fAngle, TFLOAT a_fMinDot, TFLOAT a
     TFLOAT fBottom = GetPosition().y;
     TFLOAT fTop = fBottom - a_fHeight;
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (this == pEntity || !pEntity->IsFlagged(0x20) || !pEntity->GetCollisionObject())
             continue;
         if (!pEntity->GetCollisionObject()->IsInGroup(GetCollisionObject()->m_iGroups))

@@ -42,8 +42,8 @@ public:
         };
 
         EnemyInfo()
-            : m_iTarget(-1), m_iEnemyType(-1), m_vPosition(TVector4::VEC_ZERO), m_qUnk20(TQuaternion::IDENTITY), m_uiUnk30(2), m_strUnk34((TPooledString8 *)TNULL),
-              m_iUnk38(0), m_eState(STATE_None), m_pPath(TNULL)
+            : m_iTarget(-1), m_iEnemyType(-1), m_vPosition(TVector4::VEC_ZERO), m_qRotation(TQuaternion::IDENTITY), m_uiUnused30(2), m_strUnused34((TPooledString8 *)TNULL),
+              m_iUnused38(0), m_eState(STATE_None), m_pPath(TNULL)
         {
         }
 
@@ -52,10 +52,10 @@ public:
         TINT m_iTarget;            // 0x00: the number of the wrapper's link
         TINT m_iEnemyType;         // 0x04
         TVector4 m_vPosition;      // 0x10
-        TQuaternion m_qUnk20;      // 0x20
-        TUINT8 m_uiUnk30;          // 0x30
-        TPString8 m_strUnk34;      // 0x34
-        TINT m_iUnk38;             // 0x38
+        TQuaternion m_qRotation;      // 0x20
+        TUINT8 m_uiUnused30;          // 0x30
+        TPString8 m_strUnused34;      // 0x34
+        TINT m_iUnused38;             // 0x38
         TINT m_eState;             // 0x3C
         AWaypointDataPath *m_pPath; // 0x40
     };

@@ -88,7 +88,7 @@ void AMenuVortex::Render(TFLOAT a_fDistance)
         a_fDistance -= 2.0f;
     TMatrix44 oMatrix = pCamera->GetMatrix();
     oMatrix.GetTranslation() += oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * a_fDistance;
-    oMatrix.Unk7F293218(g_fHalfPi);
+    oMatrix.RotateX2(g_fHalfPi);
     m_pInstance->SetMatrix(oMatrix);
     SetScale(m_pInstance, 10.0f);
     m_pInstance->m_pSceneObject->SetOpacity(m_fAlpha);
@@ -117,7 +117,7 @@ void AMenuVortex::Update(TFLOAT a_fDeltaTime)
         if (fV < 0.0f)
             fV += 1.0f;
         pMaterial->SetTextureOffset(1, 0.0f, fV);
-        pMaterial->Unk7F039FC4(0);
-        pMaterial->Unk7F039FC4(1);
+        pMaterial->DisableDepthTest(0);
+        pMaterial->DisableDepthTest(1);
     }
 }

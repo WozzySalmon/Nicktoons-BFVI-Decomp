@@ -87,18 +87,18 @@ void AControllerHelpMenuState::OnInsertion()
     const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x42);
     const TWCHAR *pText5 = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oMenu.AddText(pText, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
-    m_pLayoutItem = m_oMenu.AddChoice(m_awszLayout, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
+    m_oMenu.AddText(pText, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
+    m_pLayoutItem = m_oMenu.AddChoice(m_awszLayout, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceValues, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
     m_pLayoutItem->AddValue(apText[0], apText[1], TTRUE);
     m_pLayoutItem->AddValue(apText[2], apText[3], TTRUE);
     TINT iLayout = GetLayout();
     m_pLayoutItem->m_oValues.Choose(iLayout);
-    m_pVibrationItem = m_oMenu.AddChoice(m_awszVibration, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
+    m_pVibrationItem = m_oMenu.AddChoice(m_awszVibration, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceValues, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
     m_pVibrationItem->AddValue(pText4, TTRUE);
     m_pVibrationItem->AddValue(pText5, TTRUE);
     TINT iVibration = GetVibrationChoice(GetVibration());
     m_pVibrationItem->m_oValues.Choose(iVibration);
-    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oUnk590);
+    m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oControllerHelpMenu);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();
 }

@@ -27,14 +27,14 @@ TClass APickupParrotFeather::ms_oClass("APickupParrotFeather", &APickupSolid::ms
                        sizeof(APickupParrotFeather), 16);
 
 APickupParrotFeather::APickupParrotFeather()
-    : APickupSolid(2, 0, 0.3f), m_fUnk140(0.0f), m_vOrigin(TVector4::VEC_ZERO), m_fSwayX(0.0f), m_fSwayZ(0.0f),
+    : APickupSolid(2, 0, 0.3f), m_fUnused140(0.0f), m_vOrigin(TVector4::VEC_ZERO), m_fSwayX(0.0f), m_fSwayZ(0.0f),
       m_fSwayTime(0.0f), m_bSwayBack(TFALSE), m_fSwaySpeed(1.0f), m_fTimeLeft(2.0f)
 {
     m_iSound = 0;
 }
 
 APickupParrotFeather::APickupParrotFeather(TINT a_iKind)
-    : APickupSolid(a_iKind, 0, 0.3f), m_fUnk140(0.0f), m_vOrigin(TVector4::VEC_ZERO), m_fSwayX(0.0f), m_fSwayZ(0.0f),
+    : APickupSolid(a_iKind, 0, 0.3f), m_fUnused140(0.0f), m_vOrigin(TVector4::VEC_ZERO), m_fSwayX(0.0f), m_fSwayZ(0.0f),
       m_fSwayTime(0.0f), m_bSwayBack(TFALSE), m_fSwaySpeed(1.0f), m_fTimeLeft(2.0f)
 {
     m_iSound = 0;

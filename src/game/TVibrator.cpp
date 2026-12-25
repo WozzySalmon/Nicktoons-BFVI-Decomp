@@ -1,5 +1,5 @@
 // Unit 0x7F18B6C0-0x7F18B994: TVibrator, which plays a list of rumble steps
-// on a controller (TUnk7F2ABEBCEntry in Nicktoons Unite!).
+// on a controller.
 
 #include <new>
 #include "toshi/TMemory.h"

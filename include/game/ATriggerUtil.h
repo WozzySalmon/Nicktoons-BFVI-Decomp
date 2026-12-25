@@ -17,7 +17,7 @@ public:
 };
 
 // The entities that a prop or pickup passes its events on to: AProp's second
-// parent, at 0x120. (TUnk7F13ED24 in Nicktoons Unite!, by name there.)
+// parent, at 0x120. (ATriggerUtil in Nicktoons Unite!, by name there.)
 class ATriggerUtil {
 public:
     typedef T2SList<ATriggerUtilNode> List;
@@ -31,7 +31,7 @@ public:
     // Sends them the packet of type GetMessageToSend().
     virtual void TriggerAllTargets(ABaseEntity *a_pEntity);
     // Sends them a packet of type 10.
-    virtual void Unk7F0CBC24(ABaseEntity *a_pEntity) __asm__("fn_7F0CBC24");
+    virtual void SendMessage10(ABaseEntity *a_pEntity);
     virtual TBOOL GetMessageToSend();
 
     // The entity linked to this one at the given place, or TNULL.

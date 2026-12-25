@@ -182,7 +182,7 @@ void AEnemyBehaviour::UpdateEnvironment()
         }
     }
 
-    if (Unk7F0D2718()) {
+    if (IsSelectEnemyType1Or2()) {
         if (!HasLeader() || (IsLeader() && m_iNumFollowers <= 0))
             ChooseLeader();
     }
@@ -232,16 +232,16 @@ void AEnemyBehaviour::ChooseLeader()
 
 void AEnemyBehaviour::OnEnemyInSight(Enemy *a_pEnemy)
 {
-    if (!Unk7F0D2718())
+    if (!IsSelectEnemyType1Or2())
         return;
 
     if (IsLeader() && m_pSquadMember != TNULL) {
         if (m_pSelectedEnemy != TNULL && a_pEnemy == FindInEnemyList(m_pSelectedEnemy))
-            Unk7F0D17C0(TNULL);
+            SetSquadMember(TNULL);
     } else if (HasLeader()) {
         AEnemyBehaviour *pLeaderBehaviour = (AEnemyBehaviour *)m_pLeader->GetBehaviour();
         if (a_pEnemy->m_pEnemy == pLeaderBehaviour->m_pSelectedEnemy && pLeaderBehaviour->m_pSquadMember == TNULL)
-            pLeaderBehaviour->Unk7F0D17C0(GetEnemyOwner());
+            pLeaderBehaviour->SetSquadMember(GetEnemyOwner());
     }
 }
 
@@ -256,7 +256,7 @@ void AEnemyBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPack
     }
     case 6:
         if (!GetEnemyOwner()->IsInvulnerable() && !GetEnemyOwner()->IsRecoilState(GetEntity()->m_iEntityState) &&
-            Unk7F0CFFFC(a_pEntity, a_rPacket))
+            IsHitByType20Or31(a_pEntity, a_rPacket))
             BeenHit(a_pEntity, a_rPacket);
         break;
     case 5:
@@ -280,7 +280,7 @@ void AEnemyBehaviour::BeenHit(ABaseEntity *a_pEntity, const AEntityIOPacket &a_r
     }
 }
 
-TBOOL AEnemyBehaviour::Unk7F0CFFFC(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
+TBOOL AEnemyBehaviour::IsHitByType20Or31(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
     if (a_pEntity == GetEntity())
         return TFALSE;
@@ -723,7 +723,7 @@ TBOOL AEnemyBehaviour::IsNearLeader()
     return GetDistanceSqTo(m_pLeader) <= fRange * fRange;
 }
 
-void AEnemyBehaviour::Unk7F0D17C0(ACharEntity *a_pMember)
+void AEnemyBehaviour::SetSquadMember(ACharEntity *a_pMember)
 {
     m_pSquadMember = a_pMember;
 }
@@ -941,7 +941,7 @@ void AEnemyBehaviour::GetThreatFactors(TFLOAT *a_pUnk1, TFLOAT *a_pUnk2, TFLOAT 
     *a_pUnk6 = pData->m_afThreatFactors[3];
 }
 
-TBOOL AEnemyBehaviour::Unk7F0D2718()
+TBOOL AEnemyBehaviour::IsSelectEnemyType1Or2()
 {
     TBOOL bResult = TFALSE;
     if (GetSelectEnemyType() == 2 || GetSelectEnemyType() == 1)

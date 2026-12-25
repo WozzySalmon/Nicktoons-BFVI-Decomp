@@ -44,7 +44,7 @@ public:
     TINT m_iRecoil;         // 0x158
     TBOOL m_bStampOnce;     // 0x15C
     TBOOL m_bHasStamped;    // 0x160: never set
-    TFLOAT m_fUnk164;       // 0x164
+    TFLOAT m_fUnused164;       // 0x164
     TVector4 m_vStart;      // 0x170
     TVector4 m_vEnd;        // 0x180
     TFLOAT m_fStampTime;    // 0x190

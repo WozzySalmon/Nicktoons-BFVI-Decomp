@@ -33,7 +33,7 @@ AEndOfGameState::~AEndOfGameState() {}
 
 void AEndOfGameState::OnInsertion()
 {
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x76), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x76), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x77), &AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);

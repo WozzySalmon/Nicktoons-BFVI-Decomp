@@ -30,12 +30,12 @@ public:
     T2Allocator *GetAllocator() const { return m_pAllocator; }
 
     T2Allocator *m_pAllocator; // 0x0
-    void *m_pUnk4;             // 0x4
+    void *m_pUnused4;             // 0x4
     Map m_oMap;                // 0x8
-    TUINT m_uiUnk20;           // 0x20
-    TUINT m_uiUnk24;           // 0x24
-    TUINT m_uiUnk28;           // 0x28
-    TUINT m_uiUnk2C;           // 0x2C
+    TUINT m_uiUnused20;           // 0x20
+    TUINT m_uiUnused24;           // 0x24
+    TUINT m_uiUnused28;           // 0x28
+    TUINT m_uiUnused2C;           // 0x2C
 };
 
 #endif

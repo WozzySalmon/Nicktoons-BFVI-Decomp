@@ -29,8 +29,8 @@ AAIClimb::AAIClimb()
 {
     m_pOwner = TNULL;
     m_vGoal = TVector4::VEC_ZERO;
-    m_iUnk30 = 0;
-    m_fUnk34 = -1.0f;
+    m_iUnused30 = 0;
+    m_fUnused34 = -1.0f;
 }
 
 AAIClimb::~AAIClimb()
@@ -51,7 +51,7 @@ TBOOL AAIClimb::CanClimb(ABaseEntity *a_pOwner, const TVector4 &a_rcStart, const
     m_pOwner = a_pOwner;
     m_vRequestedGoal = a_rcGoal;
     m_vGoal = a_rcGoal;
-    m_fUnk34 = a_fUnk;
+    m_fUnused34 = a_fUnk;
     if (!SnapToWall(a_pOwner, m_vGoal, 0.5f)) {
         Reset();
         return TFALSE;
@@ -118,9 +118,9 @@ TBOOL AAIClimb::GetNextPosition(TFLOAT a_fDeltaTime, const TVector4 &a_rcVelocit
 
 void AAIClimb::Reset()
 {
-    m_iUnk30 = 0;
+    m_iUnused30 = 0;
     m_vGoal = TVector4::VEC_ZERO;
-    m_fUnk34 = -1.0f;
+    m_fUnused34 = -1.0f;
 }
 
 TBOOL AAIClimb::SnapToWall(ABaseEntity *a_pOwner, TVector4 &a_rvGoal, TFLOAT a_fDistance)

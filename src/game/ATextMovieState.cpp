@@ -34,5 +34,5 @@ void ATextMovieState::SetText(TINT a_iText)
     m_oText.Select();
     m_oText.SetGroups(16);
     m_oText.SetAnchors(7, 7);
-    m_oText.m_oTransform.SetTranslation(pData->m_fUnkA08, -pData->m_fUnkA0C);
+    m_oText.m_oTransform.SetTranslation(pData->m_fSplashTextX, -pData->m_fSplashTextY);
 }

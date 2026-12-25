@@ -116,7 +116,7 @@ static inline void CheckFMODError()
 ASoundManager::ASoundManager()
     : m_oCommandPool(&g_oGlobalAllocator, 0x100), m_oStreamPool(&g_oGlobalAllocator, 0x40), m_oPartPool(&g_oGlobalAllocator, 0x80),
       m_oCallbackPool(&g_oGlobalAllocator, 0x100, sizeof(ASoundCallback)), m_iLastVoice(-1), m_fTime(0.0f), m_iMute(0),
-      m_iUnk7ADC(1), m_iUnk7AE0(0x20), m_iUnk7AE4(0x20), m_iUnk7AE8(22050), m_iSpeakerMode(4), m_iUnk7B00(0),
+      m_iUnused7ADC(1), m_iUnused7AE0(0x20), m_iUnused7AE4(0x20), m_iUnusedSampleRate(22050), m_iSpeakerMode(4), m_iUnused7B00(0),
       m_iLevel(-1), m_iLoadState(2), m_iLoadBank(-1), m_iLoadLevel(-1), m_bLoaded(TTRUE)
 {
     ms_pFileSystem = TFileManager::GetSingleton()->FindFileSystem(TString8(g_szSoundFileSystem));
@@ -429,7 +429,7 @@ void ASoundManager::StopVoice(ASoundVoice *a_pVoice)
     a_pVoice->Reset();
 }
 
-void ASoundManager::Unk7F01751C(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime)
+void ASoundManager::SetSoundVolume(TINT a_iVoice, TFLOAT a_fVolume, TFLOAT a_fTime)
 {
     SetCueVolume(a_iVoice, a_fVolume, a_fTime);
 }
@@ -474,12 +474,12 @@ void ASoundManager::UpdateChannelVolume(ASoundVoice *a_pVoice, const TINT &a_rcS
         iVolume = 0;
     else
         iVolume = a_pPart->m_fVolume * 255.0f;
-    if (a_pVoice->m_iUnkC == 1 && a_fVolume == a_pPart->m_fVolume) {
-        a_pVoice->m_iUnkC = 0;
-        a_pVoice->m_iUnk10 = 0;
-    } else if (a_pVoice->m_iUnk10 == 1 && a_pPart->m_fVolume == 0.0f) {
-        a_pVoice->m_iUnk10 = 0;
-        a_pVoice->m_iUnkC = 0;
+    if (a_pVoice->m_iFadingIn == 1 && a_fVolume == a_pPart->m_fVolume) {
+        a_pVoice->m_iFadingIn = 0;
+        a_pVoice->m_iFadingOut = 0;
+    } else if (a_pVoice->m_iFadingOut == 1 && a_pPart->m_fVolume == 0.0f) {
+        a_pVoice->m_iFadingOut = 0;
+        a_pVoice->m_iFadingIn = 0;
     }
     fn_7F1AF79C(a_pPart->m_iChannel, iVolume);
 }
@@ -577,7 +577,7 @@ static TSTRIPPED TFLOAT ASoundManager_StrippedOne2()
     return 1.0f;
 }
 
-void ASoundManager::Unk7F01798C(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime)
+void ASoundManager::SetSoundPosition(TINT a_iVoice, const TVector4 &a_rcPosition, TFLOAT a_fTime)
 {
     SetCuePosition(a_iVoice, a_rcPosition, a_fTime);
 }
@@ -1408,7 +1408,7 @@ ASoundCommand::~ASoundCommand()
 }
 
 ASoundVoice::ASoundVoice()
-    : m_iUsed(0), m_iUnkC(0), m_iUnk10(0), m_fStartTime(-1.0f), m_pSound(TNULL), m_fPauseTime(-1.0f), m_iStreamTime(-1),
+    : m_iUsed(0), m_iFadingIn(0), m_iFadingOut(0), m_fStartTime(-1.0f), m_pSound(TNULL), m_fPauseTime(-1.0f), m_iStreamTime(-1),
       m_vPosition(TVector4::VEC_ZERO), m_fVolume(1.0f), m_fPitch(1.0f), m_iNumSamples(0)
 {
 }
@@ -1425,8 +1425,8 @@ void ASoundVoice::Reset()
     m_iUsed = 0;
     m_fStartTime = -1.0f;
     m_fPauseTime = -1.0f;
-    m_iUnkC = 0;
-    m_iUnk10 = 0;
+    m_iFadingIn = 0;
+    m_iFadingOut = 0;
     for (T2DList<ASoundVoicePart>::Iterator it2 = m_oParts.Begin(); it2 != m_oParts.End(); ++it2) {
         TINT iBank = m_pSound->m_pBanks[it2->m_iSample];
         TINT iSample = m_pSound->m_pSamples[it2->m_iSample];
@@ -1455,7 +1455,7 @@ TBOOL ASoundManager::IsStreamCueActive(TINT a_iVoice)
         return TFALSE;
     if (!(pVoice->m_pSound->m_uiFlags & 0x20))
         return TFALSE;
-    if (IsCueUsed(a_iVoice) == 1 || Unk7F01A3A8(a_iVoice) == 1 || Unk7F01A3C8(a_iVoice) == 1)
+    if (IsCueUsed(a_iVoice) == 1 || IsCueFadingIn(a_iVoice) == 1 || IsCueFadingOut(a_iVoice) == 1)
         return TTRUE;
     for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
         if (it->m_iChannel != -1)
@@ -1464,20 +1464,20 @@ TBOOL ASoundManager::IsStreamCueActive(TINT a_iVoice)
     return TFALSE;
 }
 
-TINT ASoundManager::Unk7F01A3A8(TINT a_iVoice)
+TINT ASoundManager::IsCueFadingIn(TINT a_iVoice)
 {
     if (a_iVoice == -1)
         return 0;
     ASoundVoice *pVoices = m_oVoices.m_aVoices;
-    return pVoices[a_iVoice].m_iUnkC;
+    return pVoices[a_iVoice].m_iFadingIn;
 }
 
-TINT ASoundManager::Unk7F01A3C8(TINT a_iVoice)
+TINT ASoundManager::IsCueFadingOut(TINT a_iVoice)
 {
     if (a_iVoice == -1)
         return 0;
     ASoundVoice *pVoices = m_oVoices.m_aVoices;
-    return pVoices[a_iVoice].m_iUnk10;
+    return pVoices[a_iVoice].m_iFadingOut;
 }
 
 void ASoundManager::CancelCueEvents(ASoundVoice *a_pVoice, TINT a_iType)

@@ -260,16 +260,16 @@ void AGreatCarapace::UpdateParts()
 {
     TMatrix44 oMatrix;
     GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iCarapaceNode, &oMatrix);
-    oMatrix.Unk7F2932B8(g_fPi);
+    oMatrix.RotateY2(g_fPi);
     m_pCarapace->SetMatrix(oMatrix);
     GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iLeftShoulderNode, &oMatrix);
-    oMatrix.Unk7F2932B8(g_fPi);
+    oMatrix.RotateY2(g_fPi);
     m_pLeftShoulder->SetMatrix(oMatrix);
     GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iRightShoulderNode, &oMatrix);
-    oMatrix.Unk7F2932B8(g_fPi);
+    oMatrix.RotateY2(g_fPi);
     m_pRightShoulder->SetMatrix(oMatrix);
     GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iHeadNode, &oMatrix);
-    oMatrix.Unk7F2932B8(g_fPi);
+    oMatrix.RotateY2(g_fPi);
     m_pHead->SetMatrix(oMatrix);
 }
 

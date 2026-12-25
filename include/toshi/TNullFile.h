@@ -36,7 +36,7 @@ public:
     TBOOL Open(const TString8 &a_rcFileName, TFILEMODE a_eMode);
     void Close();
 
-    TINT m_iUnk08;   // 0x8
+    TINT m_iUnused08;   // 0x8
     TINT m_iWritten; // 0xC
 };
 

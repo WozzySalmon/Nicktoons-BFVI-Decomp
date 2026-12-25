@@ -23,7 +23,7 @@ extern const PadCode g_aPadCodes[5] = {
 };
 
 ACheatManager::ACheatManager()
-    : m_iPos1(0), m_iPos2(0), m_bEnabled(TFALSE), m_bUnk60(TTRUE)
+    : m_iPos1(0), m_iPos2(0), m_bEnabled(TFALSE), m_bUnused60(TTRUE)
 {
     TUtil::MemSet(&m_abHeld, 0, sizeof(m_abHeld));
     for (TINT i = 0; i < NUM_CONTROLLERS; i++) {
@@ -68,7 +68,7 @@ void ACheatManager::Enable(TBOOL a_bEnable, TBOOL a_bUnk)
     if (!m_bEnabled && a_bEnable)
         Clear();
     m_bEnabled = a_bEnable;
-    m_bUnk60 = a_bUnk;
+    m_bUnused60 = a_bUnk;
 }
 
 void ACheatManager::Update()

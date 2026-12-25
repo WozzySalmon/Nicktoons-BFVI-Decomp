@@ -10,12 +10,12 @@
 
 // Set by the static initialiser and not used by any code. Perhaps a white
 // colour constant.
-struct TUnk801363A8 {
-    TUnk801363A8(TUINT32 a_uiValue) : m_uiValue(a_uiValue) {}
+struct TUnusedColour {
+    TUnusedColour(TUINT32 a_uiValue) : m_uiValue(a_uiValue) {}
 
     TUINT32 m_uiValue;
 };
-const TUnk801363A8 lbl_801363A8(0xFFFFFFFF) __asm__("lbl_801363A8");
+const TUnusedColour g_oUnusedColour(0xFFFFFFFF);
 
 T2GUIElementNode::T2GUIElementNode()
 {

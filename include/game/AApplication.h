@@ -30,7 +30,7 @@ public:
     void SetSlot(TINT a_iSlot);
     void CreateSaveData();
 
-    TINT m_iUnk1C;              // 0x1C
+    TINT m_iUnused1C;              // 0x1C
     ARenderer *m_pRenderer;     // 0x20
     AGameStateController *m_pStates;    // 0x24
     ASaveFile *m_pSaveFile;     // 0x28: the save file
@@ -41,7 +41,7 @@ public:
     TBOOL m_bCreated;           // 0x3C
     TFLOAT m_fMaxDeltaTime;     // 0x40
     TFLOAT m_fTime;             // 0x44: since the game started
-    TINT m_iUnk48;              // 0x48
+    TINT m_iUnused48;              // 0x48
     TINT m_iWidth;              // 0x4C: these are from the command line
     TINT m_iHeight;             // 0x50
     TBOOL m_bFullScreen;        // 0x54

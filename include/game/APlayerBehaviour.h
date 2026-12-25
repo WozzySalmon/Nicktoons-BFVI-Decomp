@@ -16,6 +16,7 @@ class APlayerBehaviour : public AAIBehaviour {
 public:
     // m_eForced
     enum {
+        FORCED_Celebrate = 3, // the camera shows it (AGameCamera)
         FORCED_None = 4
     };
 
@@ -80,13 +81,13 @@ public:
     ATeleportSearch m_oTeleport;      // 0x100
     TFLOAT m_fTeleportTimer;       // 0x10E0
     TVector4 m_vFollowedPosition; // 0x10F0
-    TINT m_iUnk1100;               // 0x1100
+    TINT m_iGroundGoalResult;               // 0x1100
     AAIHint *m_pHint;              // 0x1104
 };
 
 inline TBOOL APlayerBehaviour::IsUnk10Flagged(TUINT a_uiFlag) const
 {
-    return (m_uiUnk10 & a_uiFlag) != 0;
+    return (m_uiConditions & a_uiFlag) != 0;
 }
 
 #endif

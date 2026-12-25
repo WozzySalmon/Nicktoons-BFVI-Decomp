@@ -17,12 +17,12 @@ typedef AInputMap::Buttons Buttons;
 TINT g_iUnusedInputManager = 0; // nothing uses it
 AInputManager2 *AInputManager2::ms_pSingleton = TNULL;
 
-template <> TUnk801350A0::Iterator TUnk801350A0::End();
-template <> TUnk801350A0::Iterator TUnk801350A0::Begin();
-template <> TUnk801350A0::Iterator TUnk801350A0::Find(const AInputDeviceHandle &a_rItem);
-template <> void TUnk801350A0::PushBack(const AInputDeviceHandle &a_rItem);
-template <> TUnk801350A0::Iterator TUnk801350A0::Erase(const Iterator &a_rIterator);
-template <> void TUnk801350A0::Clear();
+template <> AInputDeviceList::Iterator AInputDeviceList::End();
+template <> AInputDeviceList::Iterator AInputDeviceList::Begin();
+template <> AInputDeviceList::Iterator AInputDeviceList::Find(const AInputDeviceHandle &a_rItem);
+template <> void AInputDeviceList::PushBack(const AInputDeviceHandle &a_rItem);
+template <> AInputDeviceList::Iterator AInputDeviceList::Erase(const Iterator &a_rIterator);
+template <> void AInputDeviceList::Clear();
 template <> ActionMap::Iterator ActionMap::End();
 template <> Buttons::Iterator Buttons::Begin();
 template <> Buttons::Iterator Buttons::End();
@@ -70,9 +70,9 @@ void AInputManager2::AddInGameController(const AInputDeviceHandle &a_rcControlle
 
 void AInputManager2::RemoveInGameController(const AInputDeviceHandle &a_rcController)
 {
-    TUnk801350A0::Iterator it = m_oInGameControllers.Find(a_rcController);
+    AInputDeviceList::Iterator it = m_oInGameControllers.Find(a_rcController);
     if (m_oInGameControllers.End() != it)
-        m_oInGameControllers.Erase(TUnk801350A0::Iterator(it));
+        m_oInGameControllers.Erase(AInputDeviceList::Iterator(it));
 }
 
 void AInputManager2::RemoveAllInGameControllers()
@@ -194,17 +194,17 @@ AInputDeviceHandle *AInputManager2::GetDeviceHandle(TINT a_iIndex)
     return &m_aControllers[a_iIndex];
 }
 
-template <> TUnk801350A0::Iterator TUnk801350A0::End()
+template <> AInputDeviceList::Iterator AInputDeviceList::End()
 {
     return Iterator(m_iNumElements, this);
 }
 
-template <> TUnk801350A0::Iterator TUnk801350A0::Begin()
+template <> AInputDeviceList::Iterator AInputDeviceList::Begin()
 {
     return Iterator(0, this);
 }
 
-template <> TUnk801350A0::Iterator TUnk801350A0::Find(const AInputDeviceHandle &a_rItem)
+template <> AInputDeviceList::Iterator AInputDeviceList::Find(const AInputDeviceHandle &a_rItem)
 {
     Iterator it;
     for (it = Begin(); it != End(); ++it) {
@@ -214,13 +214,13 @@ template <> TUnk801350A0::Iterator TUnk801350A0::Find(const AInputDeviceHandle &
     return End();
 }
 
-template <> void TUnk801350A0::PushBack(const AInputDeviceHandle &a_rItem)
+template <> void AInputDeviceList::PushBack(const AInputDeviceHandle &a_rItem)
 {
     m_aItems[m_iNumElements] = a_rItem;
     m_iNumElements++;
 }
 
-template <> TUnk801350A0::Iterator TUnk801350A0::Erase(const Iterator &a_rIterator)
+template <> AInputDeviceList::Iterator AInputDeviceList::Erase(const Iterator &a_rIterator)
 {
     for (TINT i = a_rIterator.m_iIndex; i < m_iNumElements - 1; i++)
         m_aItems[i] = m_aItems[i + 1];
@@ -230,7 +230,7 @@ template <> TUnk801350A0::Iterator TUnk801350A0::Erase(const Iterator &a_rIterat
     return Iterator(a_rIterator.m_iIndex, this);
 }
 
-template <> void TUnk801350A0::Clear()
+template <> void AInputDeviceList::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
         m_aItems[i] = AInputDeviceHandle();

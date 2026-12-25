@@ -282,13 +282,13 @@ TBOOL AGameCamera::UpdateTarget(TFLOAT a_fDeltaTime, TVector4 &a_rvTarget, TFLOA
 
     m_bCatapult = !pPlayer2 && pPlayer1->IsInCatapult();
 
-    if ((((APlayerBehaviour *)pPlayer1->GetBehaviour())->m_eForced == 3 ||
-         (pPlayer2 && ((APlayerBehaviour *)pPlayer2->GetBehaviour())->m_eForced == 3)) &&
+    if ((((APlayerBehaviour *)pPlayer1->GetBehaviour())->m_eForced == APlayerBehaviour::FORCED_Celebrate ||
+         (pPlayer2 && ((APlayerBehaviour *)pPlayer2->GetBehaviour())->m_eForced == APlayerBehaviour::FORCED_Celebrate)) &&
         !m_bCelebrating) {
-        m_pCelebratingPlayer = ((APlayerBehaviour *)pPlayer1->GetBehaviour())->m_eForced == 3 ? pPlayer1 : pPlayer2;
+        m_pCelebratingPlayer = ((APlayerBehaviour *)pPlayer1->GetBehaviour())->m_eForced == APlayerBehaviour::FORCED_Celebrate ? pPlayer1 : pPlayer2;
         SetCelebrating(TTRUE);
-    } else if (m_bCelebrating && ((APlayerBehaviour *)pPlayer1->GetBehaviour())->m_eForced != 3 &&
-               !(pPlayer2 && ((APlayerBehaviour *)pPlayer2->GetBehaviour())->m_eForced == 3)) {
+    } else if (m_bCelebrating && ((APlayerBehaviour *)pPlayer1->GetBehaviour())->m_eForced != APlayerBehaviour::FORCED_Celebrate &&
+               !(pPlayer2 && ((APlayerBehaviour *)pPlayer2->GetBehaviour())->m_eForced == APlayerBehaviour::FORCED_Celebrate)) {
         SetCelebrating(TFALSE);
     }
 

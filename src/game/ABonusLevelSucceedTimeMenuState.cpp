@@ -57,10 +57,10 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_apElements[5] = &m_aPlayers[0].m_oRounds;
     m_apElements[6] = &m_aPlayers[1].m_oRounds;
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
-    m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fUnk93C);
+    m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fBonusResultBoxHeight);
     m_oBox.SetAnchors(7, 7);
     if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 1)
-        m_oBox.m_oTransform.SetTranslation(pData->m_fOnePlayerRounds, pData->m_fUnk96C);
+        m_oBox.m_oTransform.SetTranslation(pData->m_fOnePlayerRounds, pData->m_fOnePlayerRoundsY);
     for (TINT i = 0; i < NUM_ELEMENTS; i++) {
         TFLOAT fX;
         TFLOAT fY;
@@ -100,8 +100,8 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
 
 void ABonusLevelSucceedTimeMenuState::OnInsertion()
 {
-    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
-    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oUnk5B0;
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
+    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oBonusLevelMenu;
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, pBox);
     m_oMenu.Layout(0);
     TFLOAT fWidth;

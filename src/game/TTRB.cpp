@@ -51,7 +51,7 @@ TTRB::ERROR TTRB::Load(const TCHAR *a_szFilePath, TUINT32 a_uiUnknown)
         return ERROR_NOT_TRBF;
     }
 
-    m_uiUnk = a_uiUnknown;
+    m_uiUnused1A8 = a_uiUnknown;
 
     if (!ProcessForm(m_oTTSFI, pForm)) {
         m_oTTSFI.Close();

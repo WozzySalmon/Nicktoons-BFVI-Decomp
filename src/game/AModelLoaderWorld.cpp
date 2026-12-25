@@ -15,10 +15,10 @@ static TINT s_iMeshIndex;
 
 // The cell whose tree is loaded.
 struct AWorldCellRef {
-    AWorldCellRef(AWorldCell *a_pCell, TINT a_iUnk4) : m_pCell(a_pCell), m_iUnk4(a_iUnk4) {}
+    AWorldCellRef(AWorldCell *a_pCell, TINT a_iUnk4) : m_pCell(a_pCell), m_iUnused4(a_iUnk4) {}
 
     AWorldCell *m_pCell; // 0x0
-    TINT m_iUnk4;        // 0x4: never read
+    TINT m_iUnused4;        // 0x4: never read
 };
 
 // Makes the meshes of a_pNode and the nodes under it (OpenBarnyard's

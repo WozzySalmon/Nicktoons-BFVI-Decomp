@@ -41,10 +41,10 @@ public:
     // How long the animation of a state is.
     TFLOAT GetStateTime(TINT a_iState) TSTRIPPED;
 
-    TFLOAT m_fUnk1F0;
+    TFLOAT m_fUnused1F0;
     TBOOL m_bHidden;        // 0x1F4: it's still hidden
     TVector4 m_vTeleport;   // 0x200: VEC_ZERO for none
-    TINT m_iUnk210;
+    TINT m_iUnused210;
     TFLOAT m_fTeleportTime; // 0x214: until it can do it again
 };
 

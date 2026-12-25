@@ -6,19 +6,19 @@
 #include "toshi/T2DynamicVector.h"
 #include "game/AMoviePlayer.h"
 
-class TUnk7F090B58;
+class AShadowModelManager;
 
-template <> class TSingleton<TUnk7F090B58> {
+template <> class TSingleton<AShadowModelManager> {
 public:
     TSingleton();
     ~TSingleton();
 
-    static TUnk7F090B58 *ms_pSingleton;
+    static AShadowModelManager *ms_pSingleton;
 };
 
-class TUnk7F090B58 : public TSingleton<TUnk7F090B58> {
+class AShadowModelManager : public TSingleton<AShadowModelManager> {
 public:
-    virtual ~TUnk7F090B58();
+    virtual ~AShadowModelManager();
 
     // The linker left it out; only its constants are there, and it needed the
     // vector's Clear (the first of the template's functions). What it did is
@@ -27,27 +27,27 @@ public:
 
     T2DynamicVector<AMoviePlayer *> m_oPlayers; // 0x4
     TUINT8 m_aUnk1C[0xC];                       // 0x1c
-    void *m_pUnk28;                             // 0x28
+    void *m_pBuffer;                             // 0x28
 };
 
-inline TSingleton<TUnk7F090B58>::TSingleton()
+inline TSingleton<AShadowModelManager>::TSingleton()
 {
-    ms_pSingleton = static_cast<TUnk7F090B58 *>(this);
+    ms_pSingleton = static_cast<AShadowModelManager *>(this);
 }
 
-inline TSingleton<TUnk7F090B58>::~TSingleton()
+inline TSingleton<AShadowModelManager>::~TSingleton()
 {
     ms_pSingleton = TNULL;
 }
 
-TFLOAT TUnk7F090B58::UnkStripped(const TCHAR *&a_rszModel)
+TFLOAT AShadowModelManager::UnkStripped(const TCHAR *&a_rszModel)
 {
     m_oPlayers.Clear();
     a_rszModel = "data/common/Fx_Shadow.trb";
     return -1.0f;
 }
 
-TUnk7F090B58::~TUnk7F090B58()
+AShadowModelManager::~AShadowModelManager()
 {
     T2DynamicVector<AMoviePlayer *>::Iterator it = m_oPlayers.Begin();
     T2DynamicVector<AMoviePlayer *>::Iterator itEnd = m_oPlayers.End();
@@ -56,6 +56,6 @@ TUnk7F090B58::~TUnk7F090B58()
         ++it;
     }
     m_oPlayers.Clear();
-    if (m_pUnk28)
-        TFree(m_pUnk28);
+    if (m_pBuffer)
+        TFree(m_pBuffer);
 }

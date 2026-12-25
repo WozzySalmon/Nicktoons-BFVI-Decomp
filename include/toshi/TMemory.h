@@ -55,8 +55,8 @@ public:
         TUINT m_uiLargestProcess;  // 0x24
         TUINT m_uiSmallestHole;    // 0x28
         TUINT m_uiSmallestProcess; // 0x2C
-        TUINT m_uiUnk3;            // 0x30
-        TUINT m_uiUnk4;            // 0x34
+        TUINT m_uiOverhead;            // 0x30
+        TUINT m_uiFixedOverhead;            // 0x34
     };
 
     TMemory();
@@ -99,10 +99,10 @@ public:
     void *m_pMemory;                        // 0x830
     MemBlock *m_pGlobalBlock;               // 0x834
     TUINT m_uiGlobalFlags;                  // 0x838
-    TUINT m_uiUnk23C;                       // 0x83C
+    TUINT m_uiUnused23C;                       // 0x83C
     TBOOL m_bFlag1;                         // 0x840
     TBOOL m_bFlag2;                         // 0x844
-    TUINT m_auiUnk248[0x68 / 4];            // 0x848
+    TUINT m_auiUnused248[0x68 / 4];            // 0x848
 }; // 0x8B0
 
 // Toshi's allocation functions. Every `new` and `delete` in the game inlines a

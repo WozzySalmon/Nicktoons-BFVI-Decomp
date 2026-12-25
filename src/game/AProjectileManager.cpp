@@ -37,7 +37,7 @@ PROJECTILE_CLASS(AProjectileWandaStar, 0x2e0, ());
 PROJECTILE_CLASS(AProjectilePeeler, 0x2e0, ());
 PROJECTILE_CLASS(AProjectileThrowingStar, 0x2e0, ());
 PROJECTILE_CLASS(AProjectileSeedPod, 0x2f0, (TINT a_eType));
-PROJECTILE_CLASS(TUnk7F168878, 0x2f0, ());
+PROJECTILE_CLASS(AProjectileUnused12, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileTurretFish, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileTurretOoze, 0x2f0, ());
 PROJECTILE_CLASS(AProjectileTurretCrystal, 0x2f0, ());
@@ -183,10 +183,10 @@ void AProjectileManager::InitPool(TINT a_eType, TUINT a_uiSize)
             ppProjectiles[i] = new AProjectileThrowingStar();
         break;
     }
-    case PROJECTILETYPE_Unk7F168878: {
+    case PROJECTILETYPE_Unused12: {
         ppProjectiles = new AProjectile *[a_uiSize];
         for (TUINT i = 0; i < a_uiSize; i++)
-            ppProjectiles[i] = new TUnk7F168878();
+            ppProjectiles[i] = new AProjectileUnused12();
         break;
     }
     case PROJECTILETYPE_SeedPod: {

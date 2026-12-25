@@ -2,7 +2,7 @@
 #define GAME_AFLOORFUNCTOR_H
 
 // A collision filter that skips polygons that face down (Unite's
-// TUnk8004FF50Deleter). Its vtable and functions are in
+// AGroundSearchFunctorBase). Its vtable and functions are in
 // game/AFloorFunctor.cpp; no code left in the game uses it.
 #pragma interface
 

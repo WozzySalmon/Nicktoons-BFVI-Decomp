@@ -92,7 +92,7 @@ game/ADiscErrorScreen.cpp:
 	.bss        start:0x800AD6C0 end:0x800AD700
 	.sdata      start:0x801350A0 end:0x801350A8
 
-game/Unk80043EC4.cpp:
+game/ACoconukeAmmoModels.cpp:
 	.rodata     start:0x80043EC4 end:0x80043F24
 
 game/LinkAllClasses.cpp:
@@ -215,7 +215,7 @@ game/TurnMatrices.cpp:
 	.rodata     start:0x800462C0 end:0x800462DC align:4
 	.bss        start:0x800ADA60 end:0x800ADB60
 
-game/Unk7F021F64.cpp:
+game/AGUIFourRectangles.cpp:
 	.vmtext     start:0x7F021F64 end:0x7F02205C
 	.ctors      start:0x7F1EB244 end:0x7F1EB248
 	.rodata     start:0x800462F0 end:0x800463A8
@@ -359,7 +359,7 @@ game/AT2TextureNode.cpp:
 	.vmtext     start:0x7F031ABC end:0x7F031BE0
 	.rodata     start:0x80047200 end:0x80047400
 
-game/TUnk7F031BE0.cpp:
+game/ATwoBuffers.cpp:
 	.vmtext     start:0x7F031BE0 end:0x7F031C38
 	.rodata     start:0x80047400 end:0x80047428
 
@@ -1048,7 +1048,7 @@ game/ATrophyLevels.cpp:
 	.vmtext     start:0x7F0601D8 end:0x7F06147C
 	.rodata     start:0x8004F070 end:0x8004F330
 
-game/Unk7F06147C.cpp:
+game/AMedalDisplay.cpp:
 	.vmtext     start:0x7F06147C end:0x7F061548
 	.rodata     start:0x8004F330 end:0x8004F418
 
@@ -1494,13 +1494,13 @@ game/AShadow.cpp:
 	.bss        start:0x800CC420 end:0x800CC860
 	.sdata      start:0x80135310 end:0x80135318
 
-game/Unk7F090A98.cpp:
+game/AShadowModel.cpp:
 	.vmtext     start:0x7F090A98 end:0x7F090B58
 	.ctors      start:0x7F1EB3D4 end:0x7F1EB3D8
 	.rodata     start:0x80054B90 end:0x80054C30
 	.sbss       start:0x80136250 end:0x80136254
 
-game/Unk7F090B58.cpp:
+game/AShadowModelManager.cpp:
 	.vmtext     start:0x7F090B58 end:0x7F090D4C
 	.rodata     start:0x80054C30 end:0x80054C90
 
@@ -3337,7 +3337,7 @@ game/AProjectileVegieBruteSeedPod.cpp:
 	.rodata     start:0x80073268 end:0x80073328
 	.bss        start:0x800CFCA0 end:0x800CFCD0
 
-game/Unk7F168878.cpp:
+game/AProjectileUnused12.cpp:
 	.vmtext     start:0x7F168878 end:0x7F1688EC
 	.rodata     start:0x80073328 end:0x800733C8
 
@@ -3437,7 +3437,7 @@ game/TTSFI.cpp:
 	.sdata      start:0x80135698 end:0x8013569C
 	.sdata2     start:0x80136CFC end:0x80136D04 align:4
 
-game/Unk7F171860.cpp:
+game/AClearedObject.cpp:
 	.vmtext     start:0x7F171860 end:0x7F171978
 	.ctors      start:0x7F1EB6C8 end:0x7F1EB6CC
 	.dtors      start:0x7F1EBBC0 end:0x7F1EBBC4

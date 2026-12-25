@@ -6,15 +6,15 @@
 #include "game/AModelFactory.h"
 #include "toshi/TMemory.h"
 
-struct TUnk7F090A98Base {
-    TUINT32 m_uiUnk00;
+struct AShadowModelBase {
+    TUINT32 m_uiUnused00;
     AModelInstance *m_pModelInstance;
     TUINT8 m_aUnk08[0x18];
 };
 
-class TUnk7F090A98 : public TUnk7F090A98Base {
+class AShadowModel : public AShadowModelBase {
 public:
-    virtual ~TUnk7F090A98();
+    virtual ~AShadowModel();
 };
 
 // After the class: the original has their tables in this order.
@@ -32,7 +32,7 @@ static const TFLOAT s_fMaxSlope = DegToRad(50.0f);
 static TSTRIPPED void Unk7F090A98_Stripped1(TFLOAT *a_pOut) { a_pOut[0] = 6.0f; a_pOut[1] = -1.0f; a_pOut[2] = 0.1f; }
 static TSTRIPPED void Unk7F090A98_Stripped2(TFLOAT *a_pOut) { a_pOut[0] = 0.1f; a_pOut[1] = -0.1f; a_pOut[2] = -1.0f; }
 
-TUnk7F090A98::~TUnk7F090A98()
+AShadowModel::~AShadowModel()
 {
     if (m_pModelInstance)
         AModelFactory::ms_pSingleton->DestroyInstance(m_pModelInstance);

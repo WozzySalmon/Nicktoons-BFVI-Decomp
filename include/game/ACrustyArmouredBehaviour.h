@@ -23,7 +23,7 @@ struct ACrustyArmouredData {
     TFLOAT m_fBeenAttackedTime; // 0x30
     TFLOAT m_fGotoAttackTimeLimit; // 0x34
     TFLOAT m_fGotoAttackTimeUpdate; // 0x38
-    TFLOAT m_fUnk3C; // 0x3C
+    TFLOAT m_fTask9Time; // 0x3C
     TINT m_iSelectEnemyType; // 0x40
     TINT m_iMaxMobSquadSize; // 0x44
     TFLOAT m_fWidthScale; // 0x48

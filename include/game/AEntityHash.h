@@ -16,8 +16,8 @@ struct AEntityHashResult {
     TFLOAT m_fDistance;
 };
 
-inline AEntityHashResult &TUnk7F0C4B38ResultAt(AEntityHashResult *a_pResults, TUINT32 a_uiIndex) TSTRIPPED;
-inline AEntityHashResult &TUnk7F0C4B38ResultAt(AEntityHashResult *a_pResults, TUINT32 a_uiIndex)
+inline AEntityHashResult &GetHashResult(AEntityHashResult *a_pResults, TUINT32 a_uiIndex) TSTRIPPED;
+inline AEntityHashResult &GetHashResult(AEntityHashResult *a_pResults, TUINT32 a_uiIndex)
 {
     return *(AEntityHashResult *)(a_uiIndex * sizeof(AEntityHashResult) + (TUINT)a_pResults);
 }

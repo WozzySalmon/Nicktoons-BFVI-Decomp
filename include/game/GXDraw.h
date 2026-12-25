@@ -90,7 +90,7 @@ void fn_8003EBA4(const GXMatrix *a_pMatrix, TINT a_iIndex) __asm__("fn_8003EBA4"
 void fn_8001F00C(const GXMatrix *a_pMatrix, GXMatrix *a_pOut) __asm__("fn_8001F00C");
 // A light of GX.
 struct GXLightObj {
-    TUINT32 m_auiUnk[0x10];
+    TUINT32 m_auiData[0x10];
 };
 void fn_8003C6D8(GXLightObj *a_pLight, GXColor a_oColour) __asm__("fn_8003C6D8");
 void fn_8003C6C8(GXLightObj *a_pLight, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8003C6C8");

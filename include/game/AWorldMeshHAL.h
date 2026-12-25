@@ -43,13 +43,13 @@ public:
     TBOOL Create(AWorldMeshData *a_pData);
     // 2 when the vertices' colours have alpha.
     TINT GetColourType() const TSTRIPPED;
-    void ClearUnk1C(TINT a_iFlags) TSTRIPPED;
+    void ClearFlags(TINT a_iFlags) TSTRIPPED;
 
     AWorldMeshData *m_pData; // 0x18
-    TUINT8 m_uiUnk1C;        // 0x1C
+    TUINT8 m_uiFlags;        // 0x1C
 };
 
-inline void AWorldMeshHAL::ClearUnk1C(TINT a_iFlags) { m_uiUnk1C &= ~a_iFlags; }
+inline void AWorldMeshHAL::ClearFlags(TINT a_iFlags) { m_uiFlags &= ~a_iFlags; }
 
 inline TINT AWorldMeshHAL::GetColourType() const
 {

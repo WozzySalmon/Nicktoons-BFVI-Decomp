@@ -42,8 +42,8 @@ public:
     ABaseEntity *m_pOwner;                         // 0x00
     TVector4 m_vGoal; // 0x10: on the wall
     TVector4 m_vRequestedGoal;                     // 0x20
-    TINT m_iUnk30;                                 // 0x30
-    TFLOAT m_fUnk34;                               // 0x34
+    TINT m_iUnused30;                                 // 0x30
+    TFLOAT m_fUnused34;                               // 0x34
     // 0x38: vtable
 };
 

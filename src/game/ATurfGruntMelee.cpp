@@ -13,7 +13,7 @@ TDEFINE_CLASS(ATurfGruntMelee, AEnemy, 0x10000, 16);
 ATurfGruntMelee::ATurfGruntMelee()
 {
     m_iHandNode = -1;
-    m_fUnk204 = 0.0f;
+    m_fUnused204 = 0.0f;
 }
 
 ATurfGruntMelee::~ATurfGruntMelee() {}
@@ -42,7 +42,7 @@ TFLOAT ATurfGruntMelee::GetVisualRange() { return GetData()->m_fVisualRange; }
 TINT ATurfGruntMelee::GetMaxTasks() { return GetData()->m_iMaxTasks; }
 TFLOAT ATurfGruntMelee::GetWidthScale() { return GetData()->m_fWidthScale; }
 TFLOAT ATurfGruntMelee::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
-TFLOAT ATurfGruntMelee::Unk7F0DD5F8() { return GetData()->m_fUnkA0; }
+TFLOAT ATurfGruntMelee::GetEruptionRange() { return GetData()->m_fEruptionRange; }
 
 void ATurfGruntMelee::OnEnterState(TINT a_iState)
 {
@@ -55,7 +55,7 @@ void ATurfGruntMelee::OnEnterState(TINT a_iState)
 void ATurfGruntMelee::InitIdleState()
 {
     if (m_iEntityState < 0 || (m_iEntityState > STATE_Fidget && m_iEntityState != STATE_Fidget2)) {
-        m_fUnk174 = 1.0f;
+        m_fFidgetTimer = 1.0f;
         AEnemy::InitIdleState();
     }
 }
@@ -63,8 +63,8 @@ void ATurfGruntMelee::InitIdleState()
 TBOOL ATurfGruntMelee::UpdateIdleState(TFLOAT a_fDeltaTime)
 {
     if (m_iEntityState == STATE_Idle) {
-        m_fUnk174 -= a_fDeltaTime;
-        if (m_fUnk174 <= 0.0f) {
+        m_fFidgetTimer -= a_fDeltaTime;
+        if (m_fFidgetTimer <= 0.0f) {
             TINT iState;
             if (ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0)
                 iState = STATE_Fidget;
@@ -73,7 +73,7 @@ TBOOL ATurfGruntMelee::UpdateIdleState(TFLOAT a_fDeltaTime)
             SetState(iState);
         }
     } else if (HasStateTimedOut()) {
-        m_fUnk174 = 1.0f;
+        m_fFidgetTimer = 1.0f;
         SetState(STATE_Idle);
     }
     return TFALSE;

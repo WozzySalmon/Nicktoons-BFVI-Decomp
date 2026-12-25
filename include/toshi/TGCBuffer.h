@@ -10,7 +10,7 @@ class TGCBuffer;
 class TGCBufferNode : public TGenericDList::TNode {
 public:
     TUINT8 *m_pData;       // 0x8
-    TUINT32 m_uiUnk0C;     // 0xC
+    TUINT32 m_uiUnused0C;     // 0xC
     TUINT32 m_uiSize;      // 0x10
     TUINT32 m_uiFlags;     // 0x14
 };
@@ -70,8 +70,8 @@ public:
     virtual void Release();
     virtual void Unk28();
 
-    TUINT32 m_uiUnk1C; // 0x1C
-    TUINT32 m_uiUnk20; // 0x20
+    TUINT32 m_uiAlignment; // 0x1C
+    TUINT32 m_uiUnused20; // 0x20
 };
 
 #endif

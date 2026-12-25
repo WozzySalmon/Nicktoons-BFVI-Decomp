@@ -23,6 +23,6 @@ ALevelPickupsBox::~ALevelPickupsBox()
     m_oTable.RemoveElement(&m_oText1);
     m_oTable.RemoveElement(&m_oCounts);
     m_oTable.RemoveElement(&m_oText2);
-    m_oTable.RemoveElement(&m_oUnk4D0);
+    m_oTable.RemoveElement(&m_oMedal);
     m_oTable.RemoveSelf();
 }

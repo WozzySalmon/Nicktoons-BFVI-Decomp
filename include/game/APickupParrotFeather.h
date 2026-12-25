@@ -33,7 +33,7 @@ public:
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    TFLOAT m_fUnk140;       // 0x140
+    TFLOAT m_fUnused140;       // 0x140
     TVector4 m_vOrigin;     // 0x150: where it fell from
     TFLOAT m_fSwayX;        // 0x160
     TFLOAT m_fSwayZ;        // 0x164

@@ -39,7 +39,7 @@ public:
     Node *m_pFreeHead;      // 0xC
     Node *m_pBlocks;        // 0x10
     TINT m_iGrowSize;       // 0x14
-    TINT m_iUnk18;          // 0x18, set to 0 (Nicktoons Unite!'s ends before it)
+    TINT m_iUnused18;          // 0x18, set to 0 (Nicktoons Unite!'s ends before it)
 };
 
 // The class's own operator new and delete use its free list. The placement

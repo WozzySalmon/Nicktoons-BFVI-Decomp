@@ -27,14 +27,14 @@ class TViewportBase {
 public:
     TViewportBase()
     {
-        m_pUnk00 = TNULL;
+        m_pMemBlock = TNULL;
         m_pRenderCtx = TNULL;
         m_aColour[0] = 0;
         m_aColour[1] = 0;
         m_aColour[2] = 0;
         m_aColour[3] = 0;
     }
-    void *m_pUnk00;
+    void *m_pMemBlock;
     TRenderContext *m_pRenderCtx;
     TUINT8 m_aColour[4];
 };
@@ -56,7 +56,7 @@ public:
         ChangeEvent_Width = 4,
         ChangeEvent_X = 5,
         ChangeEvent_Y = 6,
-        ChangeEvent_Unk7F181EC4 = 7,
+        ChangeEvent_MemBlock = 7,
         ChangeEvent_AllowBackgroundClear = 8,
         ChangeEvent_AllowDepthClear = 9,
     };
@@ -91,7 +91,7 @@ public:
     TFLOAT SetMinZ(TFLOAT a_fValue);
     TFLOAT SetMaxZ(TFLOAT a_fValue);
 
-    void Unk7F181EC4(void *a_pUnk);
+    void SetMemBlock(void *a_pUnk);
 
     void SetBackgroundColor(TUINT8 a_cR, TUINT8 a_cG, TUINT8 a_cB, TUINT8 a_cA);
     void GetBackgroundColor(TUINT8 &a_cR, TUINT8 &a_cG, TUINT8 &a_cB, TUINT8 &a_cA);
@@ -99,7 +99,7 @@ public:
     TBOOL m_bAllowBackgroundClear; // 0xC
     TBOOL m_bAllowDepthClear;             // 0x10
     TBOOL m_bDefaultBeginRender;             // 0x14
-    TBOOL m_aUnk18;             // 0x18
+    TBOOL m_bUnused18;             // 0x18
     TBOOL m_bInViewport;        // 0x1C
     TRenderContextGC m_oRenderContext; // 0x20
 };

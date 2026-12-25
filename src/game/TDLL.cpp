@@ -6,7 +6,7 @@
 
 TDLL::TDLL()
 {
-    m_iUnk0C = 0;
+    m_iUnused0C = 0;
 }
 
 TDLL::~TDLL()

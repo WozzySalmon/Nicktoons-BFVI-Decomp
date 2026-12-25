@@ -102,8 +102,8 @@ static inline TBOOL IsCreated(T *a_pSingleton)
 }
 
 AApplication::AApplication()
-    : m_iUnk1C(0), m_pRenderer(TNULL), m_pStates(TNULL), m_pSaveFile(TNULL), m_pCurrentGame(TNULL), m_iIndex(0), m_bRenderWorld(TFALSE),
-      m_bPaused(TFALSE), m_bCreated(TFALSE), m_fMaxDeltaTime(0.25f), m_iUnk48(0), m_iWidth(-1), m_iHeight(-1), m_bFullScreen(TFALSE),
+    : m_iUnused1C(0), m_pRenderer(TNULL), m_pStates(TNULL), m_pSaveFile(TNULL), m_pCurrentGame(TNULL), m_iIndex(0), m_bRenderWorld(TFALSE),
+      m_bPaused(TFALSE), m_bCreated(TFALSE), m_fMaxDeltaTime(0.25f), m_iUnused48(0), m_iWidth(-1), m_iHeight(-1), m_bFullScreen(TFALSE),
       m_bLevelEditor(TFALSE), m_bModelView(TFALSE), m_bFXView(TFALSE)
 {
 }
@@ -168,7 +168,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
     TKernelInterface *pKernel = TKernelInterface::GetSingleton();
     m_fTime = pKernel->m_pScheduler->m_TotalTime;
     a_fDeltaTime *= AStaticCVars::cvSlowTime.GetFloat();
-    if (pKernel->m_iUnk24)
+    if (pKernel->m_iSkipUpdate)
         return TTRUE;
     if (TApplication::OnUpdate(a_fDeltaTime)) {
         if (g_pGUI != TNULL)
@@ -439,7 +439,7 @@ template <> void T2DynamicStack<AT2TextureNode *>::Clear()
         PopBack();
 }
 
-template <> TBOOL TUnk801350A0::IsEmpty() const
+template <> TBOOL AInputDeviceList::IsEmpty() const
 {
     return m_iNumElements == 0;
 }

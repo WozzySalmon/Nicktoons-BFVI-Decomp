@@ -44,8 +44,8 @@ TClass AWorldMeshHAL::ms_oClass("AWorldMeshHAL", &AWorldMesh::ms_oClass, AWorldM
 
 AWorldShaderHAL::AWorldShaderHAL()
 {
-    m_vUnkE0 = TVector4(0.0f, 0.0f, 0.0f, 1.0f);
-    m_vUnkF0 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_vUnusedE0 = TVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    m_vUnusedF0 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
 AWorldShaderHAL::~AWorldShaderHAL()
@@ -54,21 +54,21 @@ AWorldShaderHAL::~AWorldShaderHAL()
 
 TBOOL AWorldShaderHAL::Create()
 {
-    m_oUnk20.Create(this, -2000);
-    m_aUnk34[0].Create(this, -1500);
-    m_aUnk34[1].Create(this, 4000);
-    m_aUnk34[2].Create(this, 5000);
-    m_oUnk70.Create(this, -4500);
-    m_aUnk84[0].Create(this, -4490);
-    m_aUnk84[1].Create(this, -4480);
-    m_aUnk84[2].Create(this, -4470);
-    m_oUnkC0.Create(this, -400);
-    m_iUnkD4 = 0;
+    m_oDefaultTable.Create(this, -2000);
+    m_aBlendTables[0].Create(this, -1500);
+    m_aBlendTables[1].Create(this, 4000);
+    m_aBlendTables[2].Create(this, 5000);
+    m_oMode8Table.Create(this, -4500);
+    m_aMode9Tables[0].Create(this, -4490);
+    m_aMode9Tables[1].Create(this, -4480);
+    m_aMode9Tables[2].Create(this, -4470);
+    m_oMode6Table.Create(this, -400);
+    m_iUnusedD4 = 0;
     Validate();
     TShader::Create();
     m_pNoMaterial = CreateMaterial("no_mat");
     m_pNoMaterial->Create(0);
-    m_bUnk100 = TTRUE;
+    m_bNoInstance = TTRUE;
     return TTRUE;
 }
 
@@ -119,7 +119,7 @@ AWorldMaterialHAL::AWorldMaterialHAL()
         m_auiUnk74[i] = 1;
         m_afOffsetU[i] = 0.0f;
         m_aiStageModes[i] = 1;
-        m_aiUnk8C[i] = 1;
+        m_aiDepthTest[i] = 1;
     }
     m_aiStageModes[0] = 0;
     m_uiAlphaReference = 0x80;
@@ -154,10 +154,10 @@ void AWorldMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage)
     if (a_iStage == 0) {
         switch (a_eBlendMode) {
         case 0:
-            SetOrderTable(&static_cast<AWorldShaderHAL *>(AWorldShader::ms_pSingleton)->m_oUnk20, 0);
+            SetOrderTable(&static_cast<AWorldShaderHAL *>(AWorldShader::ms_pSingleton)->m_oDefaultTable, 0);
             break;
         case 8:
-            SetOrderTable(&static_cast<AWorldShaderHAL *>(AWorldShader::ms_pSingleton)->m_oUnk70, 0);
+            SetOrderTable(&static_cast<AWorldShaderHAL *>(AWorldShader::ms_pSingleton)->m_oMode8Table, 0);
             break;
         case 9:
             SetBlendOrderTable2();
@@ -178,7 +178,7 @@ void AWorldMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage)
             SetBlendOrderTable();
             break;
         case 6:
-            SetOrderTable(&static_cast<AWorldShaderHAL *>(AWorldShader::ms_pSingleton)->m_oUnkC0, 0);
+            SetOrderTable(&static_cast<AWorldShaderHAL *>(AWorldShader::ms_pSingleton)->m_oMode6Table, 0);
             break;
         }
     } else {
@@ -427,7 +427,7 @@ void AWorldMaterialHAL::PreRender()
     else
         fn_8003BAF4(1);
 
-    if (m_aiUnk8C[0]) {
+    if (m_aiDepthTest[0]) {
         SetDepthFlags(3);
     } else {
         ClearDepthFlags(1);
@@ -498,7 +498,7 @@ AWorldMeshHAL::AWorldMeshHAL()
 
 TBOOL AWorldMeshHAL::Render()
 {
-    ClearUnk1C(8);
+    ClearFlags(8);
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TRenderContext *pContext = pRenderer->GetCurrentContext();
     TRenderPacket *pPacket = m_pMaterial->m_pRegMaterial->AddRenderPacket(this);
@@ -575,9 +575,9 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     pData->Draw();
 }
 
-void AWorldShaderHAL::ResetUnkE0()
+void AWorldShaderHAL::ResetUnusedE0()
 {
-    m_vUnkE0.Set(0.0f, 0.0f, 0.0f, 1.0f);
+    m_vUnusedE0.Set(0.0f, 0.0f, 0.0f, 1.0f);
 }
 
 TBOOL AWorldMeshHAL::Create(AWorldMeshData *a_pData)
@@ -596,10 +596,10 @@ void AWorldMeshHAL::OnDestroy()
 
 TOrderTable *AWorldShaderHAL::GetOrderTable(TINT a_iIndex)
 {
-    return &m_aUnk34[a_iIndex];
+    return &m_aBlendTables[a_iIndex];
 }
 
 TOrderTable *AWorldShaderHAL::GetOrderTable2(TINT a_iIndex)
 {
-    return &m_aUnk84[a_iIndex];
+    return &m_aMode9Tables[a_iIndex];
 }

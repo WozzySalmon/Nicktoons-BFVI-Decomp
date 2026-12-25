@@ -36,7 +36,7 @@ void GCSaveLoadState::ShowMessage(TINT a_iText, TINT a_iAnswer1)
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pMenu);
     ShowPrompts(0);
     m_pMenu->SetGroups(0x40);
-    m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iText), &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
+    m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iText), &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_pMenu->SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_pMenu->Layout(0);
@@ -54,8 +54,8 @@ void GCSaveLoadState::Ask2(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     ShowPrompts(0);
     m_pMenu->SetGroups(0x40);
     if (a_iTitle != -1)
-        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
-    m_pMenu->AddText(a_wszText, &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
+        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
+    m_pMenu->AddText(a_wszText, &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     if (a_iLabel1 == -1)
         m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     else
@@ -85,8 +85,8 @@ void GCSaveLoadState::Ask3(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     ShowPrompts(0);
     m_pMenu->SetGroups(0x40);
     if (a_iTitle != -1)
-        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
-    m_pMenu->AddText(a_wszText, &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
+        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
+    m_pMenu->AddText(a_wszText, &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     if (a_iLabel1 == -1)
         m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     else
@@ -125,8 +125,8 @@ void GCSaveLoadState::Ask4(const TWCHAR *a_wszText, TINT a_iAnswer1, TINT a_iAns
     ShowPrompts(0);
     m_pMenu->SetGroups(0x40);
     if (a_iTitle != -1)
-        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
-    m_pMenu->AddText(a_wszText, &AGUIManager::ms_pSingleton->m_pData->m_oUnk4C);
+        m_pMenu->AddText(T2Locale::ms_pSingleton->GetString(a_iTitle), &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
+    m_pMenu->AddText(a_wszText, &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     if (a_iLabel1 == -1)
         m_pMenu->AddButton(T2Locale::ms_pSingleton->GetString(m_iAnswer1), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     else

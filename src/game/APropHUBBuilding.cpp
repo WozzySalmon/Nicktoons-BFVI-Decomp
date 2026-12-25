@@ -43,7 +43,7 @@ public:
 
     // The building's settings.
     struct Data {
-        TINT m_iUnk00;
+        TINT m_iUnused00;
         TFLOAT m_fDescriptionTime; // 0x4
     };
 

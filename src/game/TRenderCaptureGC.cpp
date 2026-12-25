@@ -9,8 +9,8 @@ extern "C" void fn_80008D68(void *a_pMemory); // free, probably
 
 TRenderCaptureGC::TRenderCaptureGC()
 {
-    m_iUnk14 = 0;
-    m_iUnk18 = 0;
+    m_iUnused14 = 0;
+    m_iUnused18 = 0;
     m_pBuffer = TNULL;
 }
 

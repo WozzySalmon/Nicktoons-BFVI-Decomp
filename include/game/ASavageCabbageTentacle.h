@@ -123,7 +123,7 @@ public:
     TINT m_iNumSmallAttacks;                     // 0x2C8
     TFLOAT m_fAttackDelay;                       // 0x2CC
     TFLOAT m_fAnimationOffset;                   // 0x2D0: so that they don't move together
-    TINT m_iUnk2D4;
+    TINT m_iUnused2D4;
     TFLOAT m_fShrinkTime;                        // 0x2D8
 };
 

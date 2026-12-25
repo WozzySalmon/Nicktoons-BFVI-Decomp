@@ -38,8 +38,8 @@ public:
     TUINT m_uiNumFrames;           // 0x24
     TBOOL m_UseDebugDeltaTime;     // 0x28
     TFLOAT m_DebugDeltaTime;       // 0x2C
-    TFLOAT m_Unk1;                 // 0x30
-    TBOOL m_Unk2;                  // 0x34
+    TFLOAT m_Unused1;                 // 0x30
+    TBOOL m_Unused2;                  // 0x34
     TBOOL m_UseDebugDeltaTimeMult; // 0x38
     TFLOAT m_DebugDeltaTimeMult;   // 0x3C
     // 0x40: vtable pointer

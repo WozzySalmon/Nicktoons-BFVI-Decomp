@@ -11,7 +11,7 @@
 
 GCFormatCardState::GCFormatCardState(TINT a_iUnk1, TBOOL a_bMessage)
 {
-    m_iUnk1358 = a_iUnk1;
+    m_iNoIsMinus3 = a_iUnk1;
     m_bMessage = a_bMessage;
     m_iStep = 0;
     SetStep(1);
@@ -39,9 +39,9 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
             break;
         switch (m_iChoice) {
         case 1:
-            if (m_iUnk1358 == 1)
+            if (m_iNoIsMinus3 == 1)
                 m_pSKU->m_iResult = -3;
-            else if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk3)
+            else if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameSave)
                 m_pSKU->m_iResult = 1;
             else
                 m_pSKU->m_iResult = -6;
@@ -55,7 +55,7 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
             delete this;
             return new GCCheckCardState();
         case 3:
-            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1) {
+            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad) {
                 m_pSKU->m_iResult = -6;
                 delete this;
                 return TNULL;
@@ -88,16 +88,16 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
         switch (m_pSKU->m_iCardResult) {
         case 0:
             switch (m_pSKU->m_iMode) {
-            case SaveLoadSKU::MODE_Unk1:
-            case SaveLoadSKU::MODE_Unk2:
-            case SaveLoadSKU::MODE_Unk9:
+            case SaveLoadSKU::MODE_NewGameLoad:
+            case SaveLoadSKU::MODE_LoadGameLoad:
+            case SaveLoadSKU::MODE_ChangedCardLoad:
                 m_pSKU->m_iResult = -8;
                 delete this;
                 return TNULL;
-            case SaveLoadSKU::MODE_Unk3:
-            case SaveLoadSKU::MODE_Unk4:
-            case SaveLoadSKU::MODE_Unk5:
-            case SaveLoadSKU::MODE_Unk6:
+            case SaveLoadSKU::MODE_NewGameSave:
+            case SaveLoadSKU::MODE_SettingsSave:
+            case SaveLoadSKU::MODE_EndLevelSave:
+            case SaveLoadSKU::MODE_HeaderSave:
             case SaveLoadSKU::MODE_Autosave:
                 delete this;
                 return new GCSaveFileState(1);
@@ -108,7 +108,7 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
             }
         case -5:
             m_pSKU->m_iResult = -1;
-            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1 || m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk9) {
+            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad || m_pSKU->m_iMode == SaveLoadSKU::MODE_ChangedCardLoad) {
                 delete this;
                 return new GCQuestionState(0x1EE, 0, 0, 0, 1);
             }
@@ -124,7 +124,7 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
             break;
         switch (m_iChoice) {
         case 1:
-            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1) {
+            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad) {
                 m_pSKU->m_iResult = -1;
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
@@ -149,10 +149,10 @@ void GCFormatCardState::SetStep(TINT a_iStep)
     case 1:
         m_pSKU->ShowText(TNULL, 5.0f);
         switch (m_pSKU->m_iMode) {
-        case SaveLoadSKU::MODE_Unk2:
+        case SaveLoadSKU::MODE_LoadGameLoad:
             Ask3(0x1E4, 0x60, 0x60, 0x60, 0x60, -1, 0x61, 0x5F, 0x1D1);
             break;
-        case SaveLoadSKU::MODE_Unk1:
+        case SaveLoadSKU::MODE_NewGameLoad:
             Ask4(0x1E4, 0x60, 0x60, 0x60, 0x60, 0x60, -1, 0x66, 0x5F, 0x61, 0x1D1);
             break;
         default:
@@ -172,7 +172,7 @@ void GCFormatCardState::SetStep(TINT a_iStep)
         break;
     case 4:
         m_pSKU->ShowText(TNULL, 5.0f);
-        if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk2)
+        if (m_pSKU->m_iMode == SaveLoadSKU::MODE_LoadGameLoad)
             Ask2(0x1E7, 0x60, 0x60, 0x60, -1, 0x61, 0x5F);
         else
             Ask2(0x1E7, 0x60, 0x60, 0x60, -1, 0x66, 0x5F);

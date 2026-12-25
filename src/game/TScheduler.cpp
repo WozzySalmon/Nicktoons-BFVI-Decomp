@@ -19,9 +19,9 @@ TScheduler::TScheduler()
     m_DeltaTime = 0.0f;
     m_TotalTime = 0.0f;
     m_MaxDeltaTime = 0.25f;
-    m_Unk1 = 0.0f;
+    m_Unused1 = 0.0f;
     m_uiNumFrames = 0;
-    m_Unk2 = TFALSE;
+    m_Unused2 = TFALSE;
     m_UseDebugDeltaTime = TFALSE;
     m_DebugDeltaTime = 0.01f;
     m_UseDebugDeltaTimeMult = TFALSE;

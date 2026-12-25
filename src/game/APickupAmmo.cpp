@@ -8,16 +8,7 @@
 #include "game/APickupData.h"
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
-
-// The type's data (APickup::GetTypeData).
-struct TPickupData {
-    TINT m_iUnk00;
-    const TCHAR *m_szModel;
-    TINT m_iUnk08;
-    TFLOAT m_fUnk0C;
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-};
+#include "game/APickupTypeData.h"
 
 class APickupAmmo : public APickupSolid {
     TDECLARE_CLASS();
@@ -30,10 +21,10 @@ public:
     virtual void OnLODChanging(TINT a_iUnk);
     virtual void SetVisible(TBOOL a_bValue);
     virtual void Hide();
-    virtual TINT GetAmount() { return ((TPickupData *)GetTypeData())->m_iUnk08; }
-    virtual const TCHAR *GetModelName() { return ((TPickupData *)GetTypeData())->m_szModel; }
-    virtual TFLOAT GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk0C; }
-    virtual TINT GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk10; }
+    virtual TINT GetAmount() { return ((APickupTypeData *)GetTypeData())->m_iAmount; }
+    virtual const TCHAR *GetModelName() { return ((APickupTypeData *)GetTypeData())->m_szModel; }
+    virtual TFLOAT GetDyingTime() { return ((APickupTypeData *)GetTypeData())->m_fDyingTime; }
+    virtual TINT GetNumFlashes() { return ((APickupTypeData *)GetTypeData())->m_iNumFlashes; }
 
     AFXCompositionInstance m_oEffect; // 0x140
 };

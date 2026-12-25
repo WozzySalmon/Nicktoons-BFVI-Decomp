@@ -22,7 +22,7 @@ TDEFINE_CLASS(APropStamper2, AProp, 0x10000, 16);
 
 APropStamper2::APropStamper2()
     : m_iState(STATE_Wait), m_bVertical(TTRUE), m_fTimer(0.0f), m_fInitDelay(0.0f), m_fGapDelay(0.0f), m_iDamage(0), m_iRecoil(0),
-      m_bStampOnce(TFALSE), m_bHasStamped(TFALSE), m_fUnk164(0.0f), m_fStampTime(1.0f), m_fReturnTime(1.0f), m_fHoldDelay(0.0f),
+      m_bStampOnce(TFALSE), m_bHasStamped(TFALSE), m_fUnused164(0.0f), m_fStampTime(1.0f), m_fReturnTime(1.0f), m_fHoldDelay(0.0f),
       m_fDistance(2.0f), m_vMove(TVector3::VEC_ZERO), m_bCauseDamage(TTRUE), m_bSoundEnabled(TFALSE), m_bStampDown(TTRUE),
       m_bUseCollision(TTRUE), m_bTwoWayKnock(TFALSE), m_iSound(-1), m_iSoundIn(-1), m_iSoundOut(-1)
 {

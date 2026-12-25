@@ -86,7 +86,7 @@ const TCHAR *GetPickupPicture(TINT a_iType, TINT a_iLarge)
 }
 
 // The removed constructor; only its strings and numbers are left.
-static TSTRIPPED void TUnk7F062B04_Stripped(TFLOAT *a_pfOut, TINT a_iWidth)
+static TSTRIPPED void APickupCountOfTotal_Stripped(TFLOAT *a_pfOut, TINT a_iWidth)
 {
     T2GUITextureSectionManager::GetTextureSection("GenericSalvageBig");
     TString16().Format(TS16_LITERAL("\000%\000d\000/\000%\000d\000"));
@@ -95,7 +95,7 @@ static TSTRIPPED void TUnk7F062B04_Stripped(TFLOAT *a_pfOut, TINT a_iWidth)
     a_pfOut[2] = -5.0f;
 }
 
-TUnk7F062B04::~TUnk7F062B04()
+APickupCountOfTotal::~APickupCountOfTotal()
 {
     m_pPicture->RemoveSelf();
     delete m_pPicture;

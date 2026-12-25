@@ -39,7 +39,7 @@ public:
     void RemovePickups();
     void CreateFinds();
     void RemoveFinds();
-    void Unk7F04C818();
+    void SetToMainMenu();
 
     TString8 m_strLevel;           // 0x2C
     TINT m_iState;                 // 0x38
@@ -69,7 +69,7 @@ public:
     AFindTable *m_pFinds2;       // 0xB4: the second row, or TNULL
     TWCHAR m_awNumFound[5];        // 0xB8
     AGUIText *m_pNumFound;     // 0xC4
-    TINT m_iUnkC8;                 // 0xC8
+    TINT m_iToMainMenu;                 // 0xC8
     T2GUIElement m_oRoot;          // 0xCC
 };
 

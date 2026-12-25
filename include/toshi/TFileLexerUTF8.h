@@ -301,7 +301,7 @@ private:
     TINT m_iTokenLookaheadFront;      // 0x44
     TINT m_iTokenLookaheadBack;       // 0x48
     PreprocessorStack m_oPreprocessorStack; // 0x4C
-    TINT m_aUnknown[2];               // 0xD0
+    TINT m_aiUnused0[2];               // 0xD0
     DefineArray m_aDefines;           // 0xD8
     // A TBitField: its constructor's zeroing loop and Set's indexed
     // lwzx/stwx are in the constructors, SetInputStream and

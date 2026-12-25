@@ -14,7 +14,7 @@ void AIMoveGoal_t::Reset()
 {
     m_vGoal = s_vInvalidGoal;
     m_vFacing = TVector4::VEC_ZERO;
-    m_iUnk20 = 1;
+    m_iUnused20 = 1;
     m_eMoveType = 4;
     m_fRadius = 0.0f;
 }

@@ -69,12 +69,12 @@ public:
     virtual void InitTask34State();
     virtual TBOOL UpdateTask34State(TFLOAT a_fDeltaTime);
     virtual void UpdateTurnState(TFLOAT a_fDeltaTime);
-    virtual TFLOAT GetUnkB4();
-    virtual TFLOAT GetUnkB8();
-    virtual TFLOAT GetUnkBC();
+    virtual TFLOAT GetTrapTime();
+    virtual TFLOAT GetShakeOffTime();
+    virtual TFLOAT GetShakeDelay();
 
     TFLOAT GetQuicksandScale();
-    void Unk7F0D8BD4(); // the quicksand has it; does nothing
+    void OnQuicksand(); // the quicksand has it; does nothing
     void PushBack(const TVector4 &a_rcDirection);
     // Stunned it can't be hurt; after it, it has all its health again.
     void SetStunned(TBOOL a_bStunned);

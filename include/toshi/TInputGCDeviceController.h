@@ -24,7 +24,7 @@ public:
         };
 
         union {
-            TINT m_iUnk0;   // 0x0
+            TINT m_iUnused0;   // 0x0
             TFLOAT m_fTime; // the time of a step of the GUI's rumble
         };
         TUINT m_uiCommand;  // 0x4 (unsigned: the switch tests 0 as `< 1`)
@@ -79,7 +79,7 @@ public:
     TFLOAT m_fSubStickY;     // 0x78
     PADStatus m_oStatus;     // 0x7C
     PADStatus m_oOldStatus;  // 0x88
-    TFLOAT m_fUnk94;         // 0x94
+    TFLOAT m_fUnused94;         // 0x94
 };
 
 // Inline, emitted after TInputGCDeviceController.cpp's static initialiser

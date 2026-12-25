@@ -55,7 +55,7 @@ public:
     virtual void ProcessParams(void *a_pProps) __asm__("ProcessParams__5APropP13AEntityParams");
     virtual void Unk7F0CAAF0() __asm__("PostCreate__5AProp");
     virtual void TriggerAllTargets() __asm__("TriggerAllTargets__12ATriggerUtilP11ABaseEntity");
-    virtual void Unk7F0CBC24() __asm__("fn_7F0CBC24");
+    virtual void SendMessage10() __asm__("SendMessage10__12ATriggerUtilP11ABaseEntity");
     virtual void GetMessageToSend() __asm__("GetMessageToSend__12ATriggerUtil");
 
     void *m_pSelf; // 0x0
@@ -133,7 +133,7 @@ public:
     TINT m_iAnimIdleOff;             // 0x144
     TINT m_iAnimIdleOn;              // 0x148
     TINT m_iAnimActivate;            // 0x14c
-    ABounceMatComponent *m_pUnk150;         // 0x150
+    ABounceMatComponent *m_pBounceMat;         // 0x150
     TUINT8 m_aUnk[0xc];              // 0x154..0x15f
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
@@ -151,12 +151,12 @@ APropTramp::APropTramp()
     : AProp(), m_iState(0), m_iAnimIdleOff(-1), m_iAnimIdleOn(-1), m_iAnimActivate(-1)
 {
     m_pFlags->m_uiFlags |= 0x100000;
-    m_pUnk150 = new ABounceMatComponent(this);
+    m_pBounceMat = new ABounceMatComponent(this);
 }
 
 APropTramp::~APropTramp()
 {
-    delete m_pUnk150;
+    delete m_pBounceMat;
 }
 
 void APropTramp::ProcessParams(void *a_pProps)
@@ -167,7 +167,7 @@ void APropTramp::ProcessParams(void *a_pProps)
     ((AEntityParams *)a_pProps)->GetBoolValue(&bTrampolineOn, "TrampolineOn");
     m_iState = (bTrampolineOn == TTRUE) ? 2 : 0;
 
-    m_pUnk150->FindAnimations();
+    m_pBounceMat->FindAnimations();
     m_iAnimIdleOff = CreateManualAnimation("anim_idleoff");
     m_iAnimIdleOn = CreateManualAnimation("anim_idleon");
     m_iAnimActivate = CreateManualAnimation("anim_activate");
@@ -179,7 +179,7 @@ void APropTramp::HandleEntityIO(void *a_pArg, void *a_pEvent)
     TCollisionEvent *pEvent = (TCollisionEvent *)a_pEvent;
     if (pEvent->m_iType == 3) {
         if (CompareName(pEvent->m_pMaterial->m_szName, "mat", -1) == 0 && m_iState == 2)
-            m_pUnk150->AddEntity(a_pArg);
+            m_pBounceMat->AddEntity(a_pArg);
     } else if (pEvent->m_iType == 1) {
         Activate();
     }
@@ -196,7 +196,7 @@ void APropTramp::Activate()
 void APropTramp::Tick(TFLOAT a_fUnk)
 {
     AProp::Tick(a_fUnk);
-    m_pUnk150->Unk7F167250(a_fUnk);
+    m_pBounceMat->Unk7F167250(a_fUnk);
     if (m_iState == 1) {
         if (IsManualAnimationFinished(m_iAnimActivate)) {
             AddManualAnimation(m_iAnimIdleOn, 0.0f, 0.15f, 1.0f, 1.0f);

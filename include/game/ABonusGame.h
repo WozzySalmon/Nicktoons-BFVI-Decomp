@@ -16,12 +16,12 @@ class ATRBLoaderJob;
 struct ABonusGameLevel {
     TBOOL m_bBonusLevel;  // 0x0
     TFLOAT m_fTimeLimit;  // 0x4: of a round
-    TINT m_iUnk8;         // 0x8
-    TINT m_iUnkC;         // 0xC
+    TINT m_iUnused8;         // 0x8
+    TINT m_iUnusedC;         // 0xC
 };
 
 struct ABonusGameData {
-    TINT m_iUnk;
+    TINT m_iUnused0;
     ABonusGameLevel m_aRecords[1];
 };
 
@@ -101,7 +101,7 @@ public:
     TFLOAT m_aafTimes[NUM_PLAYERS][NUM_ROUNDS]; // 0x2C: -1.0f without one
     TFLOAT m_fTime;                 // 0x44
     TFLOAT m_fTimeLimit;            // 0x48
-    TINT m_iUnk4C;                  // 0x4C
+    TINT m_iUnused4C;                  // 0x4C
     TINT m_iNumKills;                  // 0x50: what a player has picked up?
     TUINT m_eState;                 // 0x54: STATE
     ABonusLevelTimer m_oTimer;          // 0x58

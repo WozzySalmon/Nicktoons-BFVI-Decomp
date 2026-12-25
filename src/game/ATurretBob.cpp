@@ -33,7 +33,7 @@ const TCHAR *ATurretBob::GetModelName() { return "bobsquirt.trb"; }
 
 void ATurretBob::Create()
 {
-    m_pBubbles = new ABubbleStreams(this, GetData()->m_fUnk04, GetData()->m_fUnk08, GetData()->m_iUnk20, GetData()->m_iUnk24);
+    m_pBubbles = new ABubbleStreams(this, GetData()->m_fBubbleSpeed, GetData()->m_fBubbleGravity, GetData()->m_iBubbleDamage, GetData()->m_iBubbleRecoil);
     AVisibleEntity::Create();
 }
 
@@ -145,7 +145,7 @@ void ATurretBob::Tick(TFLOAT a_fDeltaTime)
             TMatrix44 oNozzle;
             GetModelComponent()->m_pModelInstance->GetBoneMatrix(m_iNozzleNode, &oNozzle);
             TMatrix44 oMatrix = GetTransform();
-            oMatrix.Unk7F293218(m_fPitch);
+            oMatrix.RotateX2(m_fPitch);
             TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             m_pBubbles->Squirt(oNozzle.GetTranslation(), vDirection);

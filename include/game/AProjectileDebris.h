@@ -19,11 +19,11 @@ public:
     void Unk7F157AA0(TINT a_iUnk);
     void Disappear();
 
-    TINT m_iUnk2E0;
-    TFLOAT m_fUnk2E4;
-    TFLOAT m_fUnk2E8;
-    TFLOAT m_fUnk2EC;
-    TFLOAT m_fUnk2F0;
+    TINT m_iNumBounces;
+    TFLOAT m_fUnused2E4;
+    TFLOAT m_fUnused2E8;
+    TFLOAT m_fUnused2EC;
+    TFLOAT m_fUnused2F0;
 };
 
 #endif

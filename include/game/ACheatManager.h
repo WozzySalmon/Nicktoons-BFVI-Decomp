@@ -56,7 +56,7 @@ public:
     TINT m_iPos1;                                           // 0x54: where the next goes
     TINT m_iPos2;                                           // 0x58
     TBOOL m_bEnabled;                                       // 0x5C
-    TBOOL m_bUnk60;                                         // 0x60
+    TBOOL m_bUnused60;                                         // 0x60
     T2Array<AInputButtons, NUM_CONTROLLERS> m_aButtons;      // 0x64
     T2Array<AInputButtons, NUM_CONTROLLERS> m_aHoldButtons;  // 0x84: have to be held
     T2Array<TINT, NUM_BUTTONS> m_aiButtons; // 0xA4

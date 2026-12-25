@@ -16,11 +16,11 @@ public:
     static AMenuBackground *ms_pSingleton;
 };
 
-struct TUnk7F050228 {
-    TUnk7F050228();
+struct AEndLevelRequest {
+    AEndLevelRequest();
 
-    TINT m_iUnk4; // 0x0
-    TINT m_iUnk8; // 0x4
+    TINT m_iShow; // 0x0
+    TINT m_iNext; // 0x4
 };
 
 // The front end's data ("Main" in data/gui/frontendmenudata.trb).
@@ -45,8 +45,8 @@ public:
     void Destroy();
     void LoadData();
     void FreeData();
-    void Unk7F050D14(TINT a_iUnk4, TINT a_iUnk8);
-    void Unk7F050D20(TINT a_iUnk4);
+    void SetEndLevel(TINT a_iUnk4, TINT a_iUnk8);
+    void SetShowEndLevel(TINT a_iUnk4);
     void ShowType1();
     void HideType1();
     void ShowType2();
@@ -56,19 +56,19 @@ public:
     void Hide();
     void Show();
     void Create();
-    void Unk7F05100C();
+    void OnRender();
     void ShowForState(TINT a_iState);
     void SetType(TINT a_iType);
     void Update(TFLOAT a_fDeltaTime);
 
-    TUnk7F050228 m_oUnk04;     // 0x4
+    AEndLevelRequest m_oEndLevel;     // 0x4
     TTRB *m_pTRB;              // 0xC
     AFrontEndMenuData *m_pData; // 0x10
-    T2GUIRectangle m_oUnk14;     // 0x14
+    T2GUIRectangle m_oBackdrop;     // 0x14
     TINT m_iType;              // 0x8C
     TBOOL m_bShown;            // 0x90
     AMenuVortex *m_pVortex;    // 0x94
-    TINT m_iUnk98;             // 0x98
+    TINT m_iShowsType1;             // 0x98
 
     virtual ~AMenuBackground();
 };

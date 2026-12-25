@@ -8,7 +8,7 @@ TINT g_iNumLosses = 0;
 static TSTRIPPED TFLOAT Unk7F08C204_Stripped1() { return 0.0f; }
 static TSTRIPPED TFLOAT Unk7F08C204_Stripped2() { return -1.0f; }
 
-void Unk7F08C204()
+void AddLevelLoss()
 {
     if (g_iNumLosses <= 3)
         g_iNumLosses++;

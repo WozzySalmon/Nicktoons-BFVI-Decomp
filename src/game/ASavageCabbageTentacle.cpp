@@ -442,7 +442,7 @@ void ASavageCabbageTentacle::StartSmallTip()
 {
     m_abSmallTips[m_iSmallTip] = TTRUE;
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
-    oMatrix.Unk7F2932B8(g_fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.0f, 1.0f));
+    oMatrix.RotateY2(g_fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.0f, 1.0f));
     oMatrix.SetTranslation(m_vAttackPosition);
     m_apSmallTips[m_iSmallTip]->SetTransform(oMatrix);
     m_apSmallTips[m_iSmallTip]->m_pModelInstance->SetVisible(TTRUE);
@@ -464,7 +464,7 @@ void ASavageCabbageTentacle::StartSmallTip()
 void ASavageCabbageTentacle::StartLargeTip()
 {
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
-    oMatrix.Unk7F2932B8(g_fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.0f, 1.0f));
+    oMatrix.RotateY2(g_fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.0f, 1.0f));
     oMatrix.SetTranslation(m_vAttackPosition);
     SetMatrix(oMatrix);
     m_pLargeTip->SetTransform(oMatrix);
@@ -622,7 +622,7 @@ void ASavageCabbageTentacle::CheckSmallTipHits(TINT a_iTip)
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vPosition, m_pSmallCollision->GetHalfSize().Magnitude(), &uiCount,
                                                                            TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
             m_pSmallCollision->CollideAABB(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
             TVector4 vDirection = pEntity->GetPosition() - vPosition;
@@ -648,7 +648,7 @@ void ASavageCabbageTentacle::CheckLargeTipHits()
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vPosition, m_pCollision->GetHalfSize().Magnitude(), &uiCount,
                                                                            TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
             m_pCollision->CollideAABB(pEntity->GetBasePosition(), pEntity->GetHalfSize(), pEntity->GetCollisionMask(), TNULL) == TTRUE) {
             TVector4 vDirection = pEntity->GetPosition() - vPosition;
@@ -673,7 +673,7 @@ TBOOL ASavageCabbageTentacle::IsLargeTipTouched()
     TUINT32 uiCount = 0;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vPosition, rcHalfSize.Magnitude(), &uiCount, TNULL, TFALSE, 500, 0, TTRUE);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+        ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
         if (pEntity->GetCollisionObject() && ((pEntity->GetFlags() & 0x10) || pEntity->IsFlagged(0x20)) &&
             m_pCollision->CollideAABB(pEntity->GetBasePosition(), pEntity->GetHalfSize() - TVector4(0.1f, 0.1f, 0.1f, 1.0f),
                                       pEntity->GetCollisionMask(), TNULL) == TTRUE)
@@ -699,7 +699,7 @@ void ASavageCabbageTentacle::PlaceLargeShadow(const TVector4 &a_rcPosition)
         vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
         vNormal.Normalise();
         oMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
-        oMatrix.Unk7F293218(-g_fHalfPi);
+        oMatrix.RotateX2(-g_fHalfPi);
         m_pLargeShadow->SetMatrix(oMatrix);
         TVector4 vPosition = a_rcPosition + TVector4::VEC_POSY * (fDistance - 0.1f);
         vPosition.y += -0.02f;
@@ -726,7 +726,7 @@ void ASavageCabbageTentacle::PlaceSmallShadow(TINT a_iTip, const TVector4 &a_rcP
         vNormal.ClampLengthXZ(vNormal.y * fn_7F1E8EE8(g_fHalfPi - DegToRad(50.0f)));
         vNormal.Normalise();
         oMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
-        oMatrix.Unk7F293218(-g_fHalfPi);
+        oMatrix.RotateX2(-g_fHalfPi);
         m_apSmallShadows[a_iTip]->SetMatrix(oMatrix);
         TVector4 vPosition = a_rcPosition + TVector4::VEC_POSY * (fDistance - 0.1f);
         vPosition.y += -0.02f;

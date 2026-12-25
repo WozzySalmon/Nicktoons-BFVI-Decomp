@@ -8,7 +8,7 @@
 #include "game/T2GUI.h"
 
 AViewportBorders::AViewportBorders(AXYZViewportManager *a_pViewports)
-    : m_pViewports(a_pViewports), m_iUnk58(1)
+    : m_pViewports(a_pViewports), m_iUnused58(1)
 {
     m_iAnchor = 0;
     m_iPivot = 0;

@@ -55,8 +55,8 @@ void ASandy::CreateBehaviour() { m_pBehaviour = new APlayerBehaviour(this); }
 
 void ASandy::CreateSchedule() { m_pSchedule = new APlayerSchedule(this); }
 
-TINT ASandy::Unk85() { return GetData()->m_bUnk90 != TFALSE; }
-TINT ASandy::Unk86() { return GetData()->m_bUnk8C != TFALSE; }
+TINT ASandy::Unk85() { return GetData()->m_bAIFightsBack != TFALSE; }
+TINT ASandy::Unk86() { return GetData()->m_bAIBlocks != TFALSE; }
 
 const TCHAR *ASandy::GetModelName()
 {

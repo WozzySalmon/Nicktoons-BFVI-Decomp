@@ -15,9 +15,9 @@ TDEFINE_CLASS_NORUNTIME(ASandGrunt, AEnemy, 0x10000, 1);
 ASandGrunt::ASandGrunt()
 {
     m_bHidden = TFALSE;
-    m_fUnk1F0 = 0.0f;
+    m_fUnused1F0 = 0.0f;
     m_vTeleport = TVector4::VEC_ZERO;
-    m_iUnk210 = 1;
+    m_iUnused210 = 1;
     m_fTeleportTime = 0.0f;
     m_uiEnemyFlags |= ENEMYFLAG_NoHitEffects;
 }

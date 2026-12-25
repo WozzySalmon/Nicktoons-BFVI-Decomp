@@ -12,7 +12,7 @@
 
 extern void *g_pMenuBackground __asm__("_t10TSingleton1Z15AMenuBackground.ms_pSingleton");
 
-void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("Unk7F050D14__15AMenuBackgroundii");
+void fn_7F050D14(void *a_pUnk, TINT a_iArg1, TINT a_iArg2) __asm__("SetEndLevel__15AMenuBackgroundii");
 
 extern AGameEventManager *g_pGameEventManager __asm__("_17AGameEventManager.ms_pSingleton");
 extern AInputManager2 *g_pInputManager2 __asm__("_14AInputManager2.ms_pSingleton");
@@ -37,7 +37,7 @@ void AInGameQuitState::OnInsertion()
     const TWCHAR *p3 = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *p4 = T2Locale::ms_pSingleton->GetString(0x32);
 
-    m_oMenu.AddText(p1, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(p1, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddText(p2, &AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
     m_oMenu.AddButton(p3, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(p4, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -58,7 +58,7 @@ void AInGameQuitState::OnRemoval()
         pUnk->LeaveLevel();
         ABaseMenuState::OnRemoval();
         AGameStateController::ms_pSingleton->PopCurrentState();
-        g_pGameEventManager->m_iUnk494 = 0;
+        g_pGameEventManager->m_iPaused = 0;
         return;
     }
     case 1:

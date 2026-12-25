@@ -82,7 +82,7 @@ public:
     // this = a_rcLeft * a_rcRight.
     void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight);
     // this = this * a_rcRight (OpenBarnyard's, out of line there; inline
-    // here: AModelInstance and TUnk7F059C10 copy the matrix inline).
+    // here: AModelInstance and AStaticMesh copy the matrix inline).
     void Multiply(const TMatrix44 &a_rcRight)
     {
         TMatrix44 matCopy = *this;
@@ -126,9 +126,9 @@ public:
     void RotateZ(TFLOAT a_fAngle);
     // Three more functions with the same code as RotateX, RotateY and
     // RotateZ, in that order; the game's code calls these.
-    void Unk7F293218(TFLOAT a_fAngle);
-    void Unk7F2932B8(TFLOAT a_fAngle);
-    void Unk7F293358(TFLOAT a_fAngle);
+    void RotateX2(TFLOAT a_fAngle);
+    void RotateY2(TFLOAT a_fAngle);
+    void RotateZ2(TFLOAT a_fAngle);
     // Sets the matrix's rotation from a direction and an up vector, which
     // chooses the remaining axis (OpenToshi's LookAtDirection).
     void LookAtTarget(const TVector4 &a_rcTarget, const TVector4 &a_rcUp);
@@ -145,7 +145,7 @@ public:
     // a_rOut = a_rcMatrix * a_rcVector, without the translation (OpenToshi's
     // RotateVector; the TVector4 one keeps the vector's w).
     static void RotateVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
-    static void Unk7F16D3AC(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
+    static void RotateVector2(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
     static void RotateVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
     static void RotateVectorBatched(TVector4 *a_pOutVectors, const TMatrix44 &a_rcMatrix, const TVector4 *a_pVectors,
                                     TINT a_iBatchSize);

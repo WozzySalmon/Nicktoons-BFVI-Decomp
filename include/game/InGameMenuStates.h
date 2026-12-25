@@ -49,7 +49,7 @@ public:
     T2GUIElement m_oRight;                  // 0x1648
     T2Array<T2GUIRectangle, MAX_FINDS> m_aFinds; // 0x169C
     AGUIFadeAnimation m_oFade;                   // 0x1B4C: of the pictures and the text
-    AGUIFadeAnimation m_oUnk1BC4;                // 0x1BC4
+    AGUIFadeAnimation m_oPauseFade;                // 0x1BC4
     AGUIText m_oHint;                   // 0x1C3C: what to do
 };
 

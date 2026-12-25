@@ -29,7 +29,7 @@ void APropTriggerConstantEnemy::ProcessParams(AEntityParams *a_pProperties)
     if (a_pProperties->m_iPairCount > 0) {
         m_iNumPaths = a_pProperties->m_iPairCount;
         for (TINT i = 0; i < a_pProperties->m_iPairCount; i++)
-            m_aiPaths[i] = a_pProperties->m_pPairs[i].m_iUnk0;
+            m_aiPaths[i] = a_pProperties->m_pPairs[i].m_iPath;
     }
 }
 

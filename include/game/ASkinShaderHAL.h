@@ -28,12 +28,12 @@ public:
 
     TOrderTable *GetOrderTable(TINT a_iIndex);
 
-    TINT m_iUnk20;
+    TINT m_iUnused20;
     TOrderTable m_oTable0;
     TOrderTable m_aTables[3];
     TOrderTable m_oTable4;
-    TINT m_iUnk88;
-    ASkinMaterial *m_pUnk8C;
+    TINT m_iUnused88;
+    ASkinMaterial *m_pNoMaterial;
     struct ASkinMeshBoneTable *m_pBones; // 0x90: of the mesh that is drawn
 };
 

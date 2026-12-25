@@ -45,7 +45,7 @@ AAINetworkCreationState::AAINetworkCreationState()
     : m_iMode(MODE_SELECT), m_pCamera(TNULL), m_vCameraForward(TVector4::VEC_POSZ), m_pHoverNode(TNULL),
       m_pHoverLink(TNULL), m_pSelectedNode(TNULL), m_pSelectedLink(TNULL), m_iOldNetworkShow(0),
       m_bSnapToGrid(TFALSE), m_bFreeCamera(TFALSE), m_bEntitiesHidden(TFALSE), m_oHiddenEntities(&g_oGlobalAllocator, 0x40, 0x40),
-      m_bUnkDC(TFALSE), m_bQuit(TFALSE)
+      m_bDeletedByHand(TFALSE), m_bQuit(TFALSE)
 {
     ms_iNumInstances++;
     m_pMouseButtons = new AInputButtons(3, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceMouse::ms_oClass, 0));
@@ -244,7 +244,7 @@ void AAINetworkCreationState::UpdateInput()
         OnDeleteNode(TNULL, TNULL);
     } else if (m_pKeys->IsButtonPressed(TInputDeviceKeyboard::KEY_L)) {
         AAINetwork::GetSingleton()->BuildLinks();
-        m_bUnkDC = TFALSE;
+        m_bDeletedByHand = TFALSE;
     } else if (m_pKeys->IsButtonPressed(TInputDeviceKeyboard::KEY_ADD)) {
         if (m_pSelectedNode) {
             TVector4 vPosition = m_pSelectedNode->m_vPosition;
@@ -318,7 +318,7 @@ TBOOL AAINetworkCreationState::OnDeleteLink(Button *a_pButton, CallbackData *a_p
         AAINetwork::GetSingleton()->DeleteLink(m_pSelectedLink);
         m_pSelectedLink = TNULL;
         m_apButtons[BUTTON_DELETE_LINK]->SetEnabled(TFALSE);
-        m_bUnkDC = TTRUE;
+        m_bDeletedByHand = TTRUE;
     }
     return TTRUE;
 }
@@ -335,7 +335,7 @@ TBOOL AAINetworkCreationState::OnDeleteNode(Button *a_pButton, CallbackData *a_p
         m_pSelectedNode = TNULL;
         m_apButtons[BUTTON_DELETE_NODE]->SetEnabled(TFALSE);
         m_apButtons[BUTTON_FLOOD_CHECK]->SetEnabled(TFALSE);
-        m_bUnkDC = TTRUE;
+        m_bDeletedByHand = TTRUE;
     }
     return TTRUE;
 }
@@ -378,25 +378,25 @@ TBOOL AAINetworkCreationState::OnSave(Button *a_pButton, CallbackData *a_pData)
 void AAINetworkCreationState::OnAutoLinkButton(Button *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->BuildLinks();
-    (*a_pData)->m_bUnkDC = TFALSE;
+    (*a_pData)->m_bDeletedByHand = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearAutoLinksButton(Button *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->DeleteFlaggedLinks();
-    (*a_pData)->m_bUnkDC = TFALSE;
+    (*a_pData)->m_bDeletedByHand = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearLinksButton(Button *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->DeleteAllLinks();
-    (*a_pData)->m_bUnkDC = TFALSE;
+    (*a_pData)->m_bDeletedByHand = TFALSE;
 }
 
 void AAINetworkCreationState::OnDeleteAllNodesButton(Button *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->Clear();
-    (*a_pData)->m_bUnkDC = TFALSE;
+    (*a_pData)->m_bDeletedByHand = TFALSE;
 }
 
 void AAINetworkCreationState::OnSnapToGridButton(Button *a_pButton, CallbackData *a_pData)
@@ -584,7 +584,7 @@ void AAINetworkCreationState::OnPointerButtonDown(TINT a_iButton)
             AAINode *pNode = AAINetwork::GetSingleton()->CreateNode();
             pNode->m_vPosition = vPosition;
             AAINodeHash::GetSingleton()->Hash(pNode);
-            m_bUnkDC = TTRUE;
+            m_bDeletedByHand = TTRUE;
         }
         break;
     }
@@ -644,7 +644,7 @@ void AAINetworkCreationState::OnPointerButtonUp(TINT a_iButton)
                 !m_pSelectedNode->GetLinkTo(m_pHoverNode) && m_pHoverNode != m_pSelectedNode) {
                 AAILink *pLink = AAINetwork::GetSingleton()->CreateLink(m_pSelectedNode, m_pHoverNode);
                 pLink->SetFlag(2);
-                m_bUnkDC = TTRUE;
+                m_bDeletedByHand = TTRUE;
             }
             break;
         }

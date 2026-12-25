@@ -32,7 +32,7 @@ void ALoadGameMenuState::OnInsertion()
 {
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x38);
     T2Locale::ms_pSingleton->GetString(0x48); // not used
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     TINT iNumSlots = 3;
     for (TINT i = 0; i < iNumSlots; i++) {
         ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(i);

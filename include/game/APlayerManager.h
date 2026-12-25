@@ -73,7 +73,7 @@ public:
     // The player who isn't the main one, or -1.
     TINT GetOtherPlayer();
     void SwapPlayers();
-    TBOOL Unk7F10EC08();
+    TBOOL IsAnyPlayerCelebrating();
     void MarkButtonsUsed();
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 

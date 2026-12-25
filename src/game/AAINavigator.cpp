@@ -41,7 +41,7 @@ AAINavigator::AAINavigator(ABaseEntity *a_pEntity) : AEntityComponent(a_pEntity)
     m_eResult = RESULT_None;
     m_pPathFinder = TNULL;
     m_pMotor = TNULL;
-    m_fUnk8C = 0.0f;
+    m_fUnused8C = 0.0f;
     m_fSteerEndTime = 0.0f;
     m_uiFlags = 0;
     m_vLastPosition = TVector4::VEC_ZERO;
@@ -364,7 +364,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, AAIPath *a_pPath, c
         }
 
         m_CurrentGoal.m_vGoal = m_pCurrentWaypoint->m_vPosition;
-        m_CurrentGoal.m_iUnk20 = 0;
+        m_CurrentGoal.m_iUnused20 = 0;
 
         TBOOL bFromFlags = TTRUE;
         TBOOL bHasPrevious = TFALSE;

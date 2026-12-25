@@ -11,7 +11,7 @@
 #include "game/AGUIManager.h"
 
 AGUISlider::AGUISlider()
-    : m_bActive(TTRUE), m_pStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnk558), m_fDelay(0.2f), m_fValue(0.0f), m_bSound(TTRUE)
+    : m_bActive(TTRUE), m_pStyle(&AGUIManager::ms_pSingleton->m_pData->m_oDefaultSlider), m_fDelay(0.2f), m_fValue(0.0f), m_bSound(TTRUE)
 {
     Create();
 }

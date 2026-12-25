@@ -62,7 +62,7 @@ public:
     // Sets every entity's last search.
     void SetAllUnitTimeStamps(TUINT a_uiSearch);
     // Sends every entity packet 10.
-    void Unk7F0C5920() __asm__("fn_7F0C5920");
+    void SendMessage10();
     // The level needs a_iCount enemies of this kind: more of them with a_bAdd,
     // else at least that many.
     void AddEnemyCount(TINT a_iKind, TINT a_iCount, TBOOL a_bAdd);
@@ -76,7 +76,7 @@ public:
     {
         AEntityFlags *pFlags = &m_pFlags[m_iFlagsCount++];
         pFlags->m_pOwner = a_pOwner;
-        pFlags->m_iUnk08 = 1;
+        pFlags->m_iUsed = 1;
         return pFlags;
     }
 

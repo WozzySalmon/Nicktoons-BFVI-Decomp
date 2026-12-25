@@ -1,6 +1,6 @@
 // Unit 0x7F07BFFC-0x7F07DE98: the collision world (include/game/ACollisionManager2.h),
 // the list of collision objects and the queries on it. Nicktoons Unite!'s is
-// game/Unk7F062D44.cpp.
+// game/ACollisionManager2.cpp.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
@@ -106,7 +106,7 @@ ACollisionObject *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rcFrom,
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vCentre, fRadius, &uiCount, TNULL, 1, 500, 0, 1);
         for (TUINT32 i = 0; i < uiCount; i++) {
-            ABaseEntity *pEntity = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity;
+            ABaseEntity *pEntity = GetHashResult(pResults, i).m_pEntity;
             if ((a_iFlags & 8) && (pEntity->GetFlags() & 8))
                 continue;
             if ((a_iFlags & 0x20) && (pEntity->GetFlags() & 0x10))
@@ -403,7 +403,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rcSta
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Query(vCentre, fRadius, &uiCount, TNULL, 0, 500, 0, 1);
     if ((a_iFlags & 1) == 0) {
         for (TUINT32 i = 0; i < uiCount; i++) {
-            ACollisionObject *pObject = TUnk7F0C4B38ResultAt(pResults, i).m_pEntity->GetCollisionObject();
+            ACollisionObject *pObject = GetHashResult(pResults, i).m_pEntity->GetCollisionObject();
             if (a_pIgnore == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;

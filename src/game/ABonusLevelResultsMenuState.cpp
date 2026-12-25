@@ -50,7 +50,7 @@ void ABonusLevelResultsMenuState::Init()
     m_apElements[2] = &m_aPlayers[0].m_oRounds;
     m_apElements[3] = &m_aPlayers[1].m_oRounds;
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
-    m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fUnk93C);
+    m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fBonusResultBoxHeight);
     m_oBox.SetAnchors(7, 7);
     for (TINT i = 0; i < NUM_ELEMENTS; i++) {
         TFLOAT fX;
@@ -77,8 +77,8 @@ void ABonusLevelResultsMenuState::Init()
 
 void ABonusLevelResultsMenuState::OnInsertion()
 {
-    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
-    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oUnk5B0;
+    m_oMenu.AddText(m_strTitle.GetString(), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
+    AGUIMenuStyle *pBox = &AGUIManager::ms_pSingleton->m_pData->m_oBonusLevelMenu;
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, pBox);
     m_oMenu.Layout(0);
     TFLOAT fWidth;
@@ -102,7 +102,7 @@ void ABonusLevelResultsMenuState::OnRemoval()
         ABonusGame::ms_pSingleton->Restart();
     } else {
         AGameEventManager::ms_pSingleton->SkipToEndLevel();
-        TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(0, 1);
+        TSingleton<AMenuBackground>::ms_pSingleton->SetEndLevel(0, 1);
     }
 }
 
@@ -147,7 +147,7 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ABonusLevelResultsMenuState::GetElementPosition(TINT a_iElement, TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
-    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pData->m_avUnk940;
+    const TVector2 *pvPositions = AGUIManager::ms_pSingleton->m_pData->m_avBonusResultPositions;
     a_rfX = pvPositions[a_iElement].x;
     a_rfY = pvPositions[a_iElement].y;
 }

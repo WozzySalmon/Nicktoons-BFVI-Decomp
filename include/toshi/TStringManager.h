@@ -20,7 +20,7 @@ public:
 
     static TStringPools *ms_pInstance;
 
-    TINT m_iUnk00;                   // 0x0: not used here
+    TINT m_iUnused00;                   // 0x0: not used here
     TPString8Pool *m_pString8Pool;   // 0x4
     TPString16Pool *m_pString16Pool; // 0x8
 };

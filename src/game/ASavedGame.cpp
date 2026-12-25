@@ -18,18 +18,18 @@ ABonusLevelRecord::ABonusLevelRecord()
 void ABonusLevelRecord::Reset()
 {
     m_fBestTime = -1.0f;
-    m_iUnk4 = 0;
-    m_iUnk6 = 0;
-    m_iUnk8 = 0;
+    m_iUnused4 = 0;
+    m_iUnused6 = 0;
+    m_iFound = 0;
 }
 
 TBOOL ABonusLevelRecord::IsValid()
 {
     if (m_fBestTime < 0.0f && m_fBestTime != -1.0f)
         return TFALSE;
-    if (m_iUnk4 < 0)
+    if (m_iUnused4 < 0)
         return TFALSE;
-    return m_iUnk6 >= 0;
+    return m_iUnused6 >= 0;
 }
 
 AGameProgress::AGameProgress()

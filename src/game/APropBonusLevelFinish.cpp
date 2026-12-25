@@ -19,7 +19,7 @@ public:
     virtual void HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket);
 
     TINT m_iSection;  // 0xB0
-    TINT m_iUnkB4;    // 0xB4
+    TINT m_iDisabled;    // 0xB4
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 };
 
@@ -33,7 +33,7 @@ TClass APropBonusLevelFinish::ms_oClass("APropBonusLevelFinish", &AInvisibleEnti
                        sizeof(APropBonusLevelFinish), 16);
 
 APropBonusLevelFinish::APropBonusLevelFinish()
-    : m_iSection(0), m_iUnkB4(0)
+    : m_iSection(0), m_iDisabled(0)
 {
 }
 
@@ -53,7 +53,7 @@ void APropBonusLevelFinish::PostCreate()
 
 void APropBonusLevelFinish::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &a_rPacket)
 {
-    if ((a_rPacket.m_iMessage == 3 || a_rPacket.m_iMessage == 1) && m_iUnkB4 == 0)
+    if ((a_rPacket.m_iMessage == 3 || a_rPacket.m_iMessage == 1) && m_iDisabled == 0)
         ABonusGame::ms_pSingleton->EndRound(a_pEntity, a_rPacket.m_iMessage);
 }
 

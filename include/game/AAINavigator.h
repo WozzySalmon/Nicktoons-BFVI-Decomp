@@ -101,7 +101,7 @@ private:
     TINT m_eResult;                   // 0x80: RESULT
     AAIPathFinder *m_pPathFinder;     // 0x84
     AGndMotorComponent *m_pMotor;           // 0x88
-    TFLOAT m_fUnk8C;                  // 0x8C
+    TFLOAT m_fUnused8C;                  // 0x8C
     TUINT8 m_aUnk90[0x30];            // 0x90
     TFLOAT m_fSteerEndTime;           // 0xC0
     TUINT8 m_uiFlags;                 // 0xC4: 1 while steering

@@ -47,8 +47,8 @@ void ATimmy::CreateBehaviour() { m_pBehaviour = new APlayerBehaviour(this); }
 
 void ATimmy::CreateSchedule() { m_pSchedule = new APlayerSchedule(this); }
 
-TINT ATimmy::Unk85() { return GetData()->m_bUnkC8 != TFALSE; }
-TINT ATimmy::Unk86() { return GetData()->m_bUnkC4 != TFALSE; }
+TINT ATimmy::Unk85() { return GetData()->m_bAIFightsBack != TFALSE; }
+TINT ATimmy::Unk86() { return GetData()->m_bAIBlocks != TFALSE; }
 const TCHAR *ATimmy::GetModelName() { return GetData()->m_szModel; }
 TFLOAT ATimmy::GetVisualRange() { return GetData()->m_fVisualRange; }
 TFLOAT ATimmy::GetTargetRange() { return GetData()->m_fTargetRange; }

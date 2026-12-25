@@ -32,9 +32,9 @@ public:
 class ABonusLevelRecord {
 public:
     TFLOAT m_fBestTime;
-    TINT16 m_iUnk4;
-    TINT16 m_iUnk6;
-    TINT m_iUnk8;
+    TINT16 m_iUnused4;
+    TINT16 m_iUnused6;
+    TINT m_iFound;
 
     ABonusLevelRecord();
     void Reset();

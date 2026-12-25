@@ -44,13 +44,13 @@ public:
     virtual void OnDeactivate();
 
     TINT m_iState;            // 0x2C
-    TFLOAT m_fUnk30;          // 0x30
+    TFLOAT m_fUnused30;          // 0x30
     AInputHelper m_oInput;    // 0x34
     AGUIText m_oText;     // 0x54
     AGUIPicture m_oPanel;    // 0x1C8
 };
 
-AEnemyTestState::AEnemyTestState() : m_iState(STATE_Frame1), m_fUnk30(0.0f) {}
+AEnemyTestState::AEnemyTestState() : m_iState(STATE_Frame1), m_fUnused30(0.0f) {}
 
 AEnemyTestState::~AEnemyTestState() {}
 
@@ -94,7 +94,7 @@ void AEnemyTestState::OnInsertion()
     AProjectileManager::ms_pSingleton->InitPool(0, 10);
     AEnemyManager::ms_pSingleton->InitEnemyPool(0, 10);
     AEnemyManager::ms_pSingleton->CreateEnemy(0, TVector4(0.0f, -15.0f, 1.0f, 1.0f), TVector4::VEC_POSX, 0, 1, 0, -1, TNULL, -1);
-    m_fUnk30 = 0.0f;
+    m_fUnused30 = 0.0f;
 }
 
 void AEnemyTestState::OnRemoval()

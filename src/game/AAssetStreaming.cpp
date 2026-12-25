@@ -1,5 +1,5 @@
 // The game's loading in the background (OpenBarnyard's AAssetStreaming;
-// Unite's TUnk80195F10).
+// Unite's AAssetStreaming).
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/AAssetStreaming.h"
@@ -29,7 +29,7 @@ static inline TBOOL IsCreated(T *a_pSingleton)
     return a_pSingleton != TNULL;
 }
 
-AAssetStreaming::AAssetStreaming() : m_pCurrentJob(TNULL), m_pUnk408(TNULL), m_bFlag(TTRUE), m_bMusicHeld(TFALSE)
+AAssetStreaming::AAssetStreaming() : m_pCurrentJob(TNULL), m_pBuffer(TNULL), m_bFlag(TTRUE), m_bMusicHeld(TFALSE)
 {
     m_fWait = 0.0f;
     m_oFileStream.Create(0x8000, 10, TThread::FLAGS_NONE);
@@ -50,7 +50,7 @@ AAssetStreaming::AAssetStreaming() : m_pCurrentJob(TNULL), m_pUnk408(TNULL), m_b
 AAssetStreaming::~AAssetStreaming()
 {
     m_oFileStream.Destroy();
-    TFree(m_pUnk408);
+    TFree(m_pBuffer);
     for (TINT i = 0; i < AMainThreadJob::NUM_TYPES; i++)
         m_aFreeJobs[i].DeleteAll();
 }
@@ -77,7 +77,7 @@ void AAssetStreaming::Update(TFLOAT a_fDeltaTime)
                 AMusicManager *pMusic = AMusicManager::ms_pSingleton;
                 if (IsCreated(pMusic) && IsCreated(ASimpleVOManager::ms_pSingleton) && m_bMusicHeld == TTRUE) {
                     pMusic->HoldQueue(TFALSE);
-                    pMusic->Unk7F012938(TFALSE);
+                    pMusic->SetPausedFlag(TFALSE);
                     pMusic->QueuePause(TFALSE, 1.0f);
                     m_bMusicHeld = TFALSE;
                 }
@@ -91,7 +91,7 @@ void AAssetStreaming::Update(TFLOAT a_fDeltaTime)
             case 1:
                 if (a_fDeltaTime != 0.0f) {
                     if (m_fWait <= 0.0f) {
-                        if (pLevel->Unk7F089F78()) {
+                        if (pLevel->IsInSpecialLevel()) {
                             m_fWait = 0.0f;
                         } else {
                             m_fWait += 0.25f;
@@ -162,7 +162,7 @@ void AAssetStreaming::HoldMusic()
     m_bMusicHeld = TTRUE;
     pMusic->QueuePause(TTRUE, 1.0f);
     pMusic->HoldQueue(TTRUE);
-    pMusic->Unk7F012938(TTRUE);
+    pMusic->SetPausedFlag(TTRUE);
 }
 
 void AAssetStreaming::UpdateMusic()

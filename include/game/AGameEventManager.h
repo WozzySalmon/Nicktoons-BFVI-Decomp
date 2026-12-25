@@ -35,7 +35,7 @@ public:
     struct Event {
         TINT m_iId;                // 0x0: the number in "LEVEL-001"
         ABaseEntity *m_pEntity;    // 0x4: that starts it, or TNULL
-        TINT m_iUnk8;              // 0x8
+        TINT m_iUnused8;              // 0x8
         TINT m_iAction;            // 0xC
         const TCHAR *m_szArgument; // 0x10: the level, the movie, ...
         TBOOL m_bDone;             // 0x14
@@ -69,7 +69,7 @@ public:
     // "GameData" in LevelData.trb
     struct GameData {
         TINT m_iNumLevels; // 0x0
-        TINT m_iUnk4;
+        TINT m_iUnused4;
         Level *m_pLevels;  // 0x8
     };
 
@@ -86,7 +86,7 @@ public:
         void ClearEntities();
 
         TINT m_iNumEvents; // 0x0
-        TINT m_iUnk4;
+        TINT m_iUnused4;
         Level *m_pLevel;   // 0x8
         Event *m_pEvents;  // 0xC
     };
@@ -114,7 +114,7 @@ public:
             NUM_LEVELS = 8
         };
 
-        TINT m_iUnk0;
+        TINT m_iUnused0;
         BonusLevel m_aLevels[NUM_LEVELS]; // 0x4
     };
 
@@ -146,7 +146,7 @@ public:
     void Reset();
     // The entity that starts the event a_szEvent ("LEVEL-001").
     void SetEventEntity(const TCHAR *a_szEvent, ABaseEntity *a_pEntity);
-    void Unk7F088530();
+    void WalkEvents();
     void DoNextEvent();
     // Loads the level's data, after the terrain is loaded.
     void GoToLevel(TString8 &a_rLevel, TBOOL a_bQuiet);
@@ -196,17 +196,17 @@ public:
     TBOOL PlayLastMovie();
     TBOOL IsInBaseCamp();
     void SetSecretBonus(TINT a_iUnk);
-    TBOOL Unk7F089F78();
+    TBOOL IsInSpecialLevel();
     TINT GetSecretBonus();
     TBOOL IsInSecretBonusLevel();
     TBOOL IsInBonusLevel();
     TBOOL IsBaseCamp(const TCHAR *a_szLevel);
     TBOOL IsBaseCamp(TINT a_iLevel);
-    void Unk7F08A230();
+    void RestoreAfterRestart();
     // The number of the current level, or -1.
     TINT GetCurrentLevelNumber();
     TBOOL CanStartEvent(TINT a_iId);
-    void Unk7F08A2F8();
+    void RestoreAfterLoad();
     // Goes on with the saved game.
     void ContinueGame();
     void SaveNextLevel();
@@ -248,8 +248,8 @@ public:
     TINT FindBonusItem(const TCHAR *a_szName, TINT *a_piItem);
     // The picture of that one, and whether it is found.
     const TCHAR *GetBonusPicture(TINT a_iTrophy, TINT a_iItem, TBOOL *a_pbFound);
-    void Unk7F08BAA8();
-    void Unk7F08BAE8();
+    void OnLevelInputStart();
+    void OnLevelInputStop();
     void ShowEndLevelSave();
     void EndLevel(Event *a_pEvent);
     void EnterLevel(const TCHAR *a_szLevel, TBOOL a_bQuiet);
@@ -282,7 +282,7 @@ public:
     BonusData *m_pBonusData;     // 0x3D4
     TINT m_iLevel;               // 0x3D8: the current one, or -1
     TBOOL m_bQuiet;              // 0x3DC: the event is done without telling its entity
-    TINT m_iUnk3E0;              // 0x3E0
+    TINT m_iUnused3E0;              // 0x3E0
     AGameProgress m_oSaved;       // 0x3E4
     TString8 m_strMovie1;        // 0x400
     TString8 m_strMovie2;        // 0x40C
@@ -295,7 +295,7 @@ public:
     ALoadingText *m_pLoadingText; // 0x488
     TBOOL m_bShowLoading;        // 0x48C: the buttons don't work
     TINT m_iOldGroups;           // 0x490: the GUI's groups before
-    TINT m_iUnk494;              // 0x494
+    TINT m_iPaused;              // 0x494
 };
 
 #endif

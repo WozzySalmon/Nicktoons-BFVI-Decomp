@@ -12,7 +12,7 @@ TDEFINE_CLASS(AVolcanicGruntMelee, ASandGruntMelee, 0x10000, 16);
 
 AVolcanicGruntMelee::AVolcanicGruntMelee()
 {
-    m_iUnk210 = 0;
+    m_iUnused210 = 0;
 }
 
 AVolcanicGruntMelee::~AVolcanicGruntMelee() {}

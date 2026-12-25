@@ -80,7 +80,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     TResetMonitor::GetSingleton()->ExitOnReset(1);
     ShowHealthScreen();
     TResetMonitor::GetSingleton()->ExitOnReset(1);
-    ATextureLibraryManager::ms_pSingleton->m_bUnk1C = TTRUE;
+    ATextureLibraryManager::ms_pSingleton->m_bUnused1C = TTRUE;
     TResetMonitor::GetSingleton()->ExitOnReset(1);
     g_oTheApp.SetRenderWorld(TTRUE);
     TResetMonitor::GetSingleton()->ExitOnReset(1);

@@ -27,7 +27,7 @@ APropCrustyShell **ACrustyArmoured::ms_ppShells = TNULL;
 TINT ACrustyArmoured::ms_iNumShells = 0;
 
 ACrustyArmoured::ACrustyArmoured()
-    : m_iUnk1F8(0), m_pShell(TNULL), m_pTargetShell(TNULL), m_bLostShell(TFALSE), m_pEyes(TNULL), m_iArmNode(-1), m_iShellNode(-1),
+    : m_iUnused1F8(0), m_pShell(TNULL), m_pTargetShell(TNULL), m_bLostShell(TFALSE), m_pEyes(TNULL), m_iArmNode(-1), m_iShellNode(-1),
       m_pBoomerang(TNULL), m_fShellTimer(-1.0f), m_iLookAnim(-1), m_iNumBadJumps(0), m_fBadJumpTimer(0.0f)
 {
     m_pEyes = AModelFactory::ms_pSingleton->CreateInstance("CrustyEyes.trb", 1);
@@ -56,7 +56,7 @@ void ACrustyArmoured::SetActive(TBOOL a_bActive, TBOOL a_bUnk)
     if (a_bActive) {
         GetSchedule()->ResetComponent();
         m_pTargetShell = TNULL;
-        m_iUnk1F8 = 0;
+        m_iUnused1F8 = 0;
         APropCrustyShell *pShell = GetFreeShell();
         m_bLostShell = TFALSE;
         m_pShell = pShell;

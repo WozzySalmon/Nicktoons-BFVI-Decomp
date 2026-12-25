@@ -23,7 +23,7 @@ public:
 
     T2Array<AButtonPrompt, MAX_PROMPTS> m_aPrompts; // 0x54
     TINT m_iSet;                          // 0x1300
-    TINT m_iUnk1304;                      // 0x1304
+    TINT m_iUnused1304;                      // 0x1304
     TINT m_iNumPrompts;                   // 0x1308
 };
 

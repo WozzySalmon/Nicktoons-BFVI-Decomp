@@ -9,7 +9,7 @@
 #include "game/T2GUI.h"
 
 AGUIPages::AGUIPages()
-    : m_iNumPages(0), m_iPage(0), m_iState(STATE_Still), m_fUnk300(0.0f), m_bClosed(TFALSE)
+    : m_iNumPages(0), m_iPage(0), m_iState(STATE_Still), m_fUnused300(0.0f), m_bClosed(TFALSE)
 {
     Init();
 }

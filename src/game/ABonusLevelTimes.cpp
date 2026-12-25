@@ -32,7 +32,7 @@ void ABonusLevelTimes::Init()
     SetElementScale(&m_aTimes[TIME_Now], pData->m_fBonusTimesScale);
     SetElementScale(&m_aTimes[TIME_ToBeat], pData->m_fTimeToBeatScale);
     m_aTimes[TIME_Now].SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oBonusTimeText);
-    m_aTimes[TIME_ToBeat].SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnkF4);
+    m_aTimes[TIME_ToBeat].SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oTimeToBeatText);
     m_oPicture.SetMaterial(T2GUITextureSectionManager::GetTextureSection(pData->m_szBonusTimesPicture), TTRUE);
     AddChildTail(&m_oPicture);
     TFLOAT fWidth, fHeight;

@@ -1,4 +1,4 @@
-// The vibration of the controllers (Unite's game/Unk7F02E34C.cpp).
+// The vibration of the controllers (Unite's game/AJoinManager.cpp).
 #include <new>
 #include "game/AApplication.h"
 #include "game/AVibrationManager.h"

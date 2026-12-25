@@ -18,7 +18,7 @@ public:
 
         TWCHAR m_wszName[0x100]; // 0x0
         TFLOAT m_fValue;         // 0x200
-        TINT m_iUnk204;          // 0x204
+        TINT m_iUnused204;          // 0x204
     };
 
     // A text with its buffer (0x27C bytes).

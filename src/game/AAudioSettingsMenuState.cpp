@@ -83,26 +83,26 @@ void AAudioSettingsMenuState::OnInsertion()
     apSubtitles[1] = T2Locale::ms_pSingleton->GetString(0x3e);
     apSubtitles[2] = T2Locale::ms_pSingleton->GetString(0x3f);
 
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
 
-    m_pModeItem = m_oMenu.AddChoice(pMode, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
+    m_pModeItem = m_oMenu.AddChoice(pMode, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceValues, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
     m_pModeItem->AddValue(pMode0, TTRUE);
     m_pModeItem->AddValue(pMode1, TTRUE);
     TINT iMode = GetSpeakerMode();
     m_pModeItem->m_oValues.Choose(iMode);
 
-    m_pSubtitlesItem = m_oMenu.AddChoice(pSubtitles, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oUnk1E4, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
+    m_pSubtitlesItem = m_oMenu.AddChoice(pSubtitles, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceValues, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
     m_pSubtitlesItem->AddValue(apSubtitles[0], TTRUE);
     m_pSubtitlesItem->AddValue(apSubtitles[1], TTRUE);
     m_pSubtitlesItem->AddValue(apSubtitles[2], TTRUE);
     m_pSubtitlesItem->m_oValues.Choose(g_oTheApp.m_pSaveFile->m_pData->m_oSettings.m_uiSubtitles);
 
-    m_pVolumeItem1 = m_oMenu.AddBar(pVolume1, &AGUIManager::ms_pSingleton->m_pData->m_oUnk56C, &AGUIManager::ms_pSingleton->m_pData->m_oUnk5C0, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
+    m_pVolumeItem1 = m_oMenu.AddBar(pVolume1, &AGUIManager::ms_pSingleton->m_pData->m_oVolumeSlider, &AGUIManager::ms_pSingleton->m_pData->m_oVolumeSliderEntry, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
     m_pVolumeItem1->m_oBar.SetValue(m_fOldVolume1);
     m_pVolumeItem1->SetSound(TFALSE);
-    m_pVolumeItem2 = m_oMenu.AddBar(pVolume2, &AGUIManager::ms_pSingleton->m_pData->m_oUnk56C, &AGUIManager::ms_pSingleton->m_pData->m_oUnk5C0, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
+    m_pVolumeItem2 = m_oMenu.AddBar(pVolume2, &AGUIManager::ms_pSingleton->m_pData->m_oVolumeSlider, &AGUIManager::ms_pSingleton->m_pData->m_oVolumeSliderEntry, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
     m_pVolumeItem2->m_oBar.SetValue(m_fOldVolume2);
-    m_pVolumeItem3 = m_oMenu.AddBar(pVolume3, &AGUIManager::ms_pSingleton->m_pData->m_oUnk56C, &AGUIManager::ms_pSingleton->m_pData->m_oUnk5C0, &AGUIManager::ms_pSingleton->m_pData->m_oUnk33C);
+    m_pVolumeItem3 = m_oMenu.AddBar(pVolume3, &AGUIManager::ms_pSingleton->m_pData->m_oVolumeSlider, &AGUIManager::ms_pSingleton->m_pData->m_oVolumeSliderEntry, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
     m_pVolumeItem3->m_oBar.SetValue(m_fOldVolume3);
     m_pVolumeItem3->SetSound(TFALSE);
 

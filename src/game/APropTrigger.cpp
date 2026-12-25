@@ -38,8 +38,8 @@ void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
     m_iNumWaypoints = a_pProperties->m_iPairCount;
     for (TINT i = 0; i < a_pProperties->m_iPairCount; i++) {
         Waypoint &rWaypoint = m_aWaypoints[i];
-        rWaypoint.m_iPath = a_pProperties->m_pPairs[i].m_iUnk0;
-        rWaypoint.m_iPoint = a_pProperties->m_pPairs[i].m_iUnk4;
+        rWaypoint.m_iPath = a_pProperties->m_pPairs[i].m_iPath;
+        rWaypoint.m_iPoint = a_pProperties->m_pPairs[i].m_iPoint;
         rWaypoint.m_bToggled = TFALSE;
     }
     TINT iMessageID;
@@ -89,7 +89,7 @@ void APropTrigger::ToggleWaypoints()
 
 void APropTrigger::Untrigger()
 {
-    Unk7F0CBC24(this);
+    SendMessage10(this);
     for (TINT i = 0; i < m_iNumWaypoints; i++) {
         Waypoint &rWaypoint = m_aWaypoints[i];
         if (rWaypoint.m_bToggled) {

@@ -129,7 +129,7 @@ public:
     TINT m_iDestroyAnim;        // 0x154
     TINT m_iPickupType;         // 0x158: 23 for none
     TINT m_iPickupCount;        // 0x15C
-    TINT m_iUnk160;
+    TINT m_iUnused160;
     ABaseEntity *m_pCaller;     // 0x164: who destroys it, or gets the pickups
     TBOOL m_bSpawnPickups;      // 0x168: after m_fSpawnPickupsDelay
     TINT m_iMaxHitPoints;       // 0x16C: -1 for none
@@ -152,7 +152,7 @@ public:
     AShakerComponent *m_pShaker; // 0x1F8
     AFXCompositionInstance m_oExplosionFX; // 0x200
     AFXCompositionInstance m_oImpactFX;    // 0x2D0
-    T2DynamicVector<const TClass *> m_oUnk3A0;
+    T2DynamicVector<const TClass *> m_oUnused3A0;
     TBOOL m_bDone;              // 0x3B8: it has happened already (a saved game?)
     TBOOL m_bUnlocked;          // 0x3BC
     TINT m_iImpactSound;        // 0x3C0

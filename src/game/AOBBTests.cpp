@@ -25,15 +25,15 @@ public:
 
     void RunTests();
 
-    ACollisionObject *m_pUnk;
+    ACollisionObject *m_pObject;
 };
 
 class AOBBTestFunctor : public ACollisionFunctor {
 public:
-    AOBBTestFunctor(void *a_pUnk) : m_pUnk4(a_pUnk) {}
+    AOBBTestFunctor(void *a_pUnk) : m_pObject(a_pUnk) {}
     virtual TBOOL HitIgnorableObject(ACollisionObject *a_pObject);
 
-    void *m_pUnk4;
+    void *m_pObject;
 };
 
 TClass *AOBBTests::GetClass() const { return &ms_oClass; }
@@ -43,20 +43,20 @@ void AOBBTests::InitialiseClass() {}
 void AOBBTests::DeinitialiseClass() {}
 AOBBTests::AOBBTests()
 {
-    m_pUnk = new ACollisionObject(this, 0, -1);
-    m_pUnk->m_iGroups = -1;
-    m_pUnk->m_vCenter = TVector4(0.0f, 0.0f, 0.0f, 1.0f);
-    m_pUnk->SetHalfSize(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
-    m_pUnk->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
-    m_pUnk->SetRadius(1000.0f);
-    TSingleton<ACollisionManager2>::ms_pSingleton->AddObject(m_pUnk);
+    m_pObject = new ACollisionObject(this, 0, -1);
+    m_pObject->m_iGroups = -1;
+    m_pObject->m_vCenter = TVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    m_pObject->SetHalfSize(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
+    m_pObject->SetMatrix(TMatrix44::IDENTITY);
+    m_pObject->m_uiFlags80 |= ACollisionObject::FLAG_ORIENTED;
+    m_pObject->SetRadius(1000.0f);
+    TSingleton<ACollisionManager2>::ms_pSingleton->AddObject(m_pObject);
 }
 
 AOBBTests::~AOBBTests()
 {
-    RemoveNode(m_pUnk);
-    delete m_pUnk;
+    RemoveNode(m_pObject);
+    delete m_pObject;
 }
 
 // The linker left these functions out; only their constants are left of them.
@@ -157,15 +157,15 @@ static TSTRIPPED void AOBBTests_Stripped7(TFLOAT *a_pOut)
 
 void AOBBTests::RunTests()
 {
-    AOBBTestFunctor unk(m_pUnk);
-    m_pUnk->m_vCenter = TVector4::VEC_ZERO;
+    AOBBTestFunctor unk(m_pObject);
+    m_pObject->m_vCenter = TVector4::VEC_ZERO;
     TVector4 v4 = TVector4::VEC_ZERO;
     TFLOAT fOut;
     TFLOAT fUnk1;
     fOut = 0.0f;
     fUnk1 = 0.0f;
     TMatrix44 mat = TMatrix44::IDENTITY;
-    m_pUnk->SetMatrix(mat);
+    m_pObject->SetMatrix(mat);
 
     fUnk1 = 2.0f;
     fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
@@ -175,7 +175,7 @@ void AOBBTests::RunTests()
 
     for (TINT i = 0; i < 8; i++) {
         mat.RotateY(g_fPi * 0.25f);
-        m_pUnk->SetMatrix(mat);
+        m_pObject->SetMatrix(mat);
         fUnk1 = 2.0f;
         fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(3.0f, 0.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
@@ -186,7 +186,7 @@ void AOBBTests::RunTests()
     mat = TMatrix44::IDENTITY;
     for (TINT i = 0; i < 8; i++) {
         mat.RotateX(g_fPi * 0.25f);
-        m_pUnk->SetMatrix(mat);
+        m_pObject->SetMatrix(mat);
         fUnk1 = 2.0f;
         fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(0.0f, 3.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
@@ -197,7 +197,7 @@ void AOBBTests::RunTests()
     mat = TMatrix44::IDENTITY;
     for (TINT i = 0; i < 8; i++) {
         mat.RotateZ(g_fPi * 0.25f);
-        m_pUnk->SetMatrix(mat);
+        m_pObject->SetMatrix(mat);
         fUnk1 = 2.0f;
         fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(0.0f, -3.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
@@ -208,7 +208,7 @@ void AOBBTests::RunTests()
     mat = TMatrix44::IDENTITY;
     for (TINT i = 0; i < 8; i++) {
         mat.RotateZ(g_fPi * 0.25f);
-        m_pUnk->SetMatrix(mat);
+        m_pObject->SetMatrix(mat);
         fUnk1 = 2.0f;
         fn_7F07C420(TSingleton<ACollisionManager2>::ms_pSingleton, TVector4(0.0f, 0.0f, 0.0f, 1.0f),
                     TVector4(0.5f, 0.5f, 0.5f, 1.0f),
@@ -227,5 +227,5 @@ TClass AOBBTests::ms_oClass("AOBBTests", &TObject::ms_oClass, AOBBTests::CreateT
 
 inline TBOOL AOBBTestFunctor::HitIgnorableObject(ACollisionObject *a_pObject)
 {
-    return a_pObject != m_pUnk4;
+    return a_pObject != m_pObject;
 }

@@ -24,7 +24,7 @@ extern const TFLOAT g_fHalfPi;
 
 TDEFINE_CLASS(APatrick, APlayerEntity, 0x10000, 16);
 
-APatrick::APatrick() : m_fUnk4E0(0.0f), m_vSlideDirection(TVector4::VEC_POSX), m_fTilt(0.0f) {}
+APatrick::APatrick() : m_fUnused4E0(0.0f), m_vSlideDirection(TVector4::VEC_POSX), m_fTilt(0.0f) {}
 
 APatrick::~APatrick() {}
 
@@ -187,8 +187,8 @@ TBOOL APatrick::CanJumpFromState(TINT a_iState) { return a_iState == STATE_Attac
 TBOOL APatrick::CanSwapFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
 TBOOL APatrick::CanAttackFromState(TINT a_iState) { return a_iState == STATE_AttackEnd; }
 
-TINT APatrick::Unk85() { return GetData()->m_bUnkD8 != TFALSE; }
-TINT APatrick::Unk86() { return GetData()->m_bUnkD4 != TFALSE; }
+TINT APatrick::Unk85() { return GetData()->m_bAIFightsBack != TFALSE; }
+TINT APatrick::Unk86() { return GetData()->m_bAIBlocks != TFALSE; }
 const TCHAR *APatrick::GetModelName() { return GetData()->m_szModel; }
 TFLOAT APatrick::GetVisualRange() { return GetData()->m_fVisualRange; }
 TFLOAT APatrick::GetTargetRange() { return GetData()->m_fTargetRange; }

@@ -53,7 +53,7 @@ void AGameState::DestroyLoadIcon()
 AGameState::AGameState()
     : m_oInputButtons(1, TInputInterface::GetSingleton()->GetDeviceByIndex(&TInputDeviceKeyboard::ms_oClass, 0))
 {
-    m_iUnk24 = 0;
+    m_iUnused24 = 0;
     m_uiStateFlags = TFALSE;
     m_oInputButtons.AddButton(TInputDeviceKeyboard::KEY_GRAVE);
 }

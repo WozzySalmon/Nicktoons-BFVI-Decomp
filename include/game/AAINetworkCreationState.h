@@ -138,7 +138,7 @@ public:
     Button *m_apButtons[NUM_BUTTONS];                         // 0x80
     TBOOL m_bEntitiesHidden;                                  // 0xC0
     T2DynamicVector<HiddenEntity> m_oHiddenEntities;          // 0xC4
-    TBOOL m_bUnkDC;                                           // 0xDC: cleared by the build buttons
+    TBOOL m_bDeletedByHand;                                           // 0xDC: cleared by the build buttons
     TBOOL m_bQuit;                                            // 0xE0
     AInputButtons *m_pMouseButtons;                            // 0xE4
     AInputButtons *m_pKeys;                                    // 0xE8

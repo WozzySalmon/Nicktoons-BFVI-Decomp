@@ -7,8 +7,7 @@
 class T2GUIMaterial;
 struct T2GUITextureSection;
 
-// A picture: a GUI element that draws one textured rectangle (0x78 bytes;
-// TUnk7F2AE5C0 in Nicktoons Unite!). Code in game/T2GUIRectangle.cpp.
+// A picture: a GUI element that draws one textured rectangle (0x78 bytes). Code in game/T2GUIRectangle.cpp.
 class T2GUIRectangle : public T2GUIElement {
 public:
     T2GUIRectangle();

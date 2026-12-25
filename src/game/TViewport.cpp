@@ -5,7 +5,7 @@
 #include "toshi/TMemory.h"
 
 TViewport::TViewport(TBOOL a_bFlag)
-    : m_bAllowBackgroundClear(TTRUE), m_bAllowDepthClear(TTRUE), m_bDefaultBeginRender(TTRUE), m_aUnk18(TTRUE), m_bInViewport(TFALSE),
+    : m_bAllowBackgroundClear(TTRUE), m_bAllowDepthClear(TTRUE), m_bDefaultBeginRender(TTRUE), m_bUnused18(TTRUE), m_bInViewport(TFALSE),
       m_oRenderContext(TRenderInterface::GetSingleton())
 {
     m_pRenderCtx = TRenderInterface::GetSingleton()->CreateRenderContext();
@@ -115,10 +115,10 @@ void TViewport::SetBackgroundColor(TUINT8 a_cR, TUINT8 a_cG, TUINT8 a_cB, TUINT8
     }
 }
 
-void TViewport::Unk7F181EC4(void *a_pUnk)
+void TViewport::SetMemBlock(void *a_pUnk)
 {
-    m_pUnk00 = a_pUnk;
-    ChangeEvent aEvent[1] = { ChangeEvent_Unk7F181EC4 };
+    m_pMemBlock = a_pUnk;
+    ChangeEvent aEvent[1] = { ChangeEvent_MemBlock };
     ChangeSKU(aEvent);
 }
 

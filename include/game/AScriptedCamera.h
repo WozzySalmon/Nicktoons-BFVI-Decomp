@@ -28,7 +28,7 @@ public:
     TBOOL m_bLoaded;                  // 0x304
     TINT m_iBone;                     // 0x308
     TINT m_iSequence;                 // 0x30C
-    TFLOAT m_fUnk310;                 // 0x310
+    TFLOAT m_fAnimationTime;                 // 0x310
     TAnimation *m_pAnimation;         // 0x314
 };
 

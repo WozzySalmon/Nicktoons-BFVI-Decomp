@@ -90,11 +90,11 @@ TINT ASandMonster::GetMaxTasks() { return GetData()->m_iMaxTasks; }
 
 TFLOAT ASandMonster::GetQuicksandScale() { return GetData()->m_fQuicksandScale; }
 
-TFLOAT ASandMonster::GetUnkB4() { return GetData()->m_fUnkB4; }
+TFLOAT ASandMonster::GetTrapTime() { return GetData()->m_fTrapTime; }
 
-TFLOAT ASandMonster::GetUnkB8() { return GetData()->m_fUnkB8; }
+TFLOAT ASandMonster::GetShakeOffTime() { return GetData()->m_fShakeOffTime; }
 
-TFLOAT ASandMonster::GetUnkBC() { return GetData()->m_fUnkBC; }
+TFLOAT ASandMonster::GetShakeDelay() { return GetData()->m_fShakeDelay; }
 
 TFLOAT ASandMonster::GetRecoilFactor() { return GetData()->m_fRecoilFactor; }
 
@@ -425,7 +425,7 @@ TBOOL ASandMonster::IsDead()
     return m_iHealth <= 0;
 }
 
-void ASandMonster::Unk7F0D8BD4() {}
+void ASandMonster::OnQuicksand() {}
 
 void ASandMonster::InitJump()
 {

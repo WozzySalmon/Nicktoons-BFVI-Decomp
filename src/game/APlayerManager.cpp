@@ -349,7 +349,7 @@ void APlayerManager::Update(TFLOAT a_fDeltaTime)
         if (m_fRestartTime <= 0.0f) {
             for (TINT i = 0; i < m_oPlayers.Size(); i++)
                 m_oPlayers.At(i)->m_pPlayer->Restart();
-            AGameEventManager::ms_pSingleton->Unk7F08A230();
+            AGameEventManager::ms_pSingleton->RestoreAfterRestart();
         }
     } else {
         m_bAllDead = TTRUE;
@@ -452,12 +452,12 @@ void APlayerManager::SwapPlayers()
     m_iMainPlayer = !m_iMainPlayer;
 }
 
-TBOOL APlayerManager::Unk7F10EC08()
+TBOOL APlayerManager::IsAnyPlayerCelebrating()
 {
     TINT iCount = m_oPlayers.Size();
     for (TINT i = 0; i < iCount; i++) {
         APlayer *pPlayer = GetPlayerAt(i);
-        if (pPlayer != TNULL && ((APlayerBehaviour *)pPlayer->m_pPlayer->GetBehaviour())->m_eForced == 3)
+        if (pPlayer != TNULL && ((APlayerBehaviour *)pPlayer->m_pPlayer->GetBehaviour())->m_eForced == APlayerBehaviour::FORCED_Celebrate)
             return TTRUE;
     }
     return TFALSE;

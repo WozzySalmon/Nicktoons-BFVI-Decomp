@@ -73,7 +73,7 @@ public:
 
     const AGUIValueListStyle *m_pValueStyle; // 0x4B8
     AGUIHorizontalList m_oValues;                 // 0x4BC
-    AGUIText m_oUnk87C;                 // 0x87C
+    AGUIText m_oUnused87C;                 // 0x87C
 };
 
 // One with values one below the other (0x9F0 bytes). Code in
@@ -94,7 +94,7 @@ public:
 
     const AGUIValueListStyle *m_pValueStyle; // 0x4B8
     AGUIVerticalList m_oValues;                 // 0x4BC
-    AGUIText m_oUnk87C;                 // 0x87C
+    AGUIText m_oUnused87C;                 // 0x87C
 };
 
 // One with a bar and the bar's value as a number from 0 to 10 (0xC60 bytes).

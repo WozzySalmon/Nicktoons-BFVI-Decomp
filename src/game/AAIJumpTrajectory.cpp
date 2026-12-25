@@ -416,7 +416,7 @@ void AAIJumpTrajectory::CollectHits(ACollisionHitPool *a_pHits, ABaseEntity *a_p
 
     ACollisionManager2BoxQuery oQuery;
     oQuery.m_pFilter = TNULL;
-    oQuery.m_iUnk00 = 2;
+    oQuery.m_iUnused00 = 2;
     oQuery.m_vCentre = vCentre;
     oQuery.m_vExtents = vExtents;
     oQuery.m_iMask = GetPathfinding(a_pOwner)->GetEntity()->GetCollisionMask();

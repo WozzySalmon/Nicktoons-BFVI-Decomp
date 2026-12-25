@@ -31,9 +31,9 @@ public:
 
 // Like it, but only its destructor is left in the game. Code in
 // game/APickupCount.cpp.
-class TUnk7F062B04 : public T2GUIElement {
+class APickupCountOfTotal : public T2GUIElement {
 public:
-    virtual ~TUnk7F062B04();
+    virtual ~APickupCountOfTotal();
 
     AGUIPolygon *m_pPicture; // 0x54
     AGUIText *m_pText;    // 0x58

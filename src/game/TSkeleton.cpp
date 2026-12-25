@@ -318,7 +318,7 @@ TAnimation *TSkeletonInstance::AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT 
     a_fDestWeight = AnimMin(a_fDestWeight, 1.0f);
     TUINT16 eFlags = a_uiFlags;
     pAnimation->m_eFlags = eFlags | TAnimation::Flags_Active;
-    pAnimation->m_iUnk3 = 0;
+    pAnimation->m_iUnused10 = 0;
     pAnimation->m_fSpeed = 1.0f;
     pAnimation->m_fWeight = 0.0f;
     pAnimation->m_fDestWeight = a_fDestWeight;

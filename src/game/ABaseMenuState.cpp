@@ -167,7 +167,7 @@ TINT ABaseMenuState::CheckForControllerRemoval()
     return !AInputManager2::ms_pSingleton->m_oInGameControllers.IsEmpty();
 }
 
-void ABaseMenuState::Unk7F045AF8()
+void ABaseMenuState::OnRender()
 {
-    TSingleton<AMenuBackground>::ms_pSingleton->Unk7F05100C();
+    TSingleton<AMenuBackground>::ms_pSingleton->OnRender();
 }

@@ -312,7 +312,7 @@ void T2DynamicVector<APropTriggerEnemyGroup::EnemyInfo>::Clear()
 
 APropTriggerEnemyGroup::EnemyInfo::EnemyInfo(const EnemyInfo &a_rcOther)
     : m_iTarget(a_rcOther.m_iTarget), m_iEnemyType(a_rcOther.m_iEnemyType), m_vPosition(a_rcOther.m_vPosition),
-      m_qUnk20(a_rcOther.m_qUnk20), m_uiUnk30(a_rcOther.m_uiUnk30), m_strUnk34(a_rcOther.m_strUnk34), m_iUnk38(a_rcOther.m_iUnk38),
+      m_qRotation(a_rcOther.m_qRotation), m_uiUnused30(a_rcOther.m_uiUnused30), m_strUnused34(a_rcOther.m_strUnused34), m_iUnused38(a_rcOther.m_iUnused38),
       m_eState(a_rcOther.m_eState), m_pPath(a_rcOther.m_pPath)
 {
 }

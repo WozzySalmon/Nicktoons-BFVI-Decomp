@@ -41,7 +41,7 @@ public:
     CellNode *m_pCellNodes;                          // 0x1C
     TINT m_iNumBuiltCells;                           // 0x20
     TINT m_iNumCellSettings;                         // 0x24
-    TINT m_iUnk28;
+    TINT m_iUnused28;
     TVector3 m_ViewModelPos;                         // 0x2C
     t_RenderCallback m_fnRender;                     // 0x38
 };

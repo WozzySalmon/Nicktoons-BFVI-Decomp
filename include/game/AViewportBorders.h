@@ -14,7 +14,7 @@ public:
     virtual void Render();
 
     AXYZViewportManager *m_pViewports; // 0x54
-    TINT m_iUnk58;                     // 0x58
+    TINT m_iUnused58;                     // 0x58
 };
 
 #endif

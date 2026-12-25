@@ -120,15 +120,15 @@ TBOOL ASandGruntMissile::UpdateCurrentStateTask(TFLOAT a_fDeltaTime)
 
 void ASandGruntMissile::InitIdleState()
 {
-    m_fUnk174 = 0.2f;
+    m_fFidgetTimer = 0.2f;
     AEnemy::InitIdleState();
 }
 
 TBOOL ASandGruntMissile::UpdateIdleState(TFLOAT a_fDeltaTime)
 {
     if (m_iEntityState == STATE_Idle) {
-        m_fUnk174 -= a_fDeltaTime;
-        if (m_fUnk174 <= 0.0f) {
+        m_fFidgetTimer -= a_fDeltaTime;
+        if (m_fFidgetTimer <= 0.0f) {
             if (m_pProjectile) {
                 TINT iState;
                 if (ARandom::GetSingleton()->m_oRandom.GetInt(1) == 0)
@@ -139,7 +139,7 @@ TBOOL ASandGruntMissile::UpdateIdleState(TFLOAT a_fDeltaTime)
             }
         }
     } else if (HasStateTimedOut()) {
-        m_fUnk174 = 0.2f;
+        m_fFidgetTimer = 0.2f;
         SetState(STATE_Idle);
     }
     return TFALSE;

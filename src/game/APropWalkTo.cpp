@@ -47,8 +47,8 @@ void APropWalkTo::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(&m_aiCharacters[3], "Character4");
     a_pProperties->GetBoolValue(&m_bBlackOnTrigger, "BlackOnTrigger");
     for (TINT i = 0; i < m_iNumCharacters; i++) {
-        m_apPaths[i] = &g_pWaypointData->GetPath(a_pProperties->m_pPairs[i].m_iUnk0);
-        m_aiPoints[i] = m_aiStarts[i] = a_pProperties->m_pPairs[i].m_iUnk4;
+        m_apPaths[i] = &g_pWaypointData->GetPath(a_pProperties->m_pPairs[i].m_iPath);
+        m_aiPoints[i] = m_aiStarts[i] = a_pProperties->m_pPairs[i].m_iPoint;
     }
 }
 
@@ -143,9 +143,9 @@ AWaypointDataPoint *APropWalkTo::GetNextPoint(TINT a_iCharacter, TINT a_iPoint, 
         if (rPoint.m_pNext[i].m_iFlags & 1) {
             if (!pNext) {
                 iNext = rPoint.m_pNext[i].m_iPoint;
-                pNext = m_apPaths[a_iCharacter]->Unk7F126654(iNext);
+                pNext = m_apPaths[a_iCharacter]->GetPointPointer(iNext);
             } else if (!pSecond) {
-                pSecond = m_apPaths[a_iCharacter]->Unk7F126654(rPoint.m_pNext[i].m_iPoint);
+                pSecond = m_apPaths[a_iCharacter]->GetPointPointer(rPoint.m_pNext[i].m_iPoint);
             }
         }
     }

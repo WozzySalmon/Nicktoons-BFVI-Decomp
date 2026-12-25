@@ -11,7 +11,7 @@ class ABaseEntity;
 class TObject;
 class ACollisionModelInstance;
 
-// A collision object (0xD0 bytes; TUnk7F068444 in Nicktoons Unite!): a box,
+// A collision object (0xD0 bytes): a box,
 // which here can be turned, or the meshes of a model. Code in
 // game/ACollisionObject.cpp.
 class ACollisionObject : public T2DList<ACollisionObject>::Node {

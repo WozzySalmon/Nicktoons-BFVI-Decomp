@@ -44,8 +44,8 @@ GCSaveLoadState *GCDeleteFileState::Run(TFLOAT a_fDeltaTime)
             break;
         switch (m_iChoice) {
         case 1:
-            if (m_pSKU->GetMode() == SaveLoadSKU::MODE_Load || m_pSKU->GetMode() == SaveLoadSKU::MODE_Unk1 ||
-                m_pSKU->GetMode() == SaveLoadSKU::MODE_Unk9) {
+            if (m_pSKU->GetMode() == SaveLoadSKU::MODE_Load || m_pSKU->GetMode() == SaveLoadSKU::MODE_NewGameLoad ||
+                m_pSKU->GetMode() == SaveLoadSKU::MODE_ChangedCardLoad) {
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
                 return new GCMessageState(0x1CF);
@@ -57,7 +57,7 @@ GCSaveLoadState *GCDeleteFileState::Run(TFLOAT a_fDeltaTime)
             delete this;
             return new GCCheckCardState();
         case 3:
-            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1) {
+            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad) {
                 m_pSKU->m_iResult = -6;
                 delete this;
                 return TNULL;
@@ -78,7 +78,7 @@ GCSaveLoadState *GCDeleteFileState::Run(TFLOAT a_fDeltaTime)
             break;
         }
         if (m_pSKU->m_iCardResult == 0) {
-            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk1 || m_pSKU->m_iMode == SaveLoadSKU::MODE_Unk9)
+            if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad || m_pSKU->m_iMode == SaveLoadSKU::MODE_ChangedCardLoad)
                 m_pSKU->m_iResult = -2;
             else
                 m_pSKU->m_iResult = -3;
@@ -95,8 +95,8 @@ GCSaveLoadState *GCDeleteFileState::Run(TFLOAT a_fDeltaTime)
             m_pSKU->m_iResult = -3;
             switch (m_pSKU->m_iMode) {
             case SaveLoadSKU::MODE_Load:
-            case SaveLoadSKU::MODE_Unk1:
-            case SaveLoadSKU::MODE_Unk9:
+            case SaveLoadSKU::MODE_NewGameLoad:
+            case SaveLoadSKU::MODE_ChangedCardLoad:
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
                 return new GCMessageState(0x1CF);
@@ -119,10 +119,10 @@ void GCDeleteFileState::SetStep(TINT a_iStep)
     case 1:
         m_pSKU->ShowText(TNULL, 5.0f);
         switch (m_pSKU->m_iMode) {
-        case SaveLoadSKU::MODE_Unk1:
+        case SaveLoadSKU::MODE_NewGameLoad:
             Ask4(0x1F0, 0x60, 0x60, 0x60, 0x60, 0x60, -1, 0x66, 0x5F, 0x61, 0x1F1);
             break;
-        case SaveLoadSKU::MODE_Unk2:
+        case SaveLoadSKU::MODE_LoadGameLoad:
             Ask3(0x1F0, 0x60, 0x60, 0x60, 0x60, -1, 0x61, 0x5F, 0x1F1);
             break;
         default:

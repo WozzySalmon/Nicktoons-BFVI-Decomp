@@ -117,7 +117,7 @@ TBOOL AFuriousFlora::UpdateAttackState(TFLOAT a_fDeltaTime)
 
 void AFuriousFlora::InitIdleState()
 {
-    m_fUnk174 = 0.75f;
+    m_fFidgetTimer = 0.75f;
     AEnemy::InitIdleState();
 }
 
@@ -125,13 +125,13 @@ TBOOL AFuriousFlora::UpdateIdleState(TFLOAT a_fDeltaTime)
 {
     if (m_iEntityState == STATE_Idle) {
         ((AEnemyBehaviour *)GetBehaviour())->FaceEnemyPredictedPosition(0.5f, TFALSE, TNULL);
-        m_fUnk174 -= a_fDeltaTime;
-        if (m_fUnk174 <= 0.0f) {
+        m_fFidgetTimer -= a_fDeltaTime;
+        if (m_fFidgetTimer <= 0.0f) {
             if (!m_pProjectile)
                 SetState(STATE_Fidget);
         }
     } else if (HasStateTimedOut()) {
-        m_fUnk174 = 0.75f;
+        m_fFidgetTimer = 0.75f;
         SetState(STATE_Idle);
     }
     return TFALSE;
@@ -210,7 +210,7 @@ void AFuriousFlora::ThrowProjectile()
         m_pProjectile->m_iAttackType = 37;
         m_pProjectile->m_iRecoil = GetData()->m_iProjectileRecoil;
         m_pProjectile->m_fBurstRadius = GetData()->m_fSeedPodRadius;
-        m_pProjectile->m_fRadius = GetData()->m_fUnkB4;
+        m_pProjectile->m_fRadius = GetData()->m_fProjectileRadius;
         m_pProjectile = TNULL;
     }
 }

@@ -28,7 +28,7 @@ void ACheatPanel::Init()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oTitle.ShowText(T2Locale::ms_pSingleton->GetString(0x71), TTRUE);
-    m_oTitle.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oTitle.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oBox.SetDimensions(pData->m_vCheatBoxSize.x, pData->m_vCheatBoxSize.y);
     m_oTitle.SetAnchors(0, 0);
     m_oKeys.SetAnchors(0, 0);

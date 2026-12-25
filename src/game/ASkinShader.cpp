@@ -11,7 +11,7 @@ TDEFINE_CLASS_NORUNTIME(ASkinMaterial, TMaterial, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(ASkinMesh, TMesh, 0x10000, 1);
 
 ASkinShader::ASkinShader()
-    : m_iUnk10(0), m_iUnk14(128), m_fUnk18(1.0f), m_iUnk1C(0)
+    : m_iUnused10(0), m_iUnused14(128), m_fUnused18(1.0f), m_iUnused1C(0)
 {
 }
 
@@ -20,7 +20,7 @@ ASkinShader::~ASkinShader()
 }
 
 ASkinMaterial::ASkinMaterial()
-    : m_eBlendMode(BLENDMODE_DEFAULT), m_iUnk50(1)
+    : m_eBlendMode(BLENDMODE_DEFAULT), m_iUnused50(1)
 {
 }
 
@@ -40,7 +40,7 @@ void ASkinMaterial::SetBlendMode(BLENDMODE a_eBlendMode, TBOOL a_bUnk)
 }
 
 ASkinMesh::ASkinMesh()
-    : m_uiUnk10(0), m_pOwnMaterial(TNULL)
+    : m_uiUnused10(0), m_pOwnMaterial(TNULL)
 {
 }
 

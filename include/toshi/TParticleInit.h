@@ -39,7 +39,7 @@ public:
     };
 
     struct TRBHeader {
-        TUINT32 m_uiUnk0; // 0x0
+        TUINT32 m_uiUnused0; // 0x0
         TUINT32 m_eType;  // 0x4
         TUINT32 m_uiSize; // 0x8 (with the data that follows)
     };
@@ -72,7 +72,7 @@ public:
     };
     struct MinMaxData : TParticleInit::TRBHeader {
         TVector3 m_vMin;  // 0xC
-        TFLOAT m_fUnk18;  // 0x18
+        TFLOAT m_fUnused18;  // 0x18
         TVector3 m_vMax;  // 0x1C
     };
     // What the numbers are depends on the function.

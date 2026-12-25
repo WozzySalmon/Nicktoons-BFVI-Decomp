@@ -32,7 +32,7 @@ void AReturnToBaseCampState::OnInsertion()
     const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x28);
     const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x31);
     const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(0x32);
-    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oUnk34);
+    m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
@@ -52,17 +52,17 @@ void AReturnToBaseCampState::OnRemoval()
 
         AGameEventManager *pUnk = AGameEventManager::ms_pSingleton;
         if (!pUnk->IsInBaseCamp() && !pUnk->IsInBonusLevel()) {
-            TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(1, 1);
+            TSingleton<AMenuBackground>::ms_pSingleton->SetEndLevel(1, 1);
         } else {
             AGameEventManager::ms_pSingleton->SkipToEndLevel();
-            TSingleton<AMenuBackground>::ms_pSingleton->Unk7F050D14(0, 0);
+            TSingleton<AMenuBackground>::ms_pSingleton->SetEndLevel(0, 0);
             g_oTheApp.SetPaused(0);
             return;
         }
         pUnk->SaveLevel(pUnk->GetLastBaseCamp(), TNULL, 1, 0);
         pUnk->LeaveLevel();
         AGameStateController::ms_pSingleton->PopCurrentState();
-        AGameEventManager::ms_pSingleton->m_iUnk494 = 0;
+        AGameEventManager::ms_pSingleton->m_iPaused = 0;
         return;
     }
     case 1:

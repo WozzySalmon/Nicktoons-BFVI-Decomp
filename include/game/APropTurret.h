@@ -87,8 +87,8 @@ public:
     TFLOAT m_fBurstTiming;      // 0x1D8
     TFLOAT m_fBurstTime;        // 0x1DC: since the last shot
     TFLOAT m_fIdleTime;         // 0x1E0
-    TBOOL m_bUnk1E4;            // 0x1E4: always TFALSE
-    TBOOL m_bUnk1E8;            // 0x1E8: always TFALSE; it wouldn't do anything
+    TBOOL m_bStaysWhenDestroyed;            // 0x1E4: always TFALSE
+    TBOOL m_bStopped;            // 0x1E8: always TFALSE; it wouldn't do anything
     TFLOAT m_fDeathFlyDelay;    // 0x1EC: -1 for never
     TFLOAT m_fDeathYVelocity;   // 0x1F0
     AShadow m_oShadow;     // 0x200

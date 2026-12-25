@@ -13,8 +13,8 @@ struct AOozeTurfGruntData : public AEnemyTypeData {
     TFLOAT m_fAttackRangeOptimal; // 0x90
     TFLOAT m_fEruptionSpeed; // 0x94
     TUINT8 m_aUnk98[0x8];
-    TFLOAT m_fUnkA0;
-    TFLOAT m_fUnkA4;
+    TFLOAT m_fUnusedA0;
+    TFLOAT m_fUnusedA4;
     TFLOAT m_fMeleeRange; // 0xA8
     TFLOAT m_fMeleeMinDot; // 0xAC
 };

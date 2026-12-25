@@ -7,11 +7,11 @@
 #include "game/APickupData.h"
 
 // The type's data (APickup::GetTypeData).
-struct TPickupData {
-    TINT m_iUnk00;
-    TINT m_iUnk04;
-    TFLOAT m_fUnk08;
-    TINT m_iUnk0C;
+struct APickupGenericData {
+    TINT m_iUnused00;
+    TINT m_iAmount;
+    TFLOAT m_fDyingTime;
+    TINT m_iNumFlashes;
 };
 
 class APickupGeneric : public APickupSolid {
@@ -24,8 +24,8 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);
     virtual void PostCreate();
     virtual const TCHAR *GetModelName();
-    virtual TFLOAT GetDyingTime() { return ((TPickupData *)GetTypeData())->m_fUnk08; }
-    virtual TINT GetNumFlashes() { return ((TPickupData *)GetTypeData())->m_iUnk0C; }
+    virtual TFLOAT GetDyingTime() { return ((APickupGenericData *)GetTypeData())->m_fDyingTime; }
+    virtual TINT GetNumFlashes() { return ((APickupGenericData *)GetTypeData())->m_iNumFlashes; }
 };
 
 
@@ -66,7 +66,7 @@ void APickupGeneric::ProcessParams(AEntityParams *a_pProperties)
 
 TINT APickupGeneric::GetAmount()
 {
-    return ((TPickupData *)GetTypeData())->m_iUnk04;
+    return ((APickupGenericData *)GetTypeData())->m_iAmount;
 }
 
 const TCHAR *APickupGeneric::GetModelName()

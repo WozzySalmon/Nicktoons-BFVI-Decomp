@@ -40,7 +40,7 @@ public:
     // What it tells a player with packet 26.
     struct Wind {
         TBOOL m_bAtEnd; // the player is near the end of the box
-        TINT m_aiUnk4[3]; // not set
+        TINT m_aiUnused4[3]; // not set
     };
 
     APropWindZone();

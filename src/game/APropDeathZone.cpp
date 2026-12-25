@@ -52,7 +52,7 @@ void APropDeathZone::ProcessParams(AEntityParams *a_pProperties)
 {
     AInvisibleEntity::ProcessParams(a_pProperties);
     if (a_pProperties->m_iPairCount > 0) {
-        AWaypointDataPath oPath = g_pWaypointData->GetPath(a_pProperties->m_pPairs[0].m_iUnk0);
+        AWaypointDataPath oPath = g_pWaypointData->GetPath(a_pProperties->m_pPairs[0].m_iPath);
         m_vRespawnPoint = oPath.GetPoint(0).m_pNode->m_vPosition;
         m_uiZoneFlags |= FLAG_HasRespawnPoint;
     }

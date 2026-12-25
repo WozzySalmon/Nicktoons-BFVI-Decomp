@@ -5,8 +5,7 @@
 #include "game/AInputManager2.h"
 #include "game/TStaticSingleton.h"
 
-// The vibration of the controllers (0x49C bytes; TUnk801956B8 in Nicktoons
-// Unite!), kept in AVibrationManager::ms_pSingleton. Code in game/AVibrationManager.cpp.
+// The vibration of the controllers (0x49C bytes), kept in AVibrationManager::ms_pSingleton. Code in game/AVibrationManager.cpp.
 class AVibrationManager : public TStaticSingleton<AVibrationManager> {
 public:
     typedef TInputGCDeviceController::MotorCommand MotorCommand;

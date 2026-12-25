@@ -52,7 +52,7 @@ void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData)
             pContext->SetModelViewMatrix(oScaled);
         }
         if (bWorld) {
-            ((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_bUnk100 = TFALSE;
+            ((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_bNoInstance = TFALSE;
             AMaterialManager::ms_pSingleton->UpdateUVs(a_pInstance);
         }
         if (pModel->m_uiFlags & AModelInstance::FLAG_OwnLight)
@@ -78,7 +78,7 @@ void RenderModelInstance(TModelInstance *a_pInstance, void *a_pUserData)
                 pMesh->m_pMaterial = pMaterial;
         }
         if (bWorld)
-            ((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_bUnk100 = TTRUE;
+            ((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_bNoInstance = TTRUE;
         if (bScaled)
             TRenderInterface::ms_pSingleton->GetCurrentContext()->SetModelViewMatrix(oModelView);
     }

@@ -26,13 +26,13 @@ public:
 
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
-    TINT m_iUnkA0; // 0xa0
-    TINT m_iUnkA4; // 0xa4
-    TINT m_iUnkA8; // 0xa8
-    TINT m_iUnkAC; // 0xac
-    TINT m_iUnkB0; // 0xb0
-    TINT m_iUnkB4; // 0xb4
-    TINT m_iUnkB8; // 0xb8
+    TINT m_iSwitchBlockOnTriggered; // 0xa0
+    TINT m_iSwitchAttackOnTriggered; // 0xa4
+    TINT m_iBlock; // 0xa8
+    TINT m_iAttack; // 0xac
+    TINT m_iDamage; // 0xb0
+    TINT m_iRecoil; // 0xb4
+    TINT m_iAffectEnemies; // 0xb8
 };
 
 TClass *APropVolume::GetClass() const { return &ms_oClass; }
@@ -46,13 +46,13 @@ TClass APropVolume::ms_oClass("APropVolume", &AInvisibleEntity::ms_oClass, AProp
 
 APropVolume::APropVolume()
 {
-    m_iUnkA0 = 0;
-    m_iUnkA4 = 0;
-    m_iUnkA8 = 0;
-    m_iUnkAC = 0;
-    m_iUnkB0 = 0;
-    m_iUnkB4 = 0;
-    m_iUnkB8 = 0;
+    m_iSwitchBlockOnTriggered = 0;
+    m_iSwitchAttackOnTriggered = 0;
+    m_iBlock = 0;
+    m_iAttack = 0;
+    m_iDamage = 0;
+    m_iRecoil = 0;
+    m_iAffectEnemies = 0;
     m_pFlags->m_uFlags |= 0x4000;
 }
 
@@ -61,21 +61,21 @@ APropVolume::~APropVolume() {}
 void APropVolume::ProcessParams(AEntityParams *a_pProps)
 {
     AInvisibleEntity::ProcessParams(a_pProps);
-    a_pProps->GetBoolValue(&m_iUnkA0, "SwitchBlockOnTriggered");
-    a_pProps->GetBoolValue(&m_iUnkA4, "SwitchAttackOnTriggered");
-    a_pProps->GetBoolValue(&m_iUnkA8, "Block");
-    a_pProps->GetBoolValue(&m_iUnkAC, "Attack");
-    if (m_iUnkA8 == 1 || m_iUnkAC == 1) {
+    a_pProps->GetBoolValue(&m_iSwitchBlockOnTriggered, "SwitchBlockOnTriggered");
+    a_pProps->GetBoolValue(&m_iSwitchAttackOnTriggered, "SwitchAttackOnTriggered");
+    a_pProps->GetBoolValue(&m_iBlock, "Block");
+    a_pProps->GetBoolValue(&m_iAttack, "Attack");
+    if (m_iBlock == 1 || m_iAttack == 1) {
         GetCollisionObject()->m_iGroups = -1;
     }
-    a_pProps->GetValue(&m_iUnkB0, "Damage");
-    a_pProps->GetValue(&m_iUnkB4, "Recoil");
-    a_pProps->GetBoolValue(&m_iUnkB8, "AffectEnemies");
+    a_pProps->GetValue(&m_iDamage, "Damage");
+    a_pProps->GetValue(&m_iRecoil, "Recoil");
+    a_pProps->GetBoolValue(&m_iAffectEnemies, "AffectEnemies");
 }
 
 TVector4 APropVolume::GetReactionForce(void *a_pUnk, ABaseEntity *a_pEntity)
 {
-    if (m_iUnkAC == 1) {
+    if (m_iAttack == 1) {
         TVector4 vDirection = a_pEntity->GetPosition() - GetPosition();
         vDirection.NormaliseXZ();
         return vDirection * 4.5f;
@@ -88,12 +88,12 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
     AInvisibleEntity *pSender = (AInvisibleEntity *)a_pEntity;
     if (a_rPacket.m_iMessage == 3) {
         AEntityTouch *pTouch = (AEntityTouch *)a_rPacket.m_pData;
-        if (m_iUnkAC == 0) {
+        if (m_iAttack == 0) {
             return;
         }
         TUINT32 uiFlags = pSender->m_pFlags->m_uFlags;
         if ((uiFlags & 0x10) == 0) {
-            if (m_iUnkB8 == 0) {
+            if (m_iAffectEnemies == 0) {
                 return;
             }
             TBOOL bAttack = TTRUE;
@@ -111,17 +111,17 @@ void APropVolume::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPacket &
             vDirection = pTouch->m_vPosition - GetPosition();
         }
         vDirection.NormaliseXZ();
-        AAttackMessage oHit(0, pTouch->m_vPosition, m_iUnkB0, m_iUnkB4, vDirection, 0);
+        AAttackMessage oHit(0, pTouch->m_vPosition, m_iDamage, m_iRecoil, vDirection, 0);
         AEntityIOPacket oPacket(7, &oHit);
         pSender->HandleEntityIO((ABaseEntity *)(TObject *)this, oPacket);
     } else if (a_rPacket.m_iMessage == 1) {
-        if (m_iUnkA4 != 0) {
-            m_iUnkAC ^= 1;
+        if (m_iSwitchAttackOnTriggered != 0) {
+            m_iAttack ^= 1;
         }
-        if (m_iUnkA0 != 0) {
-            m_iUnkA8 ^= 1;
+        if (m_iSwitchBlockOnTriggered != 0) {
+            m_iBlock ^= 1;
         }
-        if (m_iUnkA8 != 0 || m_iUnkAC != 0)
+        if (m_iBlock != 0 || m_iAttack != 0)
             GetCollisionObject()->m_iGroups = -1;
         else
             GetCollisionObject()->m_iGroups = 0;

@@ -1,10 +1,10 @@
-// The loaded texture files (Unite's scene loader, game/Unk7F060BF0.cpp).
+// The loaded texture files (Unite's scene loader, game/AMaterialLibraryManagerList.cpp).
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/AMaterialLibraryManagerList.h"
 
 AMaterialLibraryManagerList *AMaterialLibraryManagerList::ms_pSingleton = TNULL;
-TINT AMaterialLibraryManagerList::ms_iUnk801352BC = 0;
+TINT AMaterialLibraryManagerList::ms_iSkipLoadedTextures = 0;
 
 template <> TBOOL T2DList<AMaterialLibrary>::IsEmpty() const;
 template <> AMaterialLibrary *T2DList<AMaterialLibrary>::PopFront();
