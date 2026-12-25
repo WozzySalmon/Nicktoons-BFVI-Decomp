@@ -608,8 +608,8 @@ fn_7F12776C	game/APropSwitch	7F12776C	deepseek-v4.1-flash	2026-12-20	matched	job
 fn_7F127904	game/APropSwitch	7F127904	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F12762C_ds1 landed
 __10APropTramp	game/APropTramp	7F128654	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1285E4_ds1 landed
 _._10APropTramp	game/APropTramp	7F1286E4	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1285E4_ds1 landed
-ProcessParams__10APropTrampPv	game/APropTramp	7F12875C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1285E4_ds1 landed
-HandleEntityIO__10APropTrampPvT1	game/APropTramp	7F128854	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1285E4_ds1 landed
+ProcessParams__10APropTrampP13AEntityParams	game/APropTramp	7F12875C	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1285E4_ds1 landed
+HandleEntityIO__10APropTrampP11ABaseEntityRC15AEntityIOPacket	game/APropTramp	7F128854	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1285E4_ds1 landed
 Activate__10APropTramp	game/APropTramp	7F1288D8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1285E4_ds1 landed
 Tick__10APropTrampf	game/APropTramp	7F128938	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F1285E4_ds1 landed
 CreateTObject__15APropTurretBase	game/APropTurretBase	7F12C3A8	deepseek-v4.1-flash	2026-12-20	matched	job:game_Unk7F12C39C_ds1 landed

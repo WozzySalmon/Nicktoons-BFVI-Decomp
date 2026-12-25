@@ -7,44 +7,13 @@
 #include "game/ABaseMenuState.h"
 #include "game/AGUIManager.h"
 #include "game/PoolBlocks.h"
+#include "game/AAct1MenuState.h"
+#include "game/AAct2MenuState.h"
+#include "game/AAct3MenuState.h"
+#include "game/AArtistMenuState.h"
+#include "game/ABonus1MenuState.h"
+#include "game/ABonus2MenuState.h"
 
-
-class AArtistMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AArtistMenuState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-
-    AArtistMenuState();
-};
-
-class AAct1MenuState : public ABaseMenuState {
-public:
-    AAct1MenuState() __asm__("__14AAct1MenuState");
-};
-
-class AAct2MenuState : public ABaseMenuState {
-public:
-    AAct2MenuState() __asm__("__14AAct2MenuState");
-};
-
-class AAct3MenuState : public ABaseMenuState {
-public:
-    AAct3MenuState() __asm__("__14AAct3MenuState");
-};
-
-class ABonus1MenuState : public ABaseMenuState {
-public:
-    ABonus1MenuState() __asm__("__16ABonus1MenuState");
-};
-
-class ABonus2MenuState : public ABaseMenuState {
-public:
-    ABonus2MenuState() __asm__("__16ABonus2MenuState");
-};
 
 TClass *AArtistMenuState::GetClass() const { return &ms_oClass; }
 TObject *AArtistMenuState::CreateTObject() { return (TObject *)new AArtistMenuState(); }

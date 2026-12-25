@@ -6,6 +6,7 @@
 #include "game/AEntityParams.h"
 #include "game/AEntityFlags.h"
 #include "game/AMusicManager.h"
+#include "game/ASoundManager.h"
 
 class APropMusic : public AInvisibleEntity {
     TDECLARE_CLASS();
@@ -23,11 +24,6 @@ public:
     TBOOL m_bTriggered;  // 0xA4
     TBOOL m_bTriggerOnce; // 0xA8
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-};
-
-class ASoundData {
-public:
-    TINT GetCategory(TINT a_iIndex);
 };
 
 

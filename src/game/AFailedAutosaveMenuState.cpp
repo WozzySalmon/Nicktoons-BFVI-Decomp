@@ -9,30 +9,7 @@
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
-
-// Asks whether to try again or to turn autosave off.
-class ASyncAutosaveState : public TObject {
-public:
-    ASyncAutosaveState() __asm__("__18ASyncAutosaveState");
-    virtual void Unk1();
-    virtual void Unk2();
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void Unk5();
-    virtual void Unk6();
-    virtual void Unk7();
-    virtual void Unk8();
-    virtual void Unk9();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-
-    TUINT8 m_aUnk[0x2D0];
-};
+#include "game/ASyncAutosaveState.h"
 
 
 TClass *AFailedAutosaveMenuState::GetClass() const { return &ms_oClass; }
@@ -66,7 +43,7 @@ void AFailedAutosaveMenuState::OnRemoval()
     switch (m_iChosen) {
     case 0: {
         ASyncAutosaveState *pState = new ASyncAutosaveState();
-        pState->Unk16();
+        pState->StartHeaderSave();
         AGameStateController::ms_pSingleton->PushState((AGameState *)pState);
         break;
     }

@@ -1,5 +1,4 @@
 // Registers class AAppInitState.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "game/AButtonPromptManager.h"
 #include "game/AGameStateController.h"
@@ -48,21 +47,8 @@
 #include "game/AModelLoader.h"
 #include "game/ARandom.h"
 #include "game/AGUIManager.h"
-
-class ASaveLoadStartAppState : public AGameState {
-public:
-    ASaveLoadStartAppState(void *a_pData, TBOOL a_bFlag) __asm__("__22ASaveLoadStartAppStateP9ASaveFilei");
-    virtual void Unk27();
-
-    TUINT8 m_aUnk[0x2a8];
-};
-
-class AHealthMenuState : public AGameState {
-public:
-    AHealthMenuState() __asm__("__16AHealthMenuState");
-
-    TUINT8 m_aUnk[0x8];
-};
+#include "game/AHealthMenuState.h"
+#include "game/ASaveLoadStartAppState.h"
 
 ATextureLibrary *g_pParticleTextures = TNULL;
 extern AMoviePlayer *g_pMoviePlayer __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
@@ -193,7 +179,7 @@ void AAppInitState::OnRemoval()
         AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AFrontEndMovieState());
 
     ASaveLoadStartAppState *pState = new (g_apPoolBlocks[0]) ASaveLoadStartAppState(g_oTheApp.m_pSaveFile, 1);
-    pState->Unk27();
+    pState->StartLoad();
     AGameStateController::ms_pSingleton->PushState(pState);
 
     AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AHealthMenuState());

@@ -21,55 +21,17 @@
 #include "game/AMenuBackground.h"
 #include "game/T2GUI.h"
 #include "game/AGameStateController.h"
+#include "game/AAct1MenuState.h"
+#include "game/AAct2MenuState.h"
+#include "game/AAct3MenuState.h"
+#include "game/AArtistMenuState.h"
+#include "game/ABonus1MenuState.h"
+#include "game/ABonus2MenuState.h"
+#include "game/ABonusLevelObjectiveMenuState.h"
+#include "game/AChoosePlayersState.h"
+#include "game/ATestLevelSelectState.h"
 
 AMenuBackground *TSingleton<AMenuBackground>::ms_pSingleton = TNULL;
-
-class AArtistMenuState : public ABaseMenuState {
-public:
-    AArtistMenuState() __asm__("__16AArtistMenuState");
-};
-
-class ATestLevelSelectState : public ABaseMenuState {
-public:
-    ATestLevelSelectState() __asm__("__21ATestLevelSelectState");
-};
-
-class AAct1MenuState : public ABaseMenuState {
-public:
-    AAct1MenuState() __asm__("__14AAct1MenuState");
-};
-
-class AAct2MenuState : public ABaseMenuState {
-public:
-    AAct2MenuState() __asm__("__14AAct2MenuState");
-};
-
-class AAct3MenuState : public ABaseMenuState {
-public:
-    AAct3MenuState() __asm__("__14AAct3MenuState");
-};
-
-class ABonus1MenuState : public ABaseMenuState {
-public:
-    ABonus1MenuState() __asm__("__16ABonus1MenuState");
-};
-
-class ABonus2MenuState : public ABaseMenuState {
-public:
-    ABonus2MenuState() __asm__("__16ABonus2MenuState");
-};
-
-class AChoosePlayersState : public ABaseMenuState {
-public:
-    AChoosePlayersState() __asm__("__19AChoosePlayersState");
-    TUINT8 m_aUnkPad[0xc];
-};
-
-class ABonusLevelObjectiveMenuState : public ABaseMenuState {
-public:
-    ABonusLevelObjectiveMenuState() __asm__("__29ABonusLevelObjectiveMenuState");
-    TUINT8 m_aUnkPad[0x8];
-};
 
 extern AMoviePlayer *g_pMoviePlayer __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 

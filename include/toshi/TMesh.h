@@ -17,7 +17,6 @@ public:
 
     TMesh() TSTRIPPED;
 
-    virtual ~TMesh() {}
     virtual TBOOL Validate()
     {
         m_State |= State_Validated;
@@ -31,6 +30,8 @@ public:
     }
     virtual TBOOL Render() { return TTRUE; }
     virtual void OnDestroy() { m_State &= ~State_Created; }
+
+    virtual ~TMesh() {}
 
     void DestroyResource();
 

@@ -17,14 +17,14 @@ public:
 
     TMaterial();
     virtual ~TMaterial();
-    virtual void OnDestroy() __asm__("OnDestroy__9TMaterial");
-    virtual TBOOL Create() __asm__("Create__9TMaterial");
-    virtual void PreRender() __asm__("PreRender__9TMaterial");
-    virtual void PostRender() __asm__("PostRender__9TMaterial");
+    virtual void OnDestroy();
+    virtual TBOOL Create();
+    virtual void PreRender() {}
+    virtual void PostRender() {}
     void SetName(const TCHAR *a_szName);
-    void SetTexture(TINT a_iStage, void *a_pTexture) { m_pTextures[a_iStage] = a_pTexture; }
-    void SetTextureNum(TINT a_iNum) { m_iNumTextures = a_iNum; }
-    void SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable) __asm__("SetFlags__9TMaterialUli");
+    void SetTexture(TINT a_iStage, void *a_pTexture) TSTRIPPED;
+    void SetTextureNum(TINT a_iNum) TSTRIPPED;
+    void SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable);
 
     TUINT32 m_eFlags;
     TShader *m_pShader;
@@ -33,5 +33,8 @@ public:
     void *m_pTextures[6];
     TCHAR m_szName[0x20];
 };
+
+inline void TMaterial::SetTexture(TINT a_iStage, void *a_pTexture) { m_pTextures[a_iStage] = a_pTexture; }
+inline void TMaterial::SetTextureNum(TINT a_iNum) { m_iNumTextures = a_iNum; }
 
 #endif

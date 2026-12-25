@@ -26,7 +26,7 @@ TINT CompareNoCase16(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("Compar
 TCHAR *IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix) __asm__("IntToString__FiPci");
 
 // newlib's ctype table.
-extern const TCHAR g_aucCharTypes[];
+extern const TCHAR _ctype_[];
 
 // The file's .rodata has "True" and "False" after "bad_alloc", and nothing uses
 // them. An inline function that is never emitted still writes its strings.
@@ -135,7 +135,7 @@ TCHAR *TStringManager::String8IntToString(TINT a_iValue, TCHAR *a_szString, TINT
 
 TCHAR TStringManager::CharToLower(TINT a_iChar)
 {
-    if (*(g_aucCharTypes + (TUINT)a_iChar) & 1)
+    if (*(_ctype_ + (TUINT)a_iChar) & 1)
         a_iChar += 0x20;
     return a_iChar;
 }

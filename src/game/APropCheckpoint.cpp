@@ -1,5 +1,4 @@
 // Registers class APropCheckpoint.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
 #include "game/APlayerEntity.h"

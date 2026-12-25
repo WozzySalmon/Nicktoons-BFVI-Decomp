@@ -6,6 +6,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"
+#include "game/AOBBTests.h"
 
 void RemoveNode(void *a_pNode) __asm__("Remove__Q214T2GenericDList4Node");
 
@@ -15,18 +16,6 @@ extern const TFLOAT g_fPi;
 TINT ACollisionManager2_CollideSweptAABB(void *a_pManager, const TVector4 &a_rV1, const TVector4 &a_rV2, const TVector4 &a_rV3,
                  const TFLOAT &a_rF2, const TVector4 &a_rV4, TFLOAT a_fStepHeight, TFLOAT *a_pFOut,
                  TINT a_iIgnore, ACollisionFunctor *a_pObj, TINT a_iFlags, TINT a_iMask, TUINT32 a_iGroupMask) __asm__("CollideSweptAABB__18ACollisionManager2RC8TVector4N21RfR8TVector4fT4P16ACollisionObjectP17ACollisionFunctoriUli");
-
-class AOBBTests : public TObject {
-    TDECLARE_CLASS();
-
-public:
-    AOBBTests();
-    virtual ~AOBBTests();
-
-    void RunTests();
-
-    ACollisionObject *m_pObject;
-};
 
 class AOBBTestFunctor : public ACollisionFunctor {
 public:

@@ -1,15 +1,10 @@
 // Registers class AFrontEndLoadGameLoad.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TObject.h"
 #include "game/AFrontEndSaveStates.h"
+#include "game/SaveGameMenuStates.h"
 
 class APreLoadGameMenuState;
-
-class APreLoadGameMenuState {
-public:
-    void OnLoadResult(TBOOL a_bResult) __asm__("OnLoadResult__21APreLoadGameMenuStatei");
-};
 
 TDEFINE_CLASS_NORUNTIME(AFrontEndLoadGameLoad, SaveLoadSKU, 0x10000, 1);
 

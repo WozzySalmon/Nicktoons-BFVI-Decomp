@@ -9,19 +9,7 @@
 #include "game/ASaveFile.h"
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
-
-class AAct3MenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AAct3MenuState();
-    virtual ~AAct3MenuState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-
-    TBOOL CloseWithParent();
-};
+#include "game/AAct3MenuState.h"
 
 
 TClass *AAct3MenuState::GetClass() const { return &ms_oClass; }

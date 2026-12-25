@@ -11,16 +11,9 @@
 #include "toshi/TMesh.h"
 #include "toshi/TMaterial.h"
 #include "toshi/TShader.h"
+#include "toshi/TRenderGCInterface.h"
 
 class TTexture;
-
-class TRenderGCInterface {
-public:
-    static TRenderGCInterface *ms_pSingleton __asm__("_16TRenderInterface.ms_pSingleton");
-
-    TUINT8 m_aPad[0x6A8];
-    TPriList<TOrderTable> m_oOrderTables; // 0x6A8
-};
 
 TUINT TOrderTable::s_uiMaxRenderPackets = 0;
 TUINT TOrderTable::s_uiNumRenderPackets = 0;
@@ -76,7 +69,7 @@ TBOOL TOrderTable::Create(TShader *a_pShader, TINT a_iPriority)
     m_pShader = a_pShader;
     m_pLastRegMat = TNULL;
     SetPriority(a_iPriority);
-    TRenderGCInterface::ms_pSingleton->m_oOrderTables.Insert(this);
+    TRenderGCInterface::GetSingleton()->m_oOrderTables.Insert(this);
     return TTRUE;
 }
 

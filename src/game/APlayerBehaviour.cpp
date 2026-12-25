@@ -13,11 +13,7 @@
 #include "game/APlayerManager.h"
 #include "game/ACameraManager.h"
 #include "game/APlayerSettings.h"
-
-class ARockMonster {
-public:
-    static TClass ms_oClass;
-};
+#include "game/ARockMonster.h"
 
 extern const TFLOAT g_fOnGroundTime;
 

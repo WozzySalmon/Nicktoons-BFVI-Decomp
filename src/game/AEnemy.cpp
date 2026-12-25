@@ -23,17 +23,11 @@
 #include "toshi/TParticleEffect.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TModelSceneObject.h"
+#include "game/APlayer.h"
 
 extern const TFLOAT g_fMaxFloat;
 extern const TFLOAT g_fEpsilon;
 extern const TFLOAT g_fOnGroundTime;
-
-// A player's entry of the score display.
-class APlayer {
-public:
-    void AddHitEnergy() __asm__("AddHitEnergy__7APlayer");
-    void AddKillEnergy() __asm__("AddKillEnergy__7APlayer");
-};
 
 // What the pickups that are dropped by enemies get (game/RandomVelocity.cpp).
 TVector4 RandomVelocity(TINT a_iMinDivisor, TFLOAT a_fSpeed, TFLOAT a_fLift, TINT a_iMaxDivisor) __asm__("RandomVelocity__Fiffi");

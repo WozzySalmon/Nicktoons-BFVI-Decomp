@@ -1,5 +1,4 @@
 // Registers class AProjectileTurretFish.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"

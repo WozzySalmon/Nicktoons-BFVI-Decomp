@@ -8,17 +8,7 @@
 #include "game/AGameEventManager.h"
 #include "game/ASaveFile.h"
 #include "game/AGUIManager.h"
-
-class ABonus1MenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    ABonus1MenuState();
-    virtual ~ABonus1MenuState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-};
+#include "game/ABonus1MenuState.h"
 
 
 TClass *ABonus1MenuState::GetClass() const { return &ms_oClass; }

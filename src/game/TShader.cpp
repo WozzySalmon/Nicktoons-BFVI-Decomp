@@ -1,5 +1,4 @@
 // Registers classes TShader, TMaterial and TMesh.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
@@ -7,66 +6,8 @@
 #include "toshi/TUtil.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TShader.h"
-
-class TMaterial : public TObject {
-    TDECLARE_CLASS();
-
-public:
-    enum {
-        FLAGS_CREATED = 0x10,
-    };
-
-    TMaterial();
-    virtual ~TMaterial();
-    virtual void OnDestroy();
-    virtual TBOOL Create();
-    virtual void PreRender() {}
-    virtual void PostRender() {}
-
-    void SetName(const TCHAR *a_szName);
-    void SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable);
-
-    TUINT32 m_Flags;
-    TShader *m_pShader;
-    void *m_pRegMaterial;
-    TUINT32 m_iNumTex;
-    void *m_pTextures[6];
-    TCHAR m_szName[0x20];
-};
-
-class TMesh : public TObject {
-    TDECLARE_CLASS();
-
-public:
-    enum {
-        State_Created = 1,
-        State_Validated = 2,
-    };
-
-    TMesh();
-
-    virtual TBOOL Validate()
-    {
-        m_State |= State_Validated;
-        return TTRUE;
-    }
-    virtual void Invalidate() { m_State &= ~State_Validated; }
-    virtual TBOOL Create()
-    {
-        m_State |= State_Created;
-        return TTRUE;
-    }
-    virtual TBOOL Render() { return TTRUE; }
-    virtual void OnDestroy() { m_State &= ~State_Created; }
-
-    virtual ~TMesh() {}
-
-    void DestroyResource();
-
-    void *m_pMaterial;
-    void *m_pOwnerShader;
-    TUINT32 m_State;
-};
+#include "toshi/TMaterial.h"
+#include "toshi/TMesh.h"
 
 TDEFINE_CLASS_NORUNTIME(TShader, TObject, 0x10000, 1);
 
@@ -156,9 +97,9 @@ void TShader::Invalidate()
 
 TMaterial::TMaterial()
 {
-    m_Flags = 0;
+    m_eFlags = 0;
     m_pShader = TNULL;
-    m_iNumTex = 0;
+    m_iNumTextures = 0;
     for (TUINT i = 0; i < 6; i++)
         m_pTextures[i] = TNULL;
     m_pRegMaterial = TNULL;
@@ -169,13 +110,13 @@ TMaterial::~TMaterial() {}
 
 TBOOL TMaterial::Create()
 {
-    m_Flags |= FLAGS_CREATED;
+    m_eFlags |= FLAGS_CREATED;
     return TTRUE;
 }
 
 void TMaterial::OnDestroy()
 {
-    m_Flags &= ~FLAGS_CREATED;
+    m_eFlags &= ~FLAGS_CREATED;
 }
 
 void TMaterial::SetName(const TCHAR *a_szName)
@@ -191,9 +132,9 @@ void TMaterial::SetName(const TCHAR *a_szName)
 void TMaterial::SetFlags(TUINT32 a_eFlags, TBOOL a_bEnable)
 {
     if (a_bEnable)
-        m_Flags |= a_eFlags;
+        m_eFlags |= a_eFlags;
     else
-        m_Flags &= ~a_eFlags;
+        m_eFlags &= ~a_eFlags;
 }
 
 void TMesh::DestroyResource()

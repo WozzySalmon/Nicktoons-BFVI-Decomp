@@ -9,23 +9,7 @@
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-
-// Which asks for one or two players.
-class AChoosePlayersState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    AChoosePlayersState();
-    virtual ~AChoosePlayersState();
-
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-
-    AGUIButton *m_pOne;   // 0x15CC
-    AGUIButton *m_pTwo;   // 0x15D0: off while there is one controller
-    TINT m_iPlayers;        // 0x15D4
-};
+#include "game/AChoosePlayersState.h"
 
 
 TClass *AChoosePlayersState::GetClass() const { return &ms_oClass; }

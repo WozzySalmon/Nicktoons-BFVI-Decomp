@@ -10,16 +10,8 @@
 #include "game/PoolBlocks.h"
 #include "game/MainMenuStates.h"
 #include "game/ADebugMenuState.h"
-
-class ATestLevelSelectState : public ABaseMenuState {
-public:
-    ATestLevelSelectState() __asm__("__21ATestLevelSelectState");
-};
-
-class AArtistMenuState : public ABaseMenuState {
-public:
-    AArtistMenuState() __asm__("__16AArtistMenuState");
-};
+#include "game/AArtistMenuState.h"
+#include "game/ATestLevelSelectState.h"
 
 
 void HideBackgroundPicture() __asm__("HideBackgroundPicture__Fv");

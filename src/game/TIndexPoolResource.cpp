@@ -4,18 +4,7 @@
 #include "toshi/TIndexPoolResourceInterface.h"
 #include "toshi/TIndexPoolResource.h"
 #include "toshi/TGCBuffer.h"
-
-struct TIndexFactoryFormat {
-    TUINT32 m_uiIndexSize;
-};
-
-class TIndexFactoryResourceInterface : public TResource {
-public:
-    TUINT m_uiNumPools;                 // 0x2C
-    TIndexFactoryFormat m_IndexFormat;  // 0x30
-    TUINT16 m_uiMaxStaticIndices;       // 0x34
-    TUINT32 m_uiFlags;                  // 0x38
-};
+#include "toshi/TIndexFactoryResourceInterface.h"
 
 TDEFINE_CLASS(TIndexPoolResource, TIndexPoolResourceInterface, 0x10000, 4);
 

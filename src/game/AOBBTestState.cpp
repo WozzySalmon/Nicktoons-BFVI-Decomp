@@ -2,15 +2,7 @@
 #include <new>
 #include "toshi/TObject.h"
 #include "game/AGameState.h"
-
-class AOBBTests {
-public:
-    AOBBTests();
-    ~AOBBTests();
-    void RunTests();
-
-    TUINT8 m_aUnk00[0x4];
-};
+#include "game/AOBBTests.h"
 
 class AOBBTestState : public AGameState {
 public:

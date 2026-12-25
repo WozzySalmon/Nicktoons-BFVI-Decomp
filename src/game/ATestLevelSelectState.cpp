@@ -7,17 +7,7 @@
 #include "game/AGUIManager.h"
 #include "game/AGameStateController.h"
 #include "game/PoolBlocks.h"
-
-class ATestLevelSelectState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    ATestLevelSelectState();
-    virtual ~ATestLevelSelectState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-};
+#include "game/ATestLevelSelectState.h"
 
 
 TClass *ATestLevelSelectState::GetClass() const { return &ms_oClass; }

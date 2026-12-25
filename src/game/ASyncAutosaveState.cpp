@@ -5,17 +5,8 @@
 #include "game/AAutosaveManager.h"
 #include "toshi/TObject.h"
 #include "game/SaveLoadSKU.h"
+#include "game/ASyncAutosaveState.h"
 
-
-class ASyncAutosaveState : public SaveLoadSKU {
-    TDECLARE_CLASS();
-
-public:
-    ASyncAutosaveState();
-    virtual ~ASyncAutosaveState() {};
-    virtual TBOOL WasControllerRemoved() { return TTRUE; }
-    virtual void OnRemoval();
-};
 
 TDEFINE_CLASS_NORUNTIME(ASyncAutosaveState, SaveLoadSKU, 0x10000, 1);
 

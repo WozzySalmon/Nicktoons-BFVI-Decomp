@@ -4,6 +4,7 @@
 #include "toshi/TDList.h"
 #include "toshi/TRenderInterface.h"
 
+class TOrderTable;
 class TTextureFactoryHAL;
 
 // The GameCube renderer. Code in game/TRenderGCInterface.cpp.
@@ -40,7 +41,7 @@ public:
 
     DisplayParams m_oDisplayParams; // 0x690
     TTextureFactoryHAL *m_pTextureFactory;      // 0x6A4
-    TGenericDList m_oOrderTables; // 0x6A8
+    TPriList<TOrderTable> m_oOrderTables; // 0x6A8
 };
 
 inline TRenderGCInterface *TRenderGCInterface::GetSingleton()

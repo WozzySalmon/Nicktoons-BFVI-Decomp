@@ -1,5 +1,4 @@
 // Registers class AInGameQuitState.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"

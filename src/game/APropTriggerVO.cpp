@@ -5,6 +5,7 @@
 #include "game/APlayerEntity.h"
 #include "game/APropTrigger.h"
 #include "game/AEntityParams.h"
+#include "game/ASoundManager.h"
 
 class APropTriggerVO : public APropTrigger {
     TDECLARE_CLASS();
@@ -20,12 +21,6 @@ public:
 
     TINT m_iVoiceID; // 0x130
     TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
-};
-
-class ASoundData {
-public:
-    TINT GetCategory(TINT a_iIndex);
-    TINT FindSound(const TCHAR *a_szName) __asm__("FindSound__10ASoundDataPCc");
 };
 
 ASoundData *GetSoundData() __asm__("GetSoundData__Fv");

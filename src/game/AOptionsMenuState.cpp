@@ -5,18 +5,8 @@
 #include "game/MainMenuStates.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
-
-class AAudioSettingsMenuState : public ABaseMenuState {
-public:
-    AAudioSettingsMenuState() __asm__("__23AAudioSettingsMenuState");
-    TUINT8 m_aUnkPad[0x34];
-};
-
-class AControllerHelpMenuState : public ABaseMenuState {
-public:
-    AControllerHelpMenuState() __asm__("__24AControllerHelpMenuState");
-    TUINT8 m_aUnkPad[0x214];
-};
+#include "game/AAudioSettingsMenuState.h"
+#include "game/AControllerHelpMenuState.h"
 
 
 TClass *AOptionsMenuState::GetClass() const { return &ms_oClass; }

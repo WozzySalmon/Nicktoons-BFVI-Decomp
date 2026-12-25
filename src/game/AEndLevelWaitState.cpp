@@ -1,5 +1,4 @@
 // Registers class AEndLevelWaitState.
-// Partly decompiled: some class layouts may still be placeholders of the right size.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"

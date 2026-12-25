@@ -5,21 +5,7 @@
 #include "game/ABaseMenuState.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
-
-class ABonusLevelObjectiveMenuState : public ABaseMenuState {
-    TDECLARE_CLASS();
-
-public:
-    ABonusLevelObjectiveMenuState();
-    virtual ~ABonusLevelObjectiveMenuState();
-
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-
-    ABaseMenuState *m_pNextState; // 0x15CC: the state to enter after this one
-    TINT m_iNextStateArgument;            // 0x15D0: its number
-};
+#include "game/ABonusLevelObjectiveMenuState.h"
 
 
 TClass *ABonusLevelObjectiveMenuState::GetClass() const { return &ms_oClass; }

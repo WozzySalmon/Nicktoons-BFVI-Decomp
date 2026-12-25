@@ -9,6 +9,7 @@
 #include "game/AGUIPicture.h"
 #include "game/AGUIText.h"
 #include "game/T2GUI.h"
+#include "game/AHealthMenuState.h"
 
 // The screen's picture and its text.
 static AFullScreenPicture *s_pPicture = TNULL;
@@ -17,25 +18,6 @@ static const TCHAR *s_szPicture = "bkg_GCHealthScreen_ENG";
 
 
 void CreateHealthText();
-
-class AHealthMenuState : public AGameState {
-    TDECLARE_CLASS();
-
-public:
-    void StopAllSounds() __asm__("StopAllSounds__Fv");
-    AHealthMenuState();
-    virtual ~AHealthMenuState();
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnInsertion();
-    virtual void OnRemoval();
-    virtual void OnActivate();
-    virtual void OnDeactivate();
-    TBOOL ShowTextAfterDelay(TFLOAT a_fDeltaTime);
-    TBOOL WaitForButton(TFLOAT a_fDeltaTime);
-
-    TINT m_iState;   // 0x2c
-    TFLOAT m_fTimer; // 0x30
-};
 
 TClass *AHealthMenuState::GetClass() const { return &ms_oClass; }
 TObject *AHealthMenuState::CreateTObject() { return (TObject *)new AHealthMenuState(); }
