@@ -14,10 +14,9 @@
 #define VM_SIZE 0x600000
 #define VM_CODE_SIZE 0x400000 /* the rest of VM_SIZE is free */
 
-/* Where the linker puts the game's code, and its end. */
-extern u8 _vmtext_start[] __asm__("__12AApplication");
+/* Where the linker puts the game's code, and its end (ldscript.ld). */
+extern u8 _vmtext_start[];
 extern u8 _vmtext_end[];
-asm(".set _vmtext_end, 0x7F1EBC60");
 
 /* The part of the virtual memory after the code. Nothing uses these: Nicktoons Unite!
  * made its "POOL_VirtualMemory" there (game/MemoryPools.cpp). */

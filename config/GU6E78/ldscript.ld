@@ -14,12 +14,14 @@ ENTRY(__start)
 SECTIONS
 {
 	. = 0x7F004000;
+	_vmtext_start = .; /* game/initvm loads the code from here */
 	.vmtext : { *(.vmtext) }
 	/* GCC constructor/destructor lists: -1, pointers in link order, 0. */
 	. = ALIGN(32);
 	.ctors : { *(.ctors) }
 	. = ALIGN(32);
 	.dtors : { *(.dtors) }
+	_vmtext_end = ALIGN(32); /* to here */
 
 	. = 0x80003100;
 	.init : { *(.init) }
@@ -44,4 +46,12 @@ SECTIONS
 	 * (ABS entries in symbols.txt, relocations in config.yml). */
 	__OSBusClock = 0x800000F8;
 	_SDA2_BASE_ = _SDA_BASE_ + 0x10000;
+	/* What __start clears, and the memory after the last section */
+	_bss_start = ADDR(.bss);
+	_bss_end = ADDR(.bss) + SIZEOF(.bss);
+	_sbss_start = ADDR(.sbss);
+	_sbss_end = ADDR(.sbss) + SIZEOF(.sbss);
+	_stack_end = ALIGN(32);
+	_stack_addr = _stack_end + 0x10000;
+	__ArenaLo = _stack_addr + 0x20;
 }
