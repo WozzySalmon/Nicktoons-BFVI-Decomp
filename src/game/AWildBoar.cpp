@@ -209,7 +209,7 @@ void AWildBoar::DropAllPickups()
     DropPickup(1);
 }
 
-void AWildBoar::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection) { OnRecoil(1); }
+void AWildBoar::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection) { OnRecoil(RECOIL_1); }
 
 // Stands in for a function the linker removed (TSTRIPPED). Only its constant
 // is left.

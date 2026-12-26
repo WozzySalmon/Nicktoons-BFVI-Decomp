@@ -18,6 +18,14 @@ class ACollisionObject;
 // game/AAIBehaviour.cpp.
 class AAIBehaviour : public AEntityComponent {
 public:
+    // The kinds of attacks (GetCurrentAttackType). Some enemies have their own names
+    enum {
+        ATTACKTYPE_None = -1,
+        ATTACKTYPE_Melee,
+        ATTACKTYPE_Ranged,
+        ATTACKTYPE_Special
+    };
+
     enum {
         MAX_ENEMIES = 5
     };

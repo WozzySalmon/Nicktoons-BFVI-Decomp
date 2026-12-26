@@ -51,8 +51,8 @@ struct ASandMonsterData {
     TFLOAT m_fShakeOffTime; // 0xB8
     TFLOAT m_fShakeDelay; // 0xBC
     // Both 0 and not read; the first attack has its own before its ranges too.
-    TINT m_iThrowDamage; // 0xC0
-    TINT m_iThrowRecoil; // 0xC4
+    TINT m_iBreathDamage; // 0xC0
+    TINT m_iBreathRecoil; // 0xC4
     TFLOAT m_fChooseAttackRange1Min; // 0xC8
     TFLOAT m_fChooseAttackRange1Max; // 0xCC
     TFLOAT m_fAttackRange1Min; // 0xD0
@@ -64,6 +64,12 @@ struct ASandMonsterData {
 // Its behaviour (code in game/ASandMonsterBehaviour.cpp).
 class ASandMonsterBehaviour : public ASandGruntBehaviour {
 public:
+    // GetCurrentAttackType
+    enum {
+        ATTACKTYPE_Jump,
+        ATTACKTYPE_Breath
+    };
+
     ASandMonsterBehaviour(ABaseEntity *a_pEntity);
     virtual ~ASandMonsterBehaviour();
     virtual void OnScheduleFinished(TINT a_eSchedule, TINT a_iResult);

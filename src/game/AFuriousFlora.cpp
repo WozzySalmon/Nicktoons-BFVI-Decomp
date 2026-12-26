@@ -81,10 +81,10 @@ void AFuriousFlora::OnEnterState(TINT a_iState)
 void AFuriousFlora::InitAttackState()
 {
     switch (GetBehaviour()->GetCurrentAttackType()) {
-    case 0:
+    case AFuriousFloraBehaviour::ATTACKTYPE_Bite:
         SetState(STATE_BiteStart);
         break;
-    case 1:
+    case AFuriousFloraBehaviour::ATTACKTYPE_Spit:
         SetState(STATE_SpitStart);
         break;
     default:

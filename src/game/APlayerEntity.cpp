@@ -327,7 +327,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             iRecoil = pMessage->m_iRecoil;
             m_uiPlayerFlags &= ~FLAG_CanDoubleJump;
         } else {
-            iRecoil = 4;
+            iRecoil = RECOIL_KnockUp;
             if (CanDoubleJump())
                 m_uiPlayerFlags |= FLAG_CanDoubleJump;
             else
@@ -373,7 +373,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             iRecoil = pHit->m_iRecoil;
             m_uiPlayerFlags &= ~FLAG_CanDoubleJump;
         } else {
-            iRecoil = 4;
+            iRecoil = RECOIL_KnockUp;
             if (CanDoubleJump())
                 m_uiPlayerFlags |= FLAG_CanDoubleJump;
             else
@@ -428,7 +428,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         break;
     case AEntityIOPacket::MESSAGE_PullLever:
         if (m_bHuman) {
-            SetForced(0);
+            SetForced(APlayerBehaviour::FORCED_InteractLever);
             ((APlayerBehaviour *)GetBehaviour())->SetHintPlace(((const TVector4 *)a_rcPacket.m_pData)[0], ((const TVector4 *)a_rcPacket.m_pData)[1]);
         }
         break;
@@ -503,7 +503,7 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
     }
     case AEntityIOPacket::MESSAGE_FoundDecoration:
         if (m_bHuman == TTRUE && CanUse() == TTRUE) {
-            SetForced(3);
+            SetForced(APlayerBehaviour::FORCED_Celebrate);
             TVector4 vDirection = ACameraManager::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation() - GetPosition();
             vDirection.NormaliseXZ();
             GetMotor()->SetFacing(vDirection);
@@ -1570,32 +1570,32 @@ void APlayerEntity::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
     vVelocity.Multiply(fForce * GetRecoilFactor() + ms_pData->m_fWallJumpSpeed);
     vVelocity.y = -fLift * GetRecoilFactor();
     GetMotor()->Launch(vVelocity, fTime, fDrag, TFALSE);
-    OnRecoil(4);
+    OnRecoil(RECOIL_KnockUp);
 }
 
 void APlayerEntity::OnRecoil(TINT a_iRecoil)
 {
     const States *pStates = GetStates();
     switch (a_iRecoil) {
-    case 0:
+    case RECOIL_None:
         break;
-    case 1:
+    case RECOIL_1:
         Vibrate(1);
         SetState(pStates->m_iRecoil1);
         break;
-    case 2:
+    case RECOIL_2:
         Vibrate(4);
         SetState(pStates->m_iRecoil2);
         break;
-    case 3:
+    case RECOIL_3:
         Vibrate(7);
         SetState(pStates->m_iRecoil3);
         break;
-    case 4:
+    case RECOIL_KnockUp:
         Vibrate(5);
         SetState(pStates->m_iKnockUp);
         break;
-    case 5:
+    case RECOIL_BlownUp:
         Vibrate(8);
         SetState(pStates->m_iBlownUp);
         break;
@@ -2408,15 +2408,15 @@ TVector4 APlayerEntity::GetRecoilVelocity() { return m_vRecoilDirection * 1.7f; 
 TFLOAT APlayerEntity::GetRecoilTime()
 {
     switch (m_iRecoil) {
-    case 1:
+    case RECOIL_1:
         return ms_pData->m_fRecoilTime1;
-    case 2:
+    case RECOIL_2:
         return ms_pData->m_fRecoilTime2;
-    case 4:
+    case RECOIL_KnockUp:
         return ms_pData->m_fRecoilTime4;
-    case 3:
+    case RECOIL_3:
         return ms_pData->m_fRecoilTime3;
-    case 5:
+    case RECOIL_BlownUp:
         return ms_pData->m_fRecoilTime5;
     default:
         return 0.0f;

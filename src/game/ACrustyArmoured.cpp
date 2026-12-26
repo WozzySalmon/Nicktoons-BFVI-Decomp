@@ -1,6 +1,7 @@
 // Unit 0x7F0E36A4-0x7F0E5820: ACrustyArmoured.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AEnemySchedule.h"
 #include "game/ACrustyArmoured.h"
 #include "game/ACrustyArmouredBehaviour.h"
 #include "game/AEntityIOPacket.h"
@@ -113,7 +114,7 @@ void ACrustyArmoured::Tick(TFLOAT a_fDeltaTime)
     if (m_pShell) {
         if (m_iEntityState == STATE_Hide) {
             if (m_pShell->GetState() == APropCrustyShell::STATE_Uncovered) {
-                GetSchedule()->StartSchedule(25);
+                GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Spawn);
                 m_bHiding = TFALSE;
             }
             SetPosition(m_pShell->GetPosition());
@@ -284,7 +285,7 @@ void ACrustyArmoured::TakeDamage(TINT a_iDamage)
 void ACrustyArmoured::InitAttackState()
 {
     switch (GetBehaviour()->GetCurrentAttackType()) {
-    case 2:
+    case ACrustyArmouredBehaviour::ATTACKTYPE_Charge:
         if (StartJump(TVector4::VEC_ZERO, TTRUE)) {
             TVector4 vFacing = m_vJump;
             vFacing.NormaliseXZ();
@@ -292,10 +293,10 @@ void ACrustyArmoured::InitAttackState()
             SetState(STATE_ChargeStart);
         }
         break;
-    case 0:
+    case ACrustyArmouredBehaviour::ATTACKTYPE_Jump:
         SetState(STATE_JumpStart);
         break;
-    case 1:
+    case ACrustyArmouredBehaviour::ATTACKTYPE_Throw:
         SetState(STATE_Throw);
         break;
     default:
@@ -365,7 +366,7 @@ void ACrustyArmoured::ThrowBoomerang()
 TBOOL ACrustyArmoured::StartJump(const TVector4 &a_rcTarget, TBOOL a_bNoMotor)
 {
     TVector4 vTarget = TVector4::VEC_ZERO;
-    if (GetBehaviour()->GetCurrentAttackType() == 2) {
+    if (GetBehaviour()->GetCurrentAttackType() == ACrustyArmouredBehaviour::ATTACKTYPE_Charge) {
         // It charges to a point beside its enemy.
         TFLOAT fDistance = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(GetData()->m_fChargeDistanceMin, GetData()->m_fChargeDistanceMax);
         TVector4 vDirection;
@@ -394,7 +395,7 @@ TBOOL ACrustyArmoured::Unk112(ABaseEntity *a_pEntity)
 
 void ACrustyArmoured::CheckAttackCollision()
 {
-    if (GetBehaviour()->GetCurrentAttackType() == 0)
+    if (GetBehaviour()->GetCurrentAttackType() == ACrustyArmouredBehaviour::ATTACKTYPE_Jump)
         CheckMeleeCollision(0.0f, AEntityIOPacket::MESSAGE_EnemyAttack, AAttackMessage::ATTACK_CrustyArmouredMelee, GetData()->m_fAttackMinDot, GetData()->m_fAttackRadius, GetHalfSize().y * 2.0f,
                             0.0f, GetData()->m_iAttackDamage, GetData()->m_iAttackRecoil);
     else
@@ -443,13 +444,13 @@ void ACrustyArmoured::UpdateTurnState(TFLOAT a_fDeltaTime)
 {
     if (GetState() == STATE_Idle) {
         switch (m_iTurnFlags) {
-        case 0:
+        case TURNFLAG_None:
             SetState(STATE_Idle);
             break;
-        case 1:
+        case TURNFLAG_Left:
             SetState(STATE_Walk);
             break;
-        case 2:
+        case TURNFLAG_Right:
             SetState(STATE_Walk);
             break;
         }
@@ -557,7 +558,7 @@ TFLOAT ACrustyArmoured::GetShellRadius() { return GetData()->m_fShellRadius; }
 
 TFLOAT ACrustyArmoured::GetJumpSpeed()
 {
-    if (GetBehaviour()->GetCurrentAttackType() == 2)
+    if (GetBehaviour()->GetCurrentAttackType() == ACrustyArmouredBehaviour::ATTACKTYPE_Charge)
         return GetData()->m_fChargeSpeed;
     return GetData()->m_fJumpSpeed;
 }

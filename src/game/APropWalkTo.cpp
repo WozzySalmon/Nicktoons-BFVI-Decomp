@@ -73,8 +73,8 @@ void APropWalkTo::Tick(TFLOAT a_fDeltaTime)
                     if (m_aiNextPoints[i] == -1) {
                         // The end of its path.
                         m_abDone[i] = TTRUE;
-                        m_apPlayers[i]->SetForced(4);
-                        ((APlayerBehaviour *)m_apPlayers[i]->GetBehaviour())->SetForcedSchedule(4);
+                        m_apPlayers[i]->SetForced(APlayerBehaviour::FORCED_None);
+                        ((APlayerBehaviour *)m_apPlayers[i]->GetBehaviour())->SetForcedSchedule(APlayerBehaviour::FORCED_None);
                         if (!m_apPlayers[i]->m_pEntry)
                             m_apPlayers[i]->GetPathfinding()->m_pNavigator->ClearGoal(TTRUE);
                         iNumDone++;
@@ -111,9 +111,9 @@ void APropWalkTo::Trigger()
             m_apPlayers[i]->StopMoving();
             if (m_apPlayers[i]->m_pEntry) {
                 if (m_bWalk)
-                    m_apPlayers[i]->SetForced(1);
+                    m_apPlayers[i]->SetForced(APlayerBehaviour::FORCED_GoToRun);
                 else
-                    m_apPlayers[i]->SetForced(2);
+                    m_apPlayers[i]->SetForced(APlayerBehaviour::FORCED_GoToWalk);
             }
             m_apPlayers[i]->StartMoved(m_bWalk);
             AWaypointDataPath *pPath = m_apPaths[i];

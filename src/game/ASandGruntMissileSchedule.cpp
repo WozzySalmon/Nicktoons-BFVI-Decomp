@@ -64,7 +64,7 @@ void ASandGruntMissileSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 TFLOAT ASandGruntMissileSchedule::GetAttackRecoverTime()
 {
     switch (m_pEnemyBehaviour->GetCurrentAttackType()) {
-    case 1:
+    case AAIBehaviour::ATTACKTYPE_Ranged:
         return GetData()->m_fAttackRecoverTime;
     default:
         return ASandGruntSchedule::GetAttackRecoverTime();

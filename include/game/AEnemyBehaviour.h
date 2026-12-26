@@ -40,6 +40,31 @@ public:
 // next schedule. Code in game/AEnemyBehaviour.cpp.
 class AEnemyBehaviour : public AAIBehaviour {
 public:
+    // GetAttackType and GetAttackedType: what it does about an enemy, and when it was hit
+    enum {
+        REACTION_None,
+        REACTION_Attack,
+        REACTION_Stare,
+        REACTION_Taunt,
+        REACTION_Flee,
+        REACTION_Patrol = 9
+    };
+
+    // GetIdleType
+    enum {
+        IDLETYPE_Stand,
+        IDLETYPE_Patrol,
+        IDLETYPE_Fidget,
+        IDLETYPE_FidgetOrPatrol
+    };
+
+    // GetSituation
+    enum {
+        SITUATION_Idle,
+        SITUATION_Attacked,
+        SITUATION_Attack
+    };
+
     // m_iSurroundResult, what GetSurroundPoint returns
     enum SURROUNDRESULT {
         SURROUNDRESULT_None = -1,

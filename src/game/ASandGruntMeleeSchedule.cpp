@@ -12,7 +12,7 @@ ASandGruntMeleeSchedule::~ASandGruntMeleeSchedule() {}
 TFLOAT ASandGruntMeleeSchedule::GetAttackRecoverTime()
 {
     switch (m_pEnemyBehaviour->GetCurrentAttackType()) {
-    case 0:
+    case AAIBehaviour::ATTACKTYPE_Melee:
         return GetData()->m_fAttackRecoverTime;
     default:
         return ASandGruntSchedule::GetAttackRecoverTime();

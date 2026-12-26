@@ -14,10 +14,13 @@ class APlayerEntity;
 // game/APlayerBehaviour.cpp.
 class APlayerBehaviour : public AAIBehaviour {
 public:
-    // m_eForced
+    // m_eForced: a schedule that it has to follow
     enum {
-        FORCED_Celebrate = 3, // the camera shows it (AGameCamera)
-        FORCED_None = 4
+        FORCED_InteractLever,
+        FORCED_GoToRun,
+        FORCED_GoToWalk,
+        FORCED_Celebrate, // the camera shows it (AGameCamera)
+        FORCED_None
     };
 
     // m_eAttacker

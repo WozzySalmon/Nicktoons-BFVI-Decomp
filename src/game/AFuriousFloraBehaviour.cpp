@@ -24,7 +24,7 @@ TINT AFuriousFloraBehaviour::ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_
 {
     if (m_pSelectedEnemy && ((APlayerEntity *)m_pSelectedEnemy)->IsTrapped()) {
         if (a_bSet)
-            m_iAttackType = 0;
+            m_iAttackType = ATTACKTYPE_Bite;
         return m_iAttackType;
     }
     return AAIBehaviour::ChooseAttack(a_rcPosition, a_bSet, a_bChooseRange);
@@ -32,14 +32,14 @@ TINT AFuriousFloraBehaviour::ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_
 
 TBOOL AFuriousFloraBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Bite:
         *a_pMin = GetData()->m_fChooseAttackRange0Min;
         *a_pMax = GetData()->m_fChooseAttackRange0Max;
         return TTRUE;
-    case 1:
+    case ATTACKTYPE_Spit:
         *a_pMin = GetData()->m_fChooseAttackRange1Min;
         *a_pMax = GetData()->m_fChooseAttackRange1Max;
         return TTRUE;
@@ -50,14 +50,14 @@ TBOOL AFuriousFloraBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMa
 
 TBOOL AFuriousFloraBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Bite:
         *a_pMin = GetData()->m_fAttackRange0Min;
         *a_pMax = GetData()->m_fAttackRange0Max;
         return TTRUE;
-    case 1:
+    case ATTACKTYPE_Spit:
         *a_pMin = GetData()->m_fAttackRange1Min;
         *a_pMax = GetData()->m_fAttackRange1Max;
         return TTRUE;
@@ -69,9 +69,9 @@ TBOOL AFuriousFloraBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TIN
 TFLOAT AFuriousFloraBehaviour::GetAttackRangeOptimal()
 {
     switch (m_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Bite:
         return GetData()->m_fAttackRangeOptimal0;
-    case 1:
+    case ATTACKTYPE_Spit:
         return GetData()->m_fAttackRangeOptimal1;
     default:
         return AAIBehaviour::GetAttackRangeOptimal();

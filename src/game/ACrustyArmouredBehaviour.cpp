@@ -16,7 +16,7 @@ void ACrustyArmouredBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResu
 {
     if (a_eSchedule == BASESCHEDULE_Attack) {
         GetEnemyOwner()->ResetCollisionFlags();
-        if (m_iAttackType == 2) {
+        if (m_iAttackType == ATTACKTYPE_Charge) {
             if (a_iResult == 0) {
                 m_iNumCharges++;
                 if (m_iNumCharges < GetData()->m_iMaxCharges) {
@@ -62,14 +62,14 @@ TINT ACrustyArmouredBehaviour::ChooseAttack(const TVector4 &a_rcPosition, TBOOL 
 
 TBOOL ACrustyArmouredBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Jump:
         *a_pMin = GetData()->m_fChooseAttackRange0Min;
         *a_pMax = GetData()->m_fChooseAttackRange0Max;
         break;
-    case 1:
+    case ATTACKTYPE_Throw:
         *a_pMin = GetData()->m_fChooseAttackRange1Min;
         *a_pMax = GetData()->m_fChooseAttackRange1Max;
         break;
@@ -81,14 +81,14 @@ TBOOL ACrustyArmouredBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_p
 
 TBOOL ACrustyArmouredBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Jump:
         *a_pMin = GetData()->m_fAttackRange0Min;
         *a_pMax = GetData()->m_fAttackRange0Max;
         break;
-    case 1:
+    case ATTACKTYPE_Throw:
         *a_pMin = GetData()->m_fAttackRange1Min;
         *a_pMax = GetData()->m_fAttackRange1Max;
         break;
@@ -101,9 +101,9 @@ TBOOL ACrustyArmouredBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, T
 TFLOAT ACrustyArmouredBehaviour::GetAttackRangeOptimal()
 {
     switch (m_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Jump:
         return GetData()->m_fAttackRangeOptimal0;
-    case 1:
+    case ATTACKTYPE_Throw:
         return GetData()->m_fAttackRangeOptimal1;
     default:
         return AAIBehaviour::GetAttackRangeOptimal();

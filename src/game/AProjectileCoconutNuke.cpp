@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMatrix44.h"
+#include "game/ACharEntity.h"
 #include "game/AModelFactory.h"
 #include "toshi/TObject.h"
 #include "game/AProjectileCoconutNuke.h"
@@ -30,7 +31,7 @@ void AProjectileCoconutNuke::Fire(ABaseEntity *a_pOwner, TFLOAT a_fRadius)
 {
     m_iAttackType = AAttackMessage::ATTACK_Other;
     m_iDamage = 4;
-    m_iRecoil = 5;
+    m_iRecoil = ACharEntity::RECOIL_BlownUp;
     m_uiProjectileFlags |= 0xC;
     AGenericProjectile::Activate(a_pOwner);
     ((AProjectileSphereCollision *)m_pCollision)->m_fRadius = a_fRadius;

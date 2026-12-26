@@ -19,7 +19,7 @@ void AWildBoarBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOP
     case AEntityIOPacket::MESSAGE_PlayerAttack:
     case AEntityIOPacket::MESSAGE_PropAttack:
         JustBeenAttacked(a_pEntity);
-        ((ACharEntity *)m_pOwner)->SetRecoil(1, ((AAttackMessage *)a_rPacket.m_pData)->m_vDirection);
+        ((ACharEntity *)m_pOwner)->SetRecoil(ACharEntity::RECOIL_1, ((AAttackMessage *)a_rPacket.m_pData)->m_vDirection);
         ((ACharEntity *)m_pOwner)->GetSchedule()->StartSchedule(BASESCHEDULE_Recoil);
         break;
     }

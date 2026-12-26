@@ -60,6 +60,12 @@ struct ARockMonsterData {
 // Its behaviour (code in game/ARockMonsterBehaviour.cpp).
 class ARockMonsterBehaviour : public AEnemyBehaviour {
 public:
+    // GetCurrentAttackType
+    enum {
+        ATTACKTYPE_Swing,
+        ATTACKTYPE_Jump = 2
+    };
+
     ARockMonsterBehaviour(ABaseEntity *a_pEntity);
     virtual ~ARockMonsterBehaviour();
     virtual void ResetComponent();

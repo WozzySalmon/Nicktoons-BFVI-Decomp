@@ -108,7 +108,7 @@ void ARockMonsterSchedule::OnTaskFailed(TINT a_eTask)
         GetEnemy()->ResetCollisionFlags();
         break;
     case BASETASK_Attack:
-        if (m_pEnemyBehaviour->GetCurrentAttackType() == 2)
+        if (m_pEnemyBehaviour->GetCurrentAttackType() == ARockMonsterBehaviour::ATTACKTYPE_Jump)
             m_pEnemyBehaviour->UpdateFrustration(TFALSE);
         break;
     }
@@ -122,7 +122,7 @@ void ARockMonsterSchedule::OnTaskFinished(TINT a_eTask, TBOOL a_bNoAdvance)
         GetEnemy()->ResetCollisionFlags();
         break;
     case BASETASK_Attack:
-        if (m_pEnemyBehaviour->GetCurrentAttackType() == 2)
+        if (m_pEnemyBehaviour->GetCurrentAttackType() == ARockMonsterBehaviour::ATTACKTYPE_Jump)
             m_pEnemyBehaviour->UpdateFrustration(TTRUE);
         break;
     }

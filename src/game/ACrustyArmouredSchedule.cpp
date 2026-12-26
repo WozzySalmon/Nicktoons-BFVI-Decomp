@@ -52,13 +52,13 @@ TBOOL ACrustyArmouredSchedule::StartTask(TINT a_eTask)
         break;
     }
     case BASETASK_GotoAttack:
-        if (m_pEnemyBehaviour->GetCurrentAttackType() == 2) {
+        if (m_pEnemyBehaviour->GetCurrentAttackType() == ACrustyArmouredBehaviour::ATTACKTYPE_Charge) {
             OnTaskFinished(BASETASK_GotoAttack, TFALSE);
             return TTRUE;
         }
         return AEnemySchedule::StartTask(BASETASK_GotoAttack);
     case BASETASK_FaceEnemy:
-        if (m_pEnemyBehaviour->GetCurrentAttackType() == 2) {
+        if (m_pEnemyBehaviour->GetCurrentAttackType() == ACrustyArmouredBehaviour::ATTACKTYPE_Charge) {
             OnTaskFinished(BASETASK_FaceEnemy, TFALSE);
             return TTRUE;
         }
@@ -124,11 +124,11 @@ void ACrustyArmouredSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 TFLOAT ACrustyArmouredSchedule::GetAttackRecoverTime()
 {
     switch (m_pEnemyBehaviour->GetCurrentAttackType()) {
-    case 1:
+    case ACrustyArmouredBehaviour::ATTACKTYPE_Throw:
         return GetData()->m_fAttackRecoverTime1;
-    case 0:
+    case ACrustyArmouredBehaviour::ATTACKTYPE_Jump:
         return GetData()->m_fAttackRecoverTime0;
-    case 2:
+    case ACrustyArmouredBehaviour::ATTACKTYPE_Charge:
         return GetData()->m_fAttackRecoverTime2;
     default:
         return AEnemySchedule::GetAttackRecoverTime();

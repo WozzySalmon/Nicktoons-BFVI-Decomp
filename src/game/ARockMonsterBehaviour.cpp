@@ -58,14 +58,14 @@ TINT ARockMonsterBehaviour::GetSelectEnemyType() { return GetData()->m_iSelectEn
 
 TBOOL ARockMonsterBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Swing:
         *a_pMin = GetData()->m_fChooseAttackRange0Min;
         *a_pMax = GetData()->m_fChooseAttackRange0Max;
         return TTRUE;
-    case 2:
+    case ATTACKTYPE_Jump:
         *a_pMin = GetData()->m_fChooseAttackRange2Min;
         *a_pMax = GetData()->m_fChooseAttackRange2Max;
         return TTRUE;
@@ -76,14 +76,14 @@ TBOOL ARockMonsterBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax
 
 TBOOL ARockMonsterBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Swing:
         *a_pMin = GetData()->m_fAttackRange0Min;
         *a_pMax = GetData()->m_fAttackRange0Max;
         return TTRUE;
-    case 2:
+    case ATTACKTYPE_Jump:
         *a_pMin = GetData()->m_fAttackRange2Min;
         *a_pMax = GetData()->m_fAttackRange2Max;
         return TTRUE;
@@ -95,9 +95,9 @@ TBOOL ARockMonsterBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT
 TFLOAT ARockMonsterBehaviour::GetAttackRangeOptimal()
 {
     switch (m_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Swing:
         return GetData()->m_fAttackRangeOptimal0;
-    case 2:
+    case ATTACKTYPE_Jump:
         return GetData()->m_fAttackRangeOptimal2;
     default:
         return AAIBehaviour::GetAttackRangeOptimal();
@@ -134,7 +134,7 @@ TINT ARockMonsterBehaviour::ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_b
     if (bMelee) {
         iType = 0;
         if (a_bSet)
-            m_iAttackType = 0;
+            m_iAttackType = ATTACKTYPE_Swing;
     }
     return iType;
 }

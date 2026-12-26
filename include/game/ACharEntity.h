@@ -15,8 +15,20 @@ class ACharEntity : public AVisibleEntity {
     TDECLARE_CLASS();
 
 public:
+    // m_iRecoil: how something reacts to a hit. The first three get stronger
+    enum {
+        RECOIL_Unset = -1,
+        RECOIL_None,
+        RECOIL_1,
+        RECOIL_2,
+        RECOIL_3,
+        RECOIL_KnockUp,
+        RECOIL_BlownUp
+    };
+
     // m_iTurnFlags
     enum {
+        TURNFLAG_None = 0,
         TURNFLAG_Left = 1,
         TURNFLAG_Right = 2
     };

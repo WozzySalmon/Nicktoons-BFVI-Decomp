@@ -30,6 +30,12 @@ struct AFuriousFloraData : public AEnemyTypeData {
 // Its behaviour (code in game/AFuriousFloraBehaviour.cpp).
 class AFuriousFloraBehaviour : public AEnemyBehaviour {
 public:
+    // GetCurrentAttackType
+    enum {
+        ATTACKTYPE_Bite,
+        ATTACKTYPE_Spit
+    };
+
     AFuriousFloraBehaviour(ABaseEntity *a_pEntity);
     virtual ~AFuriousFloraBehaviour();
     virtual TINT ChooseAttack(const TVector4 &a_rcPosition, TBOOL a_bSet, TBOOL a_bChooseRange);

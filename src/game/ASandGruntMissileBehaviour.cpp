@@ -32,10 +32,10 @@ TINT ASandGruntMissileBehaviour::GetMaxMobSquadSize() { return GetData()->m_iMax
 
 TBOOL ASandGruntMissileBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 1:
+    case ATTACKTYPE_Ranged:
         *a_pMin = GetData()->m_fChooseAttackRangeMin;
         *a_pMax = GetData()->m_fChooseAttackRangeMax;
         return TTRUE;
@@ -46,10 +46,10 @@ TBOOL ASandGruntMissileBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a
 
 TBOOL ASandGruntMissileBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 1:
+    case ATTACKTYPE_Ranged:
         *a_pMin = GetData()->m_fAttackRangeMin;
         *a_pMax = GetData()->m_fAttackRangeMax;
         return TTRUE;
@@ -61,7 +61,7 @@ TBOOL ASandGruntMissileBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax,
 TFLOAT ASandGruntMissileBehaviour::GetAttackRangeOptimal()
 {
     switch (m_iAttackType) {
-    case 1:
+    case ATTACKTYPE_Ranged:
         return GetData()->m_fAttackRangeOptimal;
     default:
         return AAIBehaviour::GetAttackRangeOptimal();

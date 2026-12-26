@@ -1,5 +1,6 @@
 // Unit 0x7F0DE2E8-0x7F0DF6CC: ARockMonster.
 #include <new>
+#include "game/AEnemySchedule.h"
 #include "game/AEntityIOPacket.h"
 #include "game/AEntityModelComponent.h"
 #include "game/APathfindingComponent.h"
@@ -27,7 +28,7 @@ void ARockMonster::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
     AEnemy::SetActive(a_bActive, TFALSE);
     m_iNumBadJumps = 0;
     if (a_bActive)
-        GetSchedule()->StartSchedule(25);
+        GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Spawn);
 }
 
 void ARockMonster::CreateBehaviour() { m_pBehaviour = new ARockMonsterBehaviour(this); }
@@ -167,10 +168,10 @@ TBOOL ARockMonster::UpdateAppearState(TFLOAT a_fDeltaTime)
 void ARockMonster::InitAttackState()
 {
     switch (GetBehaviour()->GetCurrentAttackType()) {
-    case 0:
+    case ARockMonsterBehaviour::ATTACKTYPE_Swing:
         SetState(STATE_SwingStart);
         break;
-    case 2:
+    case ARockMonsterBehaviour::ATTACKTYPE_Jump:
         if (StartJump(TVector4::VEC_ZERO, TFALSE))
             SetState(STATE_JumpStart);
         break;
@@ -183,9 +184,9 @@ void ARockMonster::InitAttackState()
 TBOOL ARockMonster::UpdateAttackState(TFLOAT a_fDeltaTime)
 {
     switch (GetBehaviour()->GetCurrentAttackType()) {
-    case 0:
+    case ARockMonsterBehaviour::ATTACKTYPE_Swing:
         return UpdateSwingState();
-    case 2:
+    case ARockMonsterBehaviour::ATTACKTYPE_Jump:
         return UpdateJumpAttackState(a_fDeltaTime);
     default:
         return TTRUE;
@@ -253,7 +254,7 @@ void ARockMonster::UpdateTurnState(TFLOAT a_fDeltaTime)
     if (iState == STATE_Idle || iState == STATE_TurnRight || iState == STATE_TurnLeft) {
         TINT iNewState = STATE_Idle;
         switch (m_iTurnFlags) {
-        case 0:
+        case TURNFLAG_None:
             break;
         case TURNFLAG_Left:
             iNewState = STATE_TurnLeft;

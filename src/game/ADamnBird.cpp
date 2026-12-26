@@ -1,5 +1,6 @@
 // Unit 0x7F0E6664-0x7F0E6F68: ADamnBird.
 #include <new>
+#include "game/AEnemySchedule.h"
 #include "game/ADamnBird.h"
 #include "game/ADamnBirdBehaviour.h"
 #include "game/ADamnBirdEgg.h"
@@ -26,7 +27,7 @@ void ADamnBird::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
     AEnemy::SetActive(a_bActive, TFALSE);
     m_pEgg->SetState(ADamnBirdEgg::STATE_None);
     if (a_bActive && m_pSpawner)
-        GetSchedule()->StartSchedule(25);
+        GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Spawn);
 }
 
 void ADamnBird::CreateBehaviour() { m_pBehaviour = new ADamnBirdBehaviour(this); }
@@ -42,7 +43,7 @@ void ADamnBird::Tick(TFLOAT a_fDeltaTime)
 TBOOL ADamnBird::CanPlayFallSchedule()
 {
     TBOOL bResult = TFALSE;
-    if (GetSchedule()->GetActiveSchedule() != 25 && AEnemy::CanPlayFallSchedule())
+    if (GetSchedule()->GetActiveSchedule() != AEnemySchedule::ENEMYSCHEDULE_Spawn && AEnemy::CanPlayFallSchedule())
         bResult = TTRUE;
     return bResult;
 }

@@ -88,6 +88,13 @@ struct ACrustyArmouredData {
 // Its behaviour (code in game/ACrustyArmouredBehaviour.cpp).
 class ACrustyArmouredBehaviour : public AEnemyBehaviour {
 public:
+    // GetCurrentAttackType
+    enum {
+        ATTACKTYPE_Jump,
+        ATTACKTYPE_Throw,
+        ATTACKTYPE_Charge
+    };
+
     ACrustyArmouredBehaviour(ABaseEntity *a_pEntity);
     virtual ~ACrustyArmouredBehaviour();
     virtual void OnScheduleFinished(TINT a_eSchedule, TINT a_iResult);

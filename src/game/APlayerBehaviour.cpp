@@ -1,6 +1,7 @@
 // Unit 0x7F165BF8-0x7F166FE4: APlayerBehaviour, the behaviour of the companion.
 #include <new>
 #include "toshi/TMemory.h"
+#include "game/APlayerSchedule.h"
 #include "game/AAIHint.h"
 #include "game/AAINetwork.h"
 #include "game/AAISchedule.h"
@@ -181,7 +182,7 @@ void APlayerBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     }
     case AEntityIOPacket::MESSAGE_FoundDecoration:
         if (IsPlaying(GetEntity()))
-            m_pSchedule->StartSchedule(0x15);
+            m_pSchedule->StartSchedule(APlayerSchedule::PLAYERSCHEDULE_Celebrate);
         break;
     }
 }
@@ -294,7 +295,7 @@ void APlayerBehaviour::SelectSchedule()
 void APlayerBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
 {
     if (m_eForced != FORCED_None) {
-        GetPlayer()->SetForced(4);
+        GetPlayer()->SetForced(FORCED_None);
         m_eForced = FORCED_None;
     }
     if (a_eSchedule == BASESCHEDULE_Attack) {
@@ -314,17 +315,17 @@ void APlayerBehaviour::SetForcedSchedule(TINT a_eForced)
 TBOOL APlayerBehaviour::TryForcedSchedule()
 {
     switch (m_eForced) {
-    case 0:
-        GetPlayer()->GetSchedule()->StartSchedule(0xE);
+    case FORCED_InteractLever:
+        GetPlayer()->GetSchedule()->StartSchedule(APlayerSchedule::PLAYERSCHEDULE_InteractLever);
         return TTRUE;
-    case 1:
-        GetPlayer()->GetSchedule()->StartSchedule(0x12);
+    case FORCED_GoToRun:
+        GetPlayer()->GetSchedule()->StartSchedule(APlayerSchedule::PLAYERSCHEDULE_GoToRun);
         return TTRUE;
-    case 2:
-        GetPlayer()->GetSchedule()->StartSchedule(0x13);
+    case FORCED_GoToWalk:
+        GetPlayer()->GetSchedule()->StartSchedule(APlayerSchedule::PLAYERSCHEDULE_GoToWalk);
         return TTRUE;
-    case 3:
-        GetPlayer()->GetSchedule()->StartSchedule(0x15);
+    case FORCED_Celebrate:
+        GetPlayer()->GetSchedule()->StartSchedule(APlayerSchedule::PLAYERSCHEDULE_Celebrate);
         return TTRUE;
     }
     return TFALSE;
@@ -373,7 +374,7 @@ TBOOL APlayerBehaviour::TryHint()
             return TFALSE;
         SetHintPlace(pHint->GetPosition(), pHint->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD));
         m_pHint = pHint;
-        m_pSchedule->StartSchedule(0x14);
+        m_pSchedule->StartSchedule(APlayerSchedule::PLAYERSCHEDULE_AIHint);
         return TTRUE;
     }
     return TFALSE;

@@ -63,6 +63,13 @@ struct AVegieBruteData {
 // Its behaviour (code in game/AVegieBruteBehaviour.cpp).
 class AVegieBruteBehaviour : public AFuriousFloraBehaviour {
 public:
+    // GetCurrentAttackType
+    enum {
+        ATTACKTYPE_Bite,
+        ATTACKTYPE_Spit,
+        ATTACKTYPE_Counter
+    };
+
     AVegieBruteBehaviour(ABaseEntity *a_pEntity);
     virtual ~AVegieBruteBehaviour();
     virtual void ResetComponent();

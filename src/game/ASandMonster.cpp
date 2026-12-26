@@ -1,6 +1,7 @@
 // Unit 0x7F0D78AC-0x7F0D93E4: ASandMonster.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AEnemySchedule.h"
 #include "game/APlayerEntity.h"
 #include "game/AAIJumpTrajectory.h"
 #include "game/AEntityIOPacket.h"
@@ -64,7 +65,7 @@ void ASandMonster::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
         m_bAttackFailed = m_bBlocking = m_iInvulnerable = TFALSE;
         if (a_bHidden) {
             m_bHidden = a_bActive;
-            GetSchedule()->StartSchedule(31);
+            GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Hidden);
         }
     } else {
         m_pBreath->Stop();
@@ -125,10 +126,10 @@ void ASandMonster::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
 {
     // The big recoils don't throw it.
     if (!IsDead()) {
-        if (a_iRecoil == 5)
-            a_iRecoil = 3;
-        else if (a_iRecoil == 4)
-            a_iRecoil = 2;
+        if (a_iRecoil == RECOIL_BlownUp)
+            a_iRecoil = RECOIL_3;
+        else if (a_iRecoil == RECOIL_KnockUp)
+            a_iRecoil = RECOIL_2;
     }
     ACharEntity::ApplyRecoil(a_iRecoil, a_rcDirection);
 }
@@ -216,10 +217,10 @@ void ASandMonster::InitAttackState()
 {
     m_bAttackFailed = TFALSE;
     switch (GetBehaviour()->GetCurrentAttackType()) {
-    case 0:
+    case ASandMonsterBehaviour::ATTACKTYPE_Jump:
         SetState(STATE_JumpStart);
         break;
-    case 1:
+    case ASandMonsterBehaviour::ATTACKTYPE_Breath:
         SetState(STATE_BreathStart);
         break;
     default:
@@ -400,13 +401,13 @@ void ASandMonster::UpdateTurnState(TFLOAT a_fDeltaTime)
 {
     if (GetState() == STATE_Idle || GetState() == STATE_TurnRight || GetState() == STATE_TurnLeft) {
         switch (m_iTurnFlags) {
-        case 0:
+        case TURNFLAG_None:
             SetState(STATE_Idle);
             break;
-        case 1:
+        case TURNFLAG_Left:
             SetState(STATE_TurnLeft);
             break;
-        case 2:
+        case TURNFLAG_Right:
             SetState(STATE_TurnRight);
             break;
         }

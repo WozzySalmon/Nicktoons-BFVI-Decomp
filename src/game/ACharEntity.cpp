@@ -31,7 +31,7 @@ TDEFINE_CLASS_NORUNTIME(ACharEntity, AVisibleEntity, 0x10000, 1);
 static AConsoleVar s_cvCharShowMelee("char_show_melee", false);
 
 ACharEntity::ACharEntity()
-    : m_bHuman(TFALSE), m_iHealth(0), m_fTurnSpeed(0.0f), m_iTurnFlags(0), m_iRecoil(-1), m_vRecoilDirection(TVector4::VEC_ZERO),
+    : m_bHuman(TFALSE), m_iHealth(0), m_fTurnSpeed(0.0f), m_iTurnFlags(TURNFLAG_None), m_iRecoil(RECOIL_Unset), m_vRecoilDirection(TVector4::VEC_ZERO),
       m_eCurrentTask(TASK_Invalid), m_pMotor(TNULL), m_pCollision(TNULL), m_pBehaviour(TNULL), m_pSchedule(TNULL),
       m_pPathfinding(TNULL), m_bAttackFailed(TFALSE), m_pHint(TNULL)
 {
@@ -358,7 +358,7 @@ void ACharEntity::TurnToFace(TFLOAT a_fDeltaTime, const TVector4 &a_rcTarget, co
         oMatrix.RotateY(fStep);
         SetMatrix(oMatrix);
     } else {
-        m_iTurnFlags = 0;
+        m_iTurnFlags = TURNFLAG_None;
         m_fTurnSpeed = 0.0f;
     }
 }
@@ -387,32 +387,32 @@ void ACharEntity::ApplyRecoil(TINT a_iRecoil, const TVector4 &a_rcDirection)
     vFacing.Negate3();
     GetMotor()->SetFacing(vFacing);
     switch (a_iRecoil) {
-    case 0:
+    case RECOIL_None:
         break;
-    case 1:
+    case RECOIL_1:
         fForce = ms_pEntityData->m_fForce1;
         fDrag = ms_pEntityData->m_fDrag1;
         fTime = ms_pEntityData->m_fTime1;
         break;
-    case 2:
+    case RECOIL_2:
         fForce = ms_pEntityData->m_aRecoils[0].m_fForce;
         fDrag = ms_pEntityData->m_aRecoils[0].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[0].m_fLift;
         fTime = ms_pEntityData->m_aRecoils[0].m_fTime;
         break;
-    case 3:
+    case RECOIL_3:
         fForce = ms_pEntityData->m_aRecoils[1].m_fForce;
         fDrag = ms_pEntityData->m_aRecoils[1].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[1].m_fLift;
         fTime = ms_pEntityData->m_aRecoils[1].m_fTime;
         break;
-    case 4:
+    case RECOIL_KnockUp:
         fForce = ms_pEntityData->m_aRecoils[2].m_fForce;
         fDrag = ms_pEntityData->m_aRecoils[2].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[2].m_fLift;
         fTime = ms_pEntityData->m_aRecoils[2].m_fTime;
         break;
-    case 5:
+    case RECOIL_BlownUp:
         fForce = ms_pEntityData->m_aRecoils[3].m_fForce;
         fDrag = ms_pEntityData->m_aRecoils[3].m_fDrag;
         fLift = ms_pEntityData->m_aRecoils[3].m_fLift;

@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/ACharEntity.h"
 #include "game/AProjectileRipZipper.h"
 #include "game/APropCatapult.h"
 #include "game/AAttackMessage.h"
@@ -26,7 +27,7 @@ void AProjectileRipZipper::ActivateWithRadius(ABaseEntity *a_pOwner, TFLOAT a_fR
 {
     m_iAttackType = AAttackMessage::ATTACK_Other;
     m_iDamage = 4;
-    m_iRecoil = 5;
+    m_iRecoil = ACharEntity::RECOIL_BlownUp;
     m_uiProjectileFlags |= 0xe;
     AGenericProjectile::Activate(a_pOwner);
     ((AProjectileSphereCollision *)m_pCollision)->m_fRadius = a_fRadius;

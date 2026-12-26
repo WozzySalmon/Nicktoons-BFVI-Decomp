@@ -230,22 +230,22 @@ TINT AAIBehaviour::GetAttackTypeForRanges(TINT a_iRanges)
     case 3:
     case 5:
     case 7:
-        return 0;
+        return ATTACKTYPE_Melee;
     case 2:
     case 6:
-        return 1;
+        return ATTACKTYPE_Ranged;
     case 4:
-        return 2;
+        return ATTACKTYPE_Special;
     default:
-        return -1;
+        return ATTACKTYPE_None;
     }
 }
 
 TBOOL AAIBehaviour::WithinAttackRange(const TVector4 &a_rcPosition, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1) {
+    if (a_iAttackType == ATTACKTYPE_None) {
         a_iAttackType = m_iAttackType;
-        if (a_iAttackType == -1)
+        if (a_iAttackType == ATTACKTYPE_None)
             return TFALSE;
     }
 

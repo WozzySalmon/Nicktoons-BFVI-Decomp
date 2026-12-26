@@ -21,10 +21,10 @@ TINT ASandGruntMeleeBehaviour::GetMaxMobSquadSize() { return GetData()->m_iMaxMo
 
 TBOOL ASandGruntMeleeBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Melee:
         *a_pMin = GetData()->m_fChooseAttackRangeMin;
         *a_pMax = GetData()->m_fChooseAttackRangeMax;
         return TTRUE;
@@ -35,10 +35,10 @@ TBOOL ASandGruntMeleeBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_p
 
 TBOOL ASandGruntMeleeBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Melee:
         *a_pMin = GetData()->m_fAttackRangeMin;
         *a_pMax = GetData()->m_fAttackRangeMax;
         return TTRUE;
@@ -50,7 +50,7 @@ TBOOL ASandGruntMeleeBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, T
 TFLOAT ASandGruntMeleeBehaviour::GetAttackRangeOptimal()
 {
     switch (m_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Melee:
         return GetData()->m_fAttackRangeOptimal;
     default:
         return AAIBehaviour::GetAttackRangeOptimal();

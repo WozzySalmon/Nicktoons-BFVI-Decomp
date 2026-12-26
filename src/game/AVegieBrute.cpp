@@ -36,7 +36,7 @@ void AVegieBrute::OnEnterState(TINT a_iState)
 {
     switch (a_iState) {
     case STATE_Counter:
-        GetBehaviour()->SetCurrentAttackType(2);
+        GetBehaviour()->SetCurrentAttackType(AVegieBruteBehaviour::ATTACKTYPE_Counter);
         HitCounter();
         break;
     default:

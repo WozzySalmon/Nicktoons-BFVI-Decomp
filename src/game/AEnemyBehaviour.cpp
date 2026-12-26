@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
+#include "game/AEnemySchedule.h"
 #include "game/AAINavigator.h"
 #include "game/AAISchedule.h"
 #include "game/AConsoleVar.h"
@@ -54,7 +55,7 @@ void AEnemyBehaviour::ResetComponent()
     AAIBehaviour::ResetComponent();
     m_pLeader = TNULL;
     m_iNumFollowers = -1;
-    m_iAttackType = -1;
+    m_iAttackType = ATTACKTYPE_None;
     m_pSquadMember = TNULL;
     m_iSurroundResult = SURROUNDRESULT_None;
     m_pSchedule = GetEnemyOwner()->GetSchedule();
@@ -250,7 +251,7 @@ void AEnemyBehaviour::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPack
     switch (a_rPacket.m_iMessage) {
     case AEntityIOPacket::MESSAGE_Kill: {
         TVector4 vDirection = TVector4::VEC_ZERO;
-        GetEnemyOwner()->SetRecoil(0, vDirection);
+        GetEnemyOwner()->SetRecoil(ACharEntity::RECOIL_None, vDirection);
         BeenHit(a_pEntity, a_rPacket);
         break;
     }
@@ -397,19 +398,19 @@ void AEnemyBehaviour::SelectSchedule()
     if (GetEnemyOwner()->IsDead())
         return;
     if (GetEnemyOwner()->IsStunned()) {
-        GetEnemyOwner()->GetSchedule()->StartSchedule(0x20);
+        GetEnemyOwner()->GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Stunned);
         return;
     }
 
     TINT eSchedule;
     switch (GetSituation()) {
-    case 0:
+    case SITUATION_Idle:
         eSchedule = SelectIdleSchedule();
         break;
-    case 2:
+    case SITUATION_Attack:
         eSchedule = SelectAttackSchedule();
         break;
-    case 1:
+    case SITUATION_Attacked:
         eSchedule = SelectAttackedSchedule();
         break;
     default:
@@ -430,10 +431,10 @@ TINT AEnemyBehaviour::GetSituation()
 {
     if (m_pSelectedEnemy != TNULL) {
         if (IsFlagged(FLAG_BeenAttacked) == TTRUE)
-            return 1;
-        return 2;
+            return SITUATION_Attacked;
+        return SITUATION_Attack;
     }
-    return 0;
+    return SITUATION_Idle;
 }
 
 TINT AEnemyBehaviour::SelectIdleSchedule()
@@ -442,21 +443,21 @@ TINT AEnemyBehaviour::SelectIdleSchedule()
         return BASESCHEDULE_Idle;
 
     switch (GetIdleType()) {
-    case 0:
+    case IDLETYPE_Stand:
         return BASESCHEDULE_Idle;
-    case 2:
+    case IDLETYPE_Fidget:
         if (GetEnemyOwner()->GetFidgetFreq() >= ARandom::GetSingleton()->m_oRandom.GetFloat())
             return BASESCHEDULE_Fidget;
         return BASESCHEDULE_Idle;
-    case 3:
+    case IDLETYPE_FidgetOrPatrol:
         if (TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->GetPathPoint()) != TTRUE)
-            return 0x22;
+            return AEnemySchedule::ENEMYSCHEDULE_ChargeWayPoints;
         if (GetEnemyOwner()->GetFidgetFreq() >= ARandom::GetSingleton()->m_oRandom.GetFloat())
             return BASESCHEDULE_Fidget;
         // Fall through
-    case 1:
+    case IDLETYPE_Patrol:
         if (TVector4::VEC_ZERO.IsEqual(GetEnemyOwner()->GetPathPoint()) != TTRUE)
-            return 0x22;
+            return AEnemySchedule::ENEMYSCHEDULE_ChargeWayPoints;
         if (HasLeader() && !IsLeader())
             return !IsNearLeader() ? BASESCHEDULE_GotoLeader : BASESCHEDULE_Patrol;
         if (ARandom::GetSingleton()->m_oRandom.GetFloat() > 0.5f)
@@ -477,22 +478,22 @@ TINT AEnemyBehaviour::SelectAttackSchedule()
                 if (HasLeader() && ((AEnemyBehaviour *)m_pLeader->GetBehaviour())->m_pSelectedEnemy != TNULL)
                     return BASESCHEDULE_GotoLeader;
             } else if (m_pSquadMember != TNULL) {
-                return 0x1E;
+                return AEnemySchedule::ENEMYSCHEDULE_GotoScout;
             }
         }
         break;
     }
 
     switch (GetAttackType()) {
-    case 1:
+    case REACTION_Attack:
         return BASESCHEDULE_Attack;
-    case 2:
-    case 3:
+    case REACTION_Stare:
+    case REACTION_Taunt:
         if (ChooseAttack(GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TFALSE) != -1)
-            return 0x1A;
-        return GetAttackType() == 2 ? 0x1C : 0x1D;
-    case 0:
-    case 9:
+            return AEnemySchedule::ENEMYSCHEDULE_StationaryAttack;
+        return GetAttackType() == REACTION_Stare ? AEnemySchedule::ENEMYSCHEDULE_StareAtEnemy : AEnemySchedule::ENEMYSCHEDULE_Taunt;
+    case REACTION_None:
+    case REACTION_Patrol:
         return BASESCHEDULE_Patrol;
     }
     return BASESCHEDULE_Idle;
@@ -501,18 +502,18 @@ TINT AEnemyBehaviour::SelectAttackSchedule()
 TINT AEnemyBehaviour::SelectAttackedSchedule()
 {
     switch (GetAttackedType()) {
-    case 1:
+    case REACTION_Attack:
         return BASESCHEDULE_Attack;
-    case 2:
-    case 3:
+    case REACTION_Stare:
+    case REACTION_Taunt:
         if (ChooseAttack(GetEnemyPredictedPosition(TNULL, 0.5f, TNULL), TTRUE, TFALSE) != -1)
             return BASESCHEDULE_Flee;
-        return GetAttackType() == 2 ? 0x1C : 0x1D;
-    case 4:
+        return GetAttackType() == REACTION_Stare ? AEnemySchedule::ENEMYSCHEDULE_StareAtEnemy : AEnemySchedule::ENEMYSCHEDULE_Taunt;
+    case REACTION_Flee:
         return BASESCHEDULE_Flee;
-    case 9:
+    case REACTION_Patrol:
         return BASESCHEDULE_Patrol;
-    case 0:
+    case REACTION_None:
         break;
     }
     return BASESCHEDULE_Idle;

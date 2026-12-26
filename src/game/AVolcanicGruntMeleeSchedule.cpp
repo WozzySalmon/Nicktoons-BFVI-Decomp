@@ -12,7 +12,7 @@ AVolcanicGruntMeleeSchedule::~AVolcanicGruntMeleeSchedule() {}
 TFLOAT AVolcanicGruntMeleeSchedule::GetAttackRecoverTime()
 {
     switch (m_pEnemyBehaviour->GetCurrentAttackType()) {
-    case 0:
+    case AAIBehaviour::ATTACKTYPE_Melee:
         return GetData()->m_fAttackRecoverTime;
     default:
         return AEnemySchedule::GetAttackRecoverTime();

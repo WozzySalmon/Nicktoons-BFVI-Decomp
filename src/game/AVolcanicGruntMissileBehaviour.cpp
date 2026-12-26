@@ -21,10 +21,10 @@ TINT AVolcanicGruntMissileBehaviour::GetMaxMobSquadSize() { return GetData()->m_
 
 TBOOL AVolcanicGruntMissileBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 1:
+    case ATTACKTYPE_Ranged:
         *a_pMin = GetData()->m_fChooseAttackRangeMin;
         *a_pMax = GetData()->m_fChooseAttackRangeMax;
         return TTRUE;
@@ -35,10 +35,10 @@ TBOOL AVolcanicGruntMissileBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOA
 
 TBOOL AVolcanicGruntMissileBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 1:
+    case ATTACKTYPE_Ranged:
         *a_pMin = GetData()->m_fAttackRangeMin;
         *a_pMax = GetData()->m_fAttackRangeMax;
         return TTRUE;
@@ -50,7 +50,7 @@ TBOOL AVolcanicGruntMissileBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_p
 TFLOAT AVolcanicGruntMissileBehaviour::GetAttackRangeOptimal()
 {
     switch (m_iAttackType) {
-    case 1:
+    case ATTACKTYPE_Ranged:
         return GetData()->m_fAttackRangeOptimal;
     default:
         return ASandGruntMissileBehaviour::GetAttackRangeOptimal();

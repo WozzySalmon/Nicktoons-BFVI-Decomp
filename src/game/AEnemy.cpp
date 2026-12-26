@@ -77,7 +77,7 @@ void AEnemy::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
         SetState(STATE_Idle);
         InitialiseComponents();
         m_iHealth = GetMaxLife();
-        m_iRecoil = -1;
+        m_iRecoil = RECOIL_Unset;
         m_iCollisionMask = CollisionMask_Enemies;
         m_pCollision->m_iGroups = CollisionMask_Solid;
         SetAlpha(1.0f);
@@ -211,21 +211,21 @@ void AEnemy::OnLeaveState(TINT a_iState)
 void AEnemy::OnRecoil(TINT a_iRecoil)
 {
     switch (a_iRecoil) {
-    case 0:
+    case RECOIL_None:
         break;
-    case 1:
+    case RECOIL_1:
         SetState(STATE_Recoil1);
         break;
-    case 2:
+    case RECOIL_2:
         SetState(STATE_Recoil2);
         break;
-    case 3:
+    case RECOIL_3:
         SetState(STATE_Recoil3);
         break;
-    case 4:
+    case RECOIL_KnockUp:
         SetState(STATE_KnockUp);
         break;
-    case 5:
+    case RECOIL_BlownUp:
         SetState(STATE_BlownUp);
         break;
     }
@@ -443,7 +443,7 @@ void AEnemy::OnDeath(const AEntityIOPacket &a_rcPacket)
     GetCollisionObject()->m_iGroups = CollisionMask_Fallen;
     AAttackMessage *pAttack = (AAttackMessage *)a_rcPacket.m_pData;
     if (pAttack) {
-        SetRecoil(5, pAttack->m_vDirection);
+        SetRecoil(RECOIL_BlownUp, pAttack->m_vDirection);
         SpawnPickups();
     }
 }
@@ -552,7 +552,7 @@ TBOOL AEnemy::UpdateFidgetState(TFLOAT a_fDeltaTime)
 void AEnemy::InitMoveState()
 {
     TINT iState = STATE_Walk;
-    if (GetBehaviour()->GetSelectedEnemy() || GetSchedule()->GetActiveSchedule() == 34)
+    if (GetBehaviour()->GetSelectedEnemy() || GetSchedule()->GetActiveSchedule() == AEnemySchedule::ENEMYSCHEDULE_ChargeWayPoints)
         iState = STATE_Run;
     SetState(iState);
 }
@@ -566,7 +566,7 @@ void AEnemy::UpdateFacing(TFLOAT a_fDeltaTime)
 
 void AEnemy::InitDeathState()
 {
-    if (m_iRecoil == -1 || m_iRecoil == 0)
+    if (m_iRecoil == RECOIL_Unset || m_iRecoil == RECOIL_None)
         SetState(STATE_Dead);
     else
         ApplyRecoil(m_iRecoil, m_vRecoilDirection);
@@ -609,7 +609,7 @@ void AEnemy::UpdateFallTime(TFLOAT a_fDeltaTime)
     if (GetMotor()->m_iState != 2 && GetMotor()->m_iState != 1 && GetMotor()->m_vVelocity.y >= 2.5f) {
         m_fFallTime += a_fDeltaTime;
         if (m_fFallTime > 0.35f && CanPlayFallSchedule())
-            GetSchedule()->StartSchedule(33);
+            GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Fall);
     } else {
         m_fFallTime = 0.0f;
     }
@@ -631,7 +631,7 @@ TBOOL AEnemy::UpdateFallState(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL AEnemy::CanPlayFallSchedule() { return GetSchedule()->GetActiveSchedule() != 33; }
+TBOOL AEnemy::CanPlayFallSchedule() { return GetSchedule()->GetActiveSchedule() != AEnemySchedule::ENEMYSCHEDULE_Fall; }
 
 TVector4 AEnemy::GetScaledHalfSize()
 {

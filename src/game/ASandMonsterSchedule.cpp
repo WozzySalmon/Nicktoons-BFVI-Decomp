@@ -56,7 +56,7 @@ void ASandMonsterSchedule::UpdateTask(TINT a_eTask, TFLOAT a_fDeltaTime)
 TFLOAT ASandMonsterSchedule::GetAttackRecoverTime()
 {
     switch (m_pEnemyBehaviour->GetCurrentAttackType()) {
-    case 0:
+    case ASandMonsterBehaviour::ATTACKTYPE_Jump:
         return GetData()->m_fAttackRecoverTime;
     default:
         return ASandGruntSchedule::GetAttackRecoverTime();
@@ -69,7 +69,7 @@ TFLOAT ASandMonsterSchedule::GetGotoAttackTimeUpdate() { return GetData()->m_fGo
 
 TBOOL ASandMonsterSchedule::CanScheduleInterrupt(TINT a_eSchedule)
 {
-    if (a_eSchedule == ENEMYSCHEDULE_Fall && GetActiveSchedule() == BASESCHEDULE_Attack && m_pEnemyBehaviour->GetCurrentAttackType() == 0)
+    if (a_eSchedule == ENEMYSCHEDULE_Fall && GetActiveSchedule() == BASESCHEDULE_Attack && m_pEnemyBehaviour->GetCurrentAttackType() == ASandMonsterBehaviour::ATTACKTYPE_Jump)
         return TFALSE;
     return AAISchedule::CanScheduleInterrupt(a_eSchedule);
 }

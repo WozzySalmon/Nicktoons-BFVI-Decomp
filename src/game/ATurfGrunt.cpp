@@ -22,9 +22,9 @@ void ATurfGrunt::SetActive(TBOOL a_bActive, TBOOL a_bHidden)
     if (a_bActive) {
         if (a_bHidden) {
             m_bHidden = TTRUE;
-            GetSchedule()->StartSchedule(31);
+            GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Hidden);
         } else {
-            GetSchedule()->StartSchedule(25);
+            GetSchedule()->StartSchedule(AEnemySchedule::ENEMYSCHEDULE_Spawn);
         }
     }
 }

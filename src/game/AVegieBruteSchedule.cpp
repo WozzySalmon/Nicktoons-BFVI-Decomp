@@ -49,11 +49,11 @@ ACharEntity *AVegieBruteSchedule::GetVegieBrute() const { return (ACharEntity *)
 TFLOAT AVegieBruteSchedule::GetAttackRecoverTime()
 {
     switch (m_pEnemyBehaviour->GetCurrentAttackType()) {
-    case 0:
+    case AVegieBruteBehaviour::ATTACKTYPE_Bite:
         return GetData()->m_fAttackRecoverTime0;
-    case 1:
+    case AVegieBruteBehaviour::ATTACKTYPE_Spit:
         return GetData()->m_fAttackRecoverTime1;
-    case 2:
+    case AVegieBruteBehaviour::ATTACKTYPE_Counter:
         return GetData()->m_fAttackRecoverTime2;
     default:
         return AFuriousFloraSchedule::GetAttackRecoverTime();

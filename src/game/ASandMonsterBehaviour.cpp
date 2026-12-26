@@ -27,14 +27,14 @@ TINT ASandMonsterBehaviour::GetSelectEnemyType() { return GetData()->m_iSelectEn
 
 TBOOL ASandMonsterBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Jump:
         *a_pMin = GetData()->m_fChooseAttackRange0Min;
         *a_pMax = GetData()->m_fChooseAttackRange0Max;
         break;
-    case 1:
+    case ATTACKTYPE_Breath:
         *a_pMin = GetData()->m_fChooseAttackRange1Min;
         *a_pMax = GetData()->m_fChooseAttackRange1Max;
         break;
@@ -46,14 +46,14 @@ TBOOL ASandMonsterBehaviour::GetChooseAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax
 
 TBOOL ASandMonsterBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT a_iAttackType)
 {
-    if (a_iAttackType == -1)
+    if (a_iAttackType == ATTACKTYPE_None)
         a_iAttackType = m_iAttackType;
     switch (a_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Jump:
         *a_pMin = GetData()->m_fAttackRange0Min;
         *a_pMax = GetData()->m_fAttackRange0Max;
         break;
-    case 1:
+    case ATTACKTYPE_Breath:
         *a_pMin = GetData()->m_fAttackRange1Min;
         *a_pMax = GetData()->m_fAttackRange1Max;
         break;
@@ -66,9 +66,9 @@ TBOOL ASandMonsterBehaviour::GetAttackRange(TFLOAT *a_pMin, TFLOAT *a_pMax, TINT
 TFLOAT ASandMonsterBehaviour::GetAttackRangeOptimal()
 {
     switch (m_iAttackType) {
-    case 0:
+    case ATTACKTYPE_Jump:
         return GetData()->m_fAttackRangeOptimal0;
-    case 1:
+    case ATTACKTYPE_Breath:
         return GetData()->m_fAttackRangeOptimal1;
     default:
         return AAIBehaviour::GetAttackRangeOptimal();
@@ -97,7 +97,7 @@ TINT ASandMonsterBehaviour::GetAttackTypeForRanges(TINT a_iRanges)
 
 void ASandMonsterBehaviour::OnScheduleFinished(TINT a_eSchedule, TINT a_iResult)
 {
-    if (a_eSchedule == BASESCHEDULE_Attack && m_iAttackType == 1 && a_iResult == 1) {
+    if (a_eSchedule == BASESCHEDULE_Attack && m_iAttackType == ATTACKTYPE_Breath && a_iResult == 1) {
         ASandMonster *pOwner = (ASandMonster *)m_pOwner;
         if (!pOwner->IsBreathOver())
             pOwner->StopBreath();
