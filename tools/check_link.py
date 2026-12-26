@@ -109,7 +109,7 @@ def main():
         m = re.match(r"\s*([A-Za-z_][A-Za-z0-9_.]*)\s*=[^=]", line)
         if m:
             defined_by_script.add(m.group(1))
-    known |= script_names
+    known |= script_names | defined_by_script
     objects = {u: ROOT / "build/GU6E78/src" / Path(u).with_suffix(".o") for u in units}
     defined, needed = set(), {}
     for unit, obj in objects.items():

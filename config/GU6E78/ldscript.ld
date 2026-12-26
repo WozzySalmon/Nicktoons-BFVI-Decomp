@@ -14,14 +14,15 @@ ENTRY(__start)
 SECTIONS
 {
 	. = 0x7F004000;
-	_vmtext_start = .; /* game/initvm loads the code from here */
+	/* game/initvm loads the code between these two */
+	_vmtext_start = .;
 	.vmtext : { *(.vmtext) }
 	/* GCC constructor/destructor lists: -1, pointers in link order, 0. */
 	. = ALIGN(32);
 	.ctors : { *(.ctors) }
 	. = ALIGN(32);
 	.dtors : { *(.dtors) }
-	_vmtext_end = ALIGN(32); /* to here */
+	_vmtext_end = ALIGN(32);
 
 	. = 0x80003100;
 	.init : { *(.init) }
