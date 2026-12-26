@@ -2,6 +2,7 @@
 // (include/game/GCSaveLoadState.h), the base of the memory-card jobs.
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/ALocaleString.h"
 #include "game/GCSaveLoadState.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AGUIMenu.h"

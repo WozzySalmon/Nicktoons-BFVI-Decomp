@@ -28,7 +28,7 @@ public:
     // The data of Timmy's type (ABaseEntity::GetTypeData); his fairies use it
     // too.
     struct Data {
-        TUINT8 m_aUnk00[0x4];
+        const TCHAR *m_szName; // 0x0: the type's name, like "ATimmy"; not read
         const TCHAR *m_szModel;     // 0x04
         const TCHAR *m_szIcon;      // 0x08
         TFLOAT m_fVisualRange;      // 0x0C
@@ -70,7 +70,7 @@ public:
         TFLOAT m_fMaxSpeed;         // 0x9C
         TFLOAT m_fAcceleration;     // 0xA0
         TFLOAT m_fDeceleration;     // 0xA4
-        TUINT8 m_aUnkA8[0x4];
+        TFLOAT m_fUnusedA8;         // 0xA8: 0.1
         TFLOAT m_fSlowDistance;     // 0xAC
         TFLOAT m_fTurnSpeed;        // 0xB0
         TFLOAT m_fTumbleSpeed;      // 0xB4

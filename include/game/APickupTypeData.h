@@ -5,7 +5,7 @@
 
 // What a power-up's type sets (APickup::GetTypeData), from data/entities/Pickups.
 struct APickupTypeData {
-    TINT m_iUnused00;       // 0x0
+    const TCHAR *m_szName; // 0x0: the type's name, like "APickupHealth"; not read
     const TCHAR *m_szModel; // 0x4
     TINT m_iAmount;         // 0x8
     TFLOAT m_fDyingTime;    // 0xC

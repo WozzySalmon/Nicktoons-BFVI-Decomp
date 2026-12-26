@@ -4,6 +4,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRandom.h"
+#include "game/ALocaleString.h"
 #include "game/APickupData.h"
 #include "game/APickupManager.h"
 #include "game/GUICommon.h"
@@ -28,13 +29,13 @@ struct PickupMedal {
 };
 
 static const PickupMedal s_aPickupMedals[] = {
-    { 4, "GrandGatherer", 0x105, 0x11C, 0x138 },
-    { 6, "Archeologist", 0x106, 0x11D, 0x139 },
-    { 2, "FeatherFinder", 0x107, 0x11E, 0x13A },
-    { 8, "CrystalCollector", 0x108, 0x11F, 0x13B },
-    { 0, "TuskTrapper", 0x109, 0x120, 0x13C },
-    { 10, "GearGrabber", 0x10A, 0x121, 0x13D },
-    { 12, "ShellSeeker", 0x10B, 0x122, 0x13E },
+    { 4, "GrandGatherer", ALocaleString::MEDAL_GrandGatherer, ALocaleString::MEDALDESC_GrandGatherer, ALocaleString::MEDALDESCNONE_GrandGatherer },
+    { 6, "Archeologist", ALocaleString::MEDAL_Archeologist, ALocaleString::MEDALDESC_Archeologist, ALocaleString::MEDALDESCNONE_Archeologist },
+    { 2, "FeatherFinder", ALocaleString::MEDAL_FeatherFinder, ALocaleString::MEDALDESC_FeatherFinder, ALocaleString::MEDALDESCNONE_FeatherFinder },
+    { 8, "CrystalCollector", ALocaleString::MEDAL_CrystalCollector, ALocaleString::MEDALDESC_CrystalCollector, ALocaleString::MEDALDESCNONE_CrystalCollector },
+    { 0, "TuskTrapper", ALocaleString::MEDAL_TuskTrapper, ALocaleString::MEDALDESC_TuskTrapper, ALocaleString::MEDALDESCNONE_TuskTrapper },
+    { 10, "GearGrabber", ALocaleString::MEDAL_GearGrabber, ALocaleString::MEDALDESC_GearGrabber, ALocaleString::MEDALDESCNONE_GearGrabber },
+    { 12, "ShellSeeker", ALocaleString::MEDAL_ShellSeeker, ALocaleString::MEDALDESC_ShellSeeker, ALocaleString::MEDALDESCNONE_ShellSeeker },
 };
 
 // The medals for four items each; the last is for all of them.
@@ -47,15 +48,15 @@ struct ItemMedal {
 };
 
 static const ItemMedal s_aItemMedals[] = {
-    { "Architect1", 0x10C, 0x123, 0x13F, { "ITEM-001", "ITEM-013", "ITEM-025", "ITEM-037" } },
-    { "Architect2", 0x10D, 0x124, 0x140, { "ITEM-002", "ITEM-014", "ITEM-026", "ITEM-038" } },
-    { "Architect4", 0x10E, 0x125, 0x141, { "ITEM-004", "ITEM-028", "ITEM-040", "ITEM-016" } },
-    { "Architect6", 0x10F, 0x126, 0x142, { "ITEM-018", "ITEM-030", "ITEM-042", "ITEM-006" } },
-    { "Architect7", 0x110, 0x127, 0x143, { "ITEM-031", "ITEM-043", "ITEM-007", "ITEM-019" } },
-    { "Architect9", 0x111, 0x128, 0x144, { "ITEM-045", "ITEM-009", "ITEM-021", "ITEM-033" } },
-    { "Architect11", 0x112, 0x129, 0x145, { "ITEM-011", "ITEM-023", "ITEM-035", "ITEM-047" } },
-    { "Architect12", 0x113, 0x12A, 0x146, { "ITEM-012", "ITEM-024", "ITEM-036", "ITEM-048" } },
-    { "SalvageHunter", 0x114, 0x12B, 0x147, { "", "", "", "" } },
+    { "Architect1", ALocaleString::MEDAL_DecoratorBob, ALocaleString::MEDALDESC_DecoratorBob, ALocaleString::MEDALDESCNONE_DecoratorBob, { "ITEM-001", "ITEM-013", "ITEM-025", "ITEM-037" } },
+    { "Architect2", ALocaleString::MEDAL_DecoratorTucker, ALocaleString::MEDALDESC_DecoratorTucker, ALocaleString::MEDALDESCNONE_DecoratorTucker, { "ITEM-002", "ITEM-014", "ITEM-026", "ITEM-038" } },
+    { "Architect4", ALocaleString::MEDAL_DecoratorPatrick, ALocaleString::MEDALDESC_DecoratorPatrick, ALocaleString::MEDALDESCNONE_DecoratorPatrick, { "ITEM-004", "ITEM-028", "ITEM-040", "ITEM-016" } },
+    { "Architect6", ALocaleString::MEDAL_DecoratorSquidward, ALocaleString::MEDALDESC_DecoratorSquidward, ALocaleString::MEDALDESCNONE_DecoratorSquidward, { "ITEM-018", "ITEM-030", "ITEM-042", "ITEM-006" } },
+    { "Architect7", ALocaleString::MEDAL_DecoratorTimmy, ALocaleString::MEDALDESC_DecoratorTimmy, ALocaleString::MEDALDESCNONE_DecoratorTimmy, { "ITEM-031", "ITEM-043", "ITEM-007", "ITEM-019" } },
+    { "Architect9", ALocaleString::MEDAL_DecoratorSandy, ALocaleString::MEDALDESC_DecoratorSandy, ALocaleString::MEDALDESCNONE_DecoratorSandy, { "ITEM-045", "ITEM-009", "ITEM-021", "ITEM-033" } },
+    { "Architect11", ALocaleString::MEDAL_DecoratorDanny, ALocaleString::MEDALDESC_DecoratorDanny, ALocaleString::MEDALDESCNONE_DecoratorDanny, { "ITEM-011", "ITEM-023", "ITEM-035", "ITEM-047" } },
+    { "Architect12", ALocaleString::MEDAL_DecoratorSam, ALocaleString::MEDALDESC_DecoratorSam, ALocaleString::MEDALDESCNONE_DecoratorSam, { "ITEM-012", "ITEM-024", "ITEM-036", "ITEM-048" } },
+    { "SalvageHunter", ALocaleString::MEDAL_SalvageHunter, ALocaleString::MEDALDESC_SalvageHunter, ALocaleString::MEDALDESCNONE_SalvageHunter, { "", "", "", "" } },
 };
 
 // The medals for what is destroyed.
@@ -67,10 +68,10 @@ struct DemolitionMedal {
 };
 
 static const DemolitionMedal s_aDemolitionMedals[] = {
-    { "DemolitionCrab", 0x115, 0x12C, 0x148 },
-    { "DemolitionTurf", 0x116, 0x12D, 0x149 },
-    { "DemolitionSand", 0x117, 0x12E, 0x14A },
-    { "DemolitionVolcanic", 0x118, 0x12F, 0x14B },
+    { "DemolitionCrab", ALocaleString::MEDAL_ShellSmasher, ALocaleString::MEDALDESC_ShellSmasher, ALocaleString::MEDALDESCNONE_ShellSmasher },
+    { "DemolitionTurf", ALocaleString::MEDAL_TurfTrouncer, ALocaleString::MEDALDESC_TurfTrouncer, ALocaleString::MEDALDESCNONE_TurfTrouncer },
+    { "DemolitionSand", ALocaleString::MEDAL_SandSlugger, ALocaleString::MEDALDESC_SandSlugger, ALocaleString::MEDALDESCNONE_SandSlugger },
+    { "DemolitionVolcanic", ALocaleString::MEDAL_OozeOverlord, ALocaleString::MEDALDESC_OozeOverlord, ALocaleString::MEDALDESCNONE_OozeOverlord },
 };
 
 ATrophyMedals::ATrophyMedals(TFLOAT a_fWidth, TFLOAT a_fHeight)
@@ -83,13 +84,13 @@ ATrophyMedals::ATrophyMedals(TFLOAT a_fWidth, TFLOAT a_fHeight)
     AddChildTail(&m_oTable);
     UpdateLook();
 
-    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x105), TTRUE);
+    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MEDAL_GrandGatherer), TTRUE);
     m_oText.SetScale(0.85f);
     m_oText.SetAnchors(7, 7);
     m_oText.SetTransform(fOffset, -5.0f, 0.0f);
     AddChildTail(&m_oText);
     fOffset = m_oText.GetLineHeight() + 5.0f;
-    m_oName.ShowText(T2Locale::ms_pSingleton->GetString(0x105), TTRUE);
+    m_oName.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MEDAL_GrandGatherer), TTRUE);
     m_oName.SetAnchors(7, 7);
     m_oName.SetTransform(0.0f, -(fOffset + 5.0f), 0.0f);
     AddChildTail(&m_oName);
@@ -248,7 +249,7 @@ void ATrophyMedals::UpdateText()
     if (iMedal < NUM_PICKUP_MEDALS) {
         TINT iCount = APickupManager::ms_pSingleton->GetCount(s_aPickupMedals[iMedal].m_iPickup);
         if (!m_abPickupMedals[iMedal]) {
-            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(0x14C), TTRUE);
+            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MEDAL_Unknown), TTRUE);
             const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aPickupMedals[iMedal].m_iText);
             m_strText.Format(wszText, APickupData::ms_pSingleton->GetPrice(s_aPickupMedals[iMedal].m_iPickup, 3) - iCount);
         } else {
@@ -261,14 +262,14 @@ void ATrophyMedals::UpdateText()
             m_oName.ShowText(T2Locale::ms_pSingleton->GetString(s_aItemMedals[iMedal].m_iName), TTRUE);
             m_strText.Copy(T2Locale::ms_pSingleton->GetString(s_aItemMedals[iMedal].m_iWonText));
         } else {
-            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(0x14C), TTRUE);
+            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MEDAL_Unknown), TTRUE);
             m_strText.Copy(T2Locale::ms_pSingleton->GetString(s_aItemMedals[iMedal].m_iText));
         }
     } else if (iMedal < NUM_MEDALS) {
         iMedal -= NUM_PICKUP_MEDALS + NUM_ITEM_MEDALS;
         TINT iCount = APickupManager::ms_pSingleton->GetDemolitionCount(iMedal);
         if (!m_abDemolitionMedals[iMedal]) {
-            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(0x14C), TTRUE);
+            m_oName.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MEDAL_Unknown), TTRUE);
             m_strText.Format(T2Locale::ms_pSingleton->GetString(s_aDemolitionMedals[iMedal].m_iText), 6 - iCount);
         } else {
             m_oName.ShowText(T2Locale::ms_pSingleton->GetString(s_aDemolitionMedals[iMedal].m_iName), TTRUE);

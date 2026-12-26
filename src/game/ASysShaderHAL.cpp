@@ -29,7 +29,6 @@ public:
     void SetOrderTable(TOrderTable *a_pOrderTable);
 
     TOrderTable *m_pAssignedOrderTable; // 0x70
-    TUINT8 m_aUnk74[0xc];               // 0x74
 };
 
 class ASysMeshHAL : public ASysMesh {

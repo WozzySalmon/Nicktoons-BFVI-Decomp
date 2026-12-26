@@ -1,6 +1,7 @@
 // AEnemyTestState, a state for trying out an enemy. Nothing makes one.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/ALocaleString.h"
 #include "game/ACamera.h"
 #include "game/AGameState.h"
 #include "game/AProjectileManager.h"
@@ -85,7 +86,7 @@ void AEnemyTestState::OnInsertion()
     TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->Lock(TFALSE);
 
     m_oText.SetFont(g_pRekordFont, 200.0f);
-    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x18), TTRUE);
+    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::LOADING), TTRUE);
     m_oText.Show();
     m_oPanel.SetColour(0x333333FF);
     m_oPanel.Show();

@@ -5,7 +5,7 @@
 
 // The data of an AVegieBrute.
 struct AVegieBruteData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "AVegieBrute"; not read
     const TCHAR *m_szModelName; // 0x4
     TINT m_iMaxLife; // 0x8
     const TVector4 *m_pvHalfSize; // 0xC
@@ -18,7 +18,10 @@ struct AVegieBruteData {
     TFLOAT m_fLOSMemoryTime; // 0x28
     TFLOAT m_fAttackedTimeOut; // 0x2C
     TFLOAT m_fBeenAttackedTime; // 0x30
-    TUINT8 m_aUnk34[0xC];
+    // Not read; they are between the same members in ACrustyArmouredData.
+    TFLOAT m_fGotoAttackTimeLimit; // 0x34
+    TFLOAT m_fGotoAttackTimeUpdate; // 0x38
+    TFLOAT m_fFaceEnemyTime; // 0x3C
     TFLOAT m_fLeaderRange; // 0x40
     TINT m_iSelectEnemyType; // 0x44
     TINT m_iMaxMobSquadSize; // 0x48
@@ -28,7 +31,7 @@ struct AVegieBruteData {
     TINT m_iIdleType; // 0x6C
     TINT m_iAttackType; // 0x70
     TINT m_iAttackedType; // 0x74
-    TFLOAT m_fUnused78;
+    TFLOAT m_fFidgetFreq; // 0x78: not read; the other enemies have theirs here
     TINT m_iAttackDamage; // 0x7C
     TINT m_iAttackRecoil; // 0x80
     TFLOAT m_fChooseAttackRange0Min; // 0x84
@@ -51,7 +54,7 @@ struct AVegieBruteData {
     TFLOAT m_fSeedPodRadius; // 0xC8
     TINT m_iCounterDamage; // 0xCC
     TINT m_iCounterRecoil; // 0xD0
-    TFLOAT m_fUnusedD4;
+    TFLOAT m_fUnusedD4; // 0xD4: 0
     TFLOAT m_fCounterRange; // 0xD8
     TFLOAT m_fAttackRecoverTime2; // 0xDC
     TFLOAT m_fCounterMinDot; // 0xE0

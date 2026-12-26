@@ -2,6 +2,7 @@
 // a load (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/ALocaleString.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AAutosaveManager.h"
@@ -16,18 +17,22 @@ GCFinishedState::GCFinishedState(TBOOL a_bSucceeded, TBOOL a_bMessage)
     m_bSucceeded = a_bSucceeded;
     if (a_bSucceeded) {
         AAutosaveManager::GetSingleton()->m_bEnabled = 1;
-        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1E0), 5.0f);
+        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_LOAD_SUCCEED), 5.0f);
     } else {
         m_pSKU->ShowText(TNULL, 5.0f);
         switch (m_pSKU->m_iMode) {
         case SaveLoadSKU::MODE_NewGameLoad:
-            Ask3(0x1DE, 0x5F, 0x61, 0x61, 0x5F, -1, -1, 0x66, 0x61);
+            Ask3(ALocaleString::GC_MEMCARD_LOAD_FAIL, ALocaleString::MEMCARD_Retry, ALocaleString::MEMCARD_Cancel,
+                 ALocaleString::MEMCARD_Cancel, ALocaleString::MEMCARD_Retry, -1, -1, ALocaleString::MEMCARD_ContinueWOSaving,
+                 ALocaleString::MEMCARD_Cancel);
             break;
         case SaveLoadSKU::MODE_ChangedCardLoad:
-            Ask2(0x1DE, 0x5F, 0x66, 0x5F, -1, -1, -1);
+            Ask2(ALocaleString::GC_MEMCARD_LOAD_FAIL, ALocaleString::MEMCARD_Retry, ALocaleString::MEMCARD_ContinueWOSaving,
+                 ALocaleString::MEMCARD_Retry, -1, -1, -1);
             break;
         default:
-            Ask2(0x1DE, 0x5F, 0x61, 0x5F, -1, -1, -1);
+            Ask2(ALocaleString::GC_MEMCARD_LOAD_FAIL, ALocaleString::MEMCARD_Retry, ALocaleString::MEMCARD_Cancel,
+                 ALocaleString::MEMCARD_Retry, -1, -1, -1);
             break;
         }
     }
@@ -56,24 +61,24 @@ GCSaveLoadState *GCFinishedState::Run(TFLOAT a_fDeltaTime)
         return TNULL;
     }
 
-    if (m_iChoice == 0)
+    if (m_iChoice == ANSWER_None)
         return this;
     switch (m_iChoice) {
-    case 1:
+    case ANSWER_Retry:
         delete this;
         return new GCCheckCardState();
-    case 2:
-        if (m_pSKU->m_iResult == -1 && (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad || m_pSKU->m_iMode == SaveLoadSKU::MODE_ChangedCardLoad))
-            m_pSKU->m_iResult = 0;
+    case ANSWER_Continue:
+        if (m_pSKU->m_iResult == SaveLoadSKU::RESULT_CardUnusable && (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad || m_pSKU->m_iMode == SaveLoadSKU::MODE_ChangedCardLoad))
+            m_pSKU->m_iResult = SaveLoadSKU::RESULT_None;
         if (m_bMessage) {
             delete this;
             AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-            return new GCMessageState(0x1CF);
+            return new GCMessageState(ALocaleString::GC_MEMCARD_AUTOSAVE_DISABLED);
         }
         delete this;
         return TNULL;
-    case 3:
-        m_pSKU->m_iResult = -6;
+    case ANSWER_Cancel:
+        m_pSKU->m_iResult = SaveLoadSKU::RESULT_Cancelled;
         delete this;
         return TNULL;
     }

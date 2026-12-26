@@ -3,23 +3,24 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
+#include "game/ALocaleString.h"
 #include "game/GUICommon.h"
 #include "game/AButtonPromptManager.h"
 
 AButtonPromptManager *AButtonPromptManager::ms_pSingleton = TNULL;
 
-extern const AButtonPromptManager::Prompt g_aButtonPrompts0[] = { { 0, 1, 0 } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts1[] = { { 0, 1, 0 }, { 0, 0, 1 } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts2[] = { { 0, 0, 2 } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts3[] = { { 5, 0x26, 4 }, { 5, 0x25, 5 }, { 5, 0, 6 } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts4[] = { { 6, 0, 6 } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts5[] = { { 9, 0x2C, 0xC } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts6[] = { { 9, 1, 0xD } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts7[] = { { 9, 0x2D, 0xE } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts8[] = { { 9, 0x2E, 0xF } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts9[] = { { 9, 0, 1 } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts10[] = { { 0, 1, 0x12 }, { 0, 0, 6 } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts11[] = { { 2, 7, 0x13 } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts0[] = { { 0, 1, ALocaleString::ButtonPrompt_Confirm } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts1[] = { { 0, 1, ALocaleString::ButtonPrompt_Confirm }, { 0, 0, ALocaleString::ButtonPrompt_Cancel } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts2[] = { { 0, 0, ALocaleString::ButtonPrompt_Back } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts3[] = { { 5, 0x26, ALocaleString::ButtonPrompt_Previous }, { 5, 0x25, ALocaleString::ButtonPrompt_Next }, { 5, 0, ALocaleString::ButtonPrompt_Exit } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts4[] = { { 6, 0, ALocaleString::ButtonPrompt_Exit } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts5[] = { { 9, 0x2C, ALocaleString::ButtonPrompt_ChooseNumber } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts6[] = { { 9, 1, ALocaleString::ButtonPrompt_EnterNumber } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts7[] = { { 9, 0x2D, ALocaleString::ButtonPrompt_EraseNumber } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts8[] = { { 9, 0x2E, ALocaleString::ButtonPrompt_AcceptCode } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts9[] = { { 9, 0, ALocaleString::ButtonPrompt_Cancel } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts10[] = { { 0, 1, ALocaleString::ButtonPrompt_PlayAgain }, { 0, 0, ALocaleString::ButtonPrompt_Exit } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts11[] = { { 2, 7, ALocaleString::ButtonPrompt_Rewards } };
 
 extern const AButtonPromptManager::Set g_aButtonPromptSets[] = {
     { g_aButtonPrompts0, sizeof(g_aButtonPrompts0) / sizeof(g_aButtonPrompts0[0]) },

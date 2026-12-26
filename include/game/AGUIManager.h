@@ -15,7 +15,7 @@ class T2GUIElement;
 // object at AGUIManager::ms_pSingleton). What each style is for is only known from use:
 // 0x34 and 0x4C go with titles, 0x374 and 0x10C with the entries.
 struct AGUIManagerData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: "GUIManager"; not read
     // How long a text takes to read: m_fTime for each m_fUnit characters.
     struct ReadTime {
         TFLOAT m_fUnit; // 0x0
@@ -35,11 +35,11 @@ struct AGUIManagerData {
     AGUITextStyle m_oTimeToBeatText;       // 0xF4
     AGUIButtonStyle m_oButtonText;      // 0x10C: the text of a button
     AGUIButtonStyle m_oEditorButtonText;      // 0x148: the text of a button of the AI network editor
-    TUINT8 m_aUnk184[0x1E4 - 0x184];
+    AGUIValueListStyle m_oUnusedValues;      // 0x184: not read; its values are like those of the next
     AGUIValueListStyle m_oChoiceValues;      // 0x1E4
     AGUIValueListStyle m_oCheatValues;      // 0x244
     AGUIValueListStyle m_oCutsceneList;      // 0x2A4
-    TUINT8 m_aUnk304[0x33C - 0x304];
+    AGUIValueStyle m_oUnusedValue;      // 0x304: not read
     AGUIMenuEntryStyle m_oChoiceEntry;      // 0x33C
     AGUIFrameStyle m_oMenuFrame;      // 0x374: the frame of a menu
     AGUIFrameStyle m_oButtonFrame;      // 0x3EC: a button's frame
@@ -50,7 +50,7 @@ struct AGUIManagerData {
     AGUISliderStyle m_oVolumeSlider;      // 0x56C
     AGUIMenuStyle m_oMenuStyle;      // 0x580
     AGUIMenuStyle m_oControllerHelpMenu;      // 0x590
-    TUINT8 m_aUnk5A0[0x5B0 - 0x5A0];
+    AGUIMenuStyle m_oUnusedMenu;      // 0x5A0: all 0, not read
     AGUIMenuStyle m_oBonusLevelMenu;      // 0x5B0
     AGUIMenuSliderStyle m_oVolumeSliderEntry;      // 0x5C0
     TFLOAT m_fMenuOpenShort;                 // 0x5C8: a menu's animation when it opens: of the shorter side
@@ -68,7 +68,7 @@ struct AGUIManagerData {
     TFLOAT m_fUnderlineDelay;          // 0x604: how long each is shown,
     TFLOAT m_fUnderlineOffset;          // 0x608: how far below the text it is
     TFLOAT m_fUnderlineHeight;          // 0x60C: and its height
-    TUINT8 m_aUnk610[0x614 - 0x610];
+    TINT m_iSlotFont;              // 0x610: 0, not read; every style has its font before the colours
     TFLOAT m_afSlotColour[3];      // 0x614: a save slot: its colours: one that can be chosen,
     TFLOAT m_afSlotDisabledColour[3];      // 0x620: one that can't,
     TFLOAT m_afSlotSelectedColour[3];      // 0x62C: and the selected one
@@ -98,7 +98,7 @@ struct AGUIManagerData {
     TVector2 m_vCheatKeySize;        // 0x6DC: and of a key,
     TFLOAT m_fCheatKeyGap;          // 0x6E4: the gaps between the keys
     TFLOAT m_fCheatKeyColumnGap;          // 0x6E8
-    TUINT8 m_aUnk6EC[0x6FC - 0x6EC];
+    TFLOAT m_afUnused6EC[4];          // 0x6EC: 0, 1, 0, 1
     TFLOAT m_fCheatDigitGap;          // 0x6FC: and between the digits of the code,
     TVector2 m_vCheatDigits;        // 0x700: where the digits are,
     TVector2 m_vCheatLines;        // 0x708: and the lines under them,
@@ -113,7 +113,7 @@ struct AGUIManagerData {
     TBOOL m_bRotateBackwards;           // 0x75C: the other way round
     TFLOAT m_fMenuClosedTime;          // 0x760: how long a menu stays closed,
     TFLOAT m_fMenuOpenTime;          // 0x764: and open
-    TUINT8 m_aUnk768[0x770 - 0x768];
+    TFLOAT m_afUnused768[2];          // 0x768: -10, 20
     TFLOAT m_fLoadingNameBottom;          // 0x770: the loading screen: the level's name and
     TFLOAT m_fLoadingHintBottom;          // 0x774: the hint, from the bottom
     TFLOAT m_fTrophyAlpha;          // 0x778: the trophy viewer: the alpha of a trophy that isn't selected
@@ -132,10 +132,10 @@ struct AGUIManagerData {
     TFLOAT m_fTrophyTextHeight;          // 0x83C: its height,
     TFLOAT m_fTrophyTimeScale;          // 0x840: the scale of a time in it
     TFLOAT m_fTrophyTextScale;          // 0x844: and of all of it
-    TUINT8 m_aUnk848[4];
+    TFLOAT m_fUnused848;          // 0x848: 0.3; a scale by its place
     TFLOAT m_fTrophyTextPictureScale;          // 0x84C: and of a picture in it
     TFLOAT m_fMedalAngle;          // 0x850: the largest angle of a medal
-    TUINT8 m_aUnk854[0x864 - 0x854];
+    TFLOAT m_afUnused854[4];          // 0x854: 1, 0.9, 0.8, 0.7
     TFLOAT m_fLevelPictureScale;          // 0x864: the scale of a level's pictures
     TFLOAT m_fLevelPictureBottom;          // 0x868: and their distance from the bottom
     TFLOAT m_fPausePictureSide;          // 0x86C: the pause menu: the pictures' distance from the sides,
@@ -171,7 +171,7 @@ struct AGUIManagerData {
     TFLOAT m_fTimeLastPartScale;          // 0x8E8: the scale of a time's last part
     TFLOAT m_fTimeLastPartGap;          // 0x8EC: and the gap before it
     TVector2 m_avBonusResultParts[7];    // 0x8F0: where the parts of the bonus levels' result
-    TUINT8 m_aUnk928[0x4];     // screens go
+    TFLOAT m_fUnused928;          // screens go; 0x928: 3
     TFLOAT m_fRoundWonAnimation;          // 0x92C: the animation of a won round
     TFLOAT m_fRoundWonEndScale;          // 0x930
     TFLOAT m_fRoundWonPeriod;          // 0x934

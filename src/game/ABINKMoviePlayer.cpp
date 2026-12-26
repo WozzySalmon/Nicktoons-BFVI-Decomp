@@ -352,14 +352,15 @@ void ABINKMoviePlayer::CloseMovie()
     m_iStartFrame = -1;
 }
 
+// BinkSetVolume wants a track's ID, but the original gives it the index.
 void ABINKMoviePlayer::Mute(TBOOL a_bMute)
 {
     if (a_bMute == TTRUE) {
         for (TINT i = 0; i < m_hBink->NumTracks; i++)
-            BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], 0);
+            BinkSetVolume(m_hBink, m_hBink->trackindexes[i], 0);
     } else {
         for (TINT i = 0; i < m_hBink->NumTracks; i++)
-            BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], (TINT)(m_fVolume * 65536.0f));
+            BinkSetVolume(m_hBink, m_hBink->trackindexes[i], (TINT)(m_fVolume * 65536.0f));
     }
     m_bIsMuted = a_bMute;
 }

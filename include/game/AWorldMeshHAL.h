@@ -4,6 +4,7 @@
 #include "game/AWorldShader.h"
 #include "toshi/TVector3.h"
 
+struct CellMeshSphere;
 class AWorldMeshHAL;
 
 // A mesh of a world's cell as it is in the model file (OpenBarnyard's
@@ -15,15 +16,15 @@ struct AWorldMeshData {
     TFLOAT m_fX;               // 0x4: where it is
     TFLOAT m_fY;               // 0x8
     TFLOAT m_fZ;               // 0xC
-    TUINT8 m_aUnk10[4];        // 0x10
+    TFLOAT m_fRadius;          // 0x10: of the sphere around it; not read
     const void *m_pPositions;  // 0x14
     const void *m_pTexCoords;  // 0x18
     const void *m_pColours;    // 0x1C
-    TUINT8 m_aUnk20[4];        // 0x20
+    CellMeshSphere *m_pSphere; // 0x20: the one that has this mesh; not read
     void *m_pDisplayList;      // 0x24
     TUINT32 m_uiDisplayListSize; // 0x28
     const TCHAR *m_szMaterial; // 0x2C
-    TUINT8 m_aUnk30[4];        // 0x30
+    TUINT32 m_uiNumIndices;    // 0x30: how many vertices the display list draws; not read
     TUINT8 m_uiPositionFrac;          // 0x34
     TUINT8 m_uiPositionType;          // 0x35
     TUINT8 m_uiHasAlpha;          // 0x36: 0x80 when the vertices' colours have alpha

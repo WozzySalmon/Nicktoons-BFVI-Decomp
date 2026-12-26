@@ -2,6 +2,8 @@
 // InGameOptionsTrySavingState, which saves after that.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AMenuIDs.h"
+#include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/AAudioSettingsMenuState.h"
 #include "game/SaveLoadSKU.h"
@@ -39,9 +41,9 @@ void InGameOptionsTrySavingState::OnRemoval()
 {
     TBOOL bDone = TFALSE;
     switch (GetResult()) {
-    case -1:
-    case -4:
-    case 1:
+    case RESULT_CardUnusable:
+    case RESULT_NoSpace:
+    case RESULT_Done:
         bDone = TTRUE;
         break;
     }
@@ -70,18 +72,18 @@ AAudioSettingsMenuState::~AAudioSettingsMenuState() {}
 
 void AAudioSettingsMenuState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1f);
-    const TWCHAR *pMode = T2Locale::ms_pSingleton->GetString(0x23);
-    const TWCHAR *pSubtitles = T2Locale::ms_pSingleton->GetString(0x24);
-    const TWCHAR *pVolume1 = T2Locale::ms_pSingleton->GetString(0x25);
-    const TWCHAR *pVolume2 = T2Locale::ms_pSingleton->GetString(0x26);
-    const TWCHAR *pVolume3 = T2Locale::ms_pSingleton->GetString(0x27);
-    const TWCHAR *pMode0 = T2Locale::ms_pSingleton->GetString(0x3a);
-    const TWCHAR *pMode1 = T2Locale::ms_pSingleton->GetString(0x3b);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Audio_Settings);
+    const TWCHAR *pMode = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Output);
+    const TWCHAR *pSubtitles = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Subtitles);
+    const TWCHAR *pVolume1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Music_Volume);
+    const TWCHAR *pVolume2 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_FX_Volume);
+    const TWCHAR *pVolume3 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Character_Volume);
+    const TWCHAR *pMode0 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Mono);
+    const TWCHAR *pMode1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Stereo);
     const TWCHAR *apSubtitles[3];
-    apSubtitles[0] = T2Locale::ms_pSingleton->GetString(0x3d);
-    apSubtitles[1] = T2Locale::ms_pSingleton->GetString(0x3e);
-    apSubtitles[2] = T2Locale::ms_pSingleton->GetString(0x3f);
+    apSubtitles[0] = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_On_All);
+    apSubtitles[1] = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_On_Cutscene_Only);
+    apSubtitles[2] = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Off);
 
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
 
@@ -113,17 +115,17 @@ void AAudioSettingsMenuState::OnInsertion()
 
 void AAudioSettingsMenuState::OnRemoval()
 {
-    if (GetMenuID() == 7) {
+    if (GetMenuID() == MENU_PauseAudio) {
         AMusicManager *pAudio = AMusicManager::ms_pSingleton;
         if (!pAudio->IsPaused())
             pAudio->QueuePause(1, 1.0f, 0);
     }
     switch (m_iChosen) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case CHOICE_Output:
+    case CHOICE_Subtitles:
+    case CHOICE_MusicVolume:
+    case CHOICE_FXVolume:
+    case CHOICE_CharacterVolume:
         GoBack();
         break;
     default:
@@ -160,7 +162,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         PlaySoundEx(5, 0, fVolume3, 0.0f);
     }
 
-    if (GetMenuID() == 7) {
+    if (GetMenuID() == MENU_PauseAudio) {
         TINT iMarked = m_oMenu.GetCurrent();
         AMusicManager *pAudio = AMusicManager::ms_pSingleton;
         if (m_iMarked != iMarked) {
@@ -184,7 +186,7 @@ TBOOL AAudioSettingsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_oMenu.IsPressed() == 1)
         m_iChosen = m_oMenu.GetPressed();
     if (m_iChosen > -1) {
-        if (GetMenuID() == 7)
+        if (GetMenuID() == MENU_PauseAudio)
             return TTRUE;
         m_oMenu.Hide();
         m_oMenu.SetEnabled(TFALSE);

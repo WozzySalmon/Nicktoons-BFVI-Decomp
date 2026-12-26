@@ -4,6 +4,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
+#include "game/ALocaleString.h"
 #include "game/ACheatManager.h"
 #include "game/APlayer.h"
 
@@ -172,23 +173,23 @@ TBOOL ACheatManager::UpdateHoldButtons()
 void ACheatManager::InitCheats()
 {
     m_aCheats[0].m_uiCode = 0x49ED;
-    m_aCheats[0].m_iText = 0x78;
+    m_aCheats[0].m_iText = ALocaleString::CHEAT_Invulnerability;
     m_aCheats[0].m_fnSet = APlayer::SetCheat;
     m_aCheats[0].m_fnGet = APlayer::GetCheat;
     m_aCheats[1].m_uiCode = 0x6017;
-    m_aCheats[1].m_iText = 0x79;
+    m_aCheats[1].m_iText = ALocaleString::CHEAT_UnlimitedPower;
     m_aCheats[1].m_fnSet = APlayer::SetCheat;
     m_aCheats[1].m_fnGet = APlayer::GetCheat;
     m_aCheats[2].m_uiCode = 0x13D46;
-    m_aCheats[2].m_iText = 0x7B;
+    m_aCheats[2].m_iText = ALocaleString::CHEAT_DamageBoost;
     m_aCheats[2].m_fnSet = APlayer::SetCheat;
     m_aCheats[2].m_fnGet = APlayer::GetCheat;
     m_aCheats[3].m_uiCode = 0x173BF;
-    m_aCheats[3].m_iText = 0x7C;
+    m_aCheats[3].m_iText = ALocaleString::CHEAT_HalfPowerDrain;
     m_aCheats[3].m_fnSet = APlayer::SetCheat;
     m_aCheats[3].m_fnGet = APlayer::GetCheat;
     m_aCheats[4].m_uiCode = 0x11E7A;
-    m_aCheats[4].m_iText = 0x7D;
+    m_aCheats[4].m_iText = ALocaleString::CHEAT_ExtraAmmoSlot;
     m_aCheats[4].m_fnSet = APlayer::SetCheat;
     m_aCheats[4].m_fnGet = APlayer::GetCheat;
     for (TINT i = 0; i < NUM_CHEATS; i++)

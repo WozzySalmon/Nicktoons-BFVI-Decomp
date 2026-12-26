@@ -6,11 +6,11 @@
 
 // The data of the ASandMonster.
 struct ASandMonsterData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "ASandMonster"; not read
     const TCHAR *m_szModelName;   // 0x04
     TINT m_iMaxLife;              // 0x08
     TFLOAT m_fStunTime;           // 0x0C
-    TUINT8 m_aUnk10[0x4];
+    TINT m_iUnused10;             // 0x10: 0
     const TVector4 *m_pvHalfSize; // 0x14
     TFLOAT m_fVisualRange;        // 0x18
     TFLOAT m_fWalkSpeed;          // 0x1C
@@ -30,7 +30,7 @@ struct ASandMonsterData {
     TINT m_iIdleType; // 0x68
     TINT m_iAttackType; // 0x6C
     TINT m_iAttackedType; // 0x70
-    TUINT8 m_aUnk74[0x4];
+    TFLOAT m_fFidgetFreq; // 0x74: not read; the other enemies have theirs here
     // How hard and how long a hit pushes it back while it blocks.
     TFLOAT m_fPushSpeed; // 0x78
     TFLOAT m_fPushTime; // 0x7C
@@ -50,12 +50,14 @@ struct ASandMonsterData {
     TFLOAT m_fTrapTime; // 0xB4
     TFLOAT m_fShakeOffTime; // 0xB8
     TFLOAT m_fShakeDelay; // 0xBC
-    TUINT8 m_aUnkC0[0x8];
+    // Both 0 and not read; the first attack has its own before its ranges too.
+    TINT m_iThrowDamage; // 0xC0
+    TINT m_iThrowRecoil; // 0xC4
     TFLOAT m_fChooseAttackRange1Min; // 0xC8
     TFLOAT m_fChooseAttackRange1Max; // 0xCC
     TFLOAT m_fAttackRange1Min; // 0xD0
     TFLOAT m_fAttackRange1Max; // 0xD4
-    TUINT8 m_aUnkD8[0x4];
+    TINT m_iUnusedD8; // 0xD8: 0
     TFLOAT m_fAttackRangeOptimal1; // 0xDC
 };
 

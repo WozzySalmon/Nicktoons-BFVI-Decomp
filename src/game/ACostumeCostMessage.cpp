@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString16.h"
 #include "toshi/TStringManager.h"
+#include "game/ALocaleString.h"
 #include "game/GUICommon.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/APickupCount.h"
@@ -13,7 +14,7 @@
 #include "game/AGUIManager.h"
 
 // The texts of the message; the number has none.
-extern const TINT g_aiCostumeTexts[ACostumeCostMessage::NUM_TEXTS] = { 0x178, -1, 0x179, 0x17A };
+extern const TINT g_aiCostumeTexts[ACostumeCostMessage::NUM_TEXTS] = { ALocaleString::PICKUPPOPUP_Collect, -1, ALocaleString::PICKUPPOPUP_More, ALocaleString::PICKUPPOPUP_Unlock };
 
 ACostumeCostMessage::ACostumeCostMessage()
     : AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame)

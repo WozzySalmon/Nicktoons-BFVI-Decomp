@@ -26,7 +26,7 @@ public:
 
     // Its data, from data/gui/popuptextboxdata.trb.
     struct Data {
-        TUINT8 m_aUnk00[4];
+        const TCHAR *m_szName; // 0x0: "PopupTextBox"; not read
         TFLOAT m_fBottomMargin;       // 0x4: how far it is from the bottom
         TFLOAT m_fFadeInTime;  // 0x8
         TFLOAT m_fFadeOutTime; // 0xC

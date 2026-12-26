@@ -4,6 +4,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/AMenuIDs.h"
 #include "game/ABaseMenuState.h"
 #include "game/AGUIManager.h"
 #include "game/PoolBlocks.h"
@@ -44,42 +45,42 @@ void AArtistMenuState::OnInsertion()
 void AArtistMenuState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0: {
-        TINT iId = 0x2e;
-        if (GetMenuID() == 0x16)
-            iId = 0x17;
+    case CHOICE_Act1: {
+        TINT iId = MENU_Act1;
+        if (GetMenuID() == MENU_PauseCheats)
+            iId = MENU_PauseAct1;
         AAct1MenuState *pState = new (g_apPoolBlocks[0]) AAct1MenuState();
         pState->Enter(iId);
         break;
     }
     case 1: {
-        TINT iId = 0x2f;
-        if (GetMenuID() == 0x16)
-            iId = 0x18;
+        TINT iId = MENU_Act2;
+        if (GetMenuID() == MENU_PauseCheats)
+            iId = MENU_PauseAct2;
         AAct2MenuState *pState = new (g_apPoolBlocks[0]) AAct2MenuState();
         pState->Enter(iId);
         break;
     }
     case 2: {
-        TINT iId = 0x30;
-        if (GetMenuID() == 0x16)
-            iId = 0x19;
+        TINT iId = MENU_Act3;
+        if (GetMenuID() == MENU_PauseCheats)
+            iId = MENU_PauseAct3;
         AAct3MenuState *pState = new (g_apPoolBlocks[0]) AAct3MenuState();
         pState->Enter(iId);
         break;
     }
     case 3: {
-        TINT iId = 0x31;
-        if (GetMenuID() == 0x16)
-            iId = 0x1a;
+        TINT iId = MENU_Bonus1;
+        if (GetMenuID() == MENU_PauseCheats)
+            iId = MENU_PauseBonus1;
         ABonus1MenuState *pState = new (g_apPoolBlocks[0]) ABonus1MenuState();
         pState->Enter(iId);
         break;
     }
     case 4: {
-        TINT iId = 0x32;
-        if (GetMenuID() == 0x16)
-            iId = 0x1b;
+        TINT iId = MENU_Bonus2;
+        if (GetMenuID() == MENU_PauseCheats)
+            iId = MENU_PauseBonus2;
         ABonus2MenuState *pState = new (g_apPoolBlocks[0]) ABonus2MenuState();
         pState->Enter(iId);
         break;

@@ -1,6 +1,7 @@
 #ifndef GAME_GCSAVELOADSTATE_H
 #define GAME_GCSAVELOADSTATE_H
 
+#include "game/ALocaleString.h"
 #include "game/AGameState.h"
 #include "game/AButtonPromptBar.h"
 
@@ -17,6 +18,11 @@ class GCSaveLoadState : public AGameState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChoice; else the number of the answer, from 1
+    enum {
+        ANSWER_None = 0
+    };
+
     GCSaveLoadState();
     virtual ~GCSaveLoadState();
 

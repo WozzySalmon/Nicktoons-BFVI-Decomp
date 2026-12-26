@@ -20,7 +20,7 @@ public:
         m_fTimeLeft = a_fDuration;
     }
     virtual ~AMusicFadeOutCommand() {}
-    virtual TINT GetType() { return 1; }
+    virtual TINT GetType() { return TYPE_Stop; }
     virtual void Start() {}
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
     {
@@ -54,7 +54,7 @@ public:
         m_fDuration = a_fDuration;
     }
     virtual ~AMusicPlayCommand() {}
-    virtual TINT GetType() { return 0; }
+    virtual TINT GetType() { return TYPE_Play; }
     virtual TINT GetTrack() { return m_iTrack; }
     virtual void Start()
     {
@@ -98,7 +98,7 @@ public:
         m_fDuration = a_fDuration;
     }
     virtual ~AMusicPauseCommand() {}
-    virtual TINT GetType() { return 2; }
+    virtual TINT GetType() { return TYPE_Pause; }
     virtual void Start() {}
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
     {
@@ -133,7 +133,7 @@ public:
         m_fDuration = a_fDuration;
     }
     virtual ~AMusicResumeCommand() {}
-    virtual TINT GetType() { return 3; }
+    virtual TINT GetType() { return TYPE_Resume; }
     virtual void Start()
     {
         if (m_pManager->IsPlaying() != 0) {
@@ -182,7 +182,7 @@ public:
         m_iStartTime = a_iStreamArgument1;
     }
     virtual ~AMusicStreamCommand() {}
-    virtual TINT GetType() { return 4; }
+    virtual TINT GetType() { return TYPE_Stream; }
     virtual TINT GetTrack() { return m_iTrack; }
     virtual void Start()
     {
@@ -256,13 +256,13 @@ void AMusicManager::Update(TFLOAT a_fDeltaTime)
         }
     }
     switch (m_iState) {
-    case 1: {
+    case STATE_Playing: {
         TINT iPlaying = IsSoundUsed(m_iVoice);
         if (iPlaying == 0 && m_iLoops == 1) {
             TFLOAT fGap = m_fMaxPause;
             if (fGap >= 0.0f) {
                 m_fRestartTime = fGap * ARandom::ms_pSingleton->m_oRandom.GetFloat();
-                m_iState = 2;
+                m_iState = STATE_Waiting;
                 return;
             }
             m_iState = iPlaying;
@@ -285,13 +285,13 @@ TBOOL AMusicManager::IsCommandValid(AMusicCommand *a_pCommand)
 {
     if (a_pCommand) {
         switch (a_pCommand->GetType()) {
-        case 2:
-            if (IsPaused() == TTRUE && !IsCurrentCommand(3))
+        case AMusicCommand::TYPE_Pause:
+            if (IsPaused() == TTRUE && !IsCurrentCommand(AMusicCommand::TYPE_Resume))
                 return TFALSE;
             break;
-        case 3:
-        case 5:
-            if (!IsPaused() && !IsCurrentCommand(2))
+        case AMusicCommand::TYPE_Resume:
+        case AMusicCommand::TYPE_Unused5:
+            if (!IsPaused() && !IsCurrentCommand(AMusicCommand::TYPE_Pause))
                 return TFALSE;
             break;
         }
@@ -370,9 +370,9 @@ void AMusicManager::QueuePause(TINT a_bPause, TFLOAT a_fDuration, TINT a_iDontLo
         if (!CanQueuePause(m_oQueue, a_bPause))
             return;
     }
-    if (a_bPause == TTRUE && IsCurrentCommand(2) == TTRUE)
+    if (a_bPause == TTRUE && IsCurrentCommand(AMusicCommand::TYPE_Pause) == TTRUE)
         return;
-    if (a_bPause == TFALSE && IsCurrentCommand(3) == TTRUE)
+    if (a_bPause == TFALSE && IsCurrentCommand(AMusicCommand::TYPE_Resume) == TTRUE)
         return;
     if (a_iDontLock == 0)
         m_iPauseLocked = a_bPause;
@@ -393,18 +393,18 @@ TBOOL AMusicManager::CanQueuePause(T2SList<AMusicCommand> &a_rList, TBOOL a_bPau
     T2SList<AMusicCommand>::Iterator itEnd(a_rList.End());
     if (it != itEnd) {
         if (a_bPause == TTRUE) {
-            if (it->GetType() == 3) {
+            if (it->GetType() == AMusicCommand::TYPE_Resume) {
                 delete static_cast<AMusicCommand *>(a_rList.PopFront());
                 return TFALSE;
             }
-            if (it->GetType() == 2)
+            if (it->GetType() == AMusicCommand::TYPE_Pause)
                 return TFALSE;
         } else {
-            if (it->GetType() == 2) {
+            if (it->GetType() == AMusicCommand::TYPE_Pause) {
                 delete static_cast<AMusicCommand *>(a_rList.PopFront());
                 return TFALSE;
             }
-            if (it->GetType() == 3)
+            if (it->GetType() == AMusicCommand::TYPE_Resume)
                 return TFALSE;
         }
     }
@@ -414,8 +414,8 @@ TBOOL AMusicManager::CanQueuePause(T2SList<AMusicCommand> &a_rList, TBOOL a_bPau
 TBOOL AMusicManager::IsPaused()
 {
     if (m_iVoice != -1)
-        return m_iState == 3 && IsSoundPaused(m_iVoice);
-    return m_iState == 3;
+        return m_iState == STATE_Paused && IsSoundPaused(m_iVoice);
+    return m_iState == STATE_Paused;
 }
 
 void AMusicManager::Stop()
@@ -423,7 +423,7 @@ void AMusicManager::Stop()
     if (m_iVoice != -1) {
         StopSound(m_iVoice, 0.0f);
         m_iVoice = -1;
-        m_iState = 0;
+        m_iState = STATE_Stopped;
         m_iTrack = -1;
     }
 }
@@ -433,9 +433,9 @@ void AMusicManager::Play(TINT a_iTrack)
     m_iTrack = a_iTrack;
     m_iVoice = PlayMusic(a_iTrack);
     if (m_iVoice != -1)
-        m_iState = 1;
+        m_iState = STATE_Playing;
     else
-        m_iState = 0;
+        m_iState = STATE_Stopped;
 }
 
 TFLOAT AMusicManager::GetGroupVolume()
@@ -464,9 +464,9 @@ void AMusicManager::SetPaused(TBOOL a_bPause)
                 m_iPaused = 0;
                 ASimpleVOManager::ms_pSingleton->m_iPaused = 0;
             }
-            m_iState = 3;
+            m_iState = STATE_Paused;
         } else {
-            m_iState = 1;
+            m_iState = STATE_Playing;
         }
     }
 }
@@ -476,14 +476,14 @@ void AMusicManager::PlayStreamed(TINT a_iTrack, TINT a_iStartTime, TINT a_iSampl
     m_iTrack = a_iTrack;
     m_iVoice = PlayMusicFrom(a_iTrack, a_iStartTime, a_iSample);
     if (m_iVoice != -1)
-        m_iState = 1;
+        m_iState = STATE_Playing;
     else
-        m_iState = 0;
+        m_iState = STATE_Stopped;
 }
 
 void AMusicManager::SavePosition(TBOOL a_bOnlyTrack, TINT a_iTrack)
 {
-    if (m_iState == 1 || m_iState == 2) {
+    if (m_iState == STATE_Playing || m_iState == STATE_Waiting) {
         if (a_bOnlyTrack == TTRUE && a_iTrack != m_iTrack)
             return;
         m_oSaved.m_iTrack = m_iTrack;
@@ -522,7 +522,7 @@ TBOOL AMusicManager::IsTrackPlaying(TINT a_iTrack)
     T2SList<AMusicCommand>::Iterator it(m_oQueue.Begin());
     T2SList<AMusicCommand>::Iterator itEnd(m_oQueue.End());
     while (it != itEnd) {
-        if (it->GetType() == 0 && it->GetTrack() == a_iTrack)
+        if (it->GetType() == AMusicCommand::TYPE_Play && it->GetTrack() == a_iTrack)
             bPlaying = TTRUE;
         it++;
     }

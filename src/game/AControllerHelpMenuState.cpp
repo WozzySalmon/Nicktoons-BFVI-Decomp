@@ -2,6 +2,8 @@
 // vibrates, and ControllerHelpTrySavingState, which saves after that.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AMenuIDs.h"
+#include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/AControllerHelpMenuState.h"
 #include "game/SaveLoadSKU.h"
@@ -43,9 +45,9 @@ void ControllerHelpTrySavingState::OnRemoval()
 {
     TBOOL bDone = TFALSE;
     switch (GetResult()) {
-    case -1:
-    case -4:
-    case 1:
+    case RESULT_CardUnusable:
+    case RESULT_NoSpace:
+    case RESULT_Done:
         bDone = TTRUE;
         break;
     }
@@ -68,24 +70,24 @@ AControllerHelpMenuState::~AControllerHelpMenuState() {}
 void AControllerHelpMenuState::OnInsertion()
 {
     const TWCHAR *pText;
-    if (GetMenuID() == 8) {
-        pText = T2Locale::ms_pSingleton->GetString(0x21b);
+    if (GetMenuID() == MENU_PauseLoadGame) {
+        pText = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Controller_Help);
         TINT iIndex = AInputManager2::GetDevicePort((TInputDevice *)AInputManager2::ms_pSingleton->m_oActiveDevice.GetPointer());
-        TStringManager::String16Format(m_awszLayout, 0x80, T2Locale::ms_pSingleton->GetString(0x21e), iIndex + 1);
-        TStringManager::String16Format(m_awszVibration, 0x80, T2Locale::ms_pSingleton->GetString(0x21d), iIndex + 1);
+        TStringManager::String16Format(m_awszLayout, 0x80, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Controller_Scheme_Option_With_Port), iIndex + 1);
+        TStringManager::String16Format(m_awszVibration, 0x80, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Vibration_Option_With_Port), iIndex + 1);
     } else {
-        pText = T2Locale::ms_pSingleton->GetString(0x21b);
-        TStringManager::String16Copy(m_awszLayout, T2Locale::ms_pSingleton->GetString(0x21f), 0x80);
-        TStringManager::String16Copy(m_awszVibration, T2Locale::ms_pSingleton->GetString(0x21c), 0x80);
+        pText = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Controller_Help);
+        TStringManager::String16Copy(m_awszLayout, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Controller_Scheme_Option), 0x80);
+        TStringManager::String16Copy(m_awszVibration, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Vibration_Option), 0x80);
     }
 
     const TWCHAR *apText[4];
-    apText[0] = T2Locale::ms_pSingleton->GetString(0x217);
-    apText[1] = T2Locale::ms_pSingleton->GetString(0x218);
-    apText[2] = T2Locale::ms_pSingleton->GetString(0x219);
-    apText[3] = T2Locale::ms_pSingleton->GetString(0x21a);
-    const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x42);
-    const TWCHAR *pText5 = T2Locale::ms_pSingleton->GetString(0x3f);
+    apText[0] = T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MENU_ConfigAMelee);
+    apText[1] = T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MENU_ConfigAMissile);
+    apText[2] = T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MENU_ConfigBMelee);
+    apText[3] = T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MENU_ConfigBMissile);
+    const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_On);
+    const TWCHAR *pText5 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Off);
 
     m_oMenu.AddText(pText, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pLayoutItem = m_oMenu.AddChoice(m_awszLayout, TTRUE, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceValues, &AGUIManager::ms_pSingleton->m_pData->m_oChoiceEntry);
@@ -106,8 +108,8 @@ void AControllerHelpMenuState::OnInsertion()
 void AControllerHelpMenuState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0:
-    case 1:
+    case CHOICE_Layout:
+    case CHOICE_Vibration:
         GoBack();
         break;
     default:
@@ -133,7 +135,7 @@ TBOOL AControllerHelpMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_oMenu.IsPressed() == 1)
         m_iChosen = m_oMenu.GetPressed();
     if (m_iChosen > -1) {
-        if (GetMenuID() == 8)
+        if (GetMenuID() == MENU_PauseLoadGame)
             return TTRUE;
         m_oMenu.Hide();
         m_oMenu.SetEnabled(TFALSE);

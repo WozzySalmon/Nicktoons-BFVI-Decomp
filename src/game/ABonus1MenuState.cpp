@@ -40,35 +40,35 @@ void ABonus1MenuState::OnInsertion()
 
 void ABonus1MenuState::OnRemoval()
 {
-    if (m_iChosen != -1)
+    if (m_iChosen != CHOICE_None)
         g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_iUsed = 1;
     switch (m_iChosen) {
-    case 0:
+    case CHOICE_Bonus1:
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON1"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("BON1-001"), 0);
         break;
-    case 1:
+    case CHOICE_Bonus2:
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON2"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("BON2-001"), 0);
         break;
-    case 2:
+    case CHOICE_Bonus3:
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON3"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("BON3-001"), 0);
         break;
-    case 3:
+    case CHOICE_Bonus4:
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON4"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("BON4-001"), 0);
         break;
-    case 4:
+    case CHOICE_Bonus5:
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON5"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("BON5-001"), 0);
         break;
-    case 5:
+    case CHOICE_Bonus6:
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("HUB3"));
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON6"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("BON6-001"), 0);

@@ -117,7 +117,7 @@ AWorldMaterialHAL::AWorldMaterialHAL()
     : m_pOrderTable(TNULL)
 {
     for (TINT i = 0; i < 4; i++) {
-        m_auiUnk74[i] = 1;
+        m_auiUnused74[i] = 1;
         m_afOffsetU[i] = 0.0f;
         m_aiStageModes[i] = 1;
         m_aiDepthTest[i] = 1;

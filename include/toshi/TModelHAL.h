@@ -21,7 +21,6 @@ public:
     // The same as Create with a TRB file, which is what the game's models are.
     TBOOL CreateTRB(const TCHAR *a_szFileName, TBOOL a_bLoad);
 
-    TUINT8 m_aUnkE4[0xC]; // 0xE4
 };
 
 #endif

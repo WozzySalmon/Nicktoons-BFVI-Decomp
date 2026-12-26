@@ -50,7 +50,18 @@ struct AGUIValueListStyle {
     TFLOAT m_fMargin2;                     // 0x50: after the last,
     TFLOAT m_fGap;                         // 0x54: and between them
     TFLOAT m_fWidth;                       // 0x58: or -1 for what they need
-    TUINT8 m_aUnk5C[4];
+    TFLOAT m_fUnused5C;                    // 0x5C: -1 in all of them
+};
+
+// How one value looks (0x38 bytes). Nothing uses it: the values of the only one
+// are those of an AGUIValueListStyle.
+struct AGUIValueStyle {
+    TINT m_iFont;                       // 0x0
+    TFLOAT m_afHighlightedColour[3];    // 0x4
+    TFLOAT m_afColour[3];               // 0x10
+    TFLOAT m_afChosenColour[3];         // 0x1C
+    TFLOAT m_afSelectedChosenColour[3]; // 0x28
+    TFLOAT m_fWidth;                    // 0x34
 };
 
 // How an entry of a menu with a label looks (0x38 bytes).

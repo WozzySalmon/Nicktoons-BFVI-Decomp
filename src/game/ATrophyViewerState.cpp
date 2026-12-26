@@ -4,6 +4,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/ATrophyViewerState.h"
 #include "game/GUICommon.h"
@@ -31,13 +32,13 @@ TDEFINE_CLASS(ATrophyViewerState, AGameState, 0x10000, 4);
 ATrophyViewerState::ATrophyViewerState()
     : m_fPulse(0.0f)
 {
-    m_aPages[0].m_iTitle = 0x104;
+    m_aPages[0].m_iTitle = ALocaleString::MENU_MedalsEarned;
     m_aPages[0].m_bCanPlay = TFALSE;
-    m_aPages[1].m_iTitle = 0x58;
+    m_aPages[1].m_iTitle = ALocaleString::MENU_LevelAchievements;
     m_aPages[1].m_bCanPlay = TFALSE;
-    m_aPages[2].m_iTitle = 0x6D;
+    m_aPages[2].m_iTitle = ALocaleString::MENU_BonusTitle;
     m_aPages[2].m_bCanPlay = TFALSE;
-    m_aPages[3].m_iTitle = 0x14D;
+    m_aPages[3].m_iTitle = ALocaleString::MENU_BonusCostumes;
     m_aPages[3].m_bCanPlay = TFALSE;
     AMusicManager::ms_pSingleton->SavePosition(TFALSE, -1);
 }
@@ -80,14 +81,14 @@ void ATrophyViewerState::OnInsertion()
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
     m_pPrompts = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pBack = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0, T2Locale::ms_pSingleton->GetString(6));
+    m_pBack = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_Exit));
     m_pBack->SetAnchors(3, 3);
     TFLOAT fX = m_pBack->GetWidth() + 30.0f;
-    m_pPlay = new (g_apPoolBlocks[0]) AButtonPrompt(0, 1, T2Locale::ms_pSingleton->GetString(0x16));
+    m_pPlay = new (g_apPoolBlocks[0]) AButtonPrompt(0, 1, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_PlayLevelNoQuestionMark));
     m_pPlay->SetAnchors(3, 3);
     m_pPlay->SetTransform(fX, 0.0f, 0.0f);
     fX += m_pPlay->GetWidth() + 30.0f;
-    m_pMove = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0x2B, T2Locale::ms_pSingleton->GetString(0x11));
+    m_pMove = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0x2B, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_Select));
     m_pMove->SetAnchors(3, 3);
     m_pMove->SetTransform(fX, 0.0f, 0.0f);
     fX += m_pMove->GetWidth();
@@ -120,7 +121,7 @@ void ATrophyViewerState::OnInsertion()
     m_pLeftArrow->SetAnchors(6, 6);
     m_pLeftArrow->SetTransform(fMargin, -5.0f, 0.0f);
     m_pLeftText = new (g_apPoolBlocks[0]) AGUIText();
-    m_pLeftText->ShowText(T2Locale::ms_pSingleton->GetString(0x1B9), TTRUE);
+    m_pLeftText->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::ControllerInput_button_shoulder_left_1), TTRUE);
     m_pLeftText->SetAnchors(6, 6);
     TFLOAT fTextX = fMargin + 20.0f;
     m_pLeftText->SetTransform(fTextX + pSection->GetWidth(), -5.0f, 0.0f);
@@ -144,7 +145,7 @@ void ATrophyViewerState::OnInsertion()
     m_pRightArrow->SetAnchors(8, 8);
     m_pRightArrow->SetTransform(-fMargin, -5.0f, 0.0f);
     m_pRightText = new (g_apPoolBlocks[0]) AGUIText();
-    m_pRightText->ShowText(T2Locale::ms_pSingleton->GetString(0x1BB), TTRUE);
+    m_pRightText->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::ControllerInput_button_shoulder_right_1), TTRUE);
     m_pRightText->SetAnchors(8, 8);
     fTextX += pSection->GetWidth();
     m_pRightText->SetTransform(-fTextX, -5.0f, 0.0f);

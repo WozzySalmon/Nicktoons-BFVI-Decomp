@@ -2,6 +2,7 @@
 // a save (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/ALocaleString.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AAutosaveManager.h"
@@ -16,13 +17,14 @@ GCSaveFinishedState::GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iShowSaved)
     if (a_bSucceeded) {
         AAutosaveManager::GetSingleton()->m_bEnabled = 1;
         if (m_pSKU->m_iFileNo >= 0 && a_iShowSaved)
-            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1EB), 5.0f);
+            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_OVERWRITE_SUCCEED), 5.0f);
         else
-            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1D9), 5.0f);
+            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_SAVE_SUCCEED), 5.0f);
     } else {
-        TINT iText = m_pSKU->m_iFileNo >= 0 ? 0x1EC : 0x1D8;
+        TINT iText = m_pSKU->m_iFileNo >= 0 ? ALocaleString::GC_MEMCARD_OVERWRITE_FAIL : ALocaleString::GC_MEMCARD_SAVE_FAIL;
         m_pSKU->ShowText(TNULL, 5.0f);
-        Ask2(iText, 0x5F, 0x60, 0x5F, -1, -1, 0x66);
+        Ask2(iText, ALocaleString::MEMCARD_Retry, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_Retry, -1, -1,
+             ALocaleString::MEMCARD_ContinueWOSaving);
     }
 }
 
@@ -42,20 +44,20 @@ GCSaveLoadState *GCSaveFinishedState::Run(TFLOAT a_fDeltaTime)
         return TNULL;
     }
 
-    if (m_iChoice == 0)
+    if (m_iChoice == ANSWER_None)
         return this;
     switch (m_iChoice) {
-    case 1:
+    case ANSWER_Retry:
         delete this;
         return new GCCheckCardState();
-    case 2:
+    case ANSWER_Continue:
         switch (m_pSKU->m_iMode) {
         case SaveLoadSKU::MODE_NewGameSave:
         case SaveLoadSKU::MODE_EndLevelSave:
         case SaveLoadSKU::MODE_HeaderSave:
             delete this;
             AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-            return new GCMessageState(0x1CF);
+            return new GCMessageState(ALocaleString::GC_MEMCARD_AUTOSAVE_DISABLED);
         }
         delete this;
         return TNULL;

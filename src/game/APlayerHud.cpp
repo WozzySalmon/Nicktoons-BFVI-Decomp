@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
+#include "game/ALocaleString.h"
 #include "game/GUICommon.h"
 #include "game/GUIHelpers.h"
 #include "game/APlayerHud.h"
@@ -98,7 +99,7 @@ void APlayerHud::Show()
     m_oPrompts.SetGroups(1);
     pRoot->AddChildTail(&m_oPrompts);
 
-    m_oJoin.ShowText(T2Locale::ms_pSingleton->GetString(0x1CA), TTRUE);
+    m_oJoin.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PlayerJoin), TTRUE);
     m_oJoin.SetTransform(0.0f, 20.0f, 0.0f);
     m_oJoin.Hide();
     AddChildTail(&m_oJoin);

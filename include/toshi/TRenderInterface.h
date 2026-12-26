@@ -150,7 +150,6 @@ public:
     TRenderContext *m_pCurrentContext;                 // 0x20
     TRenderContext *m_pCreatedContext;                 // 0x24
     TResource *m_aSystemResources[SYSRESOURCE_NUMOF];  // 0x28
-    TUINT8 m_aUnk98[8];                                // 0x98
     TMatrix44 m_LightDirection;                        // 0xA0
     TMatrix44 m_LightColour;                           // 0xE0: its first row is copied into render packets
     void *m_pDebugText;                                // 0x120

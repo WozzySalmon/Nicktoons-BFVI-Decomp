@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/T2Locale.h"
@@ -24,9 +25,9 @@ ANewGameRestartMenuState::~ANewGameRestartMenuState() {}
 
 void ANewGameRestartMenuState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1f5);
-    const TWCHAR *pRetry = T2Locale::ms_pSingleton->GetString(0x5f);
-    const TWCHAR *pLeave = T2Locale::ms_pSingleton->GetString(0x61);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_NEW_CHANGED);
+    const TWCHAR *pRetry = T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_Retry);
+    const TWCHAR *pLeave = T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_Cancel);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     m_oMenu.AddButton(pRetry, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pLeave, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);

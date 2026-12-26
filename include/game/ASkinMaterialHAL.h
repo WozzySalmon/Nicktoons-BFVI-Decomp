@@ -17,7 +17,7 @@ public:
     virtual void PostRender();
     virtual TBOOL Create(BLENDMODE a_eBlendMode);
     virtual void SetBlendMode(BLENDMODE a_eBlendMode, TINT a_iStage);
-    virtual void EnableEnvMap(TINT a_iUnused, TINT a_iIndex) { m_abUnk75[a_iIndex] = 1; }
+    virtual void EnableEnvMap(TINT a_iUnused, TINT a_iIndex) { m_abEnvMaps[a_iIndex] = 1; }
 
     void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnused);
     // The order table of a blended material, from its flags.
@@ -28,8 +28,7 @@ public:
     TFLOAT m_afOffsetU[4];         // 0x54
     TFLOAT m_afOffsetV[4];         // 0x64
     TUINT8 m_uiAlphaReference;  // 0x74
-    TUINT8 m_abUnk75[4];        // 0x75
-    TUINT8 m_aUnk79[3];         // 0x79
+    TUINT8 m_abEnvMaps[4];      // 0x75: whether each stage reflects its surroundings
     TOrderTable *m_pOrderTable; // 0x7C
     TINT m_aiStageModes[4];          // 0x80: how each stage is mixed
 };

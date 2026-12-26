@@ -5,14 +5,6 @@
 #include "game/APathfindingComponent.h"
 #include "toshi/TVector4.h"
 
-// What SnapToWall reads of a character that can climb.
-class AClimbOwner : public ABaseEntity {
-public:
-    TUINT8 m_aUnk90[0x140];                          // 0x90
-    TVector4 m_vWallNormal; // 0x1D0: away from the wall
-    TINT m_iCanClimb;                                  // 0x1E0: set while climbing is possible
-};
-
 // A climb on an APropClimbable (0x40 bytes): checked by AAIMoveProbe and
 // followed by AGndMotorComponent (at 0x380). OpenToshi has nothing like it. Code in
 // game/AAIClimb.cpp.

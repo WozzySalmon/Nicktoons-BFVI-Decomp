@@ -12,10 +12,11 @@ struct ATurfGruntMeleeData : public AEnemyTypeData {
     TFLOAT m_fAttackRangeMin; // 0x88
     TFLOAT m_fAttackRangeMax; // 0x8C
     TFLOAT m_fAttackRangeOptimal; // 0x90
-    TFLOAT m_fUnused94;
-    TUINT8 m_aUnk98[0x8];
+    TFLOAT m_fEruptionSpeed; // 0x94: not read here; from AOozeTurfGruntData
+    TFLOAT m_fUnused98; // 0x98: 10
+    TFLOAT m_fUnused9C; // 0x9C: 100
     TFLOAT m_fEruptionRange;
-    TFLOAT m_fUnusedA4;
+    TFLOAT m_fUnusedA4; // 0xA4: 0
     TFLOAT m_fMeleeRange; // 0xA8
     TFLOAT m_fMeleeMinDot; // 0xAC
 };

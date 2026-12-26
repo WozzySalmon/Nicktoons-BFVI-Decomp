@@ -30,7 +30,7 @@ public:
     TBOOL IsDepthFlag(TINT a_iFlag) const TSTRIPPED;
 
     TOrderTable *m_pOrderTable; // 0x70
-    TUINT8 m_auiUnk74[4];       // 0x74
+    TUINT8 m_auiUnused74[4];    // 0x74: 1 for each stage, never read
     TUINT8 m_uiAlphaReference;  // 0x78
     TUINT8 m_uiDepthFlags;      // 0x79: 1 tests the depth, 2 writes it
     TINT m_aiStageModes[4];          // 0x7C: how each stage is mixed

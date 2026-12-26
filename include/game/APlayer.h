@@ -80,10 +80,8 @@ public:
     TINT m_iHealth;                        // 0x18: the health
     TFLOAT m_fEnergy;                      // 0x1C: the energy
     TINT m_iNumKills;                        // 0x20
-    TUINT8 m_aUnk24[0x0C];
     AFollowPositions m_oFollowPositions;                // 0x30: the places of its followers
     ALocationIcon *m_pIcon;                // 0xB0: shows where it is
-    TUINT8 m_aUnkB4[0x0C];
     APlayerTrail m_oTrail;                // 0xC0: which way it moves
     TINT m_iInvulnerable;                       // 0x100: 1 while it can't lose health
     TFLOAT m_fSpeedTime;                  // 0x104
@@ -96,7 +94,6 @@ public:
     TINT m_iSpecialAction;                       // 0x120: the action of the special attack
     TINT m_iAttackAction;                       // 0x124: and of the attack
     TBOOL m_bExtraAmmoSlot;               // 0x128: the cheat, as it was last
-    TUINT8 m_aUnk12C[4];
 };
 
 #endif

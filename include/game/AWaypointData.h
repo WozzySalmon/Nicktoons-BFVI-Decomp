@@ -10,7 +10,7 @@ class TTRB;
 class ATRBLoaderJob;
 
 struct AWaypointDataNode {
-    TUINT8 m_aUnk00[0x30];
+    TVector4 m_avAxes[3]; // 0x0: the rest of its matrix, not read: a point has no rotation
     TVector4 m_vPosition; // 0x30: its position
 };
 
@@ -43,7 +43,7 @@ struct AWaypointDataPath {
 };
 
 struct AWaypointDataFile {
-    TUINT8 m_aUnk00[0x4];
+    TINT m_iNumPaths; // 0x0: not read
     AWaypointDataPath *m_pPaths;
 };
 

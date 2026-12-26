@@ -11,13 +11,23 @@
 // and mounts it, then starts the job for SaveLoadSKU's mode.
 class GCCheckCardState : public GCSaveLoadState {
 public:
+    // m_iStep; the last: the reset button was pressed
+    enum {
+        STEP_Probe,
+        STEP_Mounting,
+        STEP_Serial,
+        STEP_Checking,
+        STEP_Finish,
+        STEP_Reset
+    };
+
     GCCheckCardState();
     virtual ~GCCheckCardState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
 
     TUINT64 m_uiSerial; // 0x1358: the card's serial number
-    TINT m_iStep;       // 0x1360: 5 when the reset button was pressed
+    TINT m_iStep;       // 0x1360
 
     static TUINT8 ms_aWorkArea[]; // the memory-card library's
 };
@@ -43,6 +53,23 @@ public:
 // (0x1358 bytes). It clears the three save slots first.
 class GCDeleteFileState : public GCSaveLoadState {
 public:
+    // m_iChoice. The question before a new game has "Cancel" as the third answer
+    enum {
+        ANSWER_Continue = 1,
+        ANSWER_Retry,
+        ANSWER_CancelOrDelete,
+        ANSWER_Delete
+    };
+
+    // m_iStep; the last: the reset button was pressed
+    enum {
+        STEP_None,
+        STEP_Ask,
+        STEP_Deleting,
+        STEP_Failed,
+        STEP_Reset
+    };
+
     GCDeleteFileState();
     virtual ~GCDeleteFileState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
@@ -51,13 +78,33 @@ public:
     // 1 asks, 2 deletes, 3 says it failed.
     void SetStep(TINT a_iStep);
 
-    TINT m_iStep; // 0x1354: 4 when the reset button was pressed
+    TINT m_iStep; // 0x1354
 };
 
 // Asks whether to format the card, and formats it (0x1360 bytes).
 class GCFormatCardState : public GCSaveLoadState {
 public:
-    GCFormatCardState(TINT a_iNoIsMinus3, TBOOL a_bMessage);
+    // m_iChoice. The question before a new game has "Cancel" as the third answer
+    enum {
+        ANSWER_Continue = 1,
+        ANSWER_Retry,
+        ANSWER_CancelOrFormat,
+        ANSWER_Format,
+        ANSWER_Yes = 1,
+        ANSWER_No
+    };
+
+    // m_iStep; the last: the reset button was pressed
+    enum {
+        STEP_None,
+        STEP_Ask,
+        STEP_Confirm,
+        STEP_Formatting,
+        STEP_Failed,
+        STEP_Reset
+    };
+
+    GCFormatCardState(TINT a_iNoIsUnusable, TBOOL a_bMessage);
     virtual ~GCFormatCardState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
@@ -65,8 +112,8 @@ public:
     // 1 asks, 2 asks again, 3 formats, 4 says it failed.
     void SetStep(TINT a_iStep);
 
-    TINT m_iStep;     // 0x1354: 5 when the reset button was pressed
-    TINT m_iNoIsMinus3;  // 0x1358: 1: the result of a "no" is -3
+    TINT m_iStep;     // 0x1354
+    TINT m_iNoIsUnusable;  // 0x1358: 1: the result of a "no" is RESULT_FileUnusable
     TBOOL m_bMessage; // 0x135C: say that autosave is off after a "no"
 };
 
@@ -99,12 +146,20 @@ struct CARDStat {
 // into the save data and checks that.
 class GCLoadFileState : public GCSaveLoadState {
 public:
+    // m_iStep; the last: the reset button was pressed
+    enum {
+        STEP_Open,
+        STEP_Reading,
+        STEP_Finish,
+        STEP_Reset
+    };
+
     GCLoadFileState();
     virtual ~GCLoadFileState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
     virtual void Cancel();
 
-    TINT m_iStep;        // 0x1354: 3 when the reset button was pressed
+    TINT m_iStep;        // 0x1354
     CARDFileInfo m_oFile; // 0x1358
     TBOOL m_bWrongGame;  // 0x136C: the file is another game's
 };
@@ -113,6 +168,13 @@ public:
 // message for 1.5 seconds, else it asks whether to retry.
 class GCFinishedState : public GCSaveLoadState {
 public:
+    // m_iChoice
+    enum {
+        ANSWER_Retry = 1,
+        ANSWER_Continue,
+        ANSWER_Cancel
+    };
+
     GCFinishedState(TBOOL a_bSucceeded, TBOOL a_bMessage);
     // Removed by the linker (its constants are still there).
     TSTRIPPED GCFinishedState();
@@ -127,13 +189,13 @@ public:
 // Shows the text a_iText with two or three answers (0x1364 bytes).
 class GCQuestionState : public GCSaveLoadState {
 public:
-    GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iFirstIsMinus6, TINT a_iCanRetry, TBOOL a_bMessage);
+    GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iFirstIsCancel, TINT a_iCanRetry, TBOOL a_bMessage);
     virtual ~GCQuestionState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
 
-    TINT m_iFirstIsMinus6;  // 0x1354: a_iUnk2: the first answer's result is -6
+    TINT m_iFirstIsCancel;  // 0x1354: the first answer is "Cancel"
     TBOOL m_bCanQuit; // 0x1358: the third answer quits to the console's menu
-    TINT m_iCanRetry;  // 0x135C: a_iUnk3: the second answer ends the operation, the third retries
+    TINT m_iCanRetry;  // 0x135C: the second answer ends the operation, the third retries
     TBOOL m_bMessage; // 0x1360: say that autosave is off
 };
 
@@ -142,6 +204,12 @@ public:
 // with -6; once it is back the operation starts again.
 class GCCardRemovedState : public GCSaveLoadState {
 public:
+    // m_iChoice
+    enum {
+        ANSWER_Save = 1,
+        ANSWER_Cancel
+    };
+
     TSTRIPPED GCCardRemovedState();
     virtual ~GCCardRemovedState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
@@ -151,6 +219,18 @@ public:
 // data, closes it and sets its icon and comment.
 class GCSaveFileState : public GCSaveLoadState {
 public:
+    // m_iStep; the last: the reset button was pressed
+    enum {
+        STEP_Start,
+        STEP_Open,
+        STEP_Creating,
+        STEP_Writing,
+        STEP_Close,
+        STEP_SettingStatus,
+        STEP_Finish,
+        STEP_Reset
+    };
+
     GCSaveFileState(TINT a_iShowSaved);
     virtual ~GCSaveFileState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);
@@ -159,7 +239,7 @@ public:
     // 1 opens, 2 creates, 3 writes, 4 closes, 5 sets the status, 6 ends.
     void SetStep(TINT a_iStep);
 
-    TINT m_iStep;         // 0x1354: 7 when the reset button was pressed
+    TINT m_iStep;         // 0x1354
     TINT m_iFileNo;       // 0x1358
     CARDFileInfo m_oFile; // 0x135C
     CARDStat m_oStat; // 0x1370
@@ -171,6 +251,12 @@ public:
 // 1.5 seconds, else it asks whether to retry.
 class GCSaveFinishedState : public GCSaveLoadState {
 public:
+    // m_iChoice
+    enum {
+        ANSWER_Retry = 1,
+        ANSWER_Continue
+    };
+
     GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iShowSaved);
     virtual ~GCSaveFinishedState();
     virtual GCSaveLoadState *Run(TFLOAT a_fDeltaTime);

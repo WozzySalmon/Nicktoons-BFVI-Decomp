@@ -7,6 +7,13 @@
 // Code in game/ADebugMenuState.cpp.
 class ADebugMenuState : public ABaseMenuState {
 public:
+    // m_iChosen
+    enum {
+        CHOICE_LevelSelect,
+        CHOICE_TestLevelSelect,
+        CHOICE_MainMenu
+    };
+
     ADebugMenuState();
     virtual ~ADebugMenuState();
 

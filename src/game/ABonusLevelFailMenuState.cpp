@@ -4,6 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString16.h"
+#include "game/ALocaleString.h"
 #include "game/ABonusLevelFailMenuState.h"
 #include "game/ABonusGame.h"
 #include "game/AInputHelper.h"
@@ -25,8 +26,8 @@ ABonusLevelFailMenuState::ABonusLevelFailMenuState(TINT a_iRound, TINT a_iPlayer
     m_oButtons.AddMapping(1, 0, -1.0f);
     m_oButtons.Update(0.0f);
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(AGameEventManager::ms_pSingleton->m_iLevel + 187));
-    m_strTitle.Format(T2Locale::ms_pSingleton->GetString(140), strLevel.GetString(), a_iRound + 1);
-    m_strText.Format(T2Locale::ms_pSingleton->GetString(142), a_iPlayer + 1);
+    m_strTitle.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_LevelAndStageMessage), strLevel.GetString(), a_iRound + 1);
+    m_strText.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_Failed), a_iPlayer + 1);
 }
 
 ABonusLevelFailMenuState::~ABonusLevelFailMenuState()

@@ -20,7 +20,7 @@ TClass APreLoadGameMenuState::ms_oClass("APreLoadGameMenuState", &ABaseMenuState
                        sizeof(APreLoadGameMenuState), 4);
 
 APreLoadGameMenuState::APreLoadGameMenuState()
-    : m_iState(0), m_pFile(TNULL)
+    : m_iState(STATE_None), m_pFile(TNULL)
 {
 }
 
@@ -29,8 +29,8 @@ APreLoadGameMenuState::~APreLoadGameMenuState() {}
 TBOOL APreLoadGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
-    case 1: {
-        m_iState = 2;
+    case STATE_Start: {
+        m_iState = STATE_Loading;
         AFrontEndLoadGameLoad *pLoad = new AFrontEndLoadGameLoad(this, m_pFile);
         pLoad->StartLoadGameLoad();
         AGameStateController::ms_pSingleton->PushState(pLoad);
@@ -52,7 +52,7 @@ void APreLoadGameMenuState::FreeSaveFile()
 
 void APreLoadGameMenuState::OnInsertion()
 {
-    m_iState = 1;
+    m_iState = STATE_Start;
     m_pFile = new ASaveFile();
     m_oMenu.Hide();
     m_oPrompts.Hide();
@@ -62,7 +62,7 @@ void APreLoadGameMenuState::OnInsertion()
 void APreLoadGameMenuState::OnRemoval()
 {
     switch (m_iState) {
-    case 3: {
+    case STATE_HasGames: {
         ALoadGameMenuState *pMenu = new (g_apPoolBlocks[0]) ALoadGameMenuState();
         pMenu->SetFile(m_pFile);
         pMenu->Enter(MENU_LoadGame);
@@ -95,10 +95,10 @@ void APreLoadGameMenuState::OnLoadResult(TBOOL a_bResult)
             }
         }
         if (bUsed)
-            m_iState = 3;
+            m_iState = STATE_HasGames;
         else
-            m_iState = 4;
+            m_iState = STATE_NoGames;
     } else {
-        m_iState = 5;
+        m_iState = STATE_Failed;
     }
 }

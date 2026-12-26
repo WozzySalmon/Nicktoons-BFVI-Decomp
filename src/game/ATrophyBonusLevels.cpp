@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
+#include "game/ALocaleString.h"
 #include "game/AConfirmLoadLevelState.h"
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
@@ -40,7 +41,7 @@ void ABonusLevelBestTime::ShowLevel(TINT a_iLevel)
     if (a_iLevel <= 5)
         ABonusGame::ms_pSingleton->GetBestTime(a_iLevel, iMinutes, iSeconds);
     if (iMinutes != -1 && iSeconds != -1) {
-        m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x172), TTRUE);
+        m_oText.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::SECRETPLACES_UnlockedBestTime), TTRUE);
         if (iSeconds <= 9)
             TStringManager::String16Format(m_awTime, 10, TS16_LITERAL("\000%\000d\000:\0000\000%\000d\000"), iMinutes, iSeconds);
         else
@@ -55,7 +56,7 @@ void ABonusLevelBestTime::ShowLevel(TINT a_iLevel)
         AddRight(&m_oText);
         AddRight(&m_oTimeArea);
     } else {
-        m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x173), TTRUE);
+        m_oText.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::SECRETPLACES_Unlocked), TTRUE);
         SetDimensions(0.0f, 0.0f);
         AddRight(&m_oText);
     }
@@ -89,8 +90,8 @@ ABonusLevelPlaces::~ABonusLevelPlaces()
 
 void ABonusLevelPlaces::Init()
 {
-    const TWCHAR *wszText1 = T2Locale::ms_pSingleton->GetString(0x170);
-    const TWCHAR *wszText2 = T2Locale::ms_pSingleton->GetString(0x171);
+    const TWCHAR *wszText1 = T2Locale::ms_pSingleton->GetString(ALocaleString::SECRETPLACES_Collect);
+    const TWCHAR *wszText2 = T2Locale::ms_pSingleton->GetString(ALocaleString::SECRETPLACES_Unlock);
     m_oText1.ShowText(wszText1, TTRUE);
     m_oText2.ShowText(wszText2, TTRUE);
 }

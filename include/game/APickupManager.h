@@ -52,7 +52,7 @@ public:
     TMatrix44 m_aRotations[ROTATION_COUNT];               // 0x170
     TMatrix44 m_aRotations2[ROTATION_COUNT];              // 0x270: the other way round
     TUINT16 m_au16DemolitionCounts[4];                              // 0x370
-    TUINT8 m_aUnk378[8];
+    TINT m_aiUnused378[2];                                // 0x378: something is here: the vtable comes after it
     // 0x380: vtable
 };
 

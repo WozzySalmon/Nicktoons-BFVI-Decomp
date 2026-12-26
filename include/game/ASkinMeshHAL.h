@@ -11,7 +11,7 @@ struct ASkinMeshBones {
 };
 
 struct ASkinMeshBoneTable {
-    TINT16 m_iUnused0;          // 0x0
+    TINT16 m_iUnused0;          // 0x0: 0 in every model
     TINT16 m_iCount;         // 0x2
     ASkinMeshBones *m_pBones; // 0x4
 };
@@ -22,7 +22,7 @@ class ASkinMeshEntry {
 public:
     void *m_pDisplayList;     // 0x0
     TUINT32 m_uiSize;         // 0x4
-    TUINT8 m_aUnk08[4];       // 0x8
+    TUINT32 m_uiNumIndices;   // 0x8: how many vertices it draws; not read
     TUINT8 m_auiMatrices[12]; // 0xC: ends with 0xFF
 };
 

@@ -24,7 +24,7 @@ TClass ACreateSaveGameMenuState::ms_oClass("ACreateSaveGameMenuState", &ABaseMen
                        sizeof(ACreateSaveGameMenuState), 4);
 
 ACreateSaveGameMenuState::ACreateSaveGameMenuState()
-    : m_pFile(TNULL), m_iState(0), m_iResult(0)
+    : m_pFile(TNULL), m_iState(STATE_None), m_iResult(SAVE_Failed)
 {
 }
 
@@ -36,8 +36,8 @@ ACreateSaveGameMenuState::~ACreateSaveGameMenuState()
 TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
-    case 1: {
-        m_iState = 2;
+    case STATE_Start: {
+        m_iState = STATE_Saving;
         StartNewGame();
         FreeSaveFile();
         AFrontEndNewGameSave *pSave = new AFrontEndNewGameSave(&m_iResult, g_oTheApp.m_pSaveFile);
@@ -74,7 +74,7 @@ void ACreateSaveGameMenuState::FreeSaveFile()
 
 void ACreateSaveGameMenuState::OnInsertion()
 {
-    m_iState = 1;
+    m_iState = STATE_Start;
     m_oMenu.Hide();
     m_oPrompts.Hide();
     ABaseMenuState::OnInsertion();
@@ -83,11 +83,11 @@ void ACreateSaveGameMenuState::OnInsertion()
 void ACreateSaveGameMenuState::OnRemoval()
 {
     switch (m_iResult) {
-    case 0:
+    case SAVE_Failed:
         if (!AAutosaveManager::GetSingleton()->WasCardChanged())
             GoBack();
         break;
-    case 2: {
+    case SAVE_CardChanged: {
         ANewGameRestartMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameRestartMenuState();
         pMenu->Enter(MENU_NewGameRestart);
         break;

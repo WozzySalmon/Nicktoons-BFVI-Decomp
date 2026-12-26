@@ -1,5 +1,6 @@
 // Class AFrontEndNewGameSave: the save state a new game opens.
 #include <new>
+#include "game/SaveGameMenuStates.h"
 #include "game/AAutosaveManager.h"
 #include "game/AFrontEndSaveStates.h"
 #include "toshi/TTextureNames.h"
@@ -22,15 +23,15 @@ void AFrontEndNewGameSave::OnRemoval()
     ARenderer::ms_pSingleton->m_bSkipFrame = 1;
 
     switch (GetResult()) {
-    case 1:
-    case -1:
-        *m_piResult = 1;
+    case RESULT_Done:
+    case RESULT_CardUnusable:
+        *m_piResult = ANewGameSaveMenuState::SAVE_Done;
         break;
-    case -7:
-        *m_piResult = 2;
+    case RESULT_CardChanged:
+        *m_piResult = ANewGameSaveMenuState::SAVE_CardChanged;
         break;
     default:
-        *m_piResult = 0;
+        *m_piResult = ANewGameSaveMenuState::SAVE_Failed;
         break;
     }
 }

@@ -15,6 +15,7 @@
 #include "game/ACharEntity.h"
 #include "game/AEntityModelComponent.h"
 #include "game/AEntityParams.h"
+#include "game/AEntityTouch.h"
 #include "game/AModelInstance.h"
 #include "game/APickupableComponent.h"
 #include "game/APickupData.h"
@@ -296,12 +297,6 @@ void APropInteractable::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPa
     }
 }
 
-// The data of a touch: the name of the surface.
-struct TouchData {
-    TUINT8 m_aUnk00[0x20];
-    const TCHAR *m_szSurface; // 0x20
-};
-
 TBOOL APropInteractable::OnTouch(ABaseEntity *a_pCaller, const AEntityIOPacket &a_rcPacket)
 {
     TBOOL bReacted = TFALSE;
@@ -326,7 +321,7 @@ TBOOL APropInteractable::OnTouch(ABaseEntity *a_pCaller, const AEntityIOPacket &
         bReacted = TTRUE;
     }
     if (a_rcPacket.m_iMessage != AEntityIOPacket::MESSAGE_EventStarted && a_rcPacket.m_iMessage != AEntityIOPacket::MESSAGE_EventDone &&
-        TStringManager::String8CompareNoCase(((TouchData *)a_rcPacket.m_pData)->m_szSurface, "mat", -1) == 0) {
+        TStringManager::String8CompareNoCase(((AEntityTouch *)a_rcPacket.m_pData)->m_szGroup, "mat", -1) == 0) {
         m_pMat->AddEntity(a_pCaller);
         bReacted = TTRUE;
     }
@@ -686,7 +681,7 @@ void APropInteractable::TriggerLinks()
 
 // The data of its type.
 struct APropInteractableData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "APropInteractable"; not read
     TFLOAT m_fDropSpeed;  // 0x4: of the pickups
     TFLOAT m_fDropHeight; // 0x8
 };

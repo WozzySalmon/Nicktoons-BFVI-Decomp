@@ -12,17 +12,18 @@ class AModelInstance;
 
 // The defaults of a catapult's properties (AVisibleEntity::m_pUnk78's data).
 struct APropCatapultData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "APropCatapult"; not read
     TFLOAT m_fHorizontalRange; // 0x4
-    TUINT8 m_aUnk08[0x4];
+    TINT m_iUnused08;          // 0x8: 5
     TFLOAT m_fHorizontalSpeed; // 0xC
-    TUINT8 m_aUnk10[0x4];
+    TFLOAT m_fUnused10;        // 0x10: 45; an older vertical range by its place
     TFLOAT m_fVerticalSpeed;   // 0x14
-    TUINT8 m_aUnk18[0x18];
+    TFLOAT m_afUnused18[6];    // 0x18: 5, 15, 25, 20, 22.5, 25
     TFLOAT m_fGravity;         // 0x30
     TFLOAT m_fCollisionRadius; // 0x34
     TFLOAT m_fReloadSpeed;     // 0x38
-    TUINT8 m_aUnk3C[0x8];
+    TFLOAT m_fUnused3C;        // 0x3C: 2
+    TFLOAT m_fUnused40;        // 0x40: 0
     TFLOAT m_fVerticalRangeMax; // 0x44
     TFLOAT m_fVerticalRangeMin; // 0x48
     TFLOAT m_fFireSpeed;       // 0x4C

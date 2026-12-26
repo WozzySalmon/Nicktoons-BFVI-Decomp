@@ -7,6 +7,14 @@ class AAct2MenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen: the levels, as their buttons name them
+    enum {
+        CHOICE_Hub,
+        CHOICE_RuinForest,
+        CHOICE_VegTown,
+        CHOICE_BossCabbage
+    };
+
     AAct2MenuState();
     virtual ~AAct2MenuState();
 

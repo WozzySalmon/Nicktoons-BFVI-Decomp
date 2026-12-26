@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/AEndOfGameState.h"
 #include "game/AApplication.h"
 #include "game/AInputHelper.h"
@@ -33,8 +34,8 @@ AEndOfGameState::~AEndOfGameState() {}
 
 void AEndOfGameState::OnInsertion()
 {
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x76), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x77), &AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_EndOfGameTitle), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_EndOfGame), &AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();

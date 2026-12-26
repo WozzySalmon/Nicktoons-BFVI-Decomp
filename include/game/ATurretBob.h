@@ -9,7 +9,7 @@ class ABubbleStreams;
 
 // The data of ATurretBob.
 struct ATurretBobData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "ATurretBob"; not read
     TFLOAT m_fBubbleSpeed;       // 0x04: for its bubbles, like the ones at 0x8, 0x20 and 0x24
     TFLOAT m_fBubbleGravity;       // 0x08
     TFLOAT m_fMaxTurnSpeed; // 0x0C

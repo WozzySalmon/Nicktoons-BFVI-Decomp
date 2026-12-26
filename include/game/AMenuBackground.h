@@ -25,8 +25,12 @@ struct AEndLevelRequest {
 
 // The front end's data ("Main" in data/gui/frontendmenudata.trb).
 struct AFrontEndMenuData {
-    TUINT8 m_aUnk00[0x4C];
-    TFLOAT m_afColour[3]; // 0x4C: red, green, blue
+    const TCHAR *m_szName;         // 0x0: "FrontEndMenu"; not read
+    // Of an older background; the game reads none of these.
+    const TCHAR *m_aszPictures[2]; // 0x4: "bg1", twice
+    TFLOAT m_afUnused0C[13];       // 0xC: 1.7, 0.5, 33, 90, 2, 2, 2, 2, 1024, 1024, 0.6, 0.6, 0.3
+    TFLOAT m_afUnusedColour[3];    // 0x40: red, green, blue, by its place and values
+    TFLOAT m_afColour[3];          // 0x4C: red, green, blue
 };
 
 // Holds the front end's data and what is behind the menus (0xA0 bytes).

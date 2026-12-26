@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/AAutosaveManager.h"
 #include "toshi/T2Locale.h"
@@ -27,8 +28,8 @@ AInGameDisableAutosaveState::~AInGameDisableAutosaveState() {}
 void AInGameDisableAutosaveState::OnInsertion()
 {
     AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x2c);
-    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x60);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Autosave_Disabled);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_OK);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
     m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);

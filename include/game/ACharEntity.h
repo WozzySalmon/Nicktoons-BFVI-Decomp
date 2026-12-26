@@ -44,7 +44,7 @@ public:
             TFLOAT m_fDrag;
         };
 
-        TFLOAT m_fUnused00;
+        const TCHAR *m_szName; // 0x0: "ACharEntity"; not read
         TFLOAT m_fForce1; // 0x4: recoil 1, without a lift
         TFLOAT m_fTime1;
         TFLOAT m_fDrag1;

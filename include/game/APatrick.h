@@ -92,9 +92,9 @@ public:
 
     // The data of his type (ABaseEntity::GetTypeData).
     struct Data {
-        TUINT8 m_aUnk00[0x4];
+        const TCHAR *m_szName; // 0x0: the type's name, like "APatrick"; not read
         TFLOAT m_fVisualRange;     // 0x04
-        TUINT8 m_aUnk08[0x34];
+        TFLOAT m_afUnused08[13];   // 0x08: 0.5, 0, 5, 0, 1.5, 1, -1, 1, 5, 0, 1, 0.75, 0.3
         TFLOAT m_fSlideSpeed;      // 0x3C
         TFLOAT m_fSlideAcceleration; // 0x40: by the stick, or towards his target
         TFLOAT m_fSlideStartSpeed; // 0x44
@@ -125,7 +125,8 @@ public:
         TFLOAT m_fAttack3Radius;   // 0xA8
         const TCHAR *m_szModel;    // 0xAC
         const TCHAR *m_szIcon;     // 0xB0
-        TUINT8 m_aUnkB4[0x8];
+        const TCHAR *m_szUnusedModel; // 0xB4: "Patrick.trb" again
+        TINT m_iUnusedB8;          // 0xB8: 5
         TFLOAT m_fTargetRange;     // 0xBC
         TFLOAT m_fTargetMinDot;    // 0xC0
         TFLOAT m_fTargetAngle;     // 0xC4

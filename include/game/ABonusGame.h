@@ -21,7 +21,7 @@ struct ABonusGameLevel {
 };
 
 struct ABonusGameData {
-    TINT m_iUnused0;
+    const TCHAR *m_szName; // 0x0: "BonusLevelData"; not read
     ABonusGameLevel m_aRecords[1];
 };
 

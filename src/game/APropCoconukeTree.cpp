@@ -36,7 +36,6 @@ public:
     TFLOAT m_fTimeLeft;         // 0x148
     TINT m_iCocoNode;           // 0x14C
     APropCoconuke *m_pCoconuke; // 0x150
-    TUINT8 m_aUnk154[0x160 - 0x154];
 };
 
 TINT PlaySoundAtPosition(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iTrack, TFLOAT a_fDistanceSq) __asm__("PlaySoundAtPosition__FiRC8TVector4if");

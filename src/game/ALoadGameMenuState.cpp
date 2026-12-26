@@ -3,6 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TUtil.h"
+#include "game/ALocaleString.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/AApplication.h"
 #include "game/AGUISaveSlot.h"
@@ -30,13 +31,13 @@ ALoadGameMenuState::~ALoadGameMenuState() {}
 
 void ALoadGameMenuState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x38);
-    T2Locale::ms_pSingleton->GetString(0x48); // not used
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Choose_A_Saved_Game);
+    T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Save); // not used
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     TINT iNumSlots = 3;
     for (TINT i = 0; i < iNumSlots; i++) {
         ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(i);
-        AGUISaveSlot *pItem = m_oMenu.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6c), TFALSE);
+        AGUISaveSlot *pItem = m_oMenu.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_GameSlot_Empty), TFALSE);
         pItem->SetEnabled(rSlot.m_iUsed);
     }
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);

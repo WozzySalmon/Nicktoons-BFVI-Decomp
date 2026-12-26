@@ -2,6 +2,7 @@
 // the save file (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/ALocaleString.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
 #include "game/ASaveFile.h"
@@ -21,25 +22,25 @@
 
 GCSaveFileState::GCSaveFileState(TINT a_iShowSaved)
 {
-    m_iStep = 0;
+    m_iStep = STEP_Start;
     m_iFileNo = -1;
     m_iShowSaved = a_iShowSaved;
     m_fTime = 0.0f;
     if (m_pSKU->m_iMode != SaveLoadSKU::MODE_Autosave) {
         if (m_pSKU->m_iFileNo >= 0 && a_iShowSaved)
-            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1EA), 0.0f);
+            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_OVERWRITE_SAVING), 0.0f);
         else
-            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1D7), 0.0f);
+            m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_SAVE_SAVING), 0.0f);
     }
 }
 
 void GCSaveFileState::Cancel()
 {
     switch (m_iStep) {
-    case 2:
-    case 3:
-    case 5:
-        while (m_iStep != 7)
+    case STEP_Creating:
+    case STEP_Writing:
+    case STEP_SettingStatus:
+        while (m_iStep != STEP_Reset)
             Run(0.0f);
         break;
     }
@@ -51,107 +52,107 @@ GCSaveLoadState *GCSaveFileState::Run(TFLOAT a_fDeltaTime)
 
     m_fTime += a_fDeltaTime;
     switch (m_iStep) {
-    case 0:
+    case STEP_Start:
         if (m_pSKU->m_iFileNo >= 0)
-            SetStep(1);
+            SetStep(STEP_Open);
         else
-            SetStep(2);
+            SetStep(STEP_Creating);
         break;
-    case 2:
+    case STEP_Creating:
         m_pSKU->m_iCardResult = CARDGetResultCode(0);
         if (m_pSKU->m_iCardResult == CARD_RESULT_BUSY)
             break;
         if (m_pSKU->m_iCardResult == CARD_RESULT_READY)
-            SetStep(3);
+            SetStep(STEP_Writing);
         else
-            SetStep(6);
+            SetStep(STEP_Finish);
         break;
-    case 3:
+    case STEP_Writing:
         m_pSKU->m_iCardResult = CARDGetResultCode(0);
         if (m_pSKU->m_iCardResult == CARD_RESULT_BUSY)
             break;
         if (m_pSKU->m_iCardResult == CARD_RESULT_READY) {
-            SetStep(4);
+            SetStep(STEP_Close);
         } else {
             CARDClose(&m_oFile);
-            SetStep(6);
+            SetStep(STEP_Finish);
         }
         break;
-    case 5:
+    case STEP_SettingStatus:
         m_pSKU->m_iCardResult = CARDGetResultCode(0);
         if (m_pSKU->m_iCardResult == CARD_RESULT_BUSY)
             break;
         if (IsResetPressed())
-            m_iStep = 7;
+            m_iStep = STEP_Reset;
         else
-            SetStep(6);
+            SetStep(STEP_Finish);
         break;
-    case 6:
+    case STEP_Finish:
         switch (m_pSKU->m_iMode) {
         case SaveLoadSKU::MODE_Autosave:
             if (m_pSKU->m_iCardResult == CARD_RESULT_READY)
-                m_pSKU->m_iResult = 1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Done;
             else
-                m_pSKU->m_iResult = -5;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardError;
             delete this;
             return TNULL;
         case SaveLoadSKU::MODE_HeaderSave:
             switch (m_pSKU->m_iCardResult) {
             case CARD_RESULT_IOERROR:
-                m_pSKU->m_iResult = -1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardUnusable;
                 delete this;
-                return new GCQuestionState(0x1EE, 0, 0, 0, 1);
+                return new GCQuestionState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0, 1);
             case CARD_RESULT_READY:
-                m_pSKU->m_iResult = 1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Done;
                 delete this;
                 return new GCSaveFinishedState(1, m_iShowSaved);
             default:
-                m_pSKU->m_iResult = -5;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardError;
                 delete this;
                 return new GCSaveFinishedState(0, 1);
             }
         case SaveLoadSKU::MODE_NewGameSave:
             switch (m_pSKU->m_iCardResult) {
             case CARD_RESULT_IOERROR:
-                m_pSKU->m_iResult = -1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardUnusable;
                 delete this;
-                return new GCQuestionState(0x1EE, 0, 0, 0, 1);
+                return new GCQuestionState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0, 1);
             case CARD_RESULT_READY:
-                m_pSKU->m_iResult = 1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Done;
                 delete this;
                 return new GCSaveFinishedState(1, m_iShowSaved);
             default:
-                m_pSKU->m_iResult = -1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardUnusable;
                 delete this;
                 return new GCSaveFinishedState(0, 1);
             }
         case SaveLoadSKU::MODE_SettingsSave:
             switch (m_pSKU->m_iCardResult) {
             case CARD_RESULT_IOERROR:
-                m_pSKU->m_iResult = -1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardUnusable;
                 delete this;
-                return new GCQuestionState(0x1EE, 0, 0, 0, 0);
+                return new GCQuestionState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0, 0);
             case CARD_RESULT_READY:
-                m_pSKU->m_iResult = 1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Done;
                 delete this;
                 return new GCSaveFinishedState(1, m_iShowSaved);
             default:
-                m_pSKU->m_iResult = -1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardUnusable;
                 delete this;
                 return new GCSaveFinishedState(0, 1);
             }
         default:
             switch (m_pSKU->m_iCardResult) {
             case CARD_RESULT_IOERROR:
-                m_pSKU->m_iResult = -1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardUnusable;
                 delete this;
-                return new GCQuestionState(0x1EE, 0, 0, 0, 0);
+                return new GCQuestionState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0, 0);
             case CARD_RESULT_READY:
-                m_pSKU->m_iResult = 1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Done;
                 delete this;
                 return new GCSaveFinishedState(1, m_iShowSaved);
             default:
-                m_pSKU->m_iResult = -5;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardError;
                 delete this;
                 return new GCSaveFinishedState(0, 1);
             }
@@ -164,28 +165,28 @@ void GCSaveFileState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     switch (a_iStep) {
-    case 1:
+    case STEP_Open:
         m_pSKU->m_iCardResult = CARDFastOpen(0, m_pSKU->m_iFileNo, &m_oFile);
         if (m_pSKU->m_iCardResult == CARD_RESULT_READY)
-            SetStep(3);
+            SetStep(STEP_Writing);
         else
-            SetStep(6);
+            SetStep(STEP_Finish);
         break;
-    case 2:
+    case STEP_Creating:
         m_pSKU->m_iCardResult = CARDCreateAsync(0, SaveLoadSKU::ms_szFileName, m_pSKU->m_pSaveData->m_uiBufferSize, &m_oFile, TNULL);
         break;
-    case 3:
+    case STEP_Writing:
         m_iFileNo = m_oFile.m_iFileNo;
         m_pSKU->m_iCardResult = CARDWriteAsync(&m_oFile, m_pSKU->m_pSaveData->m_pBuffer, m_pSKU->m_pSaveData->m_uiBufferSize, 0, TNULL);
         break;
-    case 4:
+    case STEP_Close:
         m_pSKU->m_iCardResult = CARDClose(&m_oFile);
         if (m_pSKU->m_iCardResult == CARD_RESULT_READY)
-            SetStep(5);
+            SetStep(STEP_SettingStatus);
         else
-            SetStep(6);
+            SetStep(STEP_Finish);
         break;
-    case 5:
+    case STEP_SettingStatus:
         m_pSKU->m_iCardResult = CARDGetStatus(0, m_iFileNo, &m_oStat);
         if (m_pSKU->m_iCardResult == CARD_RESULT_READY) {
             // No comment, the icon at 0x40, an RGB5A3 banner and a looping
@@ -199,10 +200,10 @@ void GCSaveFileState::SetStep(TINT a_iStep)
             CARD_SET_ICON_SPEED(&m_oStat, 1, 0);
             m_pSKU->m_iCardResult = CARDSetStatusAsync(0, m_iFileNo, &m_oStat, TNULL);
         } else {
-            SetStep(6);
+            SetStep(STEP_Finish);
         }
         break;
-    case 6:
+    case STEP_Finish:
         if (m_fTime < 5.0f)
             m_pSKU->SetTextTime(5.0f - m_fTime);
         else

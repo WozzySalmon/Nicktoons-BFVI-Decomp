@@ -36,7 +36,7 @@ public:
 
     // Its type's data.
     struct Data {
-        TINT m_iUnused0;
+        const TCHAR *m_szName; // 0x0: the type's name, like "APropDeathZone"; not read
         TFLOAT m_fRespawnTime; // 0x4
         TFLOAT m_fForgetTime;  // 0x8
     };

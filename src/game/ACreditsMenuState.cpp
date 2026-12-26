@@ -1,6 +1,7 @@
 // ACreditsMenuState, the credits.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/ACreditsMenuState.h"
 #include "game/AEndOfGameState.h"
@@ -58,7 +59,7 @@ ACreditsMenuState::ACreditsMenuState()
     m_oStyles.Reset();
     const TFLOAT fNoGap = 0.0f;
     const TFLOAT fScale = 1.0f;
-    m_iText = 0x221;
+    m_iText = ALocaleString::FE_MENU_Credits_Start;
     m_bEndOfGame = TFALSE;
     m_aStyles[0].m_pFont = g_pCartoonFont;
     m_aStyles[0].m_fGap = fNoGap;

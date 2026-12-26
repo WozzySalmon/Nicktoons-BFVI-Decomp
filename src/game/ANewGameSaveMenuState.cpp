@@ -24,7 +24,7 @@ TClass ANewGameSaveMenuState::ms_oClass("ANewGameSaveMenuState", &ABaseMenuState
                        sizeof(ANewGameSaveMenuState), 4);
 
 ANewGameSaveMenuState::ANewGameSaveMenuState()
-    : m_pFile(TNULL), m_iSlot(-1), m_iState(0), m_iResult(0), m_bWasUsed(TFALSE)
+    : m_pFile(TNULL), m_iSlot(-1), m_iState(STATE_None), m_iResult(SAVE_Failed), m_bWasUsed(TFALSE)
 {
 }
 
@@ -42,8 +42,8 @@ void ANewGameSaveMenuState::CopyGameToSlot()
 TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
-    case 1: {
-        m_iState = 2;
+    case STATE_Start: {
+        m_iState = STATE_Saving;
         if (AAutosaveManager::GetSingleton()->WasCardChanged()) {
             CopyGameToSlot();
         } else {
@@ -71,7 +71,7 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ANewGameSaveMenuState::OnInsertion()
 {
-    m_iState = 1;
+    m_iState = STATE_Start;
     m_oMenu.Hide();
     m_oPrompts.Hide();
     ABaseMenuState::OnInsertion();
@@ -80,7 +80,7 @@ void ANewGameSaveMenuState::OnInsertion()
 void ANewGameSaveMenuState::OnRemoval()
 {
     switch (m_iResult) {
-    case 0: {
+    case SAVE_Failed: {
         m_pFile->m_pData->GetSlot(m_iSlot).m_iUsed = m_bWasUsed;
         ANewGameMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameMenuState();
         pMenu->SetFile(m_pFile);

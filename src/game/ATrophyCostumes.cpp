@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
+#include "game/ALocaleString.h"
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
@@ -33,9 +34,9 @@ ACostumePrice::~ACostumePrice()
 
 void ACostumePrice::Init()
 {
-    const TWCHAR *wszText1 = T2Locale::ms_pSingleton->GetString(0x16D);
-    const TWCHAR *wszText2 = T2Locale::ms_pSingleton->GetString(0x16E);
-    const TWCHAR *wszText3 = T2Locale::ms_pSingleton->GetString(0x16F);
+    const TWCHAR *wszText1 = T2Locale::ms_pSingleton->GetString(ALocaleString::SECRETCOSTUMES_Collect);
+    const TWCHAR *wszText2 = T2Locale::ms_pSingleton->GetString(ALocaleString::SECRETCOSTUMES_More);
+    const TWCHAR *wszText3 = T2Locale::ms_pSingleton->GetString(ALocaleString::SECRETCUSTOMES_Unlock);
     m_oText1.ShowText(wszText1, TTRUE);
     m_oText2.ShowText(wszText2, TTRUE);
     m_oText3.ShowText(wszText3, TTRUE);

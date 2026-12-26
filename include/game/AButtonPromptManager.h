@@ -22,7 +22,8 @@ public:
 
     // Where the prompts are.
     struct Data {
-        TUINT8 m_aUnk00[0x8];
+        const TCHAR *m_szName;  // 0x0: "PromptDisplay"; not read
+        TFLOAT m_fUnused04;     // 0x4: 10, not read
         TFLOAT m_fBottomMargin; // 0x8: how far they are from the bottom of the screen
     };
 

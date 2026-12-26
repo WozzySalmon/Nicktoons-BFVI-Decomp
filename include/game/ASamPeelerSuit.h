@@ -18,7 +18,7 @@ public:
     // The data of this type (ABaseEntity::GetTypeData): ASam's, without the
     // visual range.
     struct Data {
-        TUINT8 m_aUnk00[0x4];
+        const TCHAR *m_szName; // 0x0: the type's name, like "ASamPeelerSuit"; not read
         const TCHAR *m_szModel;       // 0x04
         const TCHAR *m_szIcon;        // 0x08
         TFLOAT m_fTargetRange;        // 0x0C (ASam reads her visual range here)

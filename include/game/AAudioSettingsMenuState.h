@@ -12,6 +12,15 @@ class AAudioSettingsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen
+    enum {
+        CHOICE_Output,
+        CHOICE_Subtitles,
+        CHOICE_MusicVolume,
+        CHOICE_FXVolume,
+        CHOICE_CharacterVolume
+    };
+
     AAudioSettingsMenuState();
     virtual ~AAudioSettingsMenuState();
 

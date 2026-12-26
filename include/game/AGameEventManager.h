@@ -69,7 +69,7 @@ public:
     // "GameData" in LevelData.trb
     struct GameData {
         TINT m_iNumLevels; // 0x0
-        TINT m_iUnused4;
+        TINT m_iUnused4;   // 0x4: 0; LevelData has its current event here
         Level *m_pLevels;  // 0x8
     };
 
@@ -86,7 +86,7 @@ public:
         void ClearEntities();
 
         TINT m_iNumEvents; // 0x0
-        TINT m_iUnused4;
+        TINT m_iUnused4;   // 0x4: 0; LevelData has its current event here
         Level *m_pLevel;   // 0x8
         Event *m_pEvents;  // 0xC
     };
@@ -114,7 +114,7 @@ public:
             NUM_LEVELS = 8
         };
 
-        TINT m_iUnused0;
+        const TCHAR *m_szName;            // 0x0: "GEMData"; not read
         BonusLevel m_aLevels[NUM_LEVELS]; // 0x4
     };
 

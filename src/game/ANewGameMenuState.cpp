@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/ASaveFile.h"
 #include "game/AAutosaveManager.h"
@@ -29,10 +30,10 @@ ANewGameMenuState::~ANewGameMenuState() {}
 void ANewGameMenuState::OnInsertion()
 {
     TINT iFirstFree = -1;
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x47), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Choose_A_Save_Slot), &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     for (TINT i = 0; i < 3; i++) {
         ASaveSlot &rSlot = m_pFile->m_pData->GetSlot(i);
-        m_oMenu.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(0x6b), TTRUE);
+        m_oMenu.AddSaveSlot(i + 1, &rSlot, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_GameSlot_New_Game), TTRUE);
         if (rSlot.m_iUsed == 0 && iFirstFree == -1)
             iFirstFree = i;
     }

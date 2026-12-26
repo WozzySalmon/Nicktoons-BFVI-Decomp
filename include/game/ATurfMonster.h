@@ -5,9 +5,9 @@
 
 // The data of the ATurfMonster.
 struct ATurfMonsterData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "ATurfMonster"; not read
     const TVector4 *m_pvHalfSize; // 0x04
-    TUINT8 m_aUnk08[0x4];
+    TFLOAT m_fUnused08;           // 0x08: 3
     TFLOAT m_fHitRadius;          // 0x0C
     TINT m_iDamage;               // 0x10
     TINT m_iRecoil;               // 0x14

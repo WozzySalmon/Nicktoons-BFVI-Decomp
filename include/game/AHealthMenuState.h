@@ -7,6 +7,14 @@ class AHealthMenuState : public AGameState {
     TDECLARE_CLASS();
 
 public:
+    // m_iState
+    enum {
+        STATE_FadeIn,
+        STATE_Delay,
+        STATE_WaitForButton,
+        STATE_Done
+    };
+
     void StopAllSounds() __asm__("StopAllSounds__Fv");
     AHealthMenuState();
     virtual ~AHealthMenuState();

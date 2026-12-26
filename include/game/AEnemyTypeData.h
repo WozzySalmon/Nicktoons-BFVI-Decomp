@@ -6,7 +6,7 @@
 // What the data file of every enemy type begins with. The enemies' own values
 // come after it.
 struct AEnemyTypeData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "AInsectGuard"; not read
     const TCHAR *m_szModelName;     // 0x04
     TINT m_iMaxLife;                // 0x08
     const TVector4 *m_pvHalfSize;   // 0x0C
@@ -20,7 +20,7 @@ struct AEnemyTypeData {
     TFLOAT m_fBeenAttackedTime; // 0x2C
     TFLOAT m_fGotoAttackTimeLimit;  // 0x30
     TFLOAT m_fGotoAttackTimeUpdate; // 0x34
-    TFLOAT m_fUnused38;
+    TFLOAT m_fFaceEnemyTime;    // 0x38: not read; it is between the same members in ACrustyArmouredData
     TFLOAT m_fLeaderRange;          // 0x3C
     TINT m_iSelectEnemyType;    // 0x40
     TINT m_iMaxMobSquadSize;    // 0x44

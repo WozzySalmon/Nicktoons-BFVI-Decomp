@@ -7,6 +7,11 @@ class ABonus2MenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen
+    enum {
+        CHOICE_Bonus9
+    };
+
     ABonus2MenuState();
     virtual ~ABonus2MenuState();
 

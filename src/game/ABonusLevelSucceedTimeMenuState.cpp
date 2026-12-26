@@ -2,6 +2,7 @@
 // bonus level.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/ALocaleString.h"
 #include "game/AConfirmationState.h"
 #include "game/ABonusLevelSucceedTimeMenuState.h"
 #include "game/PoolBlocks.h"
@@ -42,12 +43,12 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_oInput.Update(0.0f);
     ABonusGame *pBonus = ABonusGame::ms_pSingleton;
     TINT iWinner = pBonus->GetRoundWinner(a_iRound);
-    TString16 strLevel(T2Locale::ms_pSingleton->GetString(AGameEventManager::ms_pSingleton->m_iLevel + 187));
+    TString16 strLevel(T2Locale::ms_pSingleton->GetString(AGameEventManager::ms_pSingleton->m_iLevel + ALocaleString::LevelName_A1L1));
     if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1 && a_iPlayer == 0)
-        m_strTitle.Format(T2Locale::ms_pSingleton->GetString(143), strLevel.GetString(), a_iRound + 1);
+        m_strTitle.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_StageComplete), strLevel.GetString(), a_iRound + 1);
     else
-        m_strTitle.Format(T2Locale::ms_pSingleton->GetString(137), strLevel.GetString(), iWinner + 1, a_iRound + 1);
-    m_oRound.m_strText.Format(T2Locale::ms_pSingleton->GetString(136), a_iRound + 1);
+        m_strTitle.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_StageSuccess), strLevel.GetString(), iWinner + 1, a_iRound + 1);
+    m_oRound.m_strText.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_Stage), a_iRound + 1);
 
     m_apElements[0] = &m_oRound.m_oText;
     m_apElements[1] = &m_aPlayers[0].m_oText;
@@ -75,7 +76,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_oRound.m_oText.ShowText(m_oRound.m_strText.GetString(), TTRUE);
     if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1) {
         for (TINT i = 0; i < NUM_PLAYERS; i++) {
-            m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(139), i + 1);
+            m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_Player), i + 1);
             m_aPlayers[i].m_oText.ShowText(m_aPlayers[i].m_strText.GetString(), TTRUE);
             TFLOAT fTime = pBonus->GetTime(i, a_iRound);
             m_aPlayers[i].m_oTime.SetTime(fTime);
@@ -164,8 +165,8 @@ TBOOL ABonusLevelSucceedTimeMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             if (oResult.m_iPressed == 1 && bSamePlayer == TTRUE) {
                 if (m_bLast == TTRUE) {
                     AConfirmationState *pState =
-                        new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
-                                                                   T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
+                        new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_RestartBonusLevel), T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Yes),
+                                                                   T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_No), &m_iAnswer, TFALSE);
                     AInputDeviceHandle oController = oResult.m_oController;
                     pState->SetController(oController);
                     AGameStateController::ms_pSingleton->PushState(pState);

@@ -58,7 +58,7 @@ public:
     // What all motors share
     // (data/entities/GlobalData/AMovementComponentData.trb).
     struct Data {
-        TFLOAT m_fUnused00;
+        const TCHAR *m_szName; // 0x0: "AMovementComponent"; not read
         TFLOAT m_fGravity;            // 0x4
         TVector4 *m_pvGroundTraction; // 0x8
         TVector4 *m_pvAirTraction;    // 0xC

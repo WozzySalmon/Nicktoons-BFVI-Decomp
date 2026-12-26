@@ -123,7 +123,7 @@ ASkinMaterialHAL::ASkinMaterialHAL()
     : m_pOrderTable(TNULL)
 {
     for (TINT i = 0; i < 4; i++) {
-        m_abUnk75[i] = 0;
+        m_abEnvMaps[i] = 0;
         m_afOffsetU[i] = 0.0f;
         m_afOffsetV[i] = 0.0f;
         m_aiStageModes[i] = 1;
@@ -237,7 +237,7 @@ void ASkinMaterialHAL::PreRender()
                 iMap++;
             }
 
-            if (m_abUnk75[i] == 1) {
+            if (m_abEnvMaps[i] == 1) {
                 GXSetTexCoordGen2(i, 0, 1, 0x21, 0, 0x7D);
             } else {
                 GXMatrix oMatrix;

@@ -95,6 +95,15 @@ class ACheckAutosaveMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iState
+    enum {
+        STATE_None,
+        STATE_Start,
+        STATE_Checking,
+        STATE_Enabled,
+        STATE_Disabled
+    };
+
     ACheckAutosaveMenuState();
     virtual ~ACheckAutosaveMenuState();
 

@@ -30,7 +30,7 @@ TClass AHealthMenuState::ms_oClass("AHealthMenuState", &AGameState::ms_oClass, A
 
 AHealthMenuState::AHealthMenuState()
 {
-    m_iState = 0;
+    m_iState = STATE_FadeIn;
     m_fTimer = 1.5f;
 }
 
@@ -68,27 +68,27 @@ void AHealthMenuState::OnRemoval()
 
 TBOOL AHealthMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_iState != 0)
+    if (m_iState != STATE_FadeIn)
         m_fTimer -= a_fDeltaTime;
 
     switch (m_iState) {
-    case 0:
+    case STATE_FadeIn:
         if ((s_pPicture->GetState() == AFullScreenPicture::STATE_Idle) == TTRUE) {
-            m_iState = 1;
+            m_iState = STATE_Delay;
         }
         break;
-    case 1:
+    case STATE_Delay:
         if (!ShowTextAfterDelay(a_fDeltaTime)) {
-            m_iState = 2;
+            m_iState = STATE_WaitForButton;
             m_fTimer = 58.5f;
         }
         break;
-    case 2:
+    case STATE_WaitForButton:
         if (!WaitForButton(a_fDeltaTime)) {
-            m_iState = 3;
+            m_iState = STATE_Done;
         }
         break;
-    case 3:
+    case STATE_Done:
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);

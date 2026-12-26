@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/ACheatsMenuState.h"
 #include "game/AVideoMenuState.h"
 #include "game/MainMenuStates.h"
@@ -26,9 +27,9 @@ AExtrasMenuState::~AExtrasMenuState() {}
 
 void AExtrasMenuState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1d);
-    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x21);
-    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(0x72);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Extras);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Videos);
+    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Cheats);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -40,7 +41,7 @@ void AExtrasMenuState::OnInsertion()
 void AExtrasMenuState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0: {
+    case CHOICE_Videos: {
         AVideoMenuState *pMenu = new (g_apPoolBlocks[0]) AVideoMenuState();
         pMenu->Enter(MENU_Video);
         break;

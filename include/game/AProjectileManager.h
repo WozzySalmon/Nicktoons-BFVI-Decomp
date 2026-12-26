@@ -53,7 +53,7 @@ public:
             TINT m_iParticleEffect;          // 0x10: its number, set after loading
         };
 
-        TINT m_iUnused00;
+        TINT m_iNumTypes;                  // 0x0: 24, as PROJECTILETYPE_Count; not read
         Type m_aTypes[PROJECTILETYPE_Count]; // 0x04
     };
 

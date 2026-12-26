@@ -12,7 +12,9 @@ struct AWaypointDataPath;
 
 // The settings of the vortex monster (its type's data).
 struct AVortexMonsterData {
-    TUINT8 m_aUnk00[0xC];
+    const TCHAR *m_szName;         // 0x0: the type's name, "AVortexMonster"; not read
+    const TCHAR *m_szModelName;    // 0x4: not read; the code names the model itself
+    TINT m_iMaxLife;               // 0x8: 14, not read: m_iMaxHealth counts
     const TVector4 *m_pHalfSize;   // 0xC
     TFLOAT m_fSubmergeTime;        // 0x10
     TFLOAT m_fMaxSpeed;            // 0x14
@@ -22,21 +24,27 @@ struct AVortexMonsterData {
     const TCHAR *m_aszFloor1[6];   // 0x1C
     const TCHAR *m_aszFloor2[7];   // 0x34
     const TCHAR *m_aszFloor3[4];   // 0x50: the first three and the seventh
-    TUINT8 m_aUnk60[0x4];
+    TFLOAT m_fUnused60;            // 0x60: 0.9
     TINT m_iFistDamage;            // 0x64
     TINT m_iFistRecoil;            // 0x68
-    TUINT8 m_aUnk6C[0x8];
+    TFLOAT m_fUnused6C;            // 0x6C: 10
+    TFLOAT m_fUnused70;            // 0x70: 0.9
     TINT m_iVomitDamage;           // 0x74
     TINT m_iVomitRecoil;           // 0x78
-    TUINT8 m_aUnk7C[0x8];
+    TFLOAT m_fUnused7C;            // 0x7C: 10
+    TFLOAT m_fUnused80;            // 0x80: 1
     TINT m_iBallDamage;            // 0x84
     TINT m_iBallRecoil;            // 0x88
     TFLOAT m_fBallSpeed;           // 0x8C
     TFLOAT m_fBallGravity;         // 0x90: times 9.8
     TFLOAT m_fBallRadius;          // 0x94
-    TUINT8 m_aUnk98[0x4];
+    TFLOAT m_fUnused98;            // 0x98: 10
     TFLOAT m_fFistTime;            // 0x9C: how long phase 3 lasts
-    TUINT8 m_aUnkA0[0x14];
+    TINT m_iUnusedA0;              // 0xA0: 1
+    TINT m_iUnusedA4;              // 0xA4: 1
+    TFLOAT m_fUnusedA8;            // 0xA8: 0.25
+    TINT m_iUnusedAC;              // 0xAC: 14
+    TINT m_iUnusedB0;              // 0xB0: 16
     TINT m_iMaxHealth;             // 0xB4
     TFLOAT m_fFistRange;           // 0xB8
     TFLOAT m_fMaxVomitSpeed;       // 0xBC

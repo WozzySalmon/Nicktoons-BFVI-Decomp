@@ -31,7 +31,7 @@ public:
 
     struct Budget {
         T2GUITextBox m_oElement; // 0x0
-        TUINT8 m_aUnk7C[0x200];
+        TWCHAR m_wszText[0x100]; // 0x7C: as in ASoundList::Line, which has the same size
     };
 
     struct Warning {

@@ -155,10 +155,9 @@ struct TModelLOD {
     TSphere m_BoundingSphere;    // 0x0
     TINT iNumMeshes;             // 0x10
     TMesh **ppMeshes;            // 0x14
-    TUINT8 m_aUnk18[8];          // 0x18
-};
+} __attribute__((aligned(16)));  // the gaps in TModel and after TModelHAL come from it
 
-// A loaded model (0xE4 bytes), as in OpenBarnyard's TModel without the
+// A loaded model (0xF0 bytes), as in OpenBarnyard's TModel without the
 // asset files. The code is in src/game/TModel.cpp.
 class TModel {
 public:
@@ -195,9 +194,8 @@ public:
     TUINT32 m_eFlags;                          // 0x0
     TINT m_iNumInstances;                      // 0x4
     TINT m_iNumLODs;                           // 0x8
-    TFLOAT m_fUnk0C;                           // 0xC: APropDoor doubles it with LOD 0's radius
+    TFLOAT m_fRenderDistance;                  // 0xC: OpenBarnyard's name; APropDoor doubles it with LOD 0's radius
     TSkeleton *m_pSkeleton;                    // 0x10
-    TUINT8 m_aUnk14[0xC];                      // 0x14
     TModelLOD m_LODs[MAX_NUM_LODS];            // 0x20
     TFLOAT m_aLODDistances[4];                 // 0xC0: LOD i + 1 is used beyond distance i
     TINT m_iNumCollisionMeshes;                // 0xD0

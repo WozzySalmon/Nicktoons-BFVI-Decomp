@@ -14,14 +14,15 @@ struct TTextureDescription {
     const TCHAR *m_szName;  // 0x4
     TUINT m_uiWidth;        // 0x8
     TUINT m_uiHeight;       // 0xC
-    TINT m_iUnused10;
+    TINT m_iUnused10;       // 0x10: 0 in every texture
     void *m_pData;          // 0x14
-    TINT m_iUnused18;
+    TUINT m_uiAllocatedSize; // 0x18: at least m_uiDataSize; not read
     void *m_pPalette1;         // 0x1C
     void *m_pPalette2;         // 0x20
-    TUINT8 m_aUnk24[8];
+    TUINT m_uiPaletteEntries; // 0x24: 0, 16 or 256,
+    TUINT m_uiPaletteFormat; // 0x28: and their format; the game always takes 2
     TUINT m_uiNumMipLevels;        // 0x2C
-    TINT m_iUnused30;
+    TUINT m_uiDataSize;     // 0x30: with its mip levels; not read
 };
 
 // A texture made from a texture file's description (Unite's ATexture).

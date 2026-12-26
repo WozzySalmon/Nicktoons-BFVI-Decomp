@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/ABaseMenuState.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
@@ -27,8 +28,8 @@ ABonusLevelObjectiveMenuState::~ABonusLevelObjectiveMenuState() {}
 
 void ABonusLevelObjectiveMenuState::OnInsertion()
 {
-    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(0x7f), &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
-    m_oMenu.AddButton(T2Locale::ms_pSingleton->GetString(0x80), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
+    m_oMenu.AddText(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_ObjectiveTimeLimit), &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
+    m_oMenu.AddButton(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_Start), &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
     ABaseMenuState::OnInsertion();

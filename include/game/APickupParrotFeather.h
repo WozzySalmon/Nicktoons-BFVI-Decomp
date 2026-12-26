@@ -5,7 +5,7 @@
 
 // The type's data (APickup::GetTypeData) of both feathers.
 struct TParrotFeatherData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "APickupParrotFeather"; not read
     const TCHAR *m_szModel;
     TINT m_iAmount;
     TFLOAT m_fDyingTime;

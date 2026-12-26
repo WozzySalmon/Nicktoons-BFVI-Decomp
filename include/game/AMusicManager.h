@@ -11,12 +11,22 @@ class AMusicManager;
 // one after the other; Update returns TTRUE when the command is done.
 class AMusicCommand : public T2GenericSList::Node {
 public:
+    // GetType: play a track, fade out and stop, fade out and pause, go on with a
+    // fade in, play a streamed track
+    enum {
+        TYPE_Play,
+        TYPE_Stop,
+        TYPE_Pause,
+        TYPE_Resume,
+        TYPE_Stream,
+        TYPE_Unused5
+    };
+
     virtual ~AMusicCommand() {}
     // Called when the command becomes the current one.
     virtual void Start() = 0;
     virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;
-    // 0: play, 1: fade out and stop, 2: fade out and pause, 3: resume with a
-    // fade in, 4: play a streamed track.
+    // A TYPE.
     virtual TINT GetType() = 0;
     virtual TINT GetTrack() { return -1; }
 
@@ -48,6 +58,14 @@ struct AMusicPosition {
 // Unite!.
 class AMusicManager : public TStaticSingleton<AMusicManager> {
 public:
+    // m_iState
+    enum {
+        STATE_Stopped,
+        STATE_Playing,
+        STATE_Waiting,
+        STATE_Paused
+    };
+
     AMusicManager() ;
     ~AMusicManager();
 
@@ -97,7 +115,7 @@ public:
     TINT m_iUnused0C;                          // 0xC
     TFLOAT m_fRestartTime;                        // 0x10: time until the track starts again
     TFLOAT m_fMaxPause;                        // 0x14: the longest pause
-    TINT m_iState;                          // 0x18: 0: nothing, 1: playing, 2: waiting, 3: paused
+    TINT m_iState;                          // 0x18: a STATE, 3: paused
     AMusicCommand *m_pCommand;        // 0x1C: the current command
     TINT m_iHold;                           // 0x20: 1 while the queue is held
     T2SList<AMusicCommand> m_oQueue;  // 0x24

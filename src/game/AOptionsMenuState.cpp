@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/MainMenuStates.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
@@ -24,9 +25,9 @@ AOptionsMenuState::~AOptionsMenuState() {}
 
 void AOptionsMenuState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(28);
-    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(31);
-    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(539);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Options);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Audio_Settings);
+    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Controller_Help);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -38,7 +39,7 @@ void AOptionsMenuState::OnInsertion()
 void AOptionsMenuState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0: {
+    case CHOICE_AudioSettings: {
         AAudioSettingsMenuState *pMenu = new AAudioSettingsMenuState();
         pMenu->Enter(MENU_AudioSettings);
         break;

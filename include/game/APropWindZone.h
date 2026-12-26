@@ -9,7 +9,7 @@ class APlayerEntity;
 
 // The data of the APropWindZone.
 struct APropWindZoneData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "APropWindZone"; not read
     TFLOAT m_fAcceleration1; // 0x04
     TFLOAT m_fMaxSpeed1;     // 0x08
     TFLOAT m_fAcceleration0; // 0x0C

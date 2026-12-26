@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/ABaseMenuState.h"
 #include "game/InGameMenuStates.h"
 #include "game/AApplication.h"
@@ -29,9 +30,9 @@ AReturnToBaseCampState::~AReturnToBaseCampState() {}
 
 void AReturnToBaseCampState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x28);
-    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x31);
-    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(0x32);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Return_To_Base_Camp);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Yes);
+    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_No);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -44,7 +45,7 @@ void AReturnToBaseCampState::OnRemoval()
 {
     TINT iChoice = m_iChosen;
     switch (iChoice) {
-    case 0: {
+    case CHOICE_Yes: {
         ABaseMenuState::OnRemoval();
 
         AInputDeviceHandle oZero;

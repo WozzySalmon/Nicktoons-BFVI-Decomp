@@ -118,7 +118,6 @@ public:
     TUINT8 m_uiPickupState;        // 0xEE: PICKUPSTATE
     TUINT8 m_uiRotationIndex;      // 0xEF
     TUINT8 m_uiPickupFlags;        // 0xF0
-    TUINT8 m_aUnkF1[0xF];
     AShadow m_oShadow;        // 0x100
 };
 

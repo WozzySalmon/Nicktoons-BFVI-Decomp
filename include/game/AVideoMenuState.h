@@ -7,6 +7,14 @@ class AVideoMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen: the trailers
+    enum {
+        CHOICE_Sponge,
+        CHOICE_Barnyard,
+        CHOICE_Avatar,
+        CHOICE_NickPicks
+    };
+
     AVideoMenuState();
     virtual ~AVideoMenuState();
 

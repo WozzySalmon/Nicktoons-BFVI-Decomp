@@ -35,10 +35,10 @@ void ABonus2MenuState::OnInsertion()
 
 void ABonus2MenuState::OnRemoval()
 {
-    if (m_iChosen != -1)
+    if (m_iChosen != CHOICE_None)
         g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_iUsed = 1;
     switch (m_iChosen) {
-    case 0:
+    case CHOICE_Bonus9:
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("BON9"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("BON9-001"), 0);
         break;

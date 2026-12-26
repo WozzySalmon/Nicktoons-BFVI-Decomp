@@ -2,6 +2,7 @@
 // a message with answers (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/ALocaleString.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AApplication.h"
@@ -9,21 +10,26 @@
 #include "toshi/TMemory.h"
 
 
-GCQuestionState::GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iFirstIsMinus6, TINT a_iCanRetry, TBOOL a_bMessage)
+GCQuestionState::GCQuestionState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iFirstIsCancel, TINT a_iCanRetry, TBOOL a_bMessage)
 {
-    m_iFirstIsMinus6 = a_iFirstIsMinus6;
+    m_iFirstIsCancel = a_iFirstIsCancel;
     m_bCanQuit = a_bCanQuit;
     m_iCanRetry = a_iCanRetry;
     m_bMessage = a_bMessage;
     m_pSKU->ShowText(TNULL, 5.0f);
     if (a_bCanQuit)
-        Ask3(a_iText, 0x60, 0x60, 0x60, 0x60, -1, a_iFirstIsMinus6 ? 0x61 : 0x66, 0x5F, 0x1D2);
+        Ask3(a_iText, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, -1,
+             a_iFirstIsCancel ? ALocaleString::MEMCARD_Cancel : ALocaleString::MEMCARD_ContinueWOSaving, ALocaleString::MEMCARD_Retry,
+             ALocaleString::GC_MEMCARD_MANAGE);
     else if (a_iCanRetry)
-        Ask3(a_iText, 0x60, 0x60, 0x60, 0x60, -1, 0x61, 0x66, 0x5F);
+        Ask3(a_iText, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, -1,
+             ALocaleString::MEMCARD_Cancel, ALocaleString::MEMCARD_ContinueWOSaving, ALocaleString::MEMCARD_Retry);
     else if (m_pSKU->m_iMode == SaveLoadSKU::MODE_Load)
-        Ask2(a_iText, 0x60, 0x60, 0x60, -1, 0x66, 0x5F);
+        Ask2(a_iText, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, -1,
+             ALocaleString::MEMCARD_ContinueWOSaving, ALocaleString::MEMCARD_Retry);
     else
-        Ask2(a_iText, 0x60, 0x60, 0x60, -1, a_iFirstIsMinus6 ? 0x61 : 0x66, 0x5F);
+        Ask2(a_iText, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, -1,
+             a_iFirstIsCancel ? ALocaleString::MEMCARD_Cancel : ALocaleString::MEMCARD_ContinueWOSaving, ALocaleString::MEMCARD_Retry);
 }
 
 GCQuestionState::~GCQuestionState()
@@ -34,19 +40,19 @@ GCSaveLoadState *GCQuestionState::Run(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::Run(a_fDeltaTime);
 
-    if (m_iChoice == 0)
+    if (m_iChoice == ANSWER_None)
         return this;
     switch (m_iChoice) {
     case 1:
         if (m_bMessage && !m_iCanRetry) {
             delete this;
             AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-            return new GCMessageState(0x1CF);
+            return new GCMessageState(ALocaleString::GC_MEMCARD_AUTOSAVE_DISABLED);
         }
-        if (m_iFirstIsMinus6 || m_iCanRetry || m_pSKU->m_iMode == SaveLoadSKU::MODE_AutosaveCheck)
-            m_pSKU->m_iResult = -6;
+        if (m_iFirstIsCancel || m_iCanRetry || m_pSKU->m_iMode == SaveLoadSKU::MODE_AutosaveCheck)
+            m_pSKU->m_iResult = SaveLoadSKU::RESULT_Cancelled;
         else
-            m_pSKU->m_iResult = 1;
+            m_pSKU->m_iResult = SaveLoadSKU::RESULT_Done;
         delete this;
         return TNULL;
     case 2:
@@ -54,9 +60,9 @@ GCSaveLoadState *GCQuestionState::Run(TFLOAT a_fDeltaTime)
             if (m_bMessage) {
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new GCMessageState(0x1CF);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_AUTOSAVE_DISABLED);
             }
-            m_pSKU->m_iResult = 0;
+            m_pSKU->m_iResult = SaveLoadSKU::RESULT_None;
             delete this;
             return TNULL;
         }

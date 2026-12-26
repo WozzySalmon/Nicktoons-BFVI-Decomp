@@ -21,9 +21,8 @@ struct ACollisionHits {
         TVector4 m_vCorner3;  // 0x30
         const TVector4 *m_apVertices[3]; // 0x40: the corners in the mesh
         TUINT8 m_uiInWorld;     // 0x4C: 1 if the corners in the mesh are the ones in the world
-        TUINT8 m_aUnk4D[3];
+        TUINT8 m_auiUnused4D[3]; // 0x4D: what is above may be a structure of its own, which ends at 0x50
         TUINT8 m_uiType;      // 0x50: a TYPE
-        TUINT8 m_aUnk51[0xF];
     };
 
     ACollisionHits(TINT a_iObject) : m_iObject(a_iObject), m_iCount(0) {}
@@ -35,7 +34,6 @@ struct ACollisionHits {
 
     TINT m_iObject;      // 0x0
     TINT m_iCount;      // 0x4
-    TUINT8 m_aUnk08[8];
     Item m_aItems[203]; // 0x10
 };
 

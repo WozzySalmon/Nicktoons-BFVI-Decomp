@@ -8,6 +8,20 @@ class SaveLoad : public AGameState {
     TDECLARE_CLASS();
 
 public:
+    // GetResult: how the operation ended
+    enum {
+        RESULT_CardFormatted = -8,
+        RESULT_CardChanged = -7,
+        RESULT_Cancelled = -6,
+        RESULT_CardError = -5,
+        RESULT_NoSpace = -4,
+        RESULT_FileUnusable = -3,
+        RESULT_NoFile = -2,
+        RESULT_CardUnusable = -1,
+        RESULT_None = 0,
+        RESULT_Done = 1
+    };
+
     SaveLoad();
     virtual ~SaveLoad() {};
     virtual void OnActivate();

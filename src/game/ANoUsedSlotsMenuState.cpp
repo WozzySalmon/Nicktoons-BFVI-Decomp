@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/ANoUsedSlotsMenuState.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
@@ -25,8 +26,8 @@ ANoUsedSlotsMenuState::~ANoUsedSlotsMenuState() {}
 
 void ANoUsedSlotsMenuState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x1da);
-    const TWCHAR *pBack = T2Locale::ms_pSingleton->GetString(0x64);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_LOAD_NODATA);
+    const TWCHAR *pBack = T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_Continue);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     m_oMenu.AddButton(pBack, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);

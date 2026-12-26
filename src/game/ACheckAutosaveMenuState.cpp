@@ -55,7 +55,7 @@ void ACheckAutosave::OnRemoval()
 
 ACheckAutosaveMenuState::ACheckAutosaveMenuState()
 {
-    m_iState = 0;
+    m_iState = STATE_None;
 }
 
 ACheckAutosaveMenuState::~ACheckAutosaveMenuState() {}
@@ -63,17 +63,17 @@ ACheckAutosaveMenuState::~ACheckAutosaveMenuState() {}
 void ACheckAutosaveMenuState::SetResult(TBOOL a_bResult)
 {
     if (a_bResult) {
-        m_iState = 3;
+        m_iState = STATE_Enabled;
     } else {
-        m_iState = 4;
+        m_iState = STATE_Disabled;
     }
 }
 
 TBOOL ACheckAutosaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
-    case 1: {
-        m_iState = 2;
+    case STATE_Start: {
+        m_iState = STATE_Checking;
         ACheckAutosave *pAutosave = new ACheckAutosave(this);
         pAutosave->StartAutosaveCheck();
         AGameStateController::ms_pSingleton->PushState(pAutosave);
@@ -88,7 +88,7 @@ TBOOL ACheckAutosaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ACheckAutosaveMenuState::OnInsertion()
 {
-    m_iState = 1;
+    m_iState = STATE_Start;
     m_oMenu.Hide();
     m_oPrompts.Hide();
     ABaseMenuState::OnInsertion();
@@ -96,7 +96,7 @@ void ACheckAutosaveMenuState::OnInsertion()
 
 void ACheckAutosaveMenuState::OnRemoval()
 {
-    if (m_iState == 3) {
+    if (m_iState == STATE_Enabled) {
         AInGameEnableAutosaveState *pState = new (g_apPoolBlocks[0]) AInGameEnableAutosaveState();
         pState->Enter(MENU_EnableAutosave);
     } else {

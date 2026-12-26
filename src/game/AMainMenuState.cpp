@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/ACreditsMenuState.h"
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
@@ -46,12 +47,12 @@ void AMainMenuState::OnDeactivate()
 
 void AMainMenuState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(55);
-    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(26);
-    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(27);
-    const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(28);
-    const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(29);
-    const TWCHAR *pText5 = T2Locale::ms_pSingleton->GetString(30);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Main_Menu);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_New_Game);
+    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Load_Game);
+    const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Options);
+    const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Extras);
+    const TWCHAR *pText5 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Credits);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -74,7 +75,7 @@ void AMainMenuState::OnInsertion()
 void AMainMenuState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0: {
+    case CHOICE_NewGame: {
         AAutosaveManager::GetSingleton()->m_iCardChanged = 0;
         APreNewGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreNewGameMenuState();
         pMenu->Enter(MENU_PreNewGame);

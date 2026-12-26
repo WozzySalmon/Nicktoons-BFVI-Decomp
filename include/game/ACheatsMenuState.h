@@ -11,6 +11,16 @@ class ACheatsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen: one for each cheat of ACheatManager
+    enum {
+        CHOICE_Cheat1,
+        CHOICE_Cheat2,
+        CHOICE_Cheat3,
+        CHOICE_Cheat4,
+        CHOICE_Cheat5,
+        CHOICE_EnterCode
+    };
+
     enum {
         NUM_CHEATS = 5
     };

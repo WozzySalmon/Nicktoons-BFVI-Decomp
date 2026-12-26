@@ -10,6 +10,12 @@ class AChoosePlayersState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen
+    enum {
+        CHOICE_OnePlayer,
+        CHOICE_TwoPlayers
+    };
+
     AChoosePlayersState();
     virtual ~AChoosePlayersState();
 

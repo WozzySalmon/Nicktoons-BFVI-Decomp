@@ -3,6 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/ALocaleString.h"
 #include "game/AMovieState.h"
 #include "game/AVideoMenuState.h"
 #include "toshi/T2Locale.h"
@@ -31,11 +32,11 @@ AVideoMenuState::~AVideoMenuState() {}
 void AVideoMenuState::OnInsertion()
 {
     T2Locale *pTexts = T2Locale::ms_pSingleton;
-    const TWCHAR *pTitle = pTexts->GetString(0x21);
-    const TWCHAR *pText1 = pTexts->GetString(0x49);
-    const TWCHAR *pText2 = pTexts->GetString(0x4a);
-    const TWCHAR *pText3 = pTexts->GetString(0x4b);
-    const TWCHAR *pText4 = pTexts->GetString(0x4c);
+    const TWCHAR *pTitle = pTexts->GetString(ALocaleString::MENU_Videos);
+    const TWCHAR *pText1 = pTexts->GetString(ALocaleString::MENU_Movie1);
+    const TWCHAR *pText2 = pTexts->GetString(ALocaleString::MENU_Movie2);
+    const TWCHAR *pText3 = pTexts->GetString(ALocaleString::MENU_Movie3);
+    const TWCHAR *pText4 = pTexts->GetString(ALocaleString::MENU_Movie4);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -49,10 +50,10 @@ void AVideoMenuState::OnInsertion()
 void AVideoMenuState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0:
-    case 1:
-    case 2:
-    case 3: {
+    case CHOICE_Sponge:
+    case CHOICE_Barnyard:
+    case CHOICE_Avatar:
+    case CHOICE_NickPicks: {
         TCHAR *szName = m_szMovie;
         AMusicManager::ms_pSingleton->QueuePause(1, 0.0f, 0);
         AVideoMenuState *pMenu = new (g_apPoolBlocks[0]) AVideoMenuState();

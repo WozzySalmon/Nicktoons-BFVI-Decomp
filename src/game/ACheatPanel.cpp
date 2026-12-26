@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
+#include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/GUICommon.h"
 #include "game/ACheatManager.h"
@@ -27,7 +28,7 @@ ACheatPanel::~ACheatPanel()
 void ACheatPanel::Init()
 {
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
-    m_oTitle.ShowText(T2Locale::ms_pSingleton->GetString(0x71), TTRUE);
+    m_oTitle.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_CHEATS_ENTRY_SCREEN_HEADING), TTRUE);
     m_oTitle.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oBox.SetDimensions(pData->m_vCheatBoxSize.x, pData->m_vCheatBoxSize.y);
     m_oTitle.SetAnchors(0, 0);

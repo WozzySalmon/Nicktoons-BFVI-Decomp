@@ -2,6 +2,7 @@
 // CheatTrySavingState, which saves after that.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/ACheatsEntryMenuState.h"
 #include "game/ACheatsMenuState.h"
@@ -41,12 +42,12 @@ void CheatTrySavingState::OnRemoval()
 {
     TBOOL bDone = TFALSE;
     switch (GetResult()) {
-    case -6:
-    case -5:
-    case -4:
-    case -1:
-    case 0:
-    case 1:
+    case RESULT_Cancelled:
+    case RESULT_CardError:
+    case RESULT_NoSpace:
+    case RESULT_CardUnusable:
+    case RESULT_None:
+    case RESULT_Done:
         bDone = TTRUE;
         break;
     }
@@ -64,11 +65,11 @@ ACheatsMenuState::~ACheatsMenuState() {}
 
 void ACheatsMenuState::OnInsertion()
 {
-    const TWCHAR *pText0 = T2Locale::ms_pSingleton->GetString(0x72);
-    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x73);
-    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(0x74);
-    const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(0x42);
-    const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(0x3F);
+    const TWCHAR *pText0 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Cheats);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_CheatDisabled);
+    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_CheatEntry);
+    const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_On);
+    const TWCHAR *pText4 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Off);
 
     m_oMenu.AddText(pText0, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
 
@@ -96,11 +97,11 @@ void ACheatsMenuState::OnInsertion()
 void ACheatsMenuState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case CHOICE_Cheat1:
+    case CHOICE_Cheat2:
+    case CHOICE_Cheat3:
+    case CHOICE_Cheat4:
+    case CHOICE_Cheat5:
         for (TINT i = 0; i < NUM_CHEATS; i++) {
             AGUIMenuChoice *pItem = m_apItems[i];
             if (pItem) {
@@ -110,7 +111,7 @@ void ACheatsMenuState::OnRemoval()
         }
         GoBack();
         break;
-    case 5: {
+    case CHOICE_EnterCode: {
         ACheatsEntryMenuState *pMenu = new (g_apPoolBlocks[0]) ACheatsEntryMenuState();
         pMenu->Enter(MENU_CheatsEntry);
         break;
@@ -153,7 +154,7 @@ TBOOL ACheatsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_oMenu.IsPressed() == 1)
         m_iChosen = m_oMenu.GetPressed();
     if (m_iChosen > -1) {
-        if (m_iChosen == 5)
+        if (m_iChosen == CHOICE_EnterCode)
             return TTRUE;
         CheatTrySavingState *pState = new CheatTrySavingState(this);
         pState->StartSettingsSave();

@@ -108,7 +108,7 @@ public:
 
     // The data of his type (ABaseEntity::GetTypeData).
     struct Data {
-        TUINT8 m_aUnk00[0x4];
+        const TCHAR *m_szName; // 0x0: the type's name, like "ABob"; not read
         const TCHAR *m_szModel;       // 0x04
         const TCHAR *m_szIcon;        // 0x08
         TFLOAT m_fAttackEndTime;      // 0x0C: how long he keeps his guard up after an attack

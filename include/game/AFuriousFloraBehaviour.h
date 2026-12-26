@@ -12,14 +12,14 @@ struct AFuriousFloraData : public AEnemyTypeData {
     TFLOAT m_fAttackRange0Min; // 0x88
     TFLOAT m_fAttackRange0Max; // 0x8C
     TFLOAT m_fAttackRangeOptimal0; // 0x90
-    TFLOAT m_fUnused94;
+    TFLOAT m_fAttackRecoverTime0; // 0x94: not read, like the one at 0xB0;
     TFLOAT m_fAttackMinDot; // 0x98
     TFLOAT m_fChooseAttackRange1Min; // 0x9C
     TFLOAT m_fChooseAttackRange1Max; // 0xA0
     TFLOAT m_fAttackRange1Min; // 0xA4
     TFLOAT m_fAttackRange1Max; // 0xA8
     TFLOAT m_fAttackRangeOptimal1; // 0xAC
-    TFLOAT m_fUnusedB0;
+    TFLOAT m_fAttackRecoverTime1; // 0xB0: AVegieBruteData has both in these places
     TFLOAT m_fProjectileRadius;
     TFLOAT m_fProjectileSpeed; // 0xB8
     TINT m_iProjectileDamage; // 0xBC

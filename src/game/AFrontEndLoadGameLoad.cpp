@@ -17,5 +17,5 @@ AFrontEndLoadGameLoad::AFrontEndLoadGameLoad(APreLoadGameMenuState *a_pMenuState
 void AFrontEndLoadGameLoad::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
-    m_pMenuState->OnLoadResult(GetResult() == 1);
+    m_pMenuState->OnLoadResult(GetResult() == RESULT_Done);
 }

@@ -9,7 +9,7 @@ class AEntityIcon;
 
 // The data of the APropHint.
 struct APropHintData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "APropHint"; not read
     TFLOAT m_fTextTime; // 0x04
 };
 

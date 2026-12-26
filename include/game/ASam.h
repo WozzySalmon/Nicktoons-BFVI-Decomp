@@ -102,7 +102,7 @@ public:
 
     // The data of her type (ABaseEntity::GetTypeData).
     struct Data {
-        TUINT8 m_aUnk00[0x4];
+        const TCHAR *m_szName; // 0x0: the type's name, like "ASam"; not read
         const TCHAR *m_szModel;       // 0x04
         const TCHAR *m_szIcon;        // 0x08
         TFLOAT m_fVisualRange;        // 0x0C

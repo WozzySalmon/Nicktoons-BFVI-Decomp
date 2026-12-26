@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/ACountdownState.h"
 #include "game/SoundFunctions.h"
 #include "game/AAnimatedValueSettings.h"
@@ -83,7 +84,7 @@ void ACountdownState::ShowCount()
         TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000d\000"), m_iCount);
     } else {
         PlaySoundEx(12, 0, 1.0f, 0.25f);
-        TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000s\000"), T2Locale::ms_pSingleton->GetString(0x84));
+        TStringManager::String16Format(m_wszText, 3, TS16_LITERAL("\000%\000s\000"), T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_Go));
     }
     GetText().ShowText(m_wszText, TTRUE);
     SetElementScale(&GetText(), 0.0f);

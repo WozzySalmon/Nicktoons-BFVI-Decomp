@@ -2,6 +2,7 @@
 // deletes a save file it can't read (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/ALocaleString.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
 #include "game/ASaveFile.h"
@@ -13,14 +14,14 @@
 
 GCDeleteFileState::GCDeleteFileState()
 {
-    m_iStep = 0;
+    m_iStep = STEP_None;
     for (TINT i = 0; i < 3; i++) {
         ASaveFileData *pData = m_pSKU->m_pSaveData->m_pData;
         pData->GetSlot(i).m_oGame.Reset();
         pData->GetSlot(i).m_iUsed = 0;
     }
     m_pSKU->m_pSaveData->ResetSettings();
-    SetStep(1);
+    SetStep(STEP_Ask);
 }
 
 GCDeleteFileState::~GCDeleteFileState()
@@ -29,8 +30,8 @@ GCDeleteFileState::~GCDeleteFileState()
 
 void GCDeleteFileState::Cancel()
 {
-    if (m_iStep == 2) {
-        while (m_iStep != 4)
+    if (m_iStep == STEP_Deleting) {
+        while (m_iStep != STEP_Reset)
             Run(0.0f);
     }
 }
@@ -40,71 +41,71 @@ GCSaveLoadState *GCDeleteFileState::Run(TFLOAT a_fDeltaTime)
     GCSaveLoadState::Run(a_fDeltaTime);
 
     switch (m_iStep) {
-    case 1:
-        if (m_iChoice == 0)
+    case STEP_Ask:
+        if (m_iChoice == ANSWER_None)
             break;
         switch (m_iChoice) {
-        case 1:
+        case ANSWER_Continue:
             if (m_pSKU->GetMode() == SaveLoadSKU::MODE_Load || m_pSKU->GetMode() == SaveLoadSKU::MODE_NewGameLoad ||
                 m_pSKU->GetMode() == SaveLoadSKU::MODE_ChangedCardLoad) {
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new GCMessageState(0x1CF);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_AUTOSAVE_DISABLED);
             }
-            m_pSKU->m_iResult = -3;
+            m_pSKU->m_iResult = SaveLoadSKU::RESULT_FileUnusable;
             delete this;
             return TNULL;
-        case 2:
+        case ANSWER_Retry:
             delete this;
             return new GCCheckCardState();
-        case 3:
+        case ANSWER_CancelOrDelete:
             if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad) {
-                m_pSKU->m_iResult = -6;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Cancelled;
                 delete this;
                 return TNULL;
             }
-        case 4:
-            SetStep(2);
+        case ANSWER_Delete:
+            SetStep(STEP_Deleting);
             break;
         }
         break;
-    case 2:
+    case STEP_Deleting:
         if (m_pSKU->m_oText.IsVisible() == TTRUE)
             break;
         m_pSKU->m_iCardResult = CARDGetResultCode(0);
         if (m_pSKU->m_iCardResult == CARD_RESULT_BUSY)
             break;
         if (IsResetPressed()) {
-            m_iStep = 4;
+            m_iStep = STEP_Reset;
             break;
         }
         if (m_pSKU->m_iCardResult == CARD_RESULT_READY) {
             if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad || m_pSKU->m_iMode == SaveLoadSKU::MODE_ChangedCardLoad)
-                m_pSKU->m_iResult = -2;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_NoFile;
             else
-                m_pSKU->m_iResult = -3;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_FileUnusable;
             delete this;
             return TNULL;
         }
-        SetStep(3);
+        SetStep(STEP_Failed);
         break;
-    case 3:
-        if (m_iChoice == 0)
+    case STEP_Failed:
+        if (m_iChoice == ANSWER_None)
             break;
         switch (m_iChoice) {
-        case 1:
-            m_pSKU->m_iResult = -3;
+        case ANSWER_Continue:
+            m_pSKU->m_iResult = SaveLoadSKU::RESULT_FileUnusable;
             switch (m_pSKU->m_iMode) {
             case SaveLoadSKU::MODE_Load:
             case SaveLoadSKU::MODE_NewGameLoad:
             case SaveLoadSKU::MODE_ChangedCardLoad:
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new GCMessageState(0x1CF);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_AUTOSAVE_DISABLED);
             }
             delete this;
             return TNULL;
-        case 2:
+        case ANSWER_Retry:
             delete this;
             return new GCCheckCardState();
         }
@@ -117,28 +118,35 @@ void GCDeleteFileState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     switch (a_iStep) {
-    case 1:
+    case STEP_Ask:
         m_pSKU->ShowText(TNULL, 5.0f);
         switch (m_pSKU->m_iMode) {
         case SaveLoadSKU::MODE_NewGameLoad:
-            Ask4(0x1F0, 0x60, 0x60, 0x60, 0x60, 0x60, -1, 0x66, 0x5F, 0x61, 0x1F1);
+            Ask4(ALocaleString::GC_MEMCARD_DELETE_CONFIRM, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK,
+                 ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, -1, ALocaleString::MEMCARD_ContinueWOSaving,
+                 ALocaleString::MEMCARD_Retry, ALocaleString::MEMCARD_Cancel, ALocaleString::GC_MEMCARD_DELETE_FILE);
             break;
         case SaveLoadSKU::MODE_LoadGameLoad:
-            Ask3(0x1F0, 0x60, 0x60, 0x60, 0x60, -1, 0x61, 0x5F, 0x1F1);
+            Ask3(ALocaleString::GC_MEMCARD_DELETE_CONFIRM, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK,
+                 ALocaleString::MEMCARD_OK, -1, ALocaleString::MEMCARD_Cancel, ALocaleString::MEMCARD_Retry,
+                 ALocaleString::GC_MEMCARD_DELETE_FILE);
             break;
         default:
-            Ask3(0x1F0, 0x60, 0x60, 0x60, 0x60, -1, 0x66, 0x5F, 0x1F1);
+            Ask3(ALocaleString::GC_MEMCARD_DELETE_CONFIRM, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK,
+                 ALocaleString::MEMCARD_OK, -1, ALocaleString::MEMCARD_ContinueWOSaving, ALocaleString::MEMCARD_Retry,
+                 ALocaleString::GC_MEMCARD_DELETE_FILE);
             break;
         }
         break;
-    case 2:
+    case STEP_Deleting:
         m_pSKU->m_iCardResult = CARDFastDeleteAsync(0, m_pSKU->m_iFileNo, TNULL);
         DeleteMenu();
-        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1F2), 5.0f);
+        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_DELETING_FILE), 5.0f);
         break;
-    case 3:
+    case STEP_Failed:
         m_pSKU->ShowText(TNULL, 5.0f);
-        Ask2(0x1F3, 0x60, 0x60, 0x60, -1, 0x66, 0x5F);
+        Ask2(ALocaleString::GC_MEMCARD_FILE_DELETE_FAIL, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK,
+             -1, ALocaleString::MEMCARD_ContinueWOSaving, ALocaleString::MEMCARD_Retry);
         break;
     }
 }

@@ -15,31 +15,29 @@ class TMaterialLibrary;
 class TModel;
 class TShader;
 class TTextureResourceHAL;
-struct AWorldTreeNode;
-struct AWorldCell;
 struct TModelLOD;
 
 // A level of detail in the "Header" symbol of a model file (0x20 bytes).
 struct AModelFileLOD {
     TINT m_iNumMeshes;    // 0x0
     TINT m_iNumMeshes2;   // 0x4: added to the count by the skin's meshes
-    TUINT8 m_aUnk08[2];   // 0x8
+    TUINT16 m_uiUnused08; // 0x8: 0 in every model
     TUINT16 m_uiShader;   // 0xA: 0 skin, 2 world
-    TUINT8 m_aUnk0C[4];   // 0xC
+    TUINT32 m_uiUnused0C; // 0xC: mostly 0; else what was in the exporter's memory
     TSphere m_oSphere;    // 0x10
 };
 
 // The "Header" symbol of a model file.
 struct AModelFileHeader {
     TUINT32 m_uiNumLODs;   // 0x0
-    TFLOAT m_fUnk04;       // 0x4
+    TFLOAT m_fRenderDistance; // 0x4
     AModelFileLOD *m_pLODs; // 0x8
 };
 
 // The start of the "Materials" symbol of a model file; its entries follow.
 struct AModelFileMaterials {
-    TUINT32 m_uiUnused00;    // 0x0
-    TUINT32 m_uiUnused04;    // 0x4
+    TUINT32 m_uiUnused00;    // 0x0: 0 in every model
+    TUINT32 m_uiUnused04;    // 0x4: 0 too
     TINT m_iNumEntries;   // 0x8
     TUINT32 m_uiSize;     // 0xC
 };

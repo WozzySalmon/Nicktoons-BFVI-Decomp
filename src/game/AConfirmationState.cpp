@@ -43,7 +43,7 @@ void AConfirmationState::OnInsertion()
 void AConfirmationState::OnRemoval()
 {
     AMessageBox::ms_pSingleton->UnhideText();
-    if (m_iChosen == 0) {
+    if (m_iChosen == CHOICE_Yes) {
         *m_pAnswer = 1;
         AMessageBox::ms_pSingleton->HideText();
     } else {

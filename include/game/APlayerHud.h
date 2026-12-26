@@ -36,7 +36,8 @@ struct APlayerHudData {
         TFLOAT m_fMax;
     };
 
-    TUINT8 m_aUnk00[0x10];
+    const TCHAR *m_szName;           // 0x0: "PlayerHUD"; not read
+    TFLOAT m_afUnused04[3];          // 0x4: 3, 5, 0.3
     TINT m_aiHealths[3];             // 0x10: at least this for each state of a player
     const TCHAR *m_aszFaces[8 * 4];  // 0x1C: of each character in each of four states
     TFLOAT m_fMargin;                // 0x9C: around the display
@@ -56,7 +57,14 @@ struct APlayerHudData {
     TFLOAT m_fDeadDelay;             // 0x13C: how long each of m_aszDead is shown
     TFLOAT m_afColours[5 * 3];       // 0x140: of the player's state: red, green, blue
     Flash m_aFlashes[2];             // 0x17C
-    TUINT8 m_aUnk1B4[0x40];
+    // The display of the Ripped Zipper's ammunition, which this game doesn't
+    // have any more. Not read.
+    TFLOAT m_afUnused1B4[3];         // 0x1B4: 0, 0, 0
+    TFLOAT m_fUnused1C0;             // 0x1C0: 40
+    const TCHAR *m_szZipperJar;        // 0x1C4: "RZJar"
+    const TCHAR *m_szZipperAmmo;       // 0x1C8: "RZAmmo"
+    const TCHAR *m_szZipperBackground; // 0x1CC: "RZBackground"
+    TFLOAT m_afUnused1D0[9];         // 0x1D0: 0, 0, 0, 1, 0, 1.4, 0, 1, 0.25
     TFLOAT m_fJoinFadeIn;            // 0x1F4: the times of the text for another player
     TFLOAT m_fJoinShown;             // 0x1F8
     TFLOAT m_fJoinFadeOut;           // 0x1FC

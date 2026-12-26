@@ -40,22 +40,22 @@ void ATestLevelSelectState::OnInsertion()
 void ATestLevelSelectState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0:
+    case CHOICE_OldTestLevel:
         AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Level1"));
         break;
-    case 1:
+    case CHOICE_TestLevel01:
         AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel01"));
         break;
-    case 2:
+    case CHOICE_TestLevel02:
         AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel02"));
         break;
-    case 3:
+    case CHOICE_TestLevel03:
         AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel03"));
         break;
-    case 4:
+    case CHOICE_TestLevel04:
         AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel04"));
         break;
-    case 5:
+    case CHOICE_TestLevel05:
         AGameStateController::ms_pSingleton->PushState((AGameState *)new (g_apPoolBlocks[0]) ALoadLevelState("Testlevel05"));
         break;
     default:

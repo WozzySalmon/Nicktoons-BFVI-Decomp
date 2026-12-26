@@ -66,7 +66,7 @@ void ASavedGame::Reset()
     for (TINT i = 0; i < 9; i++)
         m_aoBonusRecords[i].Reset();
     for (TINT i = 0; i < 13; i++)
-        m_auiUnkD8[i] = 0;
+        m_auiLosses[i] = 0;
     m_uiCostumes = 0;
     TUtil::MemClear(m_aaiCounts, sizeof(m_aaiCounts));
     TUtil::MemClear(m_au16DemolitionCounts, sizeof(m_au16DemolitionCounts));
@@ -89,7 +89,7 @@ TBOOL ASavedGame::IsValid()
         return TFALSE;
 
     for (TINT i = 0; i < 13; i++) {
-        if (m_auiUnkD8[i] > 4)
+        if (m_auiLosses[i] > 4)
             return TFALSE;
     }
 

@@ -82,18 +82,19 @@ public:
 
     // The values all enemies share ("Main" in data/entities/Enemies/data.trb).
     struct EnemiesData {
-        TFLOAT m_fUnused00;
+        const TCHAR *m_szName; // 0x0: "Enemies"; not read
         TFLOAT m_fMaxAttackTime;     // 0x4: how long an enemy may keep the target for itself
         TINT m_iEnvironmentFrames;   // 0x8: frames between two UpdateEnvironment
         TINT m_iEnemyListFrames;     // 0xC: frames between two UpdateEnemyList
-        TINT m_iUnused10;
+        TINT m_iUnused10;            // 0x10: 35
         TINT m_iMaxBehaviourTasks;   // 0x14: the size of AEnemyBehaviour's pool
         TFLOAT m_fFleeRange;         // 0x18
         TFLOAT m_fWidthScale;        // 0x1C
         TFLOAT m_afThreatFactors[6]; // 0x20
         TFLOAT m_fFrustrationStep;   // 0x38
         TFLOAT m_fFrustrationMax;    // 0x3C
-        TUINT8 m_aUnk40[0x8];
+        TFLOAT m_fUnused40;          // 0x40: 0.5
+        TINT m_iUnused44;            // 0x44: 5
         TFLOAT m_fAttackRecoverTime;    // 0x48
         TFLOAT m_fGotoAttackTimeLimit;  // 0x4C
         TFLOAT m_fGotoAttackTimeUpdate; // 0x50

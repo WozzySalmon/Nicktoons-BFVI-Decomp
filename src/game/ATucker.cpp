@@ -5,7 +5,7 @@
 
 // What Tucker's data file has.
 struct ATuckerData {
-    TUINT32 m_uiUnused00;       // 0x0
+    const TCHAR *m_szName; // 0x0: the type's name, like "ATucker"; not read
     const TCHAR *m_szModelName; // 0x4
 };
 

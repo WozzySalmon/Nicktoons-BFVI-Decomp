@@ -150,11 +150,15 @@ TKeyframeLibraryManager::~TKeyframeLibraryManager()
 TKeyframeLibrary *TKeyframeLibraryManager::LoadLibrary(TFile *a_pFile)
 {
     struct {
-        TUINT32 m_aUnk[3];
+        TUINT32 m_uiMagic;   // "LKPT"
+        TUINT32 m_uiVersion; // 3
+        TUINT32 m_uiSize;    // of what follows
     } oHeader;
     TKeyframeLibrary::FileHeader oInfo;
     struct {
-        TINT m_aUnk[3];
+        TINT m_iTranslationSize; // 6 bytes each,
+        TINT m_iQuaternionSize;  // 8
+        TINT m_iScaleSize;       // and 4
         TINT m_iDataSize;
     } oSizes;
 

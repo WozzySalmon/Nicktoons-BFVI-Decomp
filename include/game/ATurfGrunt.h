@@ -30,7 +30,6 @@ public:
     virtual TBOOL UpdateHiddenState(TFLOAT a_fDeltaTime);
 
     TBOOL m_bHidden;       // 0x1F0: it's still hidden
-    TUINT8 m_aUnk1F4[0xC];
 };
 
 #endif

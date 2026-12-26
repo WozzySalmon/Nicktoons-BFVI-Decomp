@@ -17,7 +17,7 @@ public:
 
     // The global data (data/entities/GlobalData/AShakerComponentData.trb).
     struct Data {
-        TUINT8 m_aUnk00[0x4];
+        const TCHAR *m_szName; // 0x0: "AShakerComponent"; not read
         TFLOAT m_fSwingSpeed;  // 0x4
         TFLOAT m_fSwingAngle;  // 0x8: of the first swing, in degrees
         TFLOAT m_fSwingDamp;   // 0xC: the next one is this much of it

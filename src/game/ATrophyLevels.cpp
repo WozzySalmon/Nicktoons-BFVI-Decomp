@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
+#include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/AConfirmLoadLevelState.h"
 #include "game/ARandom.h"
@@ -32,22 +33,22 @@ struct LevelInfo {
 };
 
 static const LevelInfo s_aAct1Levels[] = {
-    { "A1L1_Picture", "A1L1", 0xBB },
-    { "A1L2_Picture", "A1L2", 0xBC },
-    { "A1L3_Picture", "A1L3", 0xBD },
+    { "A1L1_Picture", "A1L1", ALocaleString::LevelName_A1L1 },
+    { "A1L2_Picture", "A1L2", ALocaleString::LevelName_A1L2 },
+    { "A1L3_Picture", "A1L3", ALocaleString::LevelName_A1L3 },
 };
 
 static const LevelInfo s_aAct2Levels[] = {
-    { "A1L4_Picture", "A1L4", 0xBE },
-    { "A1L5_Picture", "A1L5", 0xBF },
-    { "A2L1_Picture", "A2L1", 0xC0 },
-    { "A2L2_Picture", "A2L2", 0xC1 },
+    { "A1L4_Picture", "A1L4", ALocaleString::LevelName_A1L4 },
+    { "A1L5_Picture", "A1L5", ALocaleString::LevelName_A1L5 },
+    { "A2L1_Picture", "A2L1", ALocaleString::LevelName_A2L1 },
+    { "A2L2_Picture", "A2L2", ALocaleString::LevelName_A2L2 },
 };
 
 static const LevelInfo s_aAct3Levels[] = {
-    { "A2L4_Picture", "A2L4", 0xC2 },
-    { "A3L2_Picture", "A3L2", 0xC3 },
-    { "A3L3_Picture", "A3L3", 0xC4 },
+    { "A2L4_Picture", "A2L4", ALocaleString::LevelName_A2L4 },
+    { "A3L2_Picture", "A3L2", ALocaleString::LevelName_A3L2 },
+    { "A3L3_Picture", "A3L3", ALocaleString::LevelName_A3L3 },
 };
 
 struct ActInfo {
@@ -153,7 +154,7 @@ void ATrophyLevels::Create()
     m_oName.SetTransform(0.0f, fY, 0.0f);
     m_oName.SetColour(0xF2EC42FF);
     AddChildTail(&m_oName);
-    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x5B), TTRUE);
+    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Rating), TTRUE);
     m_oText.SetColour(0xF2EC42FF);
     m_oText.SetAnchors(8, 8);
     AddChildTail(&m_oText);
@@ -265,7 +266,7 @@ void ATrophyLevels::SelectLevel(TINT a_iColumn, TINT a_iRow)
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     if (pGame->IsLevelDone(TString8(pLevel->m_szLevel))) {
         ASavedGame &rGame = g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_oGame;
-        TINT iLeft = (TINT8)rGame.m_auiUnkD8[pGame->GetLevelIndex(TString8(pLevel->m_szLevel))];
+        TINT iLeft = (TINT8)rGame.m_auiLosses[pGame->GetLevelIndex(TString8(pLevel->m_szLevel))];
         TINT iNumLeft = TMath::Max(5 - iLeft, 1);
         TFLOAT fPictureScale = pData->m_fLevelPictureScale;
         for (; iPicture < iNumLeft; iPicture++) {

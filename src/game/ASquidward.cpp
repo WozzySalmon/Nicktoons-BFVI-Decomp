@@ -16,7 +16,7 @@ public:
 };
 
 struct ASquidwardData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "ASquidward"; not read
     const TCHAR *m_szModelName; // 0x4
 };
 

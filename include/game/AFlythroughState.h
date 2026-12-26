@@ -9,6 +9,13 @@ class AFlythroughState : public AGameState {
     TDECLARE_CLASS();
 
 public:
+    // m_iState
+    enum {
+        STATE_Playing,
+        STATE_FadeOut,
+        STATE_Done
+    };
+
     AFlythroughState(const TCHAR *a_szAnimation = "");
     virtual ~AFlythroughState();
 

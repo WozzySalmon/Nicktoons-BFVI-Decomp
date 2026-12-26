@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/AGameStateController.h"
 #include "game/AGameEventManager.h"
 #include "game/AInputManager2.h"
@@ -31,10 +32,10 @@ AInGameQuitState::~AInGameQuitState() {}
 
 void AInGameQuitState::OnInsertion()
 {
-    const TWCHAR *p1 = T2Locale::ms_pSingleton->GetString(0x2f);
-    const TWCHAR *p2 = T2Locale::ms_pSingleton->GetString(0x30);
-    const TWCHAR *p3 = T2Locale::ms_pSingleton->GetString(0x31);
-    const TWCHAR *p4 = T2Locale::ms_pSingleton->GetString(0x32);
+    const TWCHAR *p1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Confirm_Quit);
+    const TWCHAR *p2 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Quit_Question);
+    const TWCHAR *p3 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Yes);
+    const TWCHAR *p4 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_No);
 
     m_oMenu.AddText(p1, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddText(p2, &AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
@@ -48,7 +49,7 @@ void AInGameQuitState::OnInsertion()
 void AInGameQuitState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0: {
+    case CHOICE_Yes: {
         g_pInputManager2->m_oActiveDevice = AInputDeviceHandle();
         AGameEventManager *pGame = g_pGameEventManager;
         if (pGame->IsInBaseCamp() == 0 && pGame->IsInBonusLevel() == 0)

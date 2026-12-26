@@ -2,6 +2,8 @@
 // (include/game/AAutosaveManager.h; OpenToshi's AAutosaveManager.cpp).
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/SaveLoad.h"
+#include "game/ALocaleString.h"
 #include "game/AAutosaveManager.h"
 #include "game/AMoviePlayer.h"
 #include "game/PoolBlocks.h"
@@ -50,7 +52,7 @@ AAutosaveManager::~AAutosaveManager()
 void AAutosaveManager::SetUpText()
 {
     T2GUIFont *pFont = g_pRekordFont;
-    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x19);
+    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::SaveIcon);
     m_oText.SetFont(pFont, pFont->GetTextWidth(wszText, 1.0f));
     m_oText.ShowText(wszText, TTRUE);
     m_oText.SetAnchors(8, 8);
@@ -60,9 +62,9 @@ void AAutosaveManager::OnSaveFinished(TINT a_iResult)
 {
     m_eState = STATE_Idle;
     switch (a_iResult) {
-    case 1:
+    case SaveLoad::RESULT_Done:
         break;
-    case -7: {
+    case SaveLoad::RESULT_CardChanged: {
         RestoreSlot();
         m_eState = STATE_Idle;
         GetSingleton()->m_iCardChanged = 1;
@@ -113,10 +115,10 @@ void AAutosaveManager::Update(TFLOAT a_fDeltaTime)
         delete m_pAutosaveState;
         m_pAutosaveState = TNULL;
         switch (iResult) {
-        case 1:
+        case SaveLoad::RESULT_Done:
             m_eState = STATE_Idle;
             break;
-        case -7: {
+        case SaveLoad::RESULT_CardChanged: {
             RestoreSlot();
             m_eState = STATE_Idle;
             g_oTheApp.SetPaused(1);

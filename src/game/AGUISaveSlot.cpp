@@ -4,6 +4,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "game/ALocaleString.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/GUIHelpers.h"
 #include "game/AGUISaveSlot.h"
@@ -59,7 +60,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     m_oCursor.Hide();
 
     // The slot's number.
-    TStringManager::String16Format(m_aTexts[TEXT_Number].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(0x6A), a_iNumber);
+    TStringManager::String16Format(m_aTexts[TEXT_Number].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_SlotNumber), a_iNumber);
     m_aTexts[TEXT_Number].m_oText.ShowText(m_aTexts[TEXT_Number].m_awText, TTRUE);
     m_aTexts[TEXT_Number].m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     TFLOAT fNumberWidth, fNumberHeight;
@@ -95,7 +96,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
         TINT iNumDone = pGame->GetNumDone(rGame);
         TFLOAT fNumToDo = pGame->GetNumToDo() - 12;
         TINT iPercent = TMath::Round(iNumDone / fNumToDo * 100.0f);
-        TStringManager::String16Format(m_aTexts[TEXT_Percent].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(0x68), iPercent);
+        TStringManager::String16Format(m_aTexts[TEXT_Percent].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Level_Completeness), iPercent);
         m_aTexts[TEXT_Percent].m_oText.ShowText(m_aTexts[TEXT_Percent].m_awText, TTRUE);
         m_aTexts[TEXT_Percent].m_oText.GetDimensions(fPercentWidth, fPercentHeight);
         m_aTexts[TEXT_Percent].m_oText.SetAnchors(0, 0);
@@ -105,7 +106,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
         fPercentHeight *= pData->m_fSlotTextScale;
 
         TINT iCount = pGame->GetNumFound(rGame);
-        TStringManager::String16Format(m_aTexts[TEXT_Count].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(0x69), iCount, 6);
+        TStringManager::String16Format(m_aTexts[TEXT_Count].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Bonus_Completeness), iCount, 6);
         m_aTexts[TEXT_Count].m_oText.ShowText(m_aTexts[TEXT_Count].m_awText, TTRUE);
         m_aTexts[TEXT_Count].m_oText.GetDimensions(fCountWidth, fCountHeight);
         m_aTexts[TEXT_Count].m_oText.SetAnchors(0, 0);

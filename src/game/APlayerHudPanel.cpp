@@ -3,6 +3,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/ALocaleString.h"
 #include "game/APlayerEntity.h"
 #include "game/GUICommon.h"
 #include "game/T2GUITextureSectionManager.h"
@@ -223,7 +224,7 @@ void APlayerHudPanel::ResetFades()
 
 void APlayerHudPanel::InitText()
 {
-    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(0x5D), TTRUE);
+    m_oText.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::InGame_Revive), TTRUE);
     m_oText.m_oTransform.Rotate(s_fTextAngle);
     const AGUITextStyle *pStyle = &AGUIManager::ms_pSingleton->m_pData->m_oDeadPlayerText;
     m_oText.SetStyle(pStyle);

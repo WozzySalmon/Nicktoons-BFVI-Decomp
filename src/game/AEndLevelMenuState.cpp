@@ -7,6 +7,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
+#include "game/ALocaleString.h"
 #include "game/AAssetStreaming.h"
 #include "game/ABaseMenuState.h"
 #include "game/AEndLevelMenuState.h"
@@ -112,7 +113,7 @@ void AEndLevelMenuState::CreatePickups()
     m_oRoot.AddChildTail(m_pFrame);
 
     m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
-    m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(0x51), TTRUE);
+    m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PickupsFound), TTRUE);
     m_pTitle->SetAnchors(1, 1);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
@@ -129,7 +130,7 @@ void AEndLevelMenuState::CreatePickups()
     m_pFace1->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[APlayerManager::ms_pSingleton->GetPlayerAt(0)->m_iCharacter]), TTRUE);
     m_pFace1->SetAnchors(4, 4);
     m_pName1 = new (g_apPoolBlocks[0]) AGUIText();
-    m_pName1->ShowText(T2Locale::ms_pSingleton->GetString(0x52), TTRUE);
+    m_pName1->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PlayerOne), TTRUE);
     m_pName1->SetAnchors(7, 1);
     m_pBack1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pBack1->SetMaterial(T2GUITextureSectionManager::GetTextureSection("faceBackground"), TTRUE);
@@ -154,7 +155,7 @@ void AEndLevelMenuState::CreatePickups()
         m_pFace2->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[APlayerManager::ms_pSingleton->GetPlayerAt(1)->m_iCharacter]), TTRUE);
     m_pFace2->SetAnchors(4, 4);
     m_pName2 = new (g_apPoolBlocks[0]) AGUIText();
-    m_pName2->ShowText(T2Locale::ms_pSingleton->GetString(0x53), TTRUE);
+    m_pName2->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PlayerTwo), TTRUE);
     m_pName2->SetAnchors(7, 1);
     m_pBack2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pBack2->SetMaterial(T2GUITextureSectionManager::GetTextureSection("faceBackground"), TTRUE);
@@ -190,7 +191,7 @@ void AEndLevelMenuState::CreatePickups()
     }
 
     m_pTotal = new (g_apPoolBlocks[0]) AGUIText();
-    m_pTotal->ShowText(T2Locale::ms_pSingleton->GetString(0x54), TTRUE);
+    m_pTotal->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Total), TTRUE);
     m_pTotal->SetAnchors(6, 8);
     m_pTotal->SetTransform(pData->m_fEndLevelPlayerPosition, 0.0f, 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pTotal);
@@ -336,7 +337,7 @@ void AEndLevelMenuState::CreateFinds()
     m_oRoot.AddChildTail(m_pFrame);
 
     m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
-    m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(0x57), TTRUE);
+    m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_SalvageFound), TTRUE);
     m_pTitle->SetAnchors(1, 1);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
@@ -378,7 +379,7 @@ void AEndLevelMenuState::CreateFinds()
     m_pNumFound->SetAnchors(7, 7);
     m_pFrame->m_pContent->AddChildTail(m_pNumFound);
     m_pTotal = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
-    m_pTotal->ShowText(T2Locale::ms_pSingleton->GetString(0x54), TTRUE);
+    m_pTotal->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Total), TTRUE);
     m_pTotal->SetAnchors(7, 7);
     m_pTotal->SetTransform(0.0f, -m_pNumFound->GetHeight(), 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pTotal);

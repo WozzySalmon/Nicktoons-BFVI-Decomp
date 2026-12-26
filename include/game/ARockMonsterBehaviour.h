@@ -7,7 +7,7 @@
 
 // The data of the ARockMonster.
 struct ARockMonsterData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "ARockMonster"; not read
     const TCHAR *m_szModelName; // 0x4
     TINT m_iMaxLife; // 0x8
     const TVector4 *m_pvHalfSize; // 0xC
@@ -23,7 +23,9 @@ struct ARockMonsterData {
     TFLOAT m_fLOSMemoryTime; // 0x34
     TFLOAT m_fAttackedTimeOut; // 0x38
     TFLOAT m_fBeenAttackedTime; // 0x3C
-    TUINT8 m_aUnk40[0x8];
+    // Not read; they are between the same members in ACrustyArmouredData.
+    TFLOAT m_fGotoAttackTimeLimit; // 0x40
+    TFLOAT m_fGotoAttackTimeUpdate; // 0x44
     TFLOAT m_fFaceEnemyTime; // 0x48
     TINT m_iSelectEnemyType; // 0x4C
     TINT m_iMobBehaviourType; // 0x50
@@ -32,7 +34,7 @@ struct ARockMonsterData {
     TINT m_iAttackType; // 0x70
     TINT m_iAttackedType; // 0x74
     TFLOAT m_fFidgetFreq; // 0x78
-    TUINT8 m_aUnk7C[0x8];
+    TFLOAT m_afUnused7C[2]; // 0x7C: 0.25, 0.25
     TINT m_iAttackDamage; // 0x84
     TINT m_iAttackRecoil; // 0x88
     TFLOAT m_fChooseAttackRange0Min; // 0x8C
@@ -51,7 +53,7 @@ struct ARockMonsterData {
     TFLOAT m_fAttackRange2Max; // 0xC0
     TFLOAT m_fAttackRangeOptimal2; // 0xC4
     TFLOAT m_fJumpExtra; // 0xC8
-    TFLOAT m_fUnusedCC;
+    TFLOAT m_fUnusedCC; // 0xCC: 2
     TFLOAT m_fAttackJumpSpeed; // 0xD0
 };
 

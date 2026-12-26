@@ -43,7 +43,7 @@ public:
 
     // The building's settings.
     struct Data {
-        TINT m_iUnused00;
+        const TCHAR *m_szName; // 0x0: the type's name, like "APropHubBuilding"; not read
         TFLOAT m_fDescriptionTime; // 0x4
     };
 

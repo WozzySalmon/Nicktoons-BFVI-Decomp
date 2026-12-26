@@ -2,6 +2,8 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/SaveLoad.h"
+#include "game/ALocaleString.h"
 #include "game/AInGameDisableAutosaveState.h"
 #include "game/AAutosaveManager.h"
 #include "game/SaveGameMenuStates.h"
@@ -27,9 +29,9 @@ AFailedAutosaveMenuState::~AFailedAutosaveMenuState() {}
 
 void AFailedAutosaveMenuState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x67);
-    const TWCHAR *pRetry = T2Locale::ms_pSingleton->GetString(0x5f);
-    const TWCHAR *pOff = T2Locale::ms_pSingleton->GetString(0x66);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_AutosaveFailed);
+    const TWCHAR *pRetry = T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_Retry);
+    const TWCHAR *pOff = T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_ContinueWOSaving);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     m_oMenu.AddButton(pRetry, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pOff, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -41,20 +43,20 @@ void AFailedAutosaveMenuState::OnInsertion()
 void AFailedAutosaveMenuState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0: {
+    case CHOICE_Retry: {
         ASyncAutosaveState *pState = new ASyncAutosaveState();
         pState->StartHeaderSave();
         AGameStateController::ms_pSingleton->PushState((AGameState *)pState);
         break;
     }
     case 1: {
-        AAutosaveManager::GetSingleton()->OnSaveFinished(-6);
+        AAutosaveManager::GetSingleton()->OnSaveFinished(SaveLoad::RESULT_Cancelled);
         AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         pMenu->Enter(MENU_DisableAutosave);
         break;
     }
     default:
-        AAutosaveManager::GetSingleton()->OnSaveFinished(-6);
+        AAutosaveManager::GetSingleton()->OnSaveFinished(SaveLoad::RESULT_Cancelled);
         break;
     }
     ABaseMenuState::OnRemoval();

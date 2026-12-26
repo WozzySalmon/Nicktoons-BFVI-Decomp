@@ -2,6 +2,7 @@
 // (include/game/SaveLoadSKU.h), from Nicktoons Unite!'s.
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/ALocaleString.h"
 #include "game/SaveLoadSKU.h"
 #include "game/SaveLoadJobs.h"
 #include "game/AMenuBackground.h"
@@ -41,7 +42,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnused) : m_iMode(MODE
     m_fTextTime = 0.0f;
     m_iFileNo = -1;
     m_iCardResult = CARD_RESULT_NOCARD;
-    m_iResult = 0;
+    m_iResult = RESULT_None;
     m_bUnmount = TFALSE;
     m_iCardSize = 0;
     m_iSectorSize = 0;
@@ -114,7 +115,7 @@ void SaveLoadSKU::CancelJob()
 void SaveLoadSKU::StartLoad()
 {
     m_iMode = MODE_Load;
-    m_pJob = new GCStartTextState(0x1CE, 0, 5.0f, 30.0f);
+    m_pJob = new GCStartTextState(ALocaleString::GC_MEMCARD_STARTUP_MESSAGE, 0, 5.0f, 30.0f);
 }
 
 void SaveLoadSKU::StartSettingsSave()

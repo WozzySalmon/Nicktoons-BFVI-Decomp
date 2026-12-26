@@ -3,6 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/ALocaleString.h"
 #include "game/ABaseMenuState.h"
 #include "game/AGUIButton.h"
 #include "game/AGameEventManager.h"
@@ -30,9 +31,9 @@ AChoosePlayersState::~AChoosePlayersState() {}
 
 void AChoosePlayersState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(0x44);
-    const TWCHAR *pOne = T2Locale::ms_pSingleton->GetString(0x45);
-    const TWCHAR *pTwo = T2Locale::ms_pSingleton->GetString(0x46);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Number_Of_Players);
+    const TWCHAR *pOne = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_One_Player);
+    const TWCHAR *pTwo = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Two_Players);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pOne = m_oMenu.AddButton(pOne, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_pTwo = m_oMenu.AddButton(pTwo, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -50,10 +51,10 @@ void AChoosePlayersState::OnInsertion()
 void AChoosePlayersState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0:
+    case CHOICE_OnePlayer:
         AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
         return;
-    case 1:
+    case CHOICE_TwoPlayers:
         AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
         break;
     default:

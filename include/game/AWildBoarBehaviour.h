@@ -6,7 +6,7 @@
 
 // The data of an AWildBoar.
 struct AWildBoarData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "AWildBoar"; not read
     const TCHAR *m_szModelName;   // 0x4
     TINT m_iMaxLife;              // 0x8
     const TVector4 *m_pvHalfSize; // 0xC
@@ -16,9 +16,9 @@ struct AWildBoarData {
     TFLOAT m_fMaxSpeed;           // 0x1C
     TFLOAT m_fWidthScale;         // 0x20
     TINT m_iNumPickups;           // 0x24
-    TUINT8 m_aUnk28[0x4];
+    TFLOAT m_fMinHiddenTime;      // 0x28: 0.2, not read; the name is a guess
     TFLOAT m_fMaxHiddenTime;      // 0x2C
-    TUINT8 m_aUnk30[0x4];
+    TFLOAT m_fUnused30;           // 0x30: 3
     TFLOAT m_fDropInterval;       // 0x34
     TFLOAT m_fDropSpeed;          // 0x38
     TFLOAT m_fDropSpeedUp;        // 0x3C

@@ -98,7 +98,7 @@ public:
 
     // The data of its type (ABaseEntity::GetTypeData).
     struct Data {
-        TUINT8 m_aUnk00[0x4];
+        const TCHAR *m_szName; // 0x0: the type's name, like "ADanny"; not read
         TFLOAT m_fTargetRange;     // 0x04
         TFLOAT m_fTargetMinDot;    // 0x08
         TFLOAT m_fTargetAngle;     // 0x0C

@@ -190,9 +190,19 @@ public:
 
     TBOOL Collide(const Ice::Ray &a_rcRay, const Model &a_rcModel, const TMatrix44 *a_pWorld, TUINT *a_pCache) __asm__("fn_7F0B91D4");
 
-    TUINT8 m_aUnk0C[0x64];
+    void *m_pVTable;            // 0xC
+    TVector4 mOrigin;           // 0x10
+    TVector4 mDir;              // 0x20: normalised
+    TVector4 mFDir;             // 0x30: the same, without signs
+    TVector4 mData;             // 0x40
+    TVector4 mData2;            // 0x50
+    CollisionFace mStabbedFace; // 0x60: the one that is hit now
     CollisionFaces *mStabbedFaces; // 0x70
-    TUINT8 m_aUnk74[0x2C];
+    TUINT mNbRayBVTests;        // 0x74
+    TUINT mNbRayPrimTests;      // 0x78
+    TUINT mNbIntersections;     // 0x7C
+    TVector4 mCenterCoeff;      // 0x80
+    TVector4 mExtentsCoeff;     // 0x90
     TFLOAT mMaxDist;    // 0xA0
     TBOOL mClosestHit;  // 0xA4
     TBOOL mCulling;     // 0xA8
@@ -204,8 +214,12 @@ public:
     TUINT GetNbTouchedPrimitives() const { return mTouchedPrimitives ? mTouchedPrimitives->GetNbEntries() : 0; }
     const TUINT *GetTouchedPrimitives() const { return mTouchedPrimitives ? mTouchedPrimitives->GetEntries() : TNULL; }
 
-    TUINT8 m_aUnk0C[4];
+    void *m_pVTable;                    // 0xC
     Ice::Container *mTouchedPrimitives; // 0x10
+    TVector4 mCenterCoeff __attribute__((aligned(16))); // 0x20
+    TVector4 mExtentsCoeff;             // 0x30
+    TUINT mNbVolumeBVTests;             // 0x40
+    TUINT mNbVolumePrimTests;           // 0x44
 };
 
 struct VolumeCache {
@@ -261,7 +275,8 @@ public:
     TBOOL Collide(SphereCache &a_rCache, const Ice::Sphere &a_rcSphere, const Model &a_rcModel, const TMatrix44 *a_pWorldSphere,
                   const TMatrix44 *a_pWorldModel) __asm__("fn_7F0BBE38");
 
-    TUINT8 m_aUnk14[0x5C];
+    TVector4 mCenter; // 0x50
+    TFLOAT mRadius2;  // 0x60: squared
 };
 
 class AABBCollider : public VolumeCollider {
@@ -271,7 +286,10 @@ public:
 
     TBOOL Collide(AABBCache &a_rCache, const CollisionAABB &a_rcBox, const Model &a_rcModel) __asm__("fn_7F0B0FCC");
 
-    TUINT8 m_aUnk14[0xAC];
+    CollisionAABB mBox;     // 0x50
+    TVector4 mMin;          // 0x70
+    TVector4 mMax;          // 0x80
+    TVector4 mLeafVerts[3]; // 0x90: the triangle that is tested
 };
 
 class LSSCollider : public VolumeCollider {
@@ -282,7 +300,8 @@ public:
     TBOOL Collide(LSSCache &a_rCache, const Ice::LSS &a_rcCapsule, const Model &a_rcModel, const TMatrix44 *a_pWorldCapsule,
                   const TMatrix44 *a_pWorldModel) __asm__("fn_7F0B70B4");
 
-    TUINT8 m_aUnk14[0x6C];
+    TVector4 mSeg[2]; // 0x50: its two ends
+    TFLOAT mRadius2;  // 0x70: squared
 };
 
 } // namespace Opcode

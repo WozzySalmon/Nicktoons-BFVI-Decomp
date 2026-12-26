@@ -31,7 +31,7 @@ public:
 
     // Its type's data.
     struct Data {
-        TINT m_iUnused0;
+        const TCHAR *m_szName; // 0x0: the type's name, like "APropLever"; not read
         TFLOAT m_fInteractionRadius;     // 0x4
         TFLOAT m_fDistance; // 0x8: how far from it the character stands
     };

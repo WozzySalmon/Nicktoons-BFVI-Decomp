@@ -13,6 +13,13 @@ class ABaseMenuState : public AGameState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen, for the menus that ask a question; the others have their own
+    enum {
+        CHOICE_None = -1,
+        CHOICE_Yes,
+        CHOICE_No
+    };
+
     ABaseMenuState();
     virtual ~ABaseMenuState();
     virtual void OnRender();

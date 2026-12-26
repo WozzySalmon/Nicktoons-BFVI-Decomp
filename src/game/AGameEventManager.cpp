@@ -1,5 +1,6 @@
 // The game's progress.
 #include <new>
+#include "game/ALocaleString.h"
 #include "game/GUICommon.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TStringManager.h"
@@ -455,31 +456,31 @@ const TWCHAR *AGameEventManager::GetLevelName(TINT a_iLevel)
 {
     switch (a_iLevel) {
     case 0:
-        return T2Locale::ms_pSingleton->GetString(187);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L1);
     case 1:
-        return T2Locale::ms_pSingleton->GetString(188);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L2);
     case 2:
-        return T2Locale::ms_pSingleton->GetString(189);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L3);
     case 3:
-        return T2Locale::ms_pSingleton->GetString(190);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L4);
     case 4:
-        return T2Locale::ms_pSingleton->GetString(191);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L5);
     case 5:
-        return T2Locale::ms_pSingleton->GetString(192);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A2L1);
     case 6:
-        return T2Locale::ms_pSingleton->GetString(193);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A2L2);
     case 7:
-        return T2Locale::ms_pSingleton->GetString(194);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A2L4);
     case 8:
-        return T2Locale::ms_pSingleton->GetString(195);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A3L2);
     case 9:
-        return T2Locale::ms_pSingleton->GetString(196);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A3L3);
     case LEVEL_BaseCamp1:
-        return T2Locale::ms_pSingleton->GetString(199);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_HUB);
     case LEVEL_BaseCamp2:
-        return T2Locale::ms_pSingleton->GetString(199);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_HUB);
     case LEVEL_BaseCamp3:
-        return T2Locale::ms_pSingleton->GetString(199);
+        return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_HUB);
     }
     return TS16_LITERAL("\000");
 }
@@ -915,7 +916,7 @@ void AGameEventManager::SaveLevel(TINT a_iLevel, ASavedGame *a_pGame, TBOOL a_bE
         if (!ALoadLevelState::IsBonusLevel(TString8(rLevel.m_szFile))) {
             if (m_iLevel != -1) {
                 TINT iLosses = g_iNumLosses;
-                a_pGame->m_auiUnkD8[m_iLevel] = iLosses;
+                a_pGame->m_auiLosses[m_iLevel] = iLosses;
             }
             if (bNew == TTRUE || a_bAlways == TTRUE) {
                 a_pGame->m_iEvent = 1;
@@ -996,7 +997,7 @@ void AGameEventManager::QuickSave()
     pGame->m_iTerrainGroup = ATerrainInterface::ms_pSingleton->m_iCurrentGroup;
     if (!IsInBonusLevel()) {
         TINT iLosses = g_iNumLosses;
-        pGame->m_auiUnkD8[m_iLevel] = iLosses;
+        pGame->m_auiLosses[m_iLevel] = iLosses;
     }
     APickupManager::ms_pSingleton->SaveCounts(TNULL);
     APickupManager::ms_pSingleton->SaveDemolitionCounts(TNULL);

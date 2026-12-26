@@ -20,7 +20,7 @@ void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");
 TDEFINE_CLASS(AFlythroughState, AGameState, 0x10000, 4);
 
 AFlythroughState::AFlythroughState(const TCHAR *a_szAnimation)
-    : m_oAnimation(a_szAnimation), m_iState(0), m_iSkip(0)
+    : m_oAnimation(a_szAnimation), m_iState(STATE_Playing), m_iSkip(0)
 {
 }
 
@@ -29,27 +29,27 @@ AFlythroughState::~AFlythroughState() {}
 TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
-    case 0:
+    case STATE_Playing:
         if (!static_cast<AScriptedCamera *>(TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Scripted])->IsAnimating()) {
-            m_iState = 1;
+            m_iState = STATE_FadeOut;
             AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
         }
         break;
-    case 1:
+    case STATE_FadeOut:
         if (!AGameStateController::ms_pSingleton->IsFading()) {
-            m_iState = 2;
+            m_iState = STATE_Done;
             return TTRUE;
         }
         break;
-    case 2:
+    case STATE_Done:
         return TTRUE;
     }
 
     if ((AInputManager2::ms_pSingleton->GetButtonDown(0x20) == 1 && !AGameStateController::ms_pSingleton->IsFading()) ||
-        (m_iState != 1 && m_iSkip == 1)) {
+        (m_iState != STATE_FadeOut && m_iSkip == 1)) {
         static_cast<AScriptedCamera *>(TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Scripted])->StopAnimation();
         AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
-        m_iState = 1;
+        m_iState = STATE_FadeOut;
         m_iSkip = 0;
     }
 

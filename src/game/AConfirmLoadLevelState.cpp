@@ -3,6 +3,7 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/ALocaleString.h"
 #include "game/AInGameState.h"
 #include "game/AGameStateController.h"
 #include "game/AConfirmLoadLevelState.h"
@@ -33,9 +34,9 @@ AConfirmLoadLevelState::~AConfirmLoadLevelState() {}
 
 void AConfirmLoadLevelState::OnInsertion()
 {
-    const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x10);
-    const TWCHAR *wszYes = T2Locale::ms_pSingleton->GetString(0x31);
-    const TWCHAR *wszNo = T2Locale::ms_pSingleton->GetString(0x32);
+    const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_PlayLevel);
+    const TWCHAR *wszYes = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Yes);
+    const TWCHAR *wszNo = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_No);
     m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(wszYes, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(wszNo, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -47,7 +48,7 @@ void AConfirmLoadLevelState::OnInsertion()
 void AConfirmLoadLevelState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0: {
+    case CHOICE_Yes: {
         ABaseMenuState::OnRemoval();
 
         AInputDeviceHandle oZero;

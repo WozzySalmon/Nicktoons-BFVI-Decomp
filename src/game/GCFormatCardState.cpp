@@ -2,6 +2,7 @@
 // formats the card (include/game/SaveLoadJobs.h).
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/ALocaleString.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AAutosaveManager.h"
@@ -10,12 +11,12 @@
 #include "dolphin/card.h"
 
 
-GCFormatCardState::GCFormatCardState(TINT a_iNoIsMinus3, TBOOL a_bMessage)
+GCFormatCardState::GCFormatCardState(TINT a_iNoIsUnusable, TBOOL a_bMessage)
 {
-    m_iNoIsMinus3 = a_iNoIsMinus3;
+    m_iNoIsUnusable = a_iNoIsUnusable;
     m_bMessage = a_bMessage;
-    m_iStep = 0;
-    SetStep(1);
+    m_iStep = STEP_None;
+    SetStep(STEP_Ask);
 }
 
 GCFormatCardState::~GCFormatCardState()
@@ -24,8 +25,8 @@ GCFormatCardState::~GCFormatCardState()
 
 void GCFormatCardState::Cancel()
 {
-    if (m_iStep == 3) {
-        while (m_iStep != 5)
+    if (m_iStep == STEP_Formatting) {
+        while (m_iStep != STEP_Reset)
             Run(0.0f);
     }
 }
@@ -35,55 +36,55 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
     GCSaveLoadState::Run(a_fDeltaTime);
 
     switch (m_iStep) {
-    case 1:
-        if (m_iChoice == 0)
+    case STEP_Ask:
+        if (m_iChoice == ANSWER_None)
             break;
         switch (m_iChoice) {
-        case 1:
-            if (m_iNoIsMinus3 == 1)
-                m_pSKU->m_iResult = -3;
+        case ANSWER_Continue:
+            if (m_iNoIsUnusable == 1)
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_FileUnusable;
             else if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameSave)
-                m_pSKU->m_iResult = 1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Done;
             else
-                m_pSKU->m_iResult = -6;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Cancelled;
             delete this;
             if (m_bMessage) {
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new GCMessageState(0x1CF);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_AUTOSAVE_DISABLED);
             }
             return TNULL;
-        case 2:
+        case ANSWER_Retry:
             delete this;
             return new GCCheckCardState();
-        case 3:
+        case ANSWER_CancelOrFormat:
             if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad) {
-                m_pSKU->m_iResult = -6;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Cancelled;
                 delete this;
                 return TNULL;
             }
-        case 4:
-            SetStep(2);
+        case ANSWER_Format:
+            SetStep(STEP_Confirm);
             break;
         }
         break;
-    case 2:
-        if (m_iChoice == 0)
+    case STEP_Confirm:
+        if (m_iChoice == ANSWER_None)
             break;
         switch (m_iChoice) {
-        case 2:
+        case ANSWER_No:
             delete this;
             return new GCCheckCardState();
-        case 1:
-            SetStep(3);
+        case ANSWER_Yes:
+            SetStep(STEP_Formatting);
             break;
         }
         break;
-    case 3:
+    case STEP_Formatting:
         m_pSKU->m_iCardResult = CARDGetResultCode(0);
         if (m_pSKU->m_iCardResult == CARD_RESULT_BUSY)
             break;
         if (IsResetPressed()) {
-            m_iStep = 5;
+            m_iStep = STEP_Reset;
             break;
         }
         switch (m_pSKU->m_iCardResult) {
@@ -92,7 +93,7 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
             case SaveLoadSKU::MODE_NewGameLoad:
             case SaveLoadSKU::MODE_LoadGameLoad:
             case SaveLoadSKU::MODE_ChangedCardLoad:
-                m_pSKU->m_iResult = -8;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardFormatted;
                 delete this;
                 return TNULL;
             case SaveLoadSKU::MODE_NewGameSave:
@@ -103,38 +104,38 @@ GCSaveLoadState *GCFormatCardState::Run(TFLOAT a_fDeltaTime)
                 delete this;
                 return new GCSaveFileState(1);
             default:
-                m_pSKU->m_iResult = 1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_Done;
                 delete this;
                 return TNULL;
             }
         case CARD_RESULT_IOERROR:
-            m_pSKU->m_iResult = -1;
+            m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardUnusable;
             if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad || m_pSKU->m_iMode == SaveLoadSKU::MODE_ChangedCardLoad) {
                 delete this;
-                return new GCQuestionState(0x1EE, 0, 0, 0, 1);
+                return new GCQuestionState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0, 1);
             }
             delete this;
-            return new GCQuestionState(0x1EE, 0, 0, 0, 0);
+            return new GCQuestionState(ALocaleString::GC_MEMCARD_DAMAGED, 0, 0, 0, 0);
         default:
-            SetStep(4);
+            SetStep(STEP_Failed);
             break;
         }
         break;
-    case 4:
-        if (m_iChoice == 0)
+    case STEP_Failed:
+        if (m_iChoice == ANSWER_None)
             break;
         switch (m_iChoice) {
-        case 1:
+        case ANSWER_Continue:
             if (m_pSKU->m_iMode == SaveLoadSKU::MODE_NewGameLoad) {
-                m_pSKU->m_iResult = -1;
+                m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardUnusable;
                 delete this;
                 AAutosaveManager::GetSingleton()->m_bEnabled = 0;
-                return new GCMessageState(0x1CF);
+                return new GCMessageState(ALocaleString::GC_MEMCARD_AUTOSAVE_DISABLED);
             }
-            m_pSKU->m_iResult = -6;
+            m_pSKU->m_iResult = SaveLoadSKU::RESULT_Cancelled;
             delete this;
             return TNULL;
-        case 2:
+        case ANSWER_Retry:
             delete this;
             return new GCCheckCardState();
         }
@@ -147,36 +148,44 @@ void GCFormatCardState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     switch (a_iStep) {
-    case 1:
+    case STEP_Ask:
         m_pSKU->ShowText(TNULL, 5.0f);
         switch (m_pSKU->m_iMode) {
         case SaveLoadSKU::MODE_LoadGameLoad:
-            Ask3(0x1E4, 0x60, 0x60, 0x60, 0x60, -1, 0x61, 0x5F, 0x1D1);
+            Ask3(ALocaleString::GC_MEMCARD_FORMAT_OPTION, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK,
+                 ALocaleString::MEMCARD_OK, -1, ALocaleString::MEMCARD_Cancel, ALocaleString::MEMCARD_Retry,
+                 ALocaleString::GC_MEMCARD_FORMAT_CARD);
             break;
         case SaveLoadSKU::MODE_NewGameLoad:
-            Ask4(0x1E4, 0x60, 0x60, 0x60, 0x60, 0x60, -1, 0x66, 0x5F, 0x61, 0x1D1);
+            Ask4(ALocaleString::GC_MEMCARD_FORMAT_OPTION, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK,
+                 ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, -1, ALocaleString::MEMCARD_ContinueWOSaving,
+                 ALocaleString::MEMCARD_Retry, ALocaleString::MEMCARD_Cancel, ALocaleString::GC_MEMCARD_FORMAT_CARD);
             break;
         default:
-            Ask3(0x1E4, 0x60, 0x60, 0x60, 0x60, -1, 0x66, 0x5F, 0x1D1);
+            Ask3(ALocaleString::GC_MEMCARD_FORMAT_OPTION, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK,
+                 ALocaleString::MEMCARD_OK, -1, ALocaleString::MEMCARD_ContinueWOSaving, ALocaleString::MEMCARD_Retry,
+                 ALocaleString::GC_MEMCARD_FORMAT_CARD);
             break;
         }
         break;
-    case 2:
+    case STEP_Confirm:
         m_pSKU->ShowText(TNULL, 5.0f);
         DeleteMenu();
-        Ask2(0x1E5, 0x62, 0x63, 0x63, -1, -1, -1);
+        Ask2(ALocaleString::GC_MEMCARD_FORMAT_CONFIRM, ALocaleString::MEMCARD_Yes, ALocaleString::MEMCARD_No, ALocaleString::MEMCARD_No, -1, -1, -1);
         break;
-    case 3:
+    case STEP_Formatting:
         m_pSKU->m_iCardResult = CARDFormatAsync(0, TNULL);
         DeleteMenu();
-        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x1E6), 5.0f);
+        m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::GC_MEMCARD_FORMAT_FORMATTING), 5.0f);
         break;
-    case 4:
+    case STEP_Failed:
         m_pSKU->ShowText(TNULL, 5.0f);
         if (m_pSKU->m_iMode == SaveLoadSKU::MODE_LoadGameLoad)
-            Ask2(0x1E7, 0x60, 0x60, 0x60, -1, 0x61, 0x5F);
+            Ask2(ALocaleString::GC_MEMCARD_FORMAT_FAIL, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, -1,
+                 ALocaleString::MEMCARD_Cancel, ALocaleString::MEMCARD_Retry);
         else
-            Ask2(0x1E7, 0x60, 0x60, 0x60, -1, 0x66, 0x5F);
+            Ask2(ALocaleString::GC_MEMCARD_FORMAT_FAIL, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, ALocaleString::MEMCARD_OK, -1,
+                 ALocaleString::MEMCARD_ContinueWOSaving, ALocaleString::MEMCARD_Retry);
         break;
     }
 }

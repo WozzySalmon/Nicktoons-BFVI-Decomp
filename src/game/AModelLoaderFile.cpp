@@ -22,7 +22,7 @@ TBOOL AModelLoader::LoadTRB(TTRB *a_pTRB, TModel *a_pModel)
     TUtil::MemCopy(s_aFileMaterials, pMaterials + 1, pMaterials->m_uiSize);
     AModelLoader::ms_oFileMaterials = *pMaterials;
     a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;
-    a_pModel->m_fUnk0C = pHeader->m_fUnk04;
+    a_pModel->m_fRenderDistance = pHeader->m_fRenderDistance;
     AModelFileLOD *pInfo = pHeader->m_pLODs;
     for (; uiLOD < pHeader->m_uiNumLODs; uiLOD++, pInfo++) {
         TModelLOD *pLOD = &a_pModel->m_LODs[uiLOD];

@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/SaveGameMenuStates.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
@@ -26,9 +27,9 @@ AConfirmSaveGameMenuState::~AConfirmSaveGameMenuState() {}
 
 void AConfirmSaveGameMenuState::OnInsertion()
 {
-    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(m_bUsed ? 0x1e9 : 0x1e8);
-    const TWCHAR *pYes = T2Locale::ms_pSingleton->GetString(0x31);
-    const TWCHAR *pNo = T2Locale::ms_pSingleton->GetString(0x32);
+    const TWCHAR *pTitle = T2Locale::ms_pSingleton->GetString(m_bUsed ? ALocaleString::MEMCARD_OVERWRITE_CONFIRM : ALocaleString::MEMCARD_SAVE_CONFIRM);
+    const TWCHAR *pYes = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Yes);
+    const TWCHAR *pNo = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_No);
     m_oMenu.AddText(pTitle, &AGUIManager::ms_pSingleton->m_pData->m_oMessageText);
     m_oMenu.AddButton(pYes, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pNo, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -39,7 +40,7 @@ void AConfirmSaveGameMenuState::OnInsertion()
 
 void AConfirmSaveGameMenuState::OnRemoval()
 {
-    if (m_iChosen == 0) {
+    if (m_iChosen == CHOICE_Yes) {
         ANewGameSaveMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameSaveMenuState();
         pMenu->SetSlot(m_pFile, m_iSlot);
         pMenu->Enter(MENU_NewGameSave);

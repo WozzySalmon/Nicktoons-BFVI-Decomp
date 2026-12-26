@@ -28,7 +28,7 @@ void AEndLevelSaveState::OnActivate()
 void AEndLevelSaveState::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
-    if (GetResult() == -7) {
+    if (GetResult() == RESULT_CardChanged) {
         AAutosaveManager::GetSingleton()->m_iCardChanged = 2;
         AChangedMemCardConfirmSaveMenuState *pMenu = new (g_apPoolBlocks[0]) AChangedMemCardConfirmSaveMenuState();
         pMenu->Enter(MENU_ChangedMemCard);

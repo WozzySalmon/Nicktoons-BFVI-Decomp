@@ -11,6 +11,12 @@ class AControllerHelpMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen
+    enum {
+        CHOICE_Layout,
+        CHOICE_Vibration
+    };
+
     AControllerHelpMenuState();
     virtual ~AControllerHelpMenuState();
 

@@ -22,7 +22,7 @@ public:
 
     // The data of its type (ABaseEntity::GetTypeData).
     struct Data {
-        TUINT8 m_aUnk00[0x4];
+        const TCHAR *m_szName; // 0x0: the type's name, like "AParrot"; not read
         TFLOAT m_fFeatherTime; // 0x4: between two feathers,
         TFLOAT m_fGoldenTime;  // 0x8: and after the golden one
         TFLOAT m_fSpeed;       // 0xC

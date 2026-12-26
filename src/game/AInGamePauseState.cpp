@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/ALocaleString.h"
 #include "game/AAudioSettingsMenuState.h"
 #include "game/AAutosaveManager.h"
 #include "game/AControllerHelpMenuState.h"
@@ -38,14 +39,14 @@ AInGamePauseState::~AInGamePauseState()
 void AInGamePauseState::OnInsertion()
 {
     AGameEventManager::ms_pSingleton->m_iPaused = 1;
-    const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x40);
-    const TWCHAR *wszContinue = T2Locale::ms_pSingleton->GetString(0x29);
-    const TWCHAR *wszBaseCamp = T2Locale::ms_pSingleton->GetString(0x28);
-    const TWCHAR *wszAudio = T2Locale::ms_pSingleton->GetString(0x1F);
-    const TWCHAR *wszControls = T2Locale::ms_pSingleton->GetString(0x21B);
-    const TWCHAR *wszAutosave = T2Locale::ms_pSingleton->GetString(0x2A);
-    const TWCHAR *wszQuit = T2Locale::ms_pSingleton->GetString(0x2D);
-    const TWCHAR *wszLeave = T2Locale::ms_pSingleton->GetString(0x43);
+    const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Pause);
+    const TWCHAR *wszContinue = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Return_To_Game);
+    const TWCHAR *wszBaseCamp = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Return_To_Base_Camp);
+    const TWCHAR *wszAudio = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Audio_Settings);
+    const TWCHAR *wszControls = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Controller_Help);
+    const TWCHAR *wszAutosave = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Enable_Autosave);
+    const TWCHAR *wszQuit = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Quit);
+    const TWCHAR *wszLeave = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Leave);
     m_oMenu.AddText(wszTitle, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(wszContinue, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(wszBaseCamp, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText)->SetEnabled(m_bBaseCamp);

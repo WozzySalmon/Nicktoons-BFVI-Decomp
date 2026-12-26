@@ -8,7 +8,7 @@
 
 // The data of an ACrustyArmoured.
 struct ACrustyArmouredData {
-    TUINT8 m_aUnk00[0x4];
+    const TCHAR *m_szName; // 0x0: the type's name, like "ACrustyArmoured"; not read
     const TCHAR *m_szModelName;   // 0x04
     TINT m_iMaxLife;              // 0x08
     TINT m_iShellLife;            // 0x0C

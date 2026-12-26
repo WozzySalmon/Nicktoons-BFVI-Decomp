@@ -9,7 +9,7 @@
 // data/entities/Players/data.trb (APlayerEntity::InitialiseStatic).
 class APlayerSettings {
 public:
-    TINT m_iUnused00;
+    const TCHAR *m_szName; // 0x0: "Players"; not read
     TINT m_iMaxHealth;
     TFLOAT m_fSwapRange; // 0x8: how far away a character can be to change to it
     TFLOAT m_fSwapDistanceWeight; // 0xC: how much its distance counts, not the angle to it
@@ -43,12 +43,12 @@ public:
     ACharEntity::TurnSettings m_oAttackTurn; // 0x8C: how it turns while it attacks
     ACharEntity::TurnSettings m_oWindTurn; // 0xA0: how it turns in the wind
     TFLOAT m_fTargetMinDot; // 0xB4: the cosine of how far off its target it may face
-    TUINT8 m_aUnkB8[0x4];
+    TFLOAT m_fUnusedB8; // 0xB8: 0.5
     TFLOAT m_fMinFidgetTime; // 0xBC: how long it stands still before it fidgets
     TFLOAT m_fMaxFidgetTime;
     TFLOAT m_fPoundMaxStartSpeed; // 0xC4: the most it rises or falls when it starts the ground attack
     TFLOAT m_fPoundGravity; // 0xC8: the gravity of the ground attack
-    TUINT8 m_aUnkCC[0x4];
+    TFLOAT m_fUnusedCC; // 0xCC: 0.3; one of the ground attack's by its place
     TFLOAT m_fPoundMaxFallSpeed; // 0xD0: the most it falls then
     TFLOAT m_fPoundRange; // 0xD4: how far it reaches
     TINT m_iPoundDamage;   // 0xD8: its damage and its recoil
@@ -63,7 +63,7 @@ public:
     TINT m_iTeleportPlaces;   // 0xFC: how many places around the other player it tries
     TFLOAT m_fCompanionLostTime; // 0x100: the same time for the companion
     TFLOAT m_fCompanionRetryTime; // 0x104: and between its tries
-    TUINT8 m_aUnk108[0x4];
+    TFLOAT m_fUnused108; // 0x108: 1.6
     TFLOAT m_fFollowMinDistance; // 0x10C: how far from it the followers of a player go, at least and at most
     TFLOAT m_fFollowMaxDistance;
     TFLOAT m_fFollowStartDistance;

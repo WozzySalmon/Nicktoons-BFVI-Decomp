@@ -1,6 +1,7 @@
 // Unit 0x7F133234-0x7F134184: APropHint, something that gives hints.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/ALocaleString.h"
 #include "game/AConfirmationState.h"
 #include "game/AEntityIOPacket.h"
 #include "game/APropHint.h"
@@ -247,8 +248,8 @@ void APropHint::TriggerAllTargets(ABaseEntity *a_pEntity)
         ATriggerUtil::TriggerAllTargets(a_pEntity);
     } else {
         g_oTheApp.SetPaused(1);
-        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(m_iQuestion), T2Locale::ms_pSingleton->GetString(49),
-                                                                           T2Locale::ms_pSingleton->GetString(50), &m_iAnswer, TTRUE));
+        AGameStateController::ms_pSingleton->PushState(new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(m_iQuestion), T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Yes),
+                                                                           T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_No), &m_iAnswer, TTRUE));
         m_bAsking = TTRUE;
     }
 }

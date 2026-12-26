@@ -9,7 +9,7 @@
 
 // The type's data (APickup::GetTypeData).
 struct APickupGenericData {
-    TINT m_iUnused00;
+    const TCHAR *m_szName; // 0x0: the type's name, like "APickupGeneric"; not read
     TINT m_iAmount;
     TFLOAT m_fDyingTime;
     TINT m_iNumFlashes;

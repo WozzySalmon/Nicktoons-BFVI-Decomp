@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TUtil.h"
+#include "game/SaveLoad.h"
 #include "game/AFrontEndSaveStates.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/AApplication.h"
@@ -24,7 +25,7 @@ TClass APreNewGameMenuState::ms_oClass("APreNewGameMenuState", &ABaseMenuState::
                        sizeof(APreNewGameMenuState), 4);
 
 APreNewGameMenuState::APreNewGameMenuState()
-    : m_iState(0), m_pFile(TNULL)
+    : m_iState(STATE_None), m_pFile(TNULL)
 {
 }
 
@@ -32,8 +33,8 @@ APreNewGameMenuState::~APreNewGameMenuState() {}
 
 TBOOL APreNewGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_iState == 1) {
-        m_iState = 2;
+    if (m_iState == STATE_Start) {
+        m_iState = STATE_Loading;
         AFrontEndNewGameLoad *pLoad = new AFrontEndNewGameLoad(this, m_pFile);
         if (AAutosaveManager::GetSingleton()->WasCardChanged())
             pLoad->StartChangedCardLoad();
@@ -48,20 +49,20 @@ TBOOL APreNewGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 void APreNewGameMenuState::OnResult(TINT a_iResult)
 {
     switch (a_iResult) {
-    case 1:
-        SetState(5);
+    case SaveLoad::RESULT_Done:
+        SetState(STATE_Loaded);
         break;
-    case -2:
-        SetState(3);
+    case SaveLoad::RESULT_NoFile:
+        SetState(STATE_NoFile);
         break;
-    case -8:
-        SetState(4);
+    case SaveLoad::RESULT_CardFormatted:
+        SetState(STATE_CardFormatted);
         break;
-    case -6:
-        SetState(7);
+    case SaveLoad::RESULT_Cancelled:
+        SetState(STATE_Cancelled);
         break;
     default:
-        SetState(6);
+        SetState(STATE_NoSave);
         break;
     }
 }
@@ -79,7 +80,7 @@ void APreNewGameMenuState::SetState(TINT a_iState)
 
 void APreNewGameMenuState::OnInsertion()
 {
-    m_iState = 1;
+    m_iState = STATE_Start;
     m_pFile = new ASaveFile();
     m_oMenu.Hide();
     m_oPrompts.Hide();
@@ -99,7 +100,7 @@ void APreNewGameMenuState::CopyGameToSlot()
 void APreNewGameMenuState::OnRemoval()
 {
     switch (m_iState) {
-    case 5: {
+    case STATE_Loaded: {
         ANewGameMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameMenuState();
         pMenu->SetFile(m_pFile);
         pMenu->Enter(MENU_NewGame);

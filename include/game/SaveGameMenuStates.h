@@ -14,6 +14,18 @@ class APreNewGameMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iState
+    enum {
+        STATE_None,
+        STATE_Start,
+        STATE_Loading,
+        STATE_NoFile,
+        STATE_CardFormatted,
+        STATE_Loaded,
+        STATE_NoSave,
+        STATE_Cancelled
+    };
+
     APreNewGameMenuState();
     virtual ~APreNewGameMenuState();
 
@@ -44,7 +56,7 @@ public:
     void PickSlot(TINT a_iSlot);
     void SetFile(ASaveFile *a_pFile);
 
-    TUINT8 m_aUnk15CC[0x600]; // 0x15CC
+    TWCHAR m_aawszUnused15CC[3][0x100]; // 0x15CC: never used; three texts by its size, one for each slot
     ASaveFile *m_pFile; // 0x1BCC
 };
 
@@ -71,6 +83,20 @@ class ANewGameSaveMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iResult
+    enum {
+        SAVE_Failed,
+        SAVE_Done,
+        SAVE_CardChanged
+    };
+
+    // m_iState
+    enum {
+        STATE_None,
+        STATE_Start,
+        STATE_Saving
+    };
+
     ANewGameSaveMenuState();
     virtual ~ANewGameSaveMenuState();
 
@@ -122,6 +148,20 @@ class ACreateSaveGameMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iResult
+    enum {
+        SAVE_Failed,
+        SAVE_Done,
+        SAVE_CardChanged
+    };
+
+    // m_iState
+    enum {
+        STATE_None,
+        STATE_Start,
+        STATE_Saving
+    };
+
     ACreateSaveGameMenuState();
     virtual ~ACreateSaveGameMenuState();
 
@@ -143,6 +183,16 @@ class APreLoadGameMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iState
+    enum {
+        STATE_None,
+        STATE_Start,
+        STATE_Loading,
+        STATE_HasGames,
+        STATE_NoGames,
+        STATE_Failed
+    };
+
     APreLoadGameMenuState();
     virtual ~APreLoadGameMenuState();
 
@@ -172,7 +222,7 @@ public:
     void LoadSlot(TINT a_iSlot);
     void FreeSaveFile();
 
-    TUINT8 m_aUnk15CC[0x600]; // 0x15CC
+    TWCHAR m_aawszUnused15CC[3][0x100]; // 0x15CC: never used; three texts by its size, one for each slot
     ASaveFile *m_pFile; // 0x1BCC
 };
 
@@ -193,6 +243,12 @@ class AFailedAutosaveMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen
+    enum {
+        CHOICE_Retry,
+        CHOICE_ContinueWithoutSaving
+    };
+
     AFailedAutosaveMenuState();
     virtual ~AFailedAutosaveMenuState();
 

@@ -23,14 +23,14 @@ GCSaveLoadState *GCCardRemovedState::Run(TFLOAT a_fDeltaTime)
         delete this;
         return new GCCheckCardState();
     }
-    if (m_iChoice == 0)
+    if (m_iChoice == ANSWER_None)
         return this;
     switch (m_iChoice) {
-    case 1:
+    case ANSWER_Save:
         delete this;
         return new GCSaveFileState(1);
-    case 2:
-        m_pSKU->m_iResult = -6;
+    case ANSWER_Cancel:
+        m_pSKU->m_iResult = SaveLoadSKU::RESULT_Cancelled;
         delete this;
         return TNULL;
     }

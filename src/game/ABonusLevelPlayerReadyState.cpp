@@ -4,6 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString16.h"
+#include "game/ALocaleString.h"
 #include "game/ABonusLevelPlayerReadyState.h"
 #include "game/AInputHelper.h"
 #include "game/AGUIText.h"
@@ -24,8 +25,8 @@ ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_i
     m_oButtons.AddMapping(1, 0, -1.0f);
     m_oButtons.Update(0.0f);
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(AGameEventManager::ms_pSingleton->m_iLevel + 187));
-    m_strTitle.Format(T2Locale::ms_pSingleton->GetString(140), strLevel.GetString(), a_iRound + 1);
-    m_strText.Format(T2Locale::ms_pSingleton->GetString(141), a_iPlayer + 1);
+    m_strTitle.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_LevelAndStageMessage), strLevel.GetString(), a_iRound + 1);
+    m_strText.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_PlayerReadyMessage), a_iPlayer + 1);
     m_oController = APlayerManager::ms_pSingleton->GetPlayerAt(a_iPlayer)->m_oController;
 }
 
@@ -55,7 +56,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
         fNewWidth = fTextWidth + pBox->m_fMargin;
     m_oMenu.SetDimensions(fNewWidth, fHeight);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
-    m_oPrompt.ShowText(T2Locale::ms_pSingleton->GetString(127), TTRUE);
+    m_oPrompt.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_ObjectiveTimeLimit), TTRUE);
     m_oPrompt.SetAnchors(1, 7);
     m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fReadyPromptY);
     ABaseMenuState::OnInsertion();

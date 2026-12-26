@@ -37,7 +37,6 @@ public:
     TFLOAT m_fDyingTimer; // 0x134
     TFLOAT m_fFlashTimer; // 0x138
     TUINT8 m_uiFlashes;   // 0x13C
-    TUINT8 m_aUnk13D[0x3];
 };
 
 #endif

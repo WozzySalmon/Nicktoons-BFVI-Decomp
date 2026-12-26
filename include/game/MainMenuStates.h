@@ -8,6 +8,15 @@ class AMainMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen
+    enum {
+        CHOICE_NewGame,
+        CHOICE_LoadGame,
+        CHOICE_Options,
+        CHOICE_Extras,
+        CHOICE_Credits
+    };
+
     AMainMenuState();
     virtual ~AMainMenuState();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
@@ -22,6 +31,12 @@ class AOptionsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen
+    enum {
+        CHOICE_AudioSettings,
+        CHOICE_ControllerHelp
+    };
+
     AOptionsMenuState();
     virtual ~AOptionsMenuState();
     virtual void OnInsertion();
@@ -33,6 +48,12 @@ class AExtrasMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // m_iChosen
+    enum {
+        CHOICE_Videos,
+        CHOICE_Cheats
+    };
+
     AExtrasMenuState();
     virtual ~AExtrasMenuState();
 

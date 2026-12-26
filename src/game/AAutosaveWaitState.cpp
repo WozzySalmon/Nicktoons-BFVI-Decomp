@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/AAutosaveWaitState.h"
 #include "game/AMenuBackground.h"
 #include "game/AGUIMessageMenu.h"
@@ -41,7 +42,7 @@ void AAutosaveWaitState::OnInsertion()
 {
     m_oText.SetGroups(0x40);
     m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
-    m_oText.SetText(T2Locale::ms_pSingleton->GetString(0x65));
+    m_oText.SetText(T2Locale::ms_pSingleton->GetString(ALocaleString::MEMCARD_Autosaving));
     m_oText.Show();
     AGameState::OnInsertion();
 }

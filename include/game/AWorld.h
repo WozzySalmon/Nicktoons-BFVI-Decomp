@@ -107,10 +107,10 @@ struct Cell {
     enum FLAGS { FLAGS_BUILDING = 1 };
 
     TUINT32 uiFlags;                            // 0x0
-    TUINT8 m_aUnk04[0x6C];
+    TUINT32 m_auiUnused04[27];                  // 0x4: 0 in every file
     TINT m_iNumPortals;                         // 0x70
     CellPortal **m_ppPortals;                   // 0x74
-    TUINT8 m_aUnk78[8];
+    TUINT32 m_auiUnused78[2];                   // 0x78: 0 in every file
     CellNode *pNode;                            // 0x80
     TUINT32 uiNumMeshes;                        // 0x84
     CellMeshSphere **ppCellMeshSpheres;         // 0x88

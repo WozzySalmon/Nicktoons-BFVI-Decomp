@@ -13,7 +13,7 @@ struct ASandGruntMissileData : public AEnemyTypeData {
     TFLOAT m_fAttackRangeMax; // 0x8C
     TFLOAT m_fAttackRangeOptimal; // 0x90
     TFLOAT m_fAttackRecoverTime; // 0x94
-    TUINT8 m_aUnk98[0x4];
+    TFLOAT m_fProjectileRadius; // 0x98: not read; it is between the same members in AVegieBruteData
     TFLOAT m_fProjectileSpeed; // 0x9C
 };
 

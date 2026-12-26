@@ -64,8 +64,7 @@ public:
     TINT m_aaiCounts[22][2]; // 0x1C: the pickups of each type that each player has
     TUINT16 m_au16DemolitionCounts[4]; // 0xCC
     TINT m_iTerrainGroup;          // 0xD4
-    TUINT8 m_auiUnkD8[13];  // 0xD8
-    TUINT8 m_aUnkE5[3];     // 0xE5
+    TUINT8 m_auiLosses[13]; // 0xD8: how often each level was lost
     ABonusLevelRecord m_aoBonusRecords[9]; // 0xE8
     TUINT8 m_uiCostumes;      // 0x154
 

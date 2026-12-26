@@ -2,6 +2,7 @@
 // played.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/ALocaleString.h"
 #include "game/AConfirmationState.h"
 #include "game/ABonusLevelResultsMenuState.h"
 #include "game/PoolBlocks.h"
@@ -43,7 +44,7 @@ void ABonusLevelResultsMenuState::Init()
     ABonusGame *pBonus = ABonusGame::ms_pSingleton;
     TINT iWinner = pBonus->GetWinner();
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(AGameEventManager::ms_pSingleton->m_iLevel + 187));
-    m_strTitle.Format(T2Locale::ms_pSingleton->GetString(138), strLevel.GetString(), iWinner + 1);
+    m_strTitle.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_Success), strLevel.GetString(), iWinner + 1);
 
     m_apElements[0] = &m_aPlayers[0].m_oText;
     m_apElements[1] = &m_aPlayers[1].m_oText;
@@ -61,7 +62,7 @@ void ABonusLevelResultsMenuState::Init()
     }
 
     for (TINT i = 0; i < NUM_PLAYERS; i++) {
-        m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(139), i + 1);
+        m_aPlayers[i].m_strText.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_Player), i + 1);
         m_aPlayers[i].m_oText.ShowText(m_aPlayers[i].m_strText.GetString(), TTRUE);
         TBOOL abWon[NUM_ROUNDS];
         for (TINT j = 0; j < NUM_ROUNDS; j++) {
@@ -134,8 +135,8 @@ TBOOL ABonusLevelResultsMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_oMenu.m_iState == AGUIMenu::STATE_Open) {
             if (m_oInput.IsJustDown(1) == 1) {
                 AConfirmationState *pState =
-                    new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(0x90), T2Locale::ms_pSingleton->GetString(0x31),
-                                                               T2Locale::ms_pSingleton->GetString(0x32), &m_iAnswer, TFALSE);
+                    new (g_apPoolBlocks[0]) AConfirmationState(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_RestartBonusLevel), T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Yes),
+                                                               T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_No), &m_iAnswer, TFALSE);
                 AGameStateController::ms_pSingleton->PushState(pState);
             }
             for (TINT i = 0; i < NUM_PLAYERS; i++)

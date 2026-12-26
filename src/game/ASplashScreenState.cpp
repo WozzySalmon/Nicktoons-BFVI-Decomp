@@ -4,6 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/ALocaleString.h"
 #include "game/ASplashScreenState.h"
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
@@ -42,7 +43,7 @@ void ASplashScreenState::OnInsertion()
     TString8 strBackground("bkg_NBFVI_HASALPHA_ENG");
     ShowBackgroundPicture(strBackground.GetBuffer(), 0);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
-    m_oText.SetText(T2Locale::ms_pSingleton->GetString(544));
+    m_oText.SetText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Press_Start));
     m_oText.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame);
     m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oText.SetEnabled(TTRUE);
@@ -62,7 +63,7 @@ void ASplashScreenState::OnRemoval()
         pMenu->Enter(MENU_Main);
     } else {
         AMusicManager::ms_pSingleton->StopAll();
-        ATextMovieState *pMovie = new (g_apPoolBlocks[0]) ATextMovieState(117, "NT06_attractloop", 1, 0, new (g_apPoolBlocks[0]) ASplashScreenState());
+        ATextMovieState *pMovie = new (g_apPoolBlocks[0]) ATextMovieState(ALocaleString::MENU_DEMO, "NT06_attractloop", 1, 0, new (g_apPoolBlocks[0]) ASplashScreenState());
         pMovie->m_bAnyButton = 1;
         AGameStateController::ms_pSingleton->PushState(pMovie);
     }

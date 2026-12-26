@@ -3,6 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/AMenuIDs.h"
 #include "game/ABaseMenuState.h"
 #include "game/AApplication.h"
 #include "game/AGameEventManager.h"
@@ -42,35 +43,35 @@ void AAct1MenuState::OnInsertion()
 void AAct1MenuState::OnRemoval()
 {
     TBOOL bLeft = TFALSE;
-    if (m_iChosen != -1)
+    if (m_iChosen != CHOICE_None)
         g_oTheApp.m_pSaveFile->m_pData->GetSlot(g_oTheApp.m_iIndex).m_iUsed = 1;
     switch (m_iChosen) {
-    case 0:
+    case CHOICE_Hub:
         bLeft = CloseWithParent();
         AGameEventManager::ms_pSingleton->SetLevelDone(TString8("A1L2"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("HUB1-001"), 0);
         break;
-    case 1:
+    case CHOICE_Sandbar:
         bLeft = CloseWithParent();
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L1"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
         break;
-    case 2:
+    case CHOICE_CliffShip:
         bLeft = CloseWithParent();
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L2"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L2-001"), 0);
         break;
-    case 3:
+    case CHOICE_ShoreSurvivor:
         bLeft = CloseWithParent();
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L3"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L3-001"), 0);
         break;
-    case 4:
+    case CHOICE_CrabTown:
         bLeft = CloseWithParent();
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L4"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L4-001"), 0);
         break;
-    case 5:
+    case CHOICE_BossCarapace:
         bLeft = CloseWithParent();
         AGameEventManager::ms_pSingleton->SetRequiredDone(TString8("A1L5"));
         AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L5-001"), 0);
@@ -87,7 +88,7 @@ void AAct1MenuState::OnRemoval()
 TBOOL AAct1MenuState::CloseWithParent()
 {
     TBOOL bLeft = TFALSE;
-    if (GetMenuID() == 0x17) {
+    if (GetMenuID() == MENU_PauseAct1) {
         bLeft = TTRUE;
         ABaseMenuState::OnRemoval();
         AGameStateController::ms_pSingleton->PopCurrentState();

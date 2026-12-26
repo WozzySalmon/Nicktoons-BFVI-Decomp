@@ -25,7 +25,7 @@ public:
     void SetShadeCoefficient(TFLOAT a_fCoefficient) { m_uiShadeCoefficient = (TUINT8)(a_fCoefficient * 255.0f); }
 
     TRenderPacket *m_pNextPacket; // 0x0
-    TUINT8 m_aUnk04[0x4];         // 0x4
+    void *m_pUserData;            // 0x4: OpenBarnyard's; not used here
     TMesh *m_pMesh;               // 0x8
     TMatrix44 m_oModelViewMatrix; // 0x10
     TUINT32 m_uiSkeletonInstance;            // 0x50
@@ -35,7 +35,7 @@ public:
     TVector3 m_vLightDirection;            // 0x70
     TUINT8 m_uiAlpha;            // 0x7C
     TUINT8 m_uiShadeCoefficient;             // 0x7D
-    TUINT8 m_aUnk7E[0x12];        // 0x7E..0x8F (sizeof == 0x90)
+    TFLOAT m_fUnused80;          // 0x80: OpenBarnyard has m_fAlpha here. Something is: the packet is 0x90 bytes
 };
 
 #endif

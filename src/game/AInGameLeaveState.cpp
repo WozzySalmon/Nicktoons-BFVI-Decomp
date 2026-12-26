@@ -3,6 +3,7 @@
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
+#include "game/ALocaleString.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIMenu.h"
 #include "game/ABaseMenuState.h"
@@ -28,9 +29,9 @@ AInGameLeaveState::~AInGameLeaveState() {}
 
 void AInGameLeaveState::OnInsertion()
 {
-    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(0x2e);
-    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(0x31);
-    const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(0x32);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Confirm_Leave);
+    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Yes);
+    const TWCHAR *pText3 = T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_No);
     m_oMenu.AddText(pText1, &AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oMenu.AddButton(pText2, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.AddButton(pText3, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
@@ -42,7 +43,7 @@ void AInGameLeaveState::OnInsertion()
 void AInGameLeaveState::OnRemoval()
 {
     switch (m_iChosen) {
-    case 0: {
+    case CHOICE_Yes: {
         AInputManager2 *pGlobal = AInputManager2::ms_pSingleton;
         APlayerManager *pManager = APlayerManager::ms_pSingleton;
         AInputDeviceHandle oKey = pGlobal->m_oActiveDevice;
