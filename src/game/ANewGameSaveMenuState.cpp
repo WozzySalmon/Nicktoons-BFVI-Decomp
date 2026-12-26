@@ -63,7 +63,7 @@ TBOOL ANewGameSaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         AGameStateController::ms_pSingleton->PushState(pSave);
         break;
     }
-    case 2:
+    case STATE_Saving:
         return TTRUE;
     }
     return TFALSE;
@@ -87,7 +87,7 @@ void ANewGameSaveMenuState::OnRemoval()
         pMenu->Enter(MENU_NewGame);
         break;
     }
-    case 2: {
+    case SAVE_CardChanged: {
         delete m_pFile;
         ANewGameRestartMenuState *pMenu = new (g_apPoolBlocks[0]) ANewGameRestartMenuState();
         pMenu->Enter(MENU_NewGameRestart);

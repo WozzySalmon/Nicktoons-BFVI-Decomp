@@ -89,9 +89,9 @@ TINT ASoundDef::GetNextSample(TINT a_iTrack, TUINT a_uiFlags, TSoundIntArray &a_
 {
     TINT iSample = -1;
     switch (m_pTrackModes[a_iTrack]) {
-    case 1:
-    case 2:
-    case 3:
+    case TRACKMODE_InTurn1:
+    case TRACKMODE_InTurn2:
+    case TRACKMODE_InTurn3:
         if (a_rPlayed.IsEmpty() == TTRUE) {
             iSample = a_iStart;
         } else {
@@ -105,9 +105,9 @@ TINT ASoundDef::GetNextSample(TINT a_iTrack, TUINT a_uiFlags, TSoundIntArray &a_
             TMath::Wrap(iSample, a_iStart, a_iEnd - 1);
         }
         break;
-    case 4:
-    case 5:
-    case 6:
+    case TRACKMODE_Random1:
+    case TRACKMODE_Random2:
+    case TRACKMODE_Random3:
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
         if ((a_uiFlags & 0x80) && m_pTrackCounts[a_iTrack] > 1)
             iSample = GetRandomSampleWeighted(a_iTrack, a_iStart, a_iEnd);

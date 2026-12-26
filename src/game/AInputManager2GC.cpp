@@ -1,5 +1,6 @@
 // The GameCube part of the input manager (AInputManager2).
 #include <new>
+#include "game/AInputMap.h"
 #include "game/AInputManager2.h"
 #include "game/AVibrationManager.h"
 #include "toshi/TInputGCDeviceController.h"
@@ -53,7 +54,7 @@ void AInputManager2::GetStick(TVector2 *a_pOut, const AInputDeviceHandle &a_rcCo
 {
     a_pOut->x = 0.0f;
     a_pOut->y = 0.0f;
-    if (m_iContext == 2) {
+    if (m_iContext == AInputMap::CONTEXT_Game) {
         TInputGCDeviceController *pController = (TInputGCDeviceController *)a_rcController.GetPointer();
         if (pController) {
             a_pOut->x = pController->m_fStickX;

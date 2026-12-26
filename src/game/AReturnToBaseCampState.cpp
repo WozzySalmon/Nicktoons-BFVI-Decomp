@@ -66,7 +66,7 @@ void AReturnToBaseCampState::OnRemoval()
         AGameEventManager::ms_pSingleton->m_iPaused = 0;
         return;
     }
-    case 1:
+    case CHOICE_No:
         GoBack();
         break;
     default:

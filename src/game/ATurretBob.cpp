@@ -1,5 +1,6 @@
 // Unit 0x7F118F90-0x7F119B44: ATurretBob, SpongeBob as a turret.
 #include <new>
+#include "game/AInputMap.h"
 #include "game/ACharEntity.h"
 #include "game/AEntityComponents.h"
 #include "game/AEntityIOPacket.h"
@@ -87,14 +88,14 @@ void ATurretBob::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a
 
 TBOOL ATurretBob::IsLeavePressed()
 {
-    return AInputManager2::ms_pSingleton->GetButtonDown(15, m_oController);
+    return AInputManager2::ms_pSingleton->GetButtonDown(AInputMap::ACTION_Use, m_oController);
 }
 
 TBOOL ATurretBob::IsSquirtPressed()
 {
     TBOOL bResult = TFALSE;
-    if (AInputManager2::ms_pSingleton->GetButtonDown(13, m_oController) || AInputManager2::ms_pSingleton->GetButtonDown(14, m_oController) ||
-        AInputManager2::ms_pSingleton->GetButtonDown(12, m_oController))
+    if (AInputManager2::ms_pSingleton->GetButtonDown(AInputMap::ACTION_Special, m_oController) || AInputManager2::ms_pSingleton->GetButtonDown(AInputMap::ACTION_Attack, m_oController) ||
+        AInputManager2::ms_pSingleton->GetButtonDown(AInputMap::ACTION_Jump, m_oController))
         bResult = TTRUE;
     return bResult;
 }

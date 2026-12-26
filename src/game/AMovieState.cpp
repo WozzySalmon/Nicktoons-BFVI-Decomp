@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/AInputMap.h"
 #include "game/AApplication.h"
 #include "game/AAssetStreaming.h"
 #include "game/ACreditsMenuState.h"
@@ -69,8 +70,8 @@ void AMovieState::OnActivate()
     g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);
     fWidth += 1.0f;
     fHeight += 1.0f;
-    AInputManager2::ms_pSingleton->SetContext(3);
-    m_oInput.AddMapping(32, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Movie);
+    m_oInput.AddMapping(AInputMap::ACTION_SkipMovie, TFALSE, -1.0f);
     m_oInput.Update(0.0f);
     if (TSingleton<AMoviePlayer>::ms_pSingleton->IsMoviePaused() == TTRUE) {
         TSingleton<AMoviePlayer>::ms_pSingleton->PauseMovie(TFALSE);

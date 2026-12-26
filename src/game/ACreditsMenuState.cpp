@@ -1,6 +1,7 @@
 // ACreditsMenuState, the credits.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/ACreditsMenuState.h"
@@ -89,8 +90,8 @@ ACreditsMenuState::ACreditsMenuState()
     m_aStyles[6].m_fGap = 15.0f;
     m_aStyles[6].m_uiColour = 0xB6AA11FF;
     m_aStyles[6].m_fScale = fScale;
-    AInputManager2::ms_pSingleton->SetContext(6);
-    m_oInput.AddMapping(0, 0, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Credits);
+    m_oInput.AddMapping(AInputMap::ACTION_Back, 0, -1.0f);
     m_oInput.Update(0.0f);
 }
 
@@ -101,7 +102,7 @@ void ACreditsMenuState::OnActivate()
     ABaseMenuState::OnActivate();
     m_oPrompts.Dismiss();
     m_oMenu.RemoveSelf();
-    AInputManager2::ms_pSingleton->SetContext(6);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Credits);
 }
 
 void ACreditsMenuState::OnInsertion()
@@ -125,7 +126,7 @@ void ACreditsMenuState::OnInsertion()
     g_iMenuMusic = 25;
     PlayMenuMusic();
     ABaseMenuState::OnInsertion();
-    AInputManager2::ms_pSingleton->SetContext(6);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Credits);
     m_oMenu.RemoveSelf();
 }
 

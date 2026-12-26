@@ -2,6 +2,7 @@
 // (OpenToshi's).
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AInputMap.h"
 #include "game/AEntityData.h"
 #include "game/AFrontEndMovieState.h"
 #include "game/AMoviePlayer.h"
@@ -137,9 +138,9 @@ void AFrontEndMovieState::InitState(STATE a_eState)
 void AFrontEndMovieState::OnActivate()
 {
     AGameState::OnActivate();
-    AInputManager2::ms_pSingleton->SetContext(7);
-    m_oInput.AddMapping(0x27, 0, -1.0f);
-    m_oInput.AddMapping(0x28, 0, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_FrontEndMovie);
+    m_oInput.AddMapping(AInputMap::ACTION_SkipFrontEndMovie, 0, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_SkipFrontEndMovieStart, 0, -1.0f);
     T2GUIElement *pRoot = g_pGUI->GetRootElement();
     pRoot->AddChildHead(&m_oBackground);
     TFLOAT fWidth;
@@ -152,7 +153,7 @@ void AFrontEndMovieState::OnActivate()
 void AFrontEndMovieState::OnDeactivate()
 {
     AGameState::OnDeactivate();
-    AInputManager2::ms_pSingleton->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
     if (AMoviePlayer::GetSingleton()->IsMoviePlaying())
         AMoviePlayer::GetSingleton()->StopMovie();
     m_oBackground.RemoveSelf();

@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
+#include "game/AInputMap.h"
 #include "game/ABaseMenuState.h"
 #include "game/AMenuBackground.h"
 #include "game/AFullScreenPicture.h"
@@ -34,8 +35,8 @@ static inline void SetBackgroundGroups(TINT a_iGroups) { g_oMenuPicture.SetGroup
 ABaseMenuState::ABaseMenuState()
     : m_iChosen(-1), m_iNoBack(0), m_iShowPrompts(1), m_iMenuID(MENU_None)
 {
-    AInputManager2::ms_pSingleton->SetContext(0);
-    m_oMenuInput.AddMapping(0, 0, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
+    m_oMenuInput.AddMapping(AInputMap::ACTION_Back, 0, -1.0f);
     m_oMenuInput.Update(0.0f);
     m_oMenu.SetGroups(4);
     SetBackgroundGroups(29);
@@ -84,7 +85,7 @@ void ABaseMenuState::OnActivate()
 {
     TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(m_iMenuID);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();
-    AInputManager2::ms_pSingleton->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
     m_oMenu.RemoveSelf();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oMenu);
     if (m_iShowPrompts == 1)

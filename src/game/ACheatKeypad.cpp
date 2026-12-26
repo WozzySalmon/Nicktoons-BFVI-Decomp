@@ -3,6 +3,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "game/AInputMap.h"
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
@@ -106,12 +107,12 @@ void ACheatKeypad::Init()
     SetDimensions(fWidth, fHeight);
     AddChildTail(&m_oTable);
     UpdatePosition();
-    AInputManager2::ms_pSingleton->SetContext(9);
-    m_oInput.AddMapping(2, TFALSE, -1.0f);
-    m_oInput.AddMapping(3, TFALSE, -1.0f);
-    m_oInput.AddMapping(4, TFALSE, -1.0f);
-    m_oInput.AddMapping(5, TFALSE, -1.0f);
-    m_oInput.AddMapping(1, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_CheatEntry);
+    m_oInput.AddMapping(AInputMap::ACTION_Up, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Down, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Left, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Right, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, TFALSE, -1.0f);
     UpdateKeys();
 }
 

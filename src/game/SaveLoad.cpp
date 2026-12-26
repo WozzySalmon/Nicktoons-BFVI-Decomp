@@ -5,6 +5,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
+#include "game/AInputMap.h"
 #include "game/AVibrationManager.h"
 #include "game/SaveLoad.h"
 #include "game/AInputManager2.h"
@@ -21,7 +22,7 @@ TDEFINE_CLASS_NORUNTIME(SaveLoad, AGameState, 0x10000, 1);
 SaveLoad::SaveLoad()
     : m_iOldRenderMask(0)
 {
-    AInputManager2::ms_pSingleton->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
 }
 
 void SaveLoad::OnActivate()

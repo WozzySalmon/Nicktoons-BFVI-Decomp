@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/AInputMap.h"
 #include "game/ABaseMenuState.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
@@ -45,7 +46,7 @@ void AInGameMenuState::OnInsertion()
 
 void AInGameMenuState::OnRemoval()
 {
-    AInputManager2::ms_pSingleton->SetContext(2);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Game);
     ABaseMenuState::OnRemoval();
     if (m_iChosen == 0)
         AGameStateController::ms_pSingleton->PopCurrentState();

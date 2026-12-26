@@ -1,5 +1,6 @@
 // The buttons that work in a level.
 #include <new>
+#include "game/AInputMap.h"
 #include "game/AApplication.h"
 #include "game/AAutosaveManager.h"
 #include "game/AAutosaveWaitState.h"
@@ -52,8 +53,8 @@ TBOOL ALevelInput::Update(TFLOAT a_fDeltaTime)
 
 void ALevelInput::Start()
 {
-    m_oInput.AddMapping(6, TFALSE, -1.0f);
-    m_oInput.AddMapping(7, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Pause, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Status, TFALSE, -1.0f);
     AGameEventManager::ms_pSingleton->OnLevelInputStart();
 }
 

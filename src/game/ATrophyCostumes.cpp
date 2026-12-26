@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
@@ -120,11 +121,11 @@ void ATrophyCostumes::Init()
         AddChildTail(&m_aTrophies[i]);
     } while (i++ != NUM_TROPHIES - 1);
     SelectTrophy(0, TTRUE);
-    m_oInput.AddMapping(2, TFALSE, -1.0f);
-    m_oInput.AddMapping(3, TFALSE, -1.0f);
-    m_oInput.AddMapping(4, TFALSE, -1.0f);
-    m_oInput.AddMapping(5, TFALSE, -1.0f);
-    m_oInput.AddMapping(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Up, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Down, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Left, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Right, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, TFALSE, -1.0f);
     m_oText.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_oPrice.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;

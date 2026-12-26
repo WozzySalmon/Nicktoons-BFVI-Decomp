@@ -472,12 +472,12 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
             m_pEntry->StartSpeedBoost(fTime, fRest, ((APickupSpeedBoost *)a_pCaller)->GetFactor());
             break;
         }
-        case 0x11: {
+        case PICKUPTYPE_DamageBoost: {
             TFLOAT fTime = piPickup[1];
             m_pEntry->StartDamageBoost(fTime, ((APickupDamageBoost *)a_pCaller)->GetFactor());
             break;
         }
-        case 0x12:
+        case PICKUPTYPE_Invulnerability:
             m_pEntry->StartInvulnerability(piPickup[1]);
             break;
         }

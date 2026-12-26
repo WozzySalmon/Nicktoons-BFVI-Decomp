@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/AInputMap.h"
 #include "game/AFlythroughState.h"
 #include "toshi/TString8.h"
 #include "game/AJobQueue.h"
@@ -45,7 +46,7 @@ TBOOL AFlythroughState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
 
-    if ((AInputManager2::ms_pSingleton->GetButtonDown(0x20) == 1 && !AGameStateController::ms_pSingleton->IsFading()) ||
+    if ((AInputManager2::ms_pSingleton->GetButtonDown(AInputMap::ACTION_SkipMovie) == 1 && !AGameStateController::ms_pSingleton->IsFading()) ||
         (m_iState != STATE_FadeOut && m_iSkip == 1)) {
         static_cast<AScriptedCamera *>(TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Scripted])->StopAnimation();
         AGameStateController::ms_pSingleton->FadeToBlack(1.0f);
@@ -71,7 +72,7 @@ void AFlythroughState::OnInsertion()
     static_cast<AScriptedCamera *>(TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera())->PlayAnimation(m_oAnimation.m_pBuffer);
     AGameStateController::ms_pSingleton->FadeFromBlack(1.0f);
     AEnemyManager::ms_pSingleton->PauseForCutscene(1);
-    AInputManager2::ms_pSingleton->SetContext(3);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Movie);
     SetRenderMask(g_iRenderMask & ~1);
     AGameStateController::ms_pSingleton->SetWidescreen(1, 0.0f);
     AGameState::OnInsertion();
@@ -81,7 +82,7 @@ void AFlythroughState::OnRemoval()
 {
     TSingleton<ACameraManager>::ms_pSingleton->SetCurrentCamera(ACameraManager::CAMERA_Game);
     AEnemyManager::ms_pSingleton->PauseForCutscene(0);
-    AInputManager2::ms_pSingleton->SetContext(2);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Game);
     SetRenderMask(g_iRenderMask | 1);
     AGameStateController::ms_pSingleton->SetWidescreen(0, 0.0f);
     AGameStateController::ms_pSingleton->FadeFromBlack(0.5f);

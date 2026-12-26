@@ -1,6 +1,7 @@
 // Unit 0x7F0CC5C4-0x7F0CF19C: AEnemy (OpenToshi's is a later version).
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AAIMoveProbe.h"
 #include "game/APickupData.h"
 #include "game/AAISchedule.h"
 #include "game/AEnemy.h"
@@ -295,16 +296,16 @@ TBOOL AEnemy::StartJump(const TVector4 &a_rcTarget, TBOOL a_bNoMotor)
     GetPathfinding()->m_iCollisionFlags = GetPathfinding()->GetCollisionFlags() | 0x20;
     TINT iResult = GetPathfinding()->GetMoveProbe()->CheckGroundMove(GetPosition(), vGoal, GetPathfinding()->GetCollisionFlags());
     switch (iResult) {
-    case 0:
-    case 2:
-    case 3:
-    case 4:
+    case AAIMoveProbe::PROBERESULT_None:
+    case AAIMoveProbe::PROBERESULT_Object:
+    case AAIMoveProbe::PROBERESULT_Wall:
+    case AAIMoveProbe::PROBERESULT_NoGround:
         if (!CanJumpAnyway(vGoal, iResult)) {
             m_bAttackFailed = TTRUE;
             return TFALSE;
         }
         break;
-    case 5:
+    case AAIMoveProbe::PROBERESULT_Clear:
         break;
     }
     m_vJump = vDirection * GetJumpSpeed();

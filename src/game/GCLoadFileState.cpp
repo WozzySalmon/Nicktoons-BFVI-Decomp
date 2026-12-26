@@ -58,7 +58,7 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
         m_iStep = STEP_Reading;
         break;
     }
-    case 1:
+    case STEP_Reading:
         m_pSKU->m_iCardResult = CARDGetResultCode(0);
         if (m_pSKU->m_iCardResult == CARD_RESULT_BUSY)
             break;
@@ -75,7 +75,7 @@ GCSaveLoadState *GCLoadFileState::Run(TFLOAT a_fDeltaTime)
             m_iStep = STEP_Finish;
         }
         break;
-    case 2:
+    case STEP_Finish:
         if (!m_bWrongGame) {
             if (m_pSKU->m_iCardResult == CARD_RESULT_IOERROR) {
                 m_pSKU->m_iResult = SaveLoadSKU::RESULT_CardUnusable;

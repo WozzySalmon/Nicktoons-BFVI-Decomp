@@ -1,6 +1,7 @@
 // AEnemyTestState, a state for trying out an enemy. Nothing makes one.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/ACamera.h"
 #include "game/AGameState.h"
@@ -116,7 +117,7 @@ void AEnemyTestState::OnRemoval()
 
 void AEnemyTestState::OnActivate()
 {
-    AInputManager2::ms_pSingleton->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
     m_oInput.Update(0.0f);
     AGameState::OnActivate();
 }

@@ -81,22 +81,22 @@ void AMainMenuState::OnRemoval()
         pMenu->Enter(MENU_PreNewGame);
         break;
     }
-    case 1: {
+    case CHOICE_LoadGame: {
         APreLoadGameMenuState *pMenu = new (g_apPoolBlocks[0]) APreLoadGameMenuState();
         pMenu->Enter(MENU_PreLoadGame);
         break;
     }
-    case 2: {
+    case CHOICE_Options: {
         AOptionsMenuState *pMenu = new (g_apPoolBlocks[0]) AOptionsMenuState();
         pMenu->Enter(MENU_Options);
         break;
     }
-    case 3: {
+    case CHOICE_Extras: {
         AExtrasMenuState *pMenu = new (g_apPoolBlocks[0]) AExtrasMenuState();
         pMenu->Enter(MENU_Extras);
         break;
     }
-    case 4: {
+    case CHOICE_Credits: {
         ACreditsMenuState *pMenu = new (g_apPoolBlocks[0]) ACreditsMenuState();
         pMenu->Enter(MENU_Credits);
         break;

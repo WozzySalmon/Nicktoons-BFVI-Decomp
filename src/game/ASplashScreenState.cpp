@@ -4,6 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/ASplashScreenState.h"
 #include "game/MainMenuStates.h"
@@ -95,7 +96,7 @@ void ASplashScreenState::OnActivate()
 {
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oText);
     ABaseMenuState::OnActivate();
-    AInputManager2::ms_pSingleton->SetContext(4);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_SplashScreen);
     PlaceButtonPrompts(13, 7, 0.0f, 0.0f);
     TSingleton<AMenuBackground>::ms_pSingleton->ShowForState(MENU_SplashScreen);
     TSingleton<AMenuBackground>::ms_pSingleton->Show();

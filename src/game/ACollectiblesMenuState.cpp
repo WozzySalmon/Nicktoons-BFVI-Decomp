@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/AInputMap.h"
 #include "game/AGUIPages.h"
 #include "game/T2GUIFont.h"
 #include "game/ABaseMenuState.h"
@@ -87,5 +88,5 @@ void ACollectiblesMenuState::OnRemoval()
 void ACollectiblesMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    AInputManager2::ms_pSingleton->SetContext(8);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Pages);
 }

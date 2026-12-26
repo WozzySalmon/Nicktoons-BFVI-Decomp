@@ -46,7 +46,7 @@ void AExtrasMenuState::OnRemoval()
         pMenu->Enter(MENU_Video);
         break;
     }
-    case 1: {
+    case CHOICE_Cheats: {
         ACheatsMenuState *pMenu = new (g_apPoolBlocks[0]) ACheatsMenuState();
         pMenu->Enter(MENU_Cheats);
         break;

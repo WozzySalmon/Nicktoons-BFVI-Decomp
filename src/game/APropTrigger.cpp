@@ -49,13 +49,13 @@ void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
 void APropTrigger::SetMessageID(TINT a_iMessageID)
 {
     switch (a_iMessageID) {
-    case 0:
+    case MESSAGEID_Trigger:
         m_iMessage = AEntityIOPacket::MESSAGE_Trigger;
         break;
-    case 1:
+    case MESSAGEID_TurnOff:
         m_iMessage = AEntityIOPacket::MESSAGE_TurnOff;
         break;
-    case 2:
+    case MESSAGEID_TurnOn:
         m_iMessage = AEntityIOPacket::MESSAGE_TurnOn;
         break;
     }

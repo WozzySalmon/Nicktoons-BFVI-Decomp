@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AEndOfGameState.h"
 #include "game/AApplication.h"
@@ -25,8 +26,8 @@ TClass AEndOfGameState::ms_oClass("AEndOfGameState", &ABaseMenuState::ms_oClass,
 AEndOfGameState::AEndOfGameState()
 {
     m_iNoBack = 1;
-    AInputManager2::ms_pSingleton->SetContext(0);
-    m_oButtons.AddMapping(1, 0, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
+    m_oButtons.AddMapping(AInputMap::ACTION_Confirm, 0, -1.0f);
     m_oButtons.Update(0.0f);
 }
 

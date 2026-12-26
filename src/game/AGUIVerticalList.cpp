@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/AInputMap.h"
 #include "game/GUICommon.h"
 #include "game/AGUIValueList.h"
 
@@ -17,8 +18,8 @@ AGUIVerticalList::~AGUIVerticalList()
 
 void AGUIVerticalList::Init()
 {
-    m_oInput.AddMapping(2, TTRUE, g_fRepeatTime);
-    m_oInput.AddMapping(3, TTRUE, g_fRepeatTime);
+    m_oInput.AddMapping(AInputMap::ACTION_Up, TTRUE, g_fRepeatTime);
+    m_oInput.AddMapping(AInputMap::ACTION_Down, TTRUE, g_fRepeatTime);
     m_oInput.Update(0.0f);
 
     m_aArrows[0].CreateBuffers(3);

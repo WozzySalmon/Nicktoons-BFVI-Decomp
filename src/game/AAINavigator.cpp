@@ -119,12 +119,12 @@ void AAINavigator::CheckProgress()
             OnReachedGoal();
         break;
     }
-    case 1:
-    case 3:
+    case AGndMotorComponent::MOVETYPE_Jump:
+    case AGndMotorComponent::MOVETYPE_Climb:
         if (TVector4::DistanceSq(m_CurrentGoal.GetGoal(), GetEntity()->GetPosition()) <= TMath::Max(s_fMinRadius, m_CurrentGoal.m_fRadius))
             OnReachedGoal();
         break;
-    case 2: {
+    case AGndMotorComponent::MOVETYPE_Fly: {
         TFLOAT fDistanceSq = TVector4::DistanceSq(m_CurrentGoal.GetGoal(), rvPosition);
         if (fDistanceSq <= m_CurrentGoal.m_fRadius || fDistanceSq <= 0.3f)
             OnReachedGoal();

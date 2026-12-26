@@ -4,6 +4,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRandom.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/APickupData.h"
 #include "game/APickupManager.h"
@@ -96,10 +97,10 @@ ATrophyMedals::ATrophyMedals(TFLOAT a_fWidth, TFLOAT a_fHeight)
     AddChildTail(&m_oName);
     UpdateText();
 
-    m_oInput.AddMapping(2, TFALSE, -1.0f);
-    m_oInput.AddMapping(3, TFALSE, -1.0f);
-    m_oInput.AddMapping(5, TFALSE, -1.0f);
-    m_oInput.AddMapping(4, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Up, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Down, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Right, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Left, TFALSE, -1.0f);
 }
 
 ATrophyMedals::~ATrophyMedals()

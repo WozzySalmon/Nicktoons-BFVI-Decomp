@@ -1,6 +1,7 @@
 // Two texts one of which is chosen.
 #include <new>
 #include "toshi/TMemory.h"
+#include "game/AInputMap.h"
 #include "game/GUIHelpers.h"
 #include "game/AGUIToggle.h"
 #include "game/AInputManager2.h"
@@ -38,13 +39,13 @@ void AGUIToggle::Tick(TFLOAT a_fDeltaTime)
 void AGUIToggle::UpdateInput(TFLOAT a_fDeltaTime)
 {
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-    if (pInput->GetButtonDown(4) == TTRUE) {
+    if (pInput->GetButtonDown(AInputMap::ACTION_Left) == TTRUE) {
         if (m_iChoice == 0)
             Choose(1);
         else if (m_iChoice == 1)
             Choose(0);
         m_fDelay = 0.2f;
-    } else if (pInput->GetButtonDown(5) == TTRUE) {
+    } else if (pInput->GetButtonDown(AInputMap::ACTION_Right) == TTRUE) {
         if (m_iChoice == 1)
             Choose(0);
         else if (m_iChoice == 0)

@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/AInputMap.h"
 #include "game/GUICommon.h"
 #include "game/AGUIValueList.h"
 
@@ -17,8 +18,8 @@ AGUIHorizontalList::~AGUIHorizontalList()
 
 void AGUIHorizontalList::Init()
 {
-    m_oInput.AddMapping(4, TTRUE, g_fRepeatTime);
-    m_oInput.AddMapping(5, TTRUE, g_fRepeatTime);
+    m_oInput.AddMapping(AInputMap::ACTION_Left, TTRUE, g_fRepeatTime);
+    m_oInput.AddMapping(AInputMap::ACTION_Right, TTRUE, g_fRepeatTime);
     m_oInput.Update(0.0f);
 
     m_aArrows[0].CreateBuffers(3);

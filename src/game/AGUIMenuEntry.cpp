@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/AInputMap.h"
 #include "game/GUICommon.h"
 #include "game/AFontManager.h"
 #include "game/GUIHelpers.h"
@@ -62,7 +63,7 @@ void AGUIMenuEntry::Init(const TWCHAR *a_wszLabel)
     TINT iNumLines = TMath::FloorToInt(pFont->GetTextHeightWrapped(a_wszLabel, fTextWidth, 1.0f) / pFont->GetLineHeight());
     TFLOAT fMargin = pFont->GetLinesMargin();
     m_oUnderline.m_oTransform.SetTranslation(0.0f, pData->m_fUnderlineOffset * ((iNumLines - 1) * fMargin + fAreaHeight) * 0.5f);
-    m_oInput.AddMapping(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, TFALSE, -1.0f);
 }
 
 void AGUIMenuEntry::UpdateSize()

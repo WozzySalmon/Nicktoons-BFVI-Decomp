@@ -53,7 +53,7 @@ void AArtistMenuState::OnRemoval()
         pState->Enter(iId);
         break;
     }
-    case 1: {
+    case CHOICE_Act2: {
         TINT iId = MENU_Act2;
         if (GetMenuID() == MENU_PauseCheats)
             iId = MENU_PauseAct2;
@@ -61,7 +61,7 @@ void AArtistMenuState::OnRemoval()
         pState->Enter(iId);
         break;
     }
-    case 2: {
+    case CHOICE_Act3: {
         TINT iId = MENU_Act3;
         if (GetMenuID() == MENU_PauseCheats)
             iId = MENU_PauseAct3;
@@ -69,7 +69,7 @@ void AArtistMenuState::OnRemoval()
         pState->Enter(iId);
         break;
     }
-    case 3: {
+    case CHOICE_Bonus1: {
         TINT iId = MENU_Bonus1;
         if (GetMenuID() == MENU_PauseCheats)
             iId = MENU_PauseBonus1;
@@ -77,7 +77,7 @@ void AArtistMenuState::OnRemoval()
         pState->Enter(iId);
         break;
     }
-    case 4: {
+    case CHOICE_Bonus2: {
         TINT iId = MENU_Bonus2;
         if (GetMenuID() == MENU_PauseCheats)
             iId = MENU_PauseBonus2;

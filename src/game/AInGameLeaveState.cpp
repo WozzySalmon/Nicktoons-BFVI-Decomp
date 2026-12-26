@@ -54,7 +54,7 @@ void AInGameLeaveState::OnRemoval()
         AGameEventManager::ms_pSingleton->m_iPaused = 0;
         break;
     }
-    case 1:
+    case CHOICE_No:
         ABaseMenuState::GoBack();
         break;
     default:

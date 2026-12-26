@@ -35,6 +35,24 @@ void AT2TextureNode::Unload()
     m_szName[0] = '\0';
 }
 
+// The formats as Print names them.
+enum TEXTUREFORMAT {
+    FORMAT_RGB565,
+    FORMAT_RGB5A3,
+    FORMAT_RGBA8,
+    FORMAT_CMPR,
+    FORMAT_Z8,
+    FORMAT_Z16,
+    FORMAT_Z24X8,
+    FORMAT_INDEX4,
+    FORMAT_INDEX8,
+    FORMAT_INDEX14X2,
+    FORMAT_INTENSITY4,
+    FORMAT_INTENSITY4A,
+    FORMAT_INTENSITY8,
+    FORMAT_INTENSITY8A
+};
+
 // Writes out what is known about the texture. The linker dropped it; only its
 // texts are left.
 void AT2TextureNode::Print()
@@ -42,46 +60,46 @@ void AT2TextureNode::Print()
     TDebug_FinalPrintf("Texture [%s]\n", m_szName);
     TDebug_FinalPrintf("\tSize (%d, %d)\n", m_pTexture->m_uiPaletteEntries, m_pTexture->m_iFormat);
     switch (m_pTexture->m_uiFlags) {
-    case 0:
+    case FORMAT_RGB565:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_RGB565'\n");
         break;
-    case 1:
+    case FORMAT_RGB5A3:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_RGB5A3'\n");
         break;
-    case 2:
+    case FORMAT_RGBA8:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_RGBA8'\n");
         break;
-    case 3:
+    case FORMAT_CMPR:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_CMPR'\n");
         break;
-    case 4:
+    case FORMAT_Z8:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_Z8'\n");
         break;
-    case 5:
+    case FORMAT_Z16:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_Z16'\n");
         break;
-    case 6:
+    case FORMAT_Z24X8:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_Z24X8'\n");
         break;
-    case 7:
+    case FORMAT_INDEX4:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_INDEX4'\n");
         break;
-    case 8:
+    case FORMAT_INDEX8:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_INDEX8'\n");
         break;
-    case 9:
+    case FORMAT_INDEX14X2:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_INDEX14X2'\n");
         break;
-    case 10:
+    case FORMAT_INTENSITY4:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_INTENSITY4'\n");
         break;
-    case 11:
+    case FORMAT_INTENSITY4A:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_INTENSITY4A'\n");
         break;
-    case 12:
+    case FORMAT_INTENSITY8:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_INTENSITY8'\n");
         break;
-    case 13:
+    case FORMAT_INTENSITY8A:
         TDebug_FinalPrintf("\tFormat: 'FORMAT_INTENSITY8A'\n");
         break;
     default:

@@ -45,7 +45,7 @@ TBOOL ACreateSaveGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         AGameStateController::ms_pSingleton->PushState(pSave);
         break;
     }
-    case 2:
+    case STATE_Saving:
         return TTRUE;
     }
     return TFALSE;

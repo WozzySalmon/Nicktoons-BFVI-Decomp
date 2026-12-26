@@ -7,6 +7,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AAssetStreaming.h"
 #include "game/ABaseMenuState.h"
@@ -48,8 +49,8 @@ TDEFINE_CLASS_NORUNTIME(AEndLevelMenuState, AGameState, 0x10000, 1);
 AEndLevelMenuState::AEndLevelMenuState(const TString8 &a_rString)
     : m_strLevel(a_rString), m_iState(STATE_Loading), m_iToMainMenu(0)
 {
-    AInputManager2::ms_pSingleton->SetContext(0);
-    m_oInput.AddMapping(1, 0, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, 0, -1.0f);
 }
 
 AEndLevelMenuState::~AEndLevelMenuState() {}

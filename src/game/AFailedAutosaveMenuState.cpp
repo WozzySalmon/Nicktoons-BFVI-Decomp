@@ -49,7 +49,7 @@ void AFailedAutosaveMenuState::OnRemoval()
         AGameStateController::ms_pSingleton->PushState((AGameState *)pState);
         break;
     }
-    case 1: {
+    case CHOICE_ContinueWithoutSaving: {
         AAutosaveManager::GetSingleton()->OnSaveFinished(SaveLoad::RESULT_Cancelled);
         AInGameDisableAutosaveState *pMenu = new (g_apPoolBlocks[0]) AInGameDisableAutosaveState();
         pMenu->Enter(MENU_DisableAutosave);

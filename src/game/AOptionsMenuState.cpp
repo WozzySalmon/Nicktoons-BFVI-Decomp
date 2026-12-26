@@ -44,7 +44,7 @@ void AOptionsMenuState::OnRemoval()
         pMenu->Enter(MENU_AudioSettings);
         break;
     }
-    case 1: {
+    case CHOICE_ControllerHelp: {
         AControllerHelpMenuState *pMenu = new AControllerHelpMenuState();
         pMenu->Enter(MENU_ControllerHelp);
         break;

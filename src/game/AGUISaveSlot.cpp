@@ -4,6 +4,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/GUIHelpers.h"
@@ -171,7 +172,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     }
     AddChildTail(&m_oContent);
     SetDimensions(fWidth + pData->m_fSlotMargin, fHeight + pData->m_fSlotMarginY);
-    m_oInput.AddMapping(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, TFALSE, -1.0f);
 }
 
 void AGUISaveSlot::SetEnabled(TBOOL a_bEnabled)

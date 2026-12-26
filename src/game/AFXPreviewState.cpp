@@ -6,6 +6,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TString8.h"
+#include "game/AInputMap.h"
 #include "game/AFXCompositionManager.h"
 #include "game/AFXPreviewState.h"
 #include "game/AModelFactory.h"
@@ -29,7 +30,7 @@ AFXPreviewState::AFXPreviewState()
 {
     m_oMovementText.SetText(TEXT_ROTATING);
     m_oHelpText.SetText(TEXT_PRESS);
-    m_oInput.AddMapping(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, TFALSE, -1.0f);
     m_oMovementText.SetAlpha(1.0f);
     m_oMovementText.m_oTransform.SetTranslation(10.0f, -10.0f);
 }
@@ -129,9 +130,9 @@ TBOOL AFXPreviewState::OnUpdate(TFLOAT a_fDeltaTime)
 
         TVector4 vPosition = TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation();
         AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-        if (pInput->GetButtonDown(3, pInput->m_aControllers[0]))
+        if (pInput->GetButtonDown(AInputMap::ACTION_Down, pInput->m_aControllers[0]))
             vPosition.y += a_fDeltaTime * 10.0f;
-        else if (pInput->GetButtonDown(2, pInput->m_aControllers[0]))
+        else if (pInput->GetButtonDown(AInputMap::ACTION_Up, pInput->m_aControllers[0]))
             vPosition.y -= a_fDeltaTime * 10.0f;
         TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->LookAt(vPosition, TVector4(0.0f, 0.0f, 0.0f, 1.0f));
         break;

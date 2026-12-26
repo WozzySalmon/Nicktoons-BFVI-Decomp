@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/AConfirmLoadLevelState.h"
@@ -159,11 +160,11 @@ void ATrophyLevels::Create()
     m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMRIGHT, T2GUIATTACHMENT_BOTTOMRIGHT);
     AddChildTail(&m_oText);
     SelectLevel(0, 0);
-    m_oInput.AddMapping(2, TFALSE, -1.0f);
-    m_oInput.AddMapping(3, TFALSE, -1.0f);
-    m_oInput.AddMapping(5, TFALSE, -1.0f);
-    m_oInput.AddMapping(4, TFALSE, -1.0f);
-    m_oInput.AddMapping(1, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Up, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Down, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Right, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Left, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, TFALSE, -1.0f);
     for (TINT i = 0; i < NUM_FINDS; i++) {
         AddChildTail(&m_aFinds[i]);
         m_aFinds[i].SetVisible(TFALSE);

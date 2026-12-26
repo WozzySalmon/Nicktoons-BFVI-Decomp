@@ -2,6 +2,7 @@
 // first load (include/game/GCStartTextState.h).
 #include <new>
 #include "toshi/TRenderName.h"
+#include "game/AInputMap.h"
 #include "game/GCStartTextState.h"
 #include "game/SaveLoadJobs.h"
 #include "game/SaveLoadSKU.h"
@@ -14,7 +15,7 @@ GCStartTextState::GCStartTextState(TINT a_iText, TINT a_iAlign, TFLOAT a_fTime, 
     m_fTime2 = a_fTime2;
     m_bWaiting = TFALSE;
     m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(a_iText), 0.0f, a_iAlign);
-    m_oButtons.AddMapping(1, 0, -1.0f);
+    m_oButtons.AddMapping(AInputMap::ACTION_Confirm, 0, -1.0f);
 }
 
 GCSaveLoadState *GCStartTextState::Run(TFLOAT a_fDeltaTime)

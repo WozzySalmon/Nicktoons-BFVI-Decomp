@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/AInputMap.h"
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
 #include "game/T2GUITextureSectionManager.h"
@@ -86,10 +87,10 @@ void AGUISlider::UpdateInput(TFLOAT a_fDeltaTime)
             m_fDelay -= a_fDeltaTime;
         } else {
             AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-            if (pInput->GetButtonDown(4) == TTRUE) {
+            if (pInput->GetButtonDown(AInputMap::ACTION_Left) == TTRUE) {
                 Step(STEP_Left);
                 m_fDelay = 0.2f;
-            } else if (pInput->GetButtonDown(5) == TTRUE) {
+            } else if (pInput->GetButtonDown(AInputMap::ACTION_Right) == TTRUE) {
                 Step(STEP_Right);
                 m_fDelay = 0.2f;
             }

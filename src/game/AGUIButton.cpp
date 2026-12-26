@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/AInputMap.h"
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
 #include "game/AFontManager.h"
@@ -137,11 +138,11 @@ void AGUIButton::Tick(TFLOAT a_fDeltaTime)
         AInputManager2 *pInput = AInputManager2::ms_pSingleton;
         switch (m_iState) {
         case STATE_Wait:
-            if (!pInput->Unk7F00A9E4() && !pInput->GetButtonDown(1))
+            if (!pInput->Unk7F00A9E4() && !pInput->GetButtonDown(AInputMap::ACTION_Confirm))
                 m_iState = STATE_Ready;
             break;
         case STATE_Ready:
-            if (pInput->GetButtonDown(1) == TTRUE) {
+            if (pInput->GetButtonDown(AInputMap::ACTION_Confirm) == TTRUE) {
                 g_pLastButtonController = pInput->m_pLastController;
                 m_iState = STATE_Pressed;
                 if (m_pfnCallback)
@@ -152,7 +153,7 @@ void AGUIButton::Tick(TFLOAT a_fDeltaTime)
             }
             break;
         case STATE_Pressed:
-            if (!pInput->Unk7F00A9E4() && !pInput->GetButtonDown(1)) {
+            if (!pInput->Unk7F00A9E4() && !pInput->GetButtonDown(AInputMap::ACTION_Confirm)) {
                 m_iState = STATE_Ready;
                 ResetColour();
             }

@@ -54,25 +54,25 @@ AInputMap::~AInputMap()
 ActionMap *AInputMap::GetActions(TINT a_iMode)
 {
     switch (a_iMode) {
-    case 0:
+    case CONTEXT_Menu:
         return &m_oActions0;
-    case 2:
+    case CONTEXT_Game:
         return &m_oActions2;
-    case 1:
+    case CONTEXT_Unused1:
         return &m_oActions1;
-    case 3:
+    case CONTEXT_Movie:
         return &m_oActions3;
-    case 4:
+    case CONTEXT_SplashScreen:
         return &m_oActions4;
-    case 5:
+    case CONTEXT_Art:
         return &m_oActions5;
-    case 6:
+    case CONTEXT_Credits:
         return &m_oActions6;
-    case 7:
+    case CONTEXT_FrontEndMovie:
         return &m_oActions7;
-    case 8:
+    case CONTEXT_Pages:
         return &m_oActions8;
-    case 9:
+    case CONTEXT_CheatEntry:
         return &m_oActions9;
     default:
         return TNULL;

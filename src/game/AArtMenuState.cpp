@@ -1,6 +1,7 @@
 // The menu with the drawings.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/AInputMap.h"
 #include "game/AArtMenuState.h"
 #include "game/AApplication.h"
 #include "game/AFullScreenPicture.h"
@@ -26,10 +27,10 @@ TClass AArtMenuState::ms_oClass("AArtMenuState", &ABaseMenuState::ms_oClass, AAr
 
 AArtMenuState::AArtMenuState() : m_iPicture(1), m_bFirst(TTRUE), m_bPromptsHidden(TFALSE)
 {
-    AInputManager2::ms_pSingleton->SetContext(5);
-    m_oInput.AddMapping(0x25, TFALSE, -1.0f);
-    m_oInput.AddMapping(0x26, TFALSE, -1.0f);
-    m_oInput.AddMapping(0, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Art);
+    m_oInput.AddMapping(AInputMap::ACTION_NextPicture, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_PreviousPicture, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Back, TFALSE, -1.0f);
     m_oInput.Update(0.0f);
 }
 
@@ -51,7 +52,7 @@ void AArtMenuState::OnActivate()
     m_oBackground.SetAlpha(1.0f);
     ABaseMenuState::OnActivate();
     PlaceButtonPrompts(3, 7, fOffset, fOffset);
-    AInputManager2::ms_pSingleton->SetContext(5);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Art);
     m_oMenu.RemoveSelf();
 }
 

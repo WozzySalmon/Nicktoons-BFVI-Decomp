@@ -14,6 +14,13 @@ class APropTrigger : public AInvisibleEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
+    // SetMessageID
+    enum {
+        MESSAGEID_Trigger,
+        MESSAGEID_TurnOff,
+        MESSAGEID_TurnOn
+    };
+
     APropTrigger();
     virtual ~APropTrigger();
 

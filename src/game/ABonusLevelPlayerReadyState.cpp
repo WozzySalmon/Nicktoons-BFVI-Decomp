@@ -4,6 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TObject.h"
 #include "toshi/TString16.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/ABonusLevelPlayerReadyState.h"
 #include "game/AInputHelper.h"
@@ -21,8 +22,8 @@ ABonusLevelPlayerReadyState::ABonusLevelPlayerReadyState(TINT a_iRound, TINT a_i
     : m_oPrompt(&AGUIManager::ms_pSingleton->m_pData->m_oPromptText)
 {
     m_iNoBack = 1;
-    AInputManager2::ms_pSingleton->SetContext(0);
-    m_oButtons.AddMapping(1, 0, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
+    m_oButtons.AddMapping(AInputMap::ACTION_Confirm, 0, -1.0f);
     m_oButtons.Update(0.0f);
     TString16 strLevel(T2Locale::ms_pSingleton->GetString(AGameEventManager::ms_pSingleton->m_iLevel + 187));
     m_strTitle.Format(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_LevelAndStageMessage), strLevel.GetString(), a_iRound + 1);

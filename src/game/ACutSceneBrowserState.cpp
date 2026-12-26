@@ -1,6 +1,7 @@
 // ACutSceneBrowserState, the menu that shows the films again.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/ACutSceneBrowserState.h"
 #include "game/AMovieState.h"
@@ -38,7 +39,7 @@ ACutSceneBrowserState::ACutSceneBrowserState()
 {
     m_pList = TNULL;
     m_bButtonHeld = TFALSE;
-    m_oMenuInput.AddMapping(1, 0, -1.0f);
+    m_oMenuInput.AddMapping(AInputMap::ACTION_Confirm, 0, -1.0f);
 }
 
 ACutSceneBrowserState::~ACutSceneBrowserState() {}

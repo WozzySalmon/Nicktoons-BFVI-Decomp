@@ -1,5 +1,6 @@
 // The buttons of the game's actions on the GameCube.
 #include <new>
+#include "game/ALocaleString.h"
 #include "game/AInputMap.h"
 #include "toshi/TInputDeviceController.h"
 
@@ -21,43 +22,43 @@ void AInputMap::CreateActions()
     Buttons oButtons;
 
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_2);
-    m_oActions0.Insert(0, oButtons);
+    m_oActions0.Insert(ACTION_Back, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_3);
-    m_oActions0.Insert(1, oButtons);
+    m_oActions0.Insert(ACTION_Confirm, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_UP);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_UP);
-    m_oActions0.Insert(2, oButtons);
+    m_oActions0.Insert(ACTION_Up, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_DOWN);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_DOWN);
-    m_oActions0.Insert(3, oButtons);
+    m_oActions0.Insert(ACTION_Down, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_LEFT);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_LEFT);
-    m_oActions0.Insert(4, oButtons);
+    m_oActions0.Insert(ACTION_Left, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_RIGHT);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_RIGHT);
-    m_oActions0.Insert(5, oButtons);
+    m_oActions0.Insert(ACTION_Right, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_SHOULDER_LEFT_1);
-    m_oActions0.Insert(9, oButtons);
+    m_oActions0.Insert(ACTION_PreviousPage, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_SHOULDER_RIGHT_1);
-    m_oActions0.Insert(8, oButtons);
+    m_oActions0.Insert(ACTION_NextPage, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_START);
-    m_oActions0.Insert(6, oButtons);
+    m_oActions0.Insert(ACTION_Pause, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_SHOULDER_RIGHT_2);
@@ -77,35 +78,35 @@ void AInputMap::CreateActions()
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_START);
-    m_oActions2.Insert(6, oButtons);
+    m_oActions2.Insert(ACTION_Pause, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_START);
-    m_oActions2.Insert(16, oButtons);
+    m_oActions2.Insert(ACTION_Join, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_SHOULDER_RIGHT_2);
-    m_oActions2.Insert(7, oButtons);
+    m_oActions2.Insert(ACTION_Status, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_3);
-    m_oActions2.Insert(12, oButtons);
+    m_oActions2.Insert(ACTION_Jump, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_4);
-    m_oActions2.Insert(13, oButtons);
+    m_oActions2.Insert(ACTION_Special, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_2);
-    m_oActions2.Insert(14, oButtons);
+    m_oActions2.Insert(ACTION_Attack, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_1);
-    m_oActions2.Insert(15, oButtons);
+    m_oActions2.Insert(ACTION_Use, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_SHOULDER_RIGHT_1);
-    m_oActions2.Insert(11, oButtons);
+    m_oActions2.Insert(ACTION_Swap, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_3);
@@ -129,139 +130,139 @@ void AInputMap::CreateActions()
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_START);
-    m_oActions3.Insert(32, oButtons);
+    m_oActions3.Insert(ACTION_SkipMovie, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_START);
-    m_oActions4.Insert(1, oButtons);
+    m_oActions4.Insert(ACTION_Confirm, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_3);
-    m_oActions5.Insert(37, oButtons);
+    m_oActions5.Insert(ACTION_NextPicture, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_4);
-    m_oActions5.Insert(38, oButtons);
+    m_oActions5.Insert(ACTION_PreviousPicture, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_2);
-    m_oActions5.Insert(0, oButtons);
+    m_oActions5.Insert(ACTION_Back, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_1);
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_2);
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_3);
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_4);
-    m_oActions6.Insert(0, oButtons);
+    m_oActions6.Insert(ACTION_Back, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_UP);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_UP);
-    m_oActions6.Insert(2, oButtons);
+    m_oActions6.Insert(ACTION_Up, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_DOWN);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_DOWN);
-    m_oActions6.Insert(3, oButtons);
+    m_oActions6.Insert(ACTION_Down, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_3);
-    m_oActions7.Insert(39, oButtons);
+    m_oActions7.Insert(ACTION_SkipFrontEndMovie, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_START);
-    m_oActions7.Insert(40, oButtons);
+    m_oActions7.Insert(ACTION_SkipFrontEndMovieStart, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_SHOULDER_LEFT_1);
-    m_oActions8.Insert(41, oButtons);
+    m_oActions8.Insert(ACTION_PagesLeft, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_SHOULDER_RIGHT_1);
-    m_oActions8.Insert(42, oButtons);
+    m_oActions8.Insert(ACTION_PagesRight, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_2);
-    m_oActions8.Insert(0, oButtons);
+    m_oActions8.Insert(ACTION_Back, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_3);
-    m_oActions8.Insert(1, oButtons);
+    m_oActions8.Insert(ACTION_Confirm, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::VIRTSTK_DPAD);
-    m_oActions0.Insert(43, oButtons);
+    m_oActions0.Insert(ACTION_Move, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_UP);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_UP);
-    m_oActions9.Insert(2, oButtons);
+    m_oActions9.Insert(ACTION_Up, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_DOWN);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_DOWN);
-    m_oActions9.Insert(3, oButtons);
+    m_oActions9.Insert(ACTION_Down, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_LEFT);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_LEFT);
-    m_oActions9.Insert(4, oButtons);
+    m_oActions9.Insert(ACTION_Left, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_DPAD_RIGHT);
     oButtons.PushBack(TInputDeviceController::VIRTBTN_STICK_LEFT_RIGHT);
-    m_oActions9.Insert(5, oButtons);
+    m_oActions9.Insert(ACTION_Right, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_1);
-    m_oActions9.Insert(45, oButtons);
+    m_oActions9.Insert(ACTION_EraseNumber, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::STICK_LEFT);
-    m_oActions9.Insert(44, oButtons);
+    m_oActions9.Insert(ACTION_ChooseNumber, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_2);
-    m_oActions9.Insert(0, oButtons);
+    m_oActions9.Insert(ACTION_Back, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_3);
-    m_oActions9.Insert(46, oButtons);
+    m_oActions9.Insert(ACTION_AcceptCode, oButtons);
 
     oButtons.Clear();
     oButtons.PushBack(TInputDeviceController::BUTTON_CONTEXT_4);
-    m_oActions9.Insert(1, oButtons);
+    m_oActions9.Insert(ACTION_Confirm, oButtons);
 }
 
 void AInputMap::CreateTexts()
 {
-    m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_UP, 429).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_RIGHT, 430).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_DOWN, 431).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_LEFT, 432).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_SELECT, 433).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_START, 434).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_STICK_LEFT, 435).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_STICK_RIGHT, 436).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_CONTEXT_1, 437).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_CONTEXT_2, 438).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_CONTEXT_3, 439).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_CONTEXT_4, 440).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_SHOULDER_LEFT_1, 441).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_SHOULDER_LEFT_2, 442).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_SHOULDER_RIGHT_1, 443).GetNode();
-    m_oTexts.Insert(TInputDeviceController::BUTTON_SHOULDER_RIGHT_2, 444).GetNode();
-    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_LEFT_UP, 445).GetNode();
-    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_LEFT_RIGHT, 446).GetNode();
-    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_LEFT_DOWN, 447).GetNode();
-    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_LEFT_LEFT, 448).GetNode();
-    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_RIGHT_UP, 449).GetNode();
-    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_RIGHT_RIGHT, 450).GetNode();
-    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_RIGHT_DOWN, 451).GetNode();
-    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_RIGHT_LEFT, 452).GetNode();
-    m_oTexts.Insert(TInputDeviceController::VIRTSTK_DPAD, 456).GetNode();
-    m_oTexts.Insert(TInputDeviceController::STICK_LEFT, 453).GetNode();
-    m_oTexts.Insert(TInputDeviceController::STICK_RIGHT, 454).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_UP, ALocaleString::ControllerInput_button_dpad_up).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_RIGHT, ALocaleString::ControllerInput_button_dpad_right).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_DOWN, ALocaleString::ControllerInput_button_dpad_down).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_DPAD_LEFT, ALocaleString::ControllerInput_button_dpad_left).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_SELECT, ALocaleString::ControllerInput_button_select).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_START, ALocaleString::ControllerInput_button_start).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_STICK_LEFT, ALocaleString::ControllerInput_button_stick_left).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_STICK_RIGHT, ALocaleString::ControllerInput_button_stick_right).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_CONTEXT_1, ALocaleString::ControllerInput_button_context_1).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_CONTEXT_2, ALocaleString::ControllerInput_button_context_2).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_CONTEXT_3, ALocaleString::ControllerInput_button_context_3).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_CONTEXT_4, ALocaleString::ControllerInput_button_context_4).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_SHOULDER_LEFT_1, ALocaleString::ControllerInput_button_shoulder_left_1).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_SHOULDER_LEFT_2, ALocaleString::ControllerInput_button_shoulder_left_2).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_SHOULDER_RIGHT_1, ALocaleString::ControllerInput_button_shoulder_right_1).GetNode();
+    m_oTexts.Insert(TInputDeviceController::BUTTON_SHOULDER_RIGHT_2, ALocaleString::ControllerInput_button_shoulder_right_2).GetNode();
+    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_LEFT_UP, ALocaleString::ControllerInput_virtbtn_stick_left_up).GetNode();
+    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_LEFT_RIGHT, ALocaleString::ControllerInput_virtbtn_stick_left_right).GetNode();
+    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_LEFT_DOWN, ALocaleString::ControllerInput_virtbtn_stick_left_down).GetNode();
+    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_LEFT_LEFT, ALocaleString::ControllerInput_virtbtn_stick_left_left).GetNode();
+    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_RIGHT_UP, ALocaleString::ControllerInput_virtbtn_stick_right_up).GetNode();
+    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_RIGHT_RIGHT, ALocaleString::ControllerInput_virtbtn_stick_right_right).GetNode();
+    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_RIGHT_DOWN, ALocaleString::ControllerInput_virtbtn_stick_right_down).GetNode();
+    m_oTexts.Insert(TInputDeviceController::VIRTBTN_STICK_RIGHT_LEFT, ALocaleString::ControllerInput_virtbtn_stick_right_left).GetNode();
+    m_oTexts.Insert(TInputDeviceController::VIRTSTK_DPAD, ALocaleString::ControllerSymbol_Dpad).GetNode();
+    m_oTexts.Insert(TInputDeviceController::STICK_LEFT, ALocaleString::ControllerInput_stick_left).GetNode();
+    m_oTexts.Insert(TInputDeviceController::STICK_RIGHT, ALocaleString::ControllerInput_stick_right).GetNode();
 }
 
 template <> void Buttons::PushBack(const TINT &a_rItem)

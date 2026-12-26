@@ -106,7 +106,7 @@ void APreNewGameMenuState::OnRemoval()
         pMenu->Enter(MENU_NewGame);
         break;
     }
-    case 3: {
+    case STATE_NoFile: {
         if (AAutosaveManager::GetSingleton()->WasCardChanged())
             CopyGameToSlot();
         AConfirmCreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) AConfirmCreateSaveGameMenuState();
@@ -114,7 +114,7 @@ void APreNewGameMenuState::OnRemoval()
         pMenu->Enter(MENU_ConfirmCreateSaveGame);
         break;
     }
-    case 4: {
+    case STATE_CardFormatted: {
         if (AAutosaveManager::GetSingleton()->WasCardChanged())
             CopyGameToSlot();
         ACreateSaveGameMenuState *pMenu = new (g_apPoolBlocks[0]) ACreateSaveGameMenuState();
@@ -122,7 +122,7 @@ void APreNewGameMenuState::OnRemoval()
         pMenu->Enter(MENU_CreateSaveGame);
         break;
     }
-    case 6:
+    case STATE_NoSave:
         FreeSaveFile();
         if (!AAutosaveManager::GetSingleton()->WasCardChanged()) {
             g_oTheApp.SetSlot(0);
@@ -133,7 +133,7 @@ void APreNewGameMenuState::OnRemoval()
             AGameEventManager::ms_pSingleton->DoEvent(TString8("A1L1-001"), 0);
         }
         break;
-    case 7:
+    case STATE_Cancelled:
         FreeSaveFile();
         if (!AAutosaveManager::GetSingleton()->WasCardChanged())
             GoBack();

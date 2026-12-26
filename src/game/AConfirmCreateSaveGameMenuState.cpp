@@ -54,7 +54,7 @@ void AConfirmCreateSaveGameMenuState::OnRemoval()
         pMenu->Enter(MENU_CreateSaveGame);
         break;
     }
-    case 1: {
+    case CHOICE_No: {
         FreeSaveFile();
         TBOOL bFlag = AAutosaveManager::GetSingleton()->WasCardChanged();
         if (bFlag) {

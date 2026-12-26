@@ -2,6 +2,7 @@
 // bonus level.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AConfirmationState.h"
 #include "game/ABonusLevelSucceedTimeMenuState.h"
@@ -38,8 +39,8 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
 {
     m_oController = APlayerManager::ms_pSingleton->GetPlayerAt(a_iPlayer)->m_oController;
     m_iNoBack = 1;
-    AInputManager2::ms_pSingleton->SetContext(0);
-    m_oInput.AddMapping(1, 0, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, 0, -1.0f);
     m_oInput.Update(0.0f);
     ABonusGame *pBonus = ABonusGame::ms_pSingleton;
     TINT iWinner = pBonus->GetRoundWinner(a_iRound);

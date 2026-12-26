@@ -79,8 +79,8 @@ TBOOL ACheckAutosaveMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         AGameStateController::ms_pSingleton->PushState(pAutosave);
         break;
     }
-    case 3:
-    case 4:
+    case STATE_Enabled:
+    case STATE_Disabled:
         return TTRUE;
     }
     return TFALSE;

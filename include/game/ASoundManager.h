@@ -71,6 +71,16 @@ struct ASoundBankDefs {
 // A sound in Sound.trb (0x58 bytes). Its samples are split over tracks: the
 // first track has the first samples and so on.
 struct ASoundDef {
+    // m_pTrackModes; GetNextSample treats each three alike
+    enum {
+        TRACKMODE_InTurn1 = 1,
+        TRACKMODE_InTurn2,
+        TRACKMODE_InTurn3,
+        TRACKMODE_Random1,
+        TRACKMODE_Random2,
+        TRACKMODE_Random3
+    };
+
     // Which of the samples a_iStart..a_iEnd - 1 (track a_iTrack) to play next:
     // in turn or at random, by the track's mode; a_rPlayed remembers them.
     TINT GetNextSample(TINT a_iTrack, TUINT a_uiFlags, TSoundIntArray &a_rPlayed, TINT a_iStart, TINT a_iEnd);

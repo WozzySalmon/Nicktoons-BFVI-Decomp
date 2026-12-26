@@ -2,6 +2,7 @@
 // paths.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AInputMap.h"
 #include "game/AAINavigator.h"
 #include "game/AGameCamera.h"
 #include "game/APathfindingComponent.h"
@@ -101,7 +102,7 @@ void APropWalkTo::Trigger()
         ((AGameCamera *)TSingleton<ACameraManager>::ms_pSingleton->m_apCameras[ACameraManager::CAMERA_Game])->m_bReset = TTRUE;
     }
     FindPlayers();
-    AInputManager2::ms_pSingleton->SetContext(3);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Movie);
     for (TINT i = 0; i < m_iNumCharacters; i++) {
         if (!m_apPlayers[i]) {
             m_abDone[i] = TTRUE;
@@ -164,7 +165,7 @@ void APropWalkTo::Finish()
     m_bActive = TFALSE;
     m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_AlwaysUpdate;
     if (g_apCameraManager[0]->m_iCurrentCamera != ACameraManager::CAMERA_Scripted)
-        AInputManager2::ms_pSingleton->SetContext(2);
+        AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Game);
 }
 
 void APropWalkTo::StartPoint(TINT a_iCharacter)

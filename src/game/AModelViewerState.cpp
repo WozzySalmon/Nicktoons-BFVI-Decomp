@@ -7,6 +7,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TTRB.h"
 #include "toshi/TModelSceneObject.h"
+#include "game/AInputMap.h"
 #include "game/AAssetStreaming.h"
 #include "game/AMainThreadJob.h"
 #include "game/AModel.h"
@@ -21,7 +22,7 @@
 AModelViewerState::AModelViewerState()
     : m_iUnused2C(0), m_bLoaded(TFALSE), m_iSequence(-1)
 {
-    AInputManager2::ms_pSingleton->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
 }
 
 AModelViewerState::~AModelViewerState() {}
@@ -62,7 +63,7 @@ TBOOL AModelViewerState::OnUpdate(TFLOAT a_fDeltaTime)
                 pAnimations->AddAnim(m_iSequence, 0.15f, 1.0f, 1.0f);
             }
         }
-        if (AInputManager2::ms_pSingleton->GetButtonDown(1, AInputManager2::ms_pSingleton->m_aControllers[0]))
+        if (AInputManager2::ms_pSingleton->GetButtonDown(AInputMap::ACTION_Confirm, AInputManager2::ms_pSingleton->m_aControllers[0]))
             PlayNext();
     }
     return AGameState::OnUpdate(a_fDeltaTime);

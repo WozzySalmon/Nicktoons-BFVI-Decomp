@@ -36,9 +36,9 @@ TBOOL APreLoadGameMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         AGameStateController::ms_pSingleton->PushState(pLoad);
         break;
     }
-    case 3:
-    case 4:
-    case 5:
+    case STATE_HasGames:
+    case STATE_NoGames:
+    case STATE_Failed:
         return TTRUE;
     }
     return TFALSE;
@@ -68,7 +68,7 @@ void APreLoadGameMenuState::OnRemoval()
         pMenu->Enter(MENU_LoadGame);
         break;
     }
-    case 4: {
+    case STATE_NoGames: {
         ANoUsedSlotsMenuState *pMenu = new (g_apPoolBlocks[0]) ANoUsedSlotsMenuState();
         pMenu->Enter(MENU_NoUsedSlots);
         FreeSaveFile();

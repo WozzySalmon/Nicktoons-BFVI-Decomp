@@ -23,6 +23,53 @@ struct AInputMapButtonComparator {
 // game/AInputMap.cpp, the tables in game/AInputMapGC.cpp.
 class AInputMap {
 public:
+    // Where the actions are looked up (AInputManager2::SetContext)
+    enum {
+        CONTEXT_Menu,
+        CONTEXT_Unused1,
+        CONTEXT_Game,
+        CONTEXT_Movie,
+        CONTEXT_SplashScreen,
+        CONTEXT_Art,
+        CONTEXT_Credits,
+        CONTEXT_FrontEndMovie,
+        CONTEXT_Pages,
+        CONTEXT_CheatEntry
+    };
+
+    // What a button does. APlayerEntity has the ones for playing, too; 17 to 21 aren't
+    // used
+    enum {
+        ACTION_Back,
+        ACTION_Confirm,
+        ACTION_Up,
+        ACTION_Down,
+        ACTION_Left,
+        ACTION_Right,
+        ACTION_Pause,
+        ACTION_Status,
+        ACTION_NextPage,
+        ACTION_PreviousPage,
+        ACTION_Swap = 11,
+        ACTION_Jump,
+        ACTION_Special,
+        ACTION_Attack,
+        ACTION_Use,
+        ACTION_Join,
+        ACTION_SkipMovie = 32,
+        ACTION_NextPicture = 37,
+        ACTION_PreviousPicture,
+        ACTION_SkipFrontEndMovie,
+        ACTION_SkipFrontEndMovieStart,
+        ACTION_PagesLeft,
+        ACTION_PagesRight,
+        ACTION_Move,
+        ACTION_ChooseNumber,
+        ACTION_EraseNumber,
+        ACTION_AcceptCode,
+        ACTION_None = 48
+    };
+
     enum { NUM_MODES = 10 };
 
     // The buttons of an action (TInputDeviceController's).

@@ -70,7 +70,7 @@ void AConfirmLoadLevelState::OnRemoval()
         AGameEventManager::ms_pSingleton->GoToLevel(m_strLevel, 1);
         return;
     }
-    case 1:
+    case CHOICE_No:
         GoBack();
         break;
     default:

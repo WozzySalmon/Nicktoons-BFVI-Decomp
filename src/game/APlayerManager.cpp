@@ -1,6 +1,7 @@
 // The players: who has which controller and which character.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/AInputMap.h"
 #include "game/APlayerManager.h"
 #include "game/AConsoleVar.h"
 #include "game/APlayerBehaviour.h"
@@ -322,7 +323,7 @@ void APlayerManager::Update(TFLOAT a_fDeltaTime)
     if (!AGameEventManager::ms_pSingleton->IsInBonusLevel()) {
         for (TINT i = 0; i < pInput->GetConnectedDeviceCount(); i++) {
             AInputDeviceHandle *pController = pInput->GetControllerHandle(i);
-            if (!HasController(*pController) && pInput->GetButtonDown(0x10, *pController)) {
+            if (!HasController(*pController) && pInput->GetButtonDown(AInputMap::ACTION_Join, *pController)) {
                 APlayerEntity *pCharacter = GetFreeCharacter();
                 if (pCharacter != TNULL) {
                     for (TINT j = 0; j < m_oPlayers.Size(); j++) {

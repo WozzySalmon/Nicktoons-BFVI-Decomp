@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/AInputMap.h"
 #include "game/GUICommon.h"
 #include "game/AGUIPages.h"
 #include "game/AInputManager2.h"
@@ -24,11 +25,11 @@ AGUIPages::~AGUIPages()
 
 void AGUIPages::Init()
 {
-    AInputManager2::ms_pSingleton->SetContext(8);
-    m_oInput.AddMapping(0x29, TFALSE, -1.0f);
-    m_oInput.AddMapping(0x2A, TFALSE, -1.0f);
-    m_oInput.AddMapping(0, TFALSE, -1.0f);
-    m_oInput.AddMapping(1, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Pages);
+    m_oInput.AddMapping(AInputMap::ACTION_PagesLeft, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_PagesRight, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Back, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, TFALSE, -1.0f);
 
     TFLOAT fWidth, fHeight;
     g_pGUI->GetRootElement()->GetDimensions(fWidth, fHeight);

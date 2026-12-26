@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
+#include "game/AInputMap.h"
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
@@ -248,7 +249,7 @@ void AGUIMenu::UpdateInput(TFLOAT a_fDeltaTime)
             m_fDelay -= a_fDeltaTime;
         } else {
             AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-            if (pInput->GetButtonDown(2) == TTRUE) {
+            if (pInput->GetButtonDown(AInputMap::ACTION_Up) == TTRUE) {
                 TINT iOld = m_iCurrent;
                 AGUIFrame *pEntry;
                 do {
@@ -261,7 +262,7 @@ void AGUIMenu::UpdateInput(TFLOAT a_fDeltaTime)
                     MarkCurrent();
                     PlaySound(SOUND_Move);
                 }
-            } else if (pInput->GetButtonDown(3) == TTRUE) {
+            } else if (pInput->GetButtonDown(AInputMap::ACTION_Down) == TTRUE) {
                 TINT iOld = m_iCurrent;
                 AGUIFrame *pEntry;
                 do {

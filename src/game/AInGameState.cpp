@@ -6,6 +6,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TParticleSystem.h"
 #include "toshi/TRenderInterface.h"
+#include "game/AInputMap.h"
 #include "game/AAINetwork.h"
 #include "game/AApplication.h"
 #include "game/AAutosaveManager.h"
@@ -62,7 +63,7 @@ AInGameState::AInGameState()
     : m_bEnd(TFALSE), m_iUnused30(0), m_iUnused34(0), m_iState(STATE_Start), m_strLevel(AGameEventManager::ms_pSingleton->GetCurrentLevelName()), m_bHasTarget(TFALSE),
       m_vTarget(TVector4::VEC_ZERO), m_bToMainMenu(TFALSE), m_bLastMovie(TFALSE), m_bFadedIn(TFALSE)
 {
-    AInputManager2::ms_pSingleton->SetContext(2);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Game);
     if (!AGameEventManager::ms_pSingleton->IsInBonusLevel() || APlayerManager::ms_pSingleton->m_oPlayers.Size() == 0 || AGameEventManager::ms_pSingleton->IsInSecretBonusLevel())
         APlayerManager::ms_pSingleton->AssignCharacters();
 }
@@ -257,7 +258,7 @@ void AInGameState::OnRemoval()
 
 void AInGameState::OnActivate()
 {
-    AInputManager2::ms_pSingleton->SetContext(2);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Game);
     m_oButtons.Reset();
     g_oTheApp.SetRenderWorld(TTRUE);
     g_oTheApp.SetPaused(AStaticCVars::cvPauseGame.GetBool());

@@ -2,6 +2,7 @@
 // (include/game/AAINetworkCreationState.h), from Nicktoons Unite!'s.
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/AInputMap.h"
 #include "game/AAINetworkCreationState.h"
 #include "game/AAINetwork.h"
 #include "game/AStaticCVars.h"
@@ -56,7 +57,7 @@ AAINetworkCreationState::AAINetworkCreationState()
     m_pKeys->AddButton(TInputDeviceKeyboard::KEY_DECIMAL);
     m_pKeys->AddButton(TInputDeviceKeyboard::KEY_ADD);
     m_pKeys->AddButton(TInputDeviceKeyboard::KEY_SUBTRACT);
-    AInputManager2::ms_pSingleton->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
     TUtil::MemClear(m_apButtons, sizeof(m_apButtons));
     m_pSelf = this;
 }

@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TObject.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AInGamePopUpState.h"
 #include "game/GUICommon.h"
@@ -22,7 +23,7 @@ void AInGamePopUpState::OnInsertion()
     m_oMenu.AddButton(wszButton, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
-    m_oInput.AddMapping(6, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Pause, TFALSE, -1.0f);
     m_oInput.Update(0.0f);
     ABaseMenuState::OnInsertion();
 }

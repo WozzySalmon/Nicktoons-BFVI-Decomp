@@ -271,12 +271,12 @@ void AMusicManager::Update(TFLOAT a_fDeltaTime)
         }
         return;
     }
-    case 2:
+    case STATE_Waiting:
         m_fRestartTime -= a_fDeltaTime;
         if (m_fRestartTime <= 0.0f)
             QueuePlay(m_iTrack, 1.0f, 30.0f);
         break;
-    case 0:
+    case STATE_Stopped:
         break;
     }
 }

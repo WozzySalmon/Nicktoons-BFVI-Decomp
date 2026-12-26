@@ -1,6 +1,7 @@
 // Unit 0x7F013A94-0x7F014BB4: ASoundDebugState, the sound test, and the
 // element that shows the list of sounds.
 #include <new>
+#include "game/AInputMap.h"
 #include "game/ABaseEntity.h"
 #include "game/ACamera.h"
 #include "game/ALight.h"
@@ -116,7 +117,7 @@ void ASoundTestList::CreateRows()
     AMusicManager::ms_pSingleton->QueueFadeOut(1.0f);
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
     m_iOldMask = pInput->m_iContext;
-    pInput->SetContext(0);
+    pInput->SetContext(AInputMap::CONTEXT_Menu);
 
     TFLOAT fHeight = 0.0f;
     for (TINT i = 0; i < NUM_ROWS; i++) {
@@ -136,11 +137,11 @@ void ASoundTestList::CreateRows()
     T2GUIElement *pThis = this;
     pThis->SetDimensions(640.0f, fHeight);
     SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
-    m_oButtons.AddMapping(2, 0, -1.0f);
-    m_oButtons.AddMapping(3, 0, -1.0f);
-    m_oButtons.AddMapping(4, 0, -1.0f);
-    m_oButtons.AddMapping(5, 0, -1.0f);
-    m_oButtons.AddMapping(1, 0, -1.0f);
+    m_oButtons.AddMapping(AInputMap::ACTION_Up, 0, -1.0f);
+    m_oButtons.AddMapping(AInputMap::ACTION_Down, 0, -1.0f);
+    m_oButtons.AddMapping(AInputMap::ACTION_Left, 0, -1.0f);
+    m_oButtons.AddMapping(AInputMap::ACTION_Right, 0, -1.0f);
+    m_oButtons.AddMapping(AInputMap::ACTION_Confirm, 0, -1.0f);
 }
 
 void ASoundTestList::Tick(TFLOAT a_fDeltaTime)
@@ -261,7 +262,7 @@ void ASoundTestList::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
 {
     TBOOL bStep = IsStepDue(a_fDeltaTime);
     AInputManager2 *pInput = AInputManager2::ms_pSingleton;
-    if (pInput->GetButtonDown(5) == 1) {
+    if (pInput->GetButtonDown(AInputMap::ACTION_Right) == 1) {
         if (bStep == TTRUE) {
             if (m_fHeldTime >= 2.5f)
                 a_riValue += 25;
@@ -271,7 +272,7 @@ void ASoundTestList::ChangeValue(TINT &a_riValue, TFLOAT a_fDeltaTime)
                 a_riValue += 1;
         }
         m_fHeldTime += a_fDeltaTime;
-    } else if (pInput->GetButtonDown(4) == 1) {
+    } else if (pInput->GetButtonDown(AInputMap::ACTION_Left) == 1) {
         if (bStep == TTRUE) {
             if (m_fHeldTime >= 2.5f)
                 a_riValue -= 25;
@@ -319,7 +320,7 @@ TBOOL ASoundDebugState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ASoundDebugState::OnInsertion()
 {
-    m_oButtons.AddMapping(6, 0, -1.0f);
+    m_oButtons.AddMapping(AInputMap::ACTION_Pause, 0, -1.0f);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oList);
     AGameState::OnInsertion();
 }
@@ -340,7 +341,7 @@ void ASoundDebugState::OnRemoval()
 
 void ASoundDebugState::OnActivate()
 {
-    AInputManager2::ms_pSingleton->SetContext(0);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
     AGameState::OnActivate();
 }
 

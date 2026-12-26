@@ -4,6 +4,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TObject.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/ATrophyViewerState.h"
@@ -54,10 +55,10 @@ void ATrophyViewerState::OnInsertion()
     AMusicManager *pMusic = AMusicManager::ms_pSingleton;
     pMusic->StopAll();
     pMusic->QueuePlay(0x1D, 1.0f, 30.0f);
-    AInputManager2::ms_pSingleton->SetContext(0);
-    m_oInput.AddMapping(0, TFALSE, -1.0f);
-    m_oInput.AddMapping(8, TFALSE, -1.0f);
-    m_oInput.AddMapping(9, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
+    m_oInput.AddMapping(AInputMap::ACTION_Back, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_NextPage, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_PreviousPage, TFALSE, -1.0f);
     TINT iGroups = g_iRenderMask & ~1;
     iGroups &= ~8;
     SetRenderMask(iGroups);
@@ -81,14 +82,14 @@ void ATrophyViewerState::OnInsertion()
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
     m_pPrompts = new (g_apPoolBlocks[0]) T2GUIRectangle();
-    m_pBack = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_Exit));
+    m_pBack = new (g_apPoolBlocks[0]) AButtonPrompt(AInputMap::CONTEXT_Menu, AInputMap::ACTION_Back, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_Exit));
     m_pBack->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     TFLOAT fX = m_pBack->GetWidth() + 30.0f;
-    m_pPlay = new (g_apPoolBlocks[0]) AButtonPrompt(0, 1, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_PlayLevelNoQuestionMark));
+    m_pPlay = new (g_apPoolBlocks[0]) AButtonPrompt(AInputMap::CONTEXT_Menu, AInputMap::ACTION_Confirm, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_PlayLevelNoQuestionMark));
     m_pPlay->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     m_pPlay->SetTransform(fX, 0.0f, 0.0f);
     fX += m_pPlay->GetWidth() + 30.0f;
-    m_pMove = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0x2B, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_Select));
+    m_pMove = new (g_apPoolBlocks[0]) AButtonPrompt(AInputMap::CONTEXT_Menu, AInputMap::ACTION_Move, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_Select));
     m_pMove->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     m_pMove->SetTransform(fX, 0.0f, 0.0f);
     fX += m_pMove->GetWidth();

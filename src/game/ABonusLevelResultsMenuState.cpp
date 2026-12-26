@@ -2,6 +2,7 @@
 // played.
 #include <new>
 #include "toshi/TEmptyName.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AConfirmationState.h"
 #include "game/ABonusLevelResultsMenuState.h"
@@ -38,8 +39,8 @@ void ABonusLevelResultsMenuState::Init()
 {
     APlayerManager::ms_pSingleton->m_oPlayers.Size();
     m_iNoBack = 1;
-    AInputManager2::ms_pSingleton->SetContext(0);
-    m_oInput.AddMapping(1, 0, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Menu);
+    m_oInput.AddMapping(AInputMap::ACTION_Confirm, 0, -1.0f);
     m_oInput.Update(0.0f);
     ABonusGame *pBonus = ABonusGame::ms_pSingleton;
     TINT iWinner = pBonus->GetWinner();

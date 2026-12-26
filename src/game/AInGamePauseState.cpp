@@ -5,6 +5,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AAudioSettingsMenuState.h"
 #include "game/AAutosaveManager.h"
@@ -60,7 +61,7 @@ void AInGamePauseState::OnInsertion()
         m_oMenu.AddButton(wszLeave, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oMenu.Layout(0);
-    m_oInput.AddMapping(6, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_Pause, TFALSE, -1.0f);
     m_oInput.Update(0.0f);
     StartFades();
 

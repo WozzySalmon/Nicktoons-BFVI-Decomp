@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/AApplication.h"
 #include "game/GUICommon.h"
@@ -46,9 +47,9 @@ void ACheatPanel::Init()
     AddChildTail(&m_oBox);
     AddChildTail(&m_oKeys);
     AddChildTail(&m_oCode);
-    AInputManager2::ms_pSingleton->SetContext(9);
-    m_oInput.AddMapping(0x2D, TFALSE, -1.0f);
-    m_oInput.AddMapping(0x2E, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_CheatEntry);
+    m_oInput.AddMapping(AInputMap::ACTION_EraseNumber, TFALSE, -1.0f);
+    m_oInput.AddMapping(AInputMap::ACTION_AcceptCode, TFALSE, -1.0f);
     const TVector2 *pPositions = pData->m_avCheatPrompts;
     for (TINT i = 0; i < NUM_PROMPTS; i++) {
         m_aPrompts[i].m_oTransform.SetTranslation(pPositions[i].x, pPositions[i].y);

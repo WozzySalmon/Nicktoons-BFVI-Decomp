@@ -1,6 +1,7 @@
 // The screen for the cheats' codes.
 #include <new>
 #include "toshi/TObject.h"
+#include "game/AInputMap.h"
 #include "game/ACheatsEntryMenuState.h"
 #include "game/GUICommon.h"
 #include "game/AInputManager2.h"
@@ -12,8 +13,8 @@ ACheatsEntryMenuState::ACheatsEntryMenuState()
 {
     m_oMenu.Hide();
     m_iShowPrompts = 0;
-    AInputManager2::ms_pSingleton->SetContext(9);
-    m_oInput.AddMapping(0, TFALSE, -1.0f);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_CheatEntry);
+    m_oInput.AddMapping(AInputMap::ACTION_Back, TFALSE, -1.0f);
 }
 
 ACheatsEntryMenuState::~ACheatsEntryMenuState()
@@ -30,7 +31,7 @@ void ACheatsEntryMenuState::OnInsertion()
 void ACheatsEntryMenuState::OnActivate()
 {
     ABaseMenuState::OnActivate();
-    AInputManager2::ms_pSingleton->SetContext(9);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_CheatEntry);
 }
 
 void ACheatsEntryMenuState::OnRemoval()

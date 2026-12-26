@@ -1,5 +1,6 @@
 // The game's progress.
 #include <new>
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/GUICommon.h"
 #include "toshi/T2Locale.h"
@@ -116,7 +117,7 @@ AGameEventManager::AGameEventManager()
       m_iUnused3E0(0), m_iContinuing(0), m_iSecretBonus(0), m_iInLevel(0), m_pLoadingText(TNULL), m_bShowLoading(TFALSE), m_iOldGroups(0)
 {
     Load();
-    AInputManager2::ms_pSingleton->SetContext(2);
+    AInputManager2::ms_pSingleton->SetContext(AInputMap::CONTEXT_Game);
 }
 
 AGameEventManager::~AGameEventManager()

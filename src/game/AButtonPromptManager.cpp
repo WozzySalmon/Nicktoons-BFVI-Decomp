@@ -3,24 +3,25 @@
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
+#include "game/AInputMap.h"
 #include "game/ALocaleString.h"
 #include "game/GUICommon.h"
 #include "game/AButtonPromptManager.h"
 
 AButtonPromptManager *AButtonPromptManager::ms_pSingleton = TNULL;
 
-extern const AButtonPromptManager::Prompt g_aButtonPrompts0[] = { { 0, 1, ALocaleString::ButtonPrompt_Confirm } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts1[] = { { 0, 1, ALocaleString::ButtonPrompt_Confirm }, { 0, 0, ALocaleString::ButtonPrompt_Cancel } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts2[] = { { 0, 0, ALocaleString::ButtonPrompt_Back } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts3[] = { { 5, 0x26, ALocaleString::ButtonPrompt_Previous }, { 5, 0x25, ALocaleString::ButtonPrompt_Next }, { 5, 0, ALocaleString::ButtonPrompt_Exit } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts4[] = { { 6, 0, ALocaleString::ButtonPrompt_Exit } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts5[] = { { 9, 0x2C, ALocaleString::ButtonPrompt_ChooseNumber } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts6[] = { { 9, 1, ALocaleString::ButtonPrompt_EnterNumber } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts7[] = { { 9, 0x2D, ALocaleString::ButtonPrompt_EraseNumber } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts8[] = { { 9, 0x2E, ALocaleString::ButtonPrompt_AcceptCode } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts9[] = { { 9, 0, ALocaleString::ButtonPrompt_Cancel } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts10[] = { { 0, 1, ALocaleString::ButtonPrompt_PlayAgain }, { 0, 0, ALocaleString::ButtonPrompt_Exit } };
-extern const AButtonPromptManager::Prompt g_aButtonPrompts11[] = { { 2, 7, ALocaleString::ButtonPrompt_Rewards } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts0[] = { { AInputMap::CONTEXT_Menu, AInputMap::ACTION_Confirm, ALocaleString::ButtonPrompt_Confirm } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts1[] = { { AInputMap::CONTEXT_Menu, AInputMap::ACTION_Confirm, ALocaleString::ButtonPrompt_Confirm }, { AInputMap::CONTEXT_Menu, AInputMap::ACTION_Back, ALocaleString::ButtonPrompt_Cancel } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts2[] = { { AInputMap::CONTEXT_Menu, AInputMap::ACTION_Back, ALocaleString::ButtonPrompt_Back } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts3[] = { { AInputMap::CONTEXT_Art, AInputMap::ACTION_PreviousPicture, ALocaleString::ButtonPrompt_Previous }, { AInputMap::CONTEXT_Art, AInputMap::ACTION_NextPicture, ALocaleString::ButtonPrompt_Next }, { AInputMap::CONTEXT_Art, AInputMap::ACTION_Back, ALocaleString::ButtonPrompt_Exit } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts4[] = { { AInputMap::CONTEXT_Credits, AInputMap::ACTION_Back, ALocaleString::ButtonPrompt_Exit } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts5[] = { { AInputMap::CONTEXT_CheatEntry, AInputMap::ACTION_ChooseNumber, ALocaleString::ButtonPrompt_ChooseNumber } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts6[] = { { AInputMap::CONTEXT_CheatEntry, AInputMap::ACTION_Confirm, ALocaleString::ButtonPrompt_EnterNumber } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts7[] = { { AInputMap::CONTEXT_CheatEntry, AInputMap::ACTION_EraseNumber, ALocaleString::ButtonPrompt_EraseNumber } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts8[] = { { AInputMap::CONTEXT_CheatEntry, AInputMap::ACTION_AcceptCode, ALocaleString::ButtonPrompt_AcceptCode } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts9[] = { { AInputMap::CONTEXT_CheatEntry, AInputMap::ACTION_Back, ALocaleString::ButtonPrompt_Cancel } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts10[] = { { AInputMap::CONTEXT_Menu, AInputMap::ACTION_Confirm, ALocaleString::ButtonPrompt_PlayAgain }, { AInputMap::CONTEXT_Menu, AInputMap::ACTION_Back, ALocaleString::ButtonPrompt_Exit } };
+extern const AButtonPromptManager::Prompt g_aButtonPrompts11[] = { { AInputMap::CONTEXT_Game, AInputMap::ACTION_Status, ALocaleString::ButtonPrompt_Rewards } };
 
 extern const AButtonPromptManager::Set g_aButtonPromptSets[] = {
     { g_aButtonPrompts0, sizeof(g_aButtonPrompts0) / sizeof(g_aButtonPrompts0[0]) },
