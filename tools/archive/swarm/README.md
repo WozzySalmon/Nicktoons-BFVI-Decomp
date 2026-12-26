@@ -3,7 +3,7 @@
 The function swarm: cheap models on small unmatched functions, each in its
 own worktree, judged by `gate.py`, landed by `land.py` after review. How to
 run it, what the gate checks, the review checklist and the lessons learned:
-[`docs/swarm.md`](../../docs/swarm.md).
+[`swarm.md`](swarm.md).
 
 - `fnswarm.py`: the runner (worker slots, rate limits, job claims).
 - `gate.py`: judges one finished job.

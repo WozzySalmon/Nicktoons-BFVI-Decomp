@@ -1,10 +1,56 @@
-# Archive: scratch scripts from the matching work
+# Archive: retired tools
+
+Nothing here is kept working. Every function matches now, so tools that look for differences find none.
+
+- [`unmatched/`](#unmatched-tools-for-functions-that-had-no-match-yet): tools of this repo that were for writing functions, linking files
+  for the first time and naming libraries. Retired on 2026-12-26.
+- [`swarm/`](swarm/README.md): the runner that gave small functions to many cheap models, with its
+  gate and its lessons ([`swarm.md`](swarm/swarm.md)). Retired on 2026-12-26.
+- `linking/`, `matching/`, `drafts/`: scratch scripts (below).
+
+To run a tool from `unmatched/` or `swarm/`, take the last version where all of them worked:
+`git checkout 06b8637`.
+
+## `unmatched/`: Tools for functions that had no match yet
+
+| File | What it did |
+|---|---|
+| `argflow.py` | Find arguments that a declaration may be missing. |
+| `argorder.py` | Flag functions whose prologue copies float and integer arguments to saved registers in a different order from the original's. |
+| `autoorder.py` | Put the function definitions of units in the original's address order. |
+| `callscan.py` | Scan non-matching functions for call-target or indirect/loop-op mismatches. |
+| `class_units.py` | List the units that register Toshi classes, and what each one holds. |
+| `flagdiag.py` | Which compiler pass keeps each unmatched function from matching? |
+| `gen_class_stubs.py` | Give each class-registering unit a stub source file with its class registration. |
+| `gen_vmtext_splits.py` | Generate the .vmtext source-file splits in config/GU6E78/splits.txt. |
+| `headertry.py` | Find the header-string includes a unit's `.rodata` starts with. |
+| `inline_literals.py` | Replace a unit's own strings and floats, declared as extern labels, with literals. |
+| `labelsweep.py` | Find data labels that only need a name for objdiff to count matching code. |
+| `libc_match.py` | Name C library functions in main.dol from compiled newlib source. |
+| `link_unit.py` | Rename and link one unit from a small JSON file, with checks. |
+| `linktry.py` | Try linking many units at once, each in its own copy of the repo. |
+| `outline.py` | Move in-class inline member functions out of a class body. |
+| `permute_batch.py` | Batch-run tools/permute.py (fast COW fork-server mode) over backlog near-misses. |
+| `reorder_defs.py` | Reorder function definitions in a source file. |
+| `rodata_blocks.py` | Find the original source files inside a unit through their "bad_alloc" blocks. |
+| `sdk_match.py` | Find the names of Nintendo's library functions with Dolphin's signature database. |
+| `secgaps.py` | Where a unit's data sections could go in splits.txt. |
+| `splitunit.py` | Split one unit's source into several units by original address. |
+| `test_autoorder.py` | tests of autoorder.py |
+| `test_unstub.py` | tests of unstub.py |
+| `trimincs.py` | Drop the #include lines a source file doesn't need. |
+| `trylink.py` | Try linking units from source, keeping each one only when nothing breaks. |
+| `unit_dossier.py` | Print a compact one-shot dossier for a Nicktoons: Battle for Volcano Island decomp unit. |
+| `unitematch.py` | Find this game's unwritten functions that Nicktoons Unite! already has source for. |
+| `unstub.py` | Take units with real code off the class stub list. |
+| `vtdecl.py` | vtdecl.py CHILD_VT PARENT_VT HEADER... : the slot declarations of a derived class. |
+| `vtdiff.py` | vtdiff.py CHILD_VT [PARENT_VT] [--repo DIR] [-v]: compare two original vtables slot by slot. |
+
+## Scratch scripts
 
 Hand-written helpers and drafts that agents had left in `/dev/shm` (a folder in
-memory that is lost at a restart), moved here on 2026-12-25. They are a record: nothing uses them,
-and nobody keeps them working.
+memory that is lost at a restart), moved here on 2026-12-25. They are a record.
 
-- Every function matches now, so scripts that look for differences find none.
 - Many have old names in them (`Unk7F08C314`) or read files of that day from `/tmp` and
   `/dev/shm/cl_link`. Their paths are as they were.
 - For the tools that are kept up, see `tools/` and `CLAUDE.md`.

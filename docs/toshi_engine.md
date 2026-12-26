@@ -3,8 +3,7 @@
 Durable engine-level patterns for Blue Tongue's Toshi engine in
 *Nicktoons: Battle for Volcano Island* (`GU6E78`, internal name `Nicktoons06`).
 
-See [`prodg_notes.md`](prodg_notes.md) for ProDG (GCC 2.95) compiler rules and
-[`unit_notes.md`](unit_notes.md) for per-unit notes.
+See [`prodg_notes.md`](prodg_notes.md) for ProDG (GCC 2.95) compiler rules.
 
 ## Reference Toshi repositories
 
@@ -13,8 +12,6 @@ See [`prodg_notes.md`](prodg_notes.md) for ProDG (GCC 2.95) compiler rules and
   same SN ProDG (GCC 2.95, `libsn` 58), and many shared `T*`/`A*` classes.
   Always verify member offsets and behavior against `GU6E78`'s own disassembly
   since classes can gain or drop fields between games.
-  `tools/unitematch.py [UNIT] [--summary]` lists which unwritten functions here
-  look like one Unite has source for; run it before writing a unit.
 - **OpenBarnyard** (`/root/tools/OpenBarnyard`, *Barnyard* 2006, PC/MSVC,
   Toshi 2.0): large Toshi engine coverage with matching `T*` / `A*` naming.
 - **OpenJPOG** (`/root/tools/OpenJPOG`, *Jurassic Park: Operation Genesis* 2003,
@@ -50,7 +47,7 @@ Units that register a Toshi class construct a static `TClass` object
   - `TDECLARE_CLASS()` declares the registration boilerplate inside the class.
   - `TDEFINE_CLASS_NORUNTIME` defines them with create functions returning `TNULL`.
   - `TDEFINE_CLASS` defines them with `new` and placement `new`.
-- **Inspection:** `tools/class_units.py [--simple] [UNIT]` lists each unit's
+- **Inspection:** `tools/archive/unmatched/class_units.py [--simple] [UNIT]` lists each unit's
   class, parent, version argument, and vtable slots.
 - **Version word:** `TClass`'s version argument is `(major << 16) | minor`
   (usually `0x10000`; `0x20000` for `TObject`).
@@ -59,27 +56,6 @@ Units that register a Toshi class construct a static `TClass` object
   `.rodata` after `"bad_alloc"`, followed by the class name string.
 - **Class tests:** Write `p->IsA(&T::ms_oClass)` (the inline `TObject::IsA`),
   not `p->GetClass()->IsA(...)`.
-
-## Generated class stubs (`tools/gen_class_stubs.py`)
-
-`tools/gen_class_stubs.py` generates `NonMatching` placeholder sources for
-Toshi-class units; remaining stubs are tracked in `config/GU6E78/class_stubs.txt`.
-Use `--regen` to regenerate existing stubs.
-
-When replacing a stub with real source:
-1. Take the unit off the list with `tools/unstub.py UNIT` (`land.py` does it for
-   swarm patches, and the pre-commit hook stops a commit that forgets it).
-2. Fix stub limitations before linking:
-   - Stub vtables only declare stubbed slots.
-   - Stub `_GLOBAL_.I/.D` names assume `GetClass` is the unit's first global
-     symbol — wrong whenever another global function precedes `GetClass`.
-   - Static initialisers don't pass strict mode until the unit owns its
-     `.rodata` (for the class name string).
-   - Split any oversized `ms_oClass` label in `symbols.txt` to `size:0x30`
-     before linking:
-     ```sh
-     grep "ms_oClass = .bss" config/GU6E78/symbols.txt | grep -v size:0x30
-     ```
 
 ## Singletons (`TSingleton<T>`)
 
@@ -223,7 +199,7 @@ dtk patch doesn't order the files by such splits, and `ldscript.ld` puts `.text2
 `main.dol` holds Nintendo's library, `vmtext.bin` FMOD, Bink and the C maths library.
 None has names on the disc. What we use:
 
-- **Nintendo's library** (about 490): `tools/sdk_match.py` compares each function's
+- **Nintendo's library** (about 490): `tools/archive/unmatched/sdk_match.py` compares each function's
   opcodes with Dolphin's signature database. The rest of what the game calls sits between known ones, in
   the order of the library's files, and the hardware registers it writes fit (`GXSetNumTexGens`
   writes XF register 0x103F). `OSInit` and `__OSThreadInit` keep their address in

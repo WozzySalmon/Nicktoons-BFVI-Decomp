@@ -7,7 +7,7 @@ Left: the original's functions in the unit's .vmtext range (offset, name,
 size). Right: the compiled object's functions in address order. "!!" marks a
 row where a named original function and the compiled one differ: ProDG emits
 non-inline functions in source order, so move definitions with
-tools/reorder_defs.py until no row is marked.
+tools/archive/unmatched/reorder_defs.py until no row is marked.
 """
 import subprocess
 import sys

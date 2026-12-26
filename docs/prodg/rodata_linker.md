@@ -508,9 +508,9 @@ float literals unless the original's `.rodata` ends with them
 
 - **`""`, `"TTextureFactoryHAL"`, `"TTextureResourceHAL"` right after `"bad_alloc"`** (BFVI: 176 of 731 source files, always at +0xC): include `toshi/TTextureNames.h` right after `<new>`. Without it every later constant is 48 bytes off, so finished functions don't count. No BFVI file has TRenderName.h's `"[ERROR]"` text next to them, unlike Unite.
 - **A lone `-1.0f` before the vtables that no function reads** (props, characters, projectiles): a stripped function's constant. Give the class a stand-in, `TFLOAT UnkStripped() TSTRIPPED;`, defined at the end of the file (not `inline`: that puts the constant after the vtables).
-- **`""` (four zero bytes) alone at +0xC, with no texture names after it** (BFVI: TScene, TShader, TTransformObject, TLightingNode, TOrderTable, menu states): include `toshi/TRenderName.h`, whose inline `SetName` leaves it. A second `"bad_alloc"` inside the unit's range means two source files: split it (`tools/splitunit.py`), and look for unclaimed blocks next to it.
+- **`""` (four zero bytes) alone at +0xC, with no texture names after it** (BFVI: TScene, TShader, TTransformObject, TLightingNode, TOrderTable, menu states): include `toshi/TRenderName.h`, whose inline `SetName` leaves it. A second `"bad_alloc"` inside the unit's range means two source files: split it (`tools/archive/unmatched/splitunit.py`), and look for unclaimed blocks next to it.
 - **8-byte constant tables in `.sdata2` read with `lis`/`addi`, not `li rX, sym@sda21`:** the compiler first saw the table without a size. Declare it as a static class member with empty brackets (`static const TScheduleTask ms_aIdle[];`) and define it after the class (AAIBaseSchedules).
-- **Vtable entries that point at the wrong function of the unit:** the definitions are in another order than the original's; `tools/autoorder.py UNIT`.
+- **Vtable entries that point at the wrong function of the unit:** the definitions are in another order than the original's; `tools/archive/unmatched/autoorder.py UNIT`.
 
 <!-- archive: L2643-L2647 -->
 When every function of a unit verifies but the unit can't link, compare
@@ -594,7 +594,7 @@ look at what is missing, extra, or in another order:
   ngcld can't link the unit.
 
 <!-- archive: L2702-L2713 -->
-- **Function order:** a one-piece `tools/splitunit.py` spec
+- **Function order:** a one-piece `tools/archive/unmatched/splitunit.py` spec
   (`{"keep": U, "pieces": [{"name": U, "vm": FIRST_CODE, "ro": [LO, HI]}]}`)
   rewrites a unit with its definitions in original address order, taking
   each declaration along with its first user (`reorder_defs.py` can't handle
@@ -814,7 +814,7 @@ the pools with `tools/poolmap.py UNIT`, for unfinished functions too.
 Every file that includes `<new>` starts its `.rodata` with its own `"bad_alloc"`.
 A stretch with four of them that no unit owns, next to one unit, means that unit is
 four files (game/Unk7F1771F0: TString16, TString8, the queue and its locks,
-TThread). `tools/splitunit.py` cuts it up; the variables in `.sdata` can confirm a
+TThread). `tools/archive/unmatched/splitunit.py` cuts it up; the variables in `.sdata` can confirm a
 border, as each string class has its pair there. A vtable among them that no code
 points to comes from a function the linker removed: for a class with only pure
 virtual functions a `TSTRIPPED` function that copies an object of a derived class

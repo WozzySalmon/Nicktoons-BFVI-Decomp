@@ -13,7 +13,6 @@ import backlog
 import fncmp
 import fncmp_snapshot as snapshots
 import permute
-import permute_batch
 
 
 class SnapshotTests(unittest.TestCase):
@@ -80,14 +79,6 @@ class PermuterTests(unittest.TestCase):
                 proc.wait.side_effect = lambda timeout=None: wait(timeout)
                 permute.wait_legacy(proc, None, cap, patience, 20)
             self.assertEqual(now, expected)
-
-    def test_match_requires_fncmp_and_success(self):
-        item = dict(src="test.cpp", symbol="test", target="test", ndiff=4)
-        for rc, label, expected in [(0, "VERIFIED", "VERIFIED"), (1, "VERIFIED", "SKIP"),
-                                    (3, "UNVERIFIED", "UNVERIFIED"), (0, "", "SKIP")]:
-            out = f"base score 20, best 0, 3 tries in 1.0 s (3.0/s)\nscore0-1.cpp  {label}   2 vs 2 insns, 0 differ"
-            with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], rc, out, "")):
-                self.assertEqual(permute_batch.run_one(item, 3, 1)["status"], expected)
 
 
 if __name__ == "__main__":

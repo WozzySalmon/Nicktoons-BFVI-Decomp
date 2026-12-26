@@ -132,11 +132,11 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   `fn_7F1DBA54` and TUnk7F1DC898Beam `Unk7F1DD090` (`vHit` after the hits
   buffer at 0x1438, the subtraction's slot 0x20 skipped, then reused by
   the next local). The wrapper form itself changes those functions'
-  register allocation (152 differ), so their real source is still open.
+  register allocation (152 differ); both matched later with other source.
 - **Locating a FRAMEGAP's busy slot: `tools/condtemp.py SRC "DEF(" NAME`.**
   It adds such an unwritten temporary to each `if` condition of the
   function in turn (busy until that `if` statement ends) and sweeps them.
-  Many parked FRAMEGAP functions match or nearly match with it at one
+  Many functions with a FRAMEGAP matched or nearly matched with it at one
   `if`, which shows where the original's 16 untouched bytes were busy:
   APropTramp `Unk7F082B5C`, AAIPathFinder `GetClosestReachableNode` and
   APlayerBehaviour `Unk7F0B1CB0` (0 differ), AAISteer
@@ -399,7 +399,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
 
 <!-- archive: L2574-L2575 -->
 - **Two identical "else" paths keep the condition's compare:** see
-  AEnemyBehaviour's slot 42 in unit_notes (not solved).
+  AEnemyBehaviour's slot 42 (it matches now: see its source).
 
 <!-- archive: L2576-L2580 -->
 - **Temporaries versus address-taken locals in the frame:** a local whose
@@ -494,10 +494,9 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
   and hoists it there ("PRE/HOIST: end of bb 0" in the `-dG` dump). The
   copy it inserts has no `REG_EQUAL` note, so local-alloc's set-once,
   used-once rule (`REG_EQUIV`, then the use takes `r31+N` again) never
-  applies and global alloc keeps it in a register. Not solved yet: the
+  applies and global alloc keeps it in a register. The
   original hoists some of these addresses but not others in the same
-  function (AWeaponFoamGloves `Unk7F191A30`, `Unk7F190DB8`; see
-  `docs/units/game/AWeaponFoamGloves.md`).
+  function (two of AWeaponFoamGloves', which match now: see its source).
 - **Two saved registers of GCSE-hoisted addresses swapped (same code
   otherwise): the same bucket order decides it.** Equal-priority pseudos
   are allocated in pseudo order, so the PRE order also decides registers,

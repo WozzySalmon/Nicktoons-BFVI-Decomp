@@ -56,7 +56,7 @@ huge amounts of toolchain and compiler-behavior research:
 ## Compiler & Library Reference Sources
 
 - **[GNU Compiler Collection (GCC 2.95.2)](https://gcc.gnu.org/)** (Free Software Foundation & GCC contributors) — Upstream source for GCC 2.95 (the base of ProDG's `ngccc`/`cc1plus`), referenced to understand compiler pass behavior (`loop.c`, `haifa-sched.c`, `gcse.c`, `cse.c`, and C++ front-end internals).
-- **[newlib 1.8.2](https://sourceware.org/newlib/)** (Red Hat / Cygnus & contributors) — Upstream C library shipped in SN Systems' toolchain, compiled and matched byte-for-byte via [`tools/libc_match.py`](tools/libc_match.py) to verify libc symbol names in `main.dol`.
+- **[newlib 1.8.2](https://sourceware.org/newlib/)** (Red Hat / Cygnus & contributors) — Upstream C library shipped in SN Systems' toolchain, compiled and matched byte-for-byte via [`tools/archive/unmatched/libc_match.py`](tools/archive/unmatched/libc_match.py) to verify libc symbol names in `main.dol`.
 
 ## Documentation & Design Inspiration
 

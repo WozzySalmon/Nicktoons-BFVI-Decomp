@@ -39,4 +39,4 @@ lookups fast and low-token.
 - **Inlines, `.rodata`, and `TSTRIPPED`** → [`prodg/rodata_linker.md`](prodg/rodata_linker.md#L5-L99)
 - **An unused return value changes the order of constant arguments** → [`prodg/inlines_calls_args.md`](prodg/inlines_calls_args.md#L23-L30)
 
-See also [`compiler.md`](compiler.md), [`toshi_engine.md`](toshi_engine.md), and [`unit_notes.md`](unit_notes.md).
+See also [`compiler.md`](compiler.md) and [`toshi_engine.md`](toshi_engine.md).
