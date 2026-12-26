@@ -5,7 +5,7 @@
 #include "game/AAnimatedValue.h"
 #include "game/AGUIUnderline.h"
 #include "game/AGUIFrame.h"
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUITextBox.h"
 
 // A button with a text: an entry of a menu's list or a button of the AI
 // network editor (0x364 bytes). Code in game/AGUIButton.cpp.

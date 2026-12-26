@@ -158,8 +158,15 @@ def function_address(unit, name):
     return resolve_address(_fn_cache["idx"], _fn_cache["code"].get(unit), name)
 
 
-# The comment in configure.py after which it lists class_stubs.txt's units.
-STUB_ANCHOR = "            # Stub sources with only the class registration (tools/gen_class_stubs.py).\n"
+# Section bounds (CLAUDE.md, "Layout of the binary"): end is the next section's start.
+SECTIONS = {
+    ".rodata": (0x80042C60, 0x8007C140),
+    ".data": (0x8007C140, 0x800AD4A0),
+    ".bss": (0x800AD4A0, 0x80135080),
+    ".sdata": (0x80135080, 0x80136180),
+    ".sbss": (0x80136180, 0x801369A0),
+    ".sdata2": (0x801369A0, 0x80138240),
+}
 
 
 def configure_status():
@@ -170,16 +177,9 @@ def configure_status():
 
 def set_matching(unit, matching):
     """Switch `unit` between Object(Matching) and Object(NonMatching) in configure.py.
-    Returns False when the unit isn't there in the other state. A unit that is
-    still in class_stubs.txt moves to configure.py when it becomes Matching."""
+    Returns False when the unit isn't there in the other state."""
     path = ROOT / "configure.py"
     text = path.read_text()
-    stubs = CONFIG / "class_stubs.txt"
-    lines = stubs.read_text().splitlines(keepends=True)
-    if matching and f"{unit}.cpp\n" in lines:
-        path.write_text(text.replace(STUB_ANCHOR, f'            Object(Matching, "{unit}.cpp"),\n' + STUB_ANCHOR, 1))
-        stubs.write_text("".join(l for l in lines if l != f"{unit}.cpp\n"))
-        return True
     a, b = ("NonMatching", "Matching") if matching else ("Matching", "NonMatching")
     # no closing parenthesis: some units carry options (cflags=...)
     pat = re.compile(r'Object\(' + a + r', ("' + re.escape(unit) + r'\.(?:cpp|c|s)")')
@@ -222,7 +222,7 @@ def build(cwd=ROOT, env=None):
     """configure.py + ninja. Returns (ok, output lines with OK/FAILED/errors).
     ok means configure.py and ninja both exited 0 AND both `: OK` lines
     printed: the OK check only covers linked units, so a NonMatching unit
-    that stops compiling still prints both OKs (docs/swarm.md)."""
+    that stops compiling still prints both OKs."""
     p = subprocess.run("python3 configure.py >/dev/null && rm -f build/GU6E78/ok && ninja", cwd=cwd, shell=True,
                        env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=1800)
     keep = [l for l in p.stdout.splitlines() if re.search(r": OK|FAILED|rror", l)]

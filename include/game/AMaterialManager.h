@@ -1,8 +1,8 @@
 #ifndef GAME_AMATERIALMANAGER_H
 #define GAME_AMATERIALMANAGER_H
 
-#include "game/TMaterialLibrary.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TMaterialLibrary.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 

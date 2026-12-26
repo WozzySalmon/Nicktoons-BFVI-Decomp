@@ -3,8 +3,8 @@
 
 #include "game/AInputHelper.h"
 #include "game/AGUIText.h"
-#include "game/T2GUIRectangle.h"
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUIRectangle.h"
+#include "toshi/T2GUITextBox.h"
 
 // The levels in the trophy viewer (0x818 bytes): their pictures in three rows,
 // and what is found in the selected one. Code in game/ATrophyLevels.cpp.

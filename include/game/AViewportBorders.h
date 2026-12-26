@@ -1,7 +1,7 @@
 #ifndef GAME_AVIEWPORTBORDERS_H
 #define GAME_AVIEWPORTBORDERS_H
 
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 
 class AXYZViewportManager;
 

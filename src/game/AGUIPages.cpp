@@ -7,7 +7,7 @@
 #include "game/AGUIPages.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 
 AGUIPages::AGUIPages()
     : m_iNumPages(0), m_iPage(0), m_iState(STATE_Still), m_fUnused300(0.0f), m_bClosed(TFALSE)

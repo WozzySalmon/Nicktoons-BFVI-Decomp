@@ -3,7 +3,7 @@
 #include "game/AInputManager2.h"
 #include "game/AApplication.h"
 #include "game/ASaveFile.h"
-#include "game/TResetMonitor.h"
+#include "toshi/TResetMonitor.h"
 #include "toshi/TInputGCDeviceController.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/TKernelInterface.h"

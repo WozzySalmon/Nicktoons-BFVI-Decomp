@@ -16,38 +16,38 @@ No game files are included. You need your own copy of the game.
 
 ## Status
 
-- The build splits `vmtext.bin` into 691 game and engine units plus `lib/opcode`
-  and `lib/vmtext_libs`, and `main.dol` into 12 objects, relinks them with the
-  original SN linker, and both files come out byte-identical.
-- **Every function of the game and its engine matches:** all 10,969 in objdiff's
-  strict mode (1,581,940 bytes), and all 694 files are linked from source. 26 of the
-  functions are C and in `main.dol`: they start the console and bring `vmtext.bin` in.
-- 9,903 of the 10,001 functions that the developers wrote have a name. The other 98 (nearly all
-  are empty or return a constant), a class and 2 source files keep an address or a number. So do
-  5 class variables; about 200 variables are called `Unused` because nothing reads them. The
-  library functions that the game calls have Nintendo's, FMOD's and Bink's names
-  (`docs/toshi_engine.md` says where all these come from). Many names
-  only describe what the code does: the developers' own aren't on the disc.
-- With the SDK and the middleware, which stay as original bytes, that is 70.26%
-  of all code.
-- About 99% of the game's own data comes from source too. The other 2.8 KB are texts and
-  constants that no code refers to: the original linker left their functions out.
-- Units marked `Matching` in `configure.py` are linked from source, with their
-  data; every other unit is linked from the original bytes. Functions count as
-  matching only in objdiff's strict mode (`functionRelocDiffs=all`).
-- `ninja` prints the current numbers at the end of every build, and
-  `build/GU6E78/progress.html` shows them per function.
-- The disc has no symbol map. Initial function boundaries come from Ghidra
-  (`fn_ADDRESS`) until named by hand or stub generation.
-- Scope: the game and its Toshi engine. Nintendo's SDK and middleware (FMOD,
-  Bink, OPCODE, SN's libsn) stay as original bytes unless game code needs them.
+Finished:
+
+- **Every function of the game and its engine matches:** 10,969 functions in 694 files (548 of the
+  game, 146 of the engine), all built from source.
+- Nintendo's SDK and the middleware (FMOD, Bink, OPCODE, SN's `libsn`) stay as original bytes, on
+  purpose. They are 30% of the code.
+- **The game can be changed:** code and data can grow or move. See [`docs/modding.md`](docs/modding.md).
+
+About the names: the disc has none for functions and variables. They come from other Toshi games'
+decompilations, from texts in the game, or only describe what the code does
+([`docs/toshi_engine.md`](docs/toshi_engine.md) says which). 98 functions, nearly all
+empty or returning a constant, still have an address as their name, and so do a class, 2 files
+and 5 class variables. About 200 variables are called `Unused` because nothing reads them. 2.8 KB
+of texts and constants that no code refers to come from the original's bytes.
+
+## What is where
+
+| Folder | What it holds |
+|---|---|
+| `src/game`, `include/game` | The game: characters, enemies, levels, menus, sound, cameras |
+| `src/toshi`, `include/toshi` | Blue Tongue's Toshi engine: files, memory, textures, models, particles |
+| `include/dolphin` | Names for Nintendo's drawing library |
+| `config/GU6E78` | Addresses and names (`splits.txt`, `symbols.txt`), build settings, and the log of every try at a function |
+| `docs` | Notes on the compiler, the engine and the workflow ([index](docs/README.md)) |
+| `tools` | Build, checks, renaming, finding a match. `tools/archive` holds retired ones |
 
 ## The unusual part: vmtext.bin
 
 `main.dol` holds startup, `libsn`, Nintendo's SDK, and low-level code, while
 most game and Toshi engine code lives in `files/vmtext.bin` (2.0 MB). At
 startup the game uses Nintendo's VM library (virtual memory backed by ARAM) to
-map `vmtext.bin` at `0x7F004000` (`fn_80041BE0`).
+map `vmtext.bin` at `0x7F004000` (`src/game/initvm.c`).
 
 The tools here expect one executable, so `tools/vmdol.py` makes a combined DOL:
 `main.dol` with `vmtext.bin` added as three extra sections: its code (`.vmtext`),
@@ -89,23 +89,17 @@ frames. It needs `dolphin-emu-nogui` on `PATH`.
 
 ## Working on it
 
-- `build/GU6E78/asm/` has the disassembly of every object.
-- `config/GU6E78/splits.txt` assigns address ranges to source files, and
-  `config/GU6E78/symbols.txt` names symbols. `docs/dtk/splits.md` and
-  `docs/dtk/symbols.md` describe both formats.
-- Add a file to `configure.py` as `Object(NonMatching, "path.cpp")` inside a
-  `GameLib(...)`, and switch it to `Matching` once the whole object matches.
-- `objdiff.json` is generated for [objdiff](https://github.com/encounter/objdiff).
-- `build/GU6E78/progress.html` is an offline function-level progress heatmap
-  generated on every build by `tools/progress_map.py`.
-- `tools/m2c.sh FUNCTION` turns one function's assembly into a first C draft
-  with m2c. Install m2c once with
+- **Change the game:** [`docs/modding.md`](docs/modding.md).
+- **Change the source and keep the match:** [`docs/matching_workflow.md`](docs/matching_workflow.md).
+- `build/GU6E78/asm/` has the disassembly of everything, and `build/GU6E78/progress.html` shows every
+  function on one page. `objdiff.json` is made for [objdiff](https://github.com/encounter/objdiff).
+- `docs/dtk/splits.md` and `docs/dtk/symbols.md` describe the formats of `splits.txt` and `symbols.txt`.
+- `tools/trbdump.py` shows what the game's data files hold.
+- `tools/m2c.sh FUNCTION` turns a function's assembly into a first C draft. It needs m2c:
   `python3 -m venv .venv && .venv/bin/pip install git+https://github.com/matt-kempster/m2c.git`.
 - Ghidra: import `main.dol` with the
   [GameCube Loader](https://github.com/Cuyler36/Ghidra-GameCube-Loader) and run
-  `tools/ghidra/AddVmtext.java` to add `vmtext.bin`. `tools/ghidra/ExportDtkSymbols.java`
-  exports Ghidra's functions in `symbols.txt` format.
-- See [`docs/README.md`](docs/README.md) for the full documentation index.
+  `tools/ghidra/AddVmtext.java` to add `vmtext.bin`.
 
 ## Credits & Thanks
 

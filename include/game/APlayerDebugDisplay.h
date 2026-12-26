@@ -1,9 +1,9 @@
 #ifndef GAME_APLAYERDEBUGDISPLAY_H
 #define GAME_APLAYERDEBUGDISPLAY_H
 
-#include "game/T2GUIElement.h"
-#include "game/T2GUITextBox.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/T2GUIElement.h"
+#include "toshi/T2GUITextBox.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/TString16.h"
 
 // Shows the players' health and energy as text, to test the game (0x168

@@ -316,7 +316,7 @@ game/ASoundBreakpointComponent.cpp:
 	.vmtext     start:0x7F027890 end:0x7F0285E0
 	.rodata     start:0x80046890 end:0x80046940
 
-game/TModelAnimInterface.cpp:
+toshi/TModelAnimInterface.cpp:
 	.vmtext     start:0x7F0285E0 end:0x7F0289B8
 	.rodata     start:0x80046940 end:0x80046960
 
@@ -368,7 +368,7 @@ game/ARenderer.cpp:
 	.rodata     start:0x80046F60 end:0x80047080
 	.sdata      start:0x80135138 end:0x80135140 align:4
 
-game/TMatrixStack.cpp:
+toshi/TMatrixStack.cpp:
 	.vmtext     start:0x7F030D34 end:0x7F030E10
 	.rodata     start:0x80047080 end:0x800470B8
 
@@ -394,7 +394,7 @@ game/AXYZViewportManager.cpp:
 	.vmtext     start:0x7F031C38 end:0x7F032660
 	.rodata     start:0x80047428 end:0x800474B0
 
-game/TMaterialLibrary.cpp:
+toshi/TMaterialLibrary.cpp:
 	.vmtext     start:0x7F032660 end:0x7F032684
 	.rodata     start:0x800474B0 end:0x800474C0
 
@@ -1569,7 +1569,7 @@ game/AFXCompositionManager.cpp:
 	.rodata     start:0x80054DB0 end:0x80054DC8
 	.sdata      start:0x80135320 end:0x80135324 align:4
 
-game/TGenericParticles.cpp:
+toshi/TGenericParticles.cpp:
 	.vmtext     start:0x7F09427C end:0x7F09E480
 	.ctors      start:0x7F1EB3D8 end:0x7F1EB3DC
 	.dtors      start:0x7F1EB918 end:0x7F1EB91C
@@ -1577,192 +1577,192 @@ game/TGenericParticles.cpp:
 	.bss        start:0x800CC860 end:0x800CCCB0
 	.sdata      start:0x80135324 end:0x8013535C align:4
 
-game/TGenericParticlesSettings.cpp:
+toshi/TGenericParticlesSettings.cpp:
 	.vmtext     start:0x7F09E480 end:0x7F09EC88
 	.rodata     start:0x80054F08 end:0x80054F40
 
-game/TKeyframeParticles.cpp:
+toshi/TKeyframeParticles.cpp:
 	.vmtext     start:0x7F09EC88 end:0x7F09EED8
 	.rodata     start:0x80054F40 end:0x80054F60
 
-game/TParticleAffector.cpp:
+toshi/TParticleAffector.cpp:
 	.vmtext     start:0x7F09EED8 end:0x7F09F010
 	.rodata     start:0x80054F60 end:0x80054F6C
 
-game/TParticleAffectorCappedSpeedDrag.cpp:
+toshi/TParticleAffectorCappedSpeedDrag.cpp:
 	.vmtext     start:0x7F09F010 end:0x7F09F15C
 	.rodata     start:0x80054F6C end:0x80054F80
 
-game/TParticleAffectorDrag.cpp:
+toshi/TParticleAffectorDrag.cpp:
 	.vmtext     start:0x7F09F15C end:0x7F09F24C
 	.rodata     start:0x80054F80 end:0x80054F98
 
-game/TParticleAffectorForce.cpp:
+toshi/TParticleAffectorForce.cpp:
 	.vmtext     start:0x7F09F24C end:0x7F09F450
 	.rodata     start:0x80054F98 end:0x80054FB0
 
-game/TParticleAffectorPhysics.cpp:
+toshi/TParticleAffectorPhysics.cpp:
 	.vmtext     start:0x7F09F450 end:0x7F09F514
 	.rodata     start:0x80054FB0 end:0x80054FBC
 
-game/TParticleAffectorPushPull.cpp:
+toshi/TParticleAffectorPushPull.cpp:
 	.vmtext     start:0x7F09F514 end:0x7F09F680
 	.rodata     start:0x80054FBC end:0x80054FD0
 
-game/TParticleAffectorRandomForce.cpp:
+toshi/TParticleAffectorRandomForce.cpp:
 	.vmtext     start:0x7F09F680 end:0x7F09F98C
 	.ctors      start:0x7F1EB3DC end:0x7F1EB3E0
 	.dtors      start:0x7F1EB91C end:0x7F1EB920
 	.rodata     start:0x80054FD0 end:0x80054FF0
 	.bss        start:0x800CCCB0 end:0x800CCD44
 
-game/TParticleAffectorRotateAroundEmitterX.cpp:
+toshi/TParticleAffectorRotateAroundEmitterX.cpp:
 	.vmtext     start:0x7F09F98C end:0x7F09FA54
 	.rodata     start:0x80054FF0 end:0x80054FFC
 
-game/TParticleAffectorRotateAroundEmitterY.cpp:
+toshi/TParticleAffectorRotateAroundEmitterY.cpp:
 	.vmtext     start:0x7F09FA54 end:0x7F09FAFC
 	.rodata     start:0x80054FFC end:0x80055008
 
-game/TParticleAffectorRotateAroundEmitterZ.cpp:
+toshi/TParticleAffectorRotateAroundEmitterZ.cpp:
 	.vmtext     start:0x7F09FAFC end:0x7F09FBCC
 	.rodata     start:0x80055008 end:0x80055014
 
-game/TParticleAffectorVelocityRotate.cpp:
+toshi/TParticleAffectorVelocityRotate.cpp:
 	.vmtext     start:0x7F09FBCC end:0x7F09FC5C
 	.rodata     start:0x80055014 end:0x80055020
 
-game/TParticleEffect.cpp:
+toshi/TParticleEffect.cpp:
 	.vmtext     start:0x7F09FC5C end:0x7F09FD08
 	.rodata     start:0x80055020 end:0x8005502C
 
-game/TParticleEffectInstance.cpp:
+toshi/TParticleEffectInstance.cpp:
 	.vmtext     start:0x7F09FD08 end:0x7F0A012C
 	.ctors      start:0x7F1EB3E0 end:0x7F1EB3E4
 	.rodata     start:0x8005502C end:0x80055038
 	.bss        start:0x800CCD50 end:0x800CCD90
 	.sdata      start:0x801353D4 end:0x801353DC align:4
 
-game/TParticleEffectManager.cpp:
+toshi/TParticleEffectManager.cpp:
 	.vmtext     start:0x7F0A012C end:0x7F0A06DC
 	.rodata     start:0x80055038 end:0x8005505C
 
-game/TParticleInit.cpp:
+toshi/TParticleInit.cpp:
 	.vmtext     start:0x7F0A06DC end:0x7F0A090C
 	.rodata     start:0x8005505C end:0x80055068
 	.sdata      start:0x801353DC end:0x801353E0 align:4
 
-game/TParticleInitColour.cpp:
+toshi/TParticleInitColour.cpp:
 	.vmtext     start:0x7F0A090C end:0x7F0A0CA0
 	.ctors      start:0x7F1EB3E4 end:0x7F1EB3E8
 	.dtors      start:0x7F1EB920 end:0x7F1EB924
 	.rodata     start:0x80055068 end:0x80055090
 	.bss        start:0x800CCD90 end:0x800CCE24
 
-game/TParticleInitFloat.cpp:
+toshi/TParticleInitFloat.cpp:
 	.vmtext     start:0x7F0A0CA0 end:0x7F0A0EE0
 	.ctors      start:0x7F1EB3E8 end:0x7F1EB3EC
 	.dtors      start:0x7F1EB924 end:0x7F1EB928
 	.rodata     start:0x80055090 end:0x800550B0
 	.bss        start:0x800CCE24 end:0x800CCEB8 align:4
 
-game/TParticleInitInt32.cpp:
+toshi/TParticleInitInt32.cpp:
 	.vmtext     start:0x7F0A0EE0 end:0x7F0A103C
 	.ctors      start:0x7F1EB3EC end:0x7F1EB3F0
 	.dtors      start:0x7F1EB928 end:0x7F1EB92C
 	.rodata     start:0x800550B0 end:0x800550C0
 	.bss        start:0x800CCEB8 end:0x800CCF4C
 
-game/TParticleInitV2.cpp:
+toshi/TParticleInitV2.cpp:
 	.vmtext     start:0x7F0A103C end:0x7F0A10D4
 	.ctors      start:0x7F1EB3F0 end:0x7F1EB3F4
 	.dtors      start:0x7F1EB92C end:0x7F1EB930
 	.rodata     start:0x800550C0 end:0x800550F0
 	.bss        start:0x800CCF4C end:0x800CCFE0 align:4
 
-game/TParticleInitV3.cpp:
+toshi/TParticleInitV3.cpp:
 	.vmtext     start:0x7F0A10D4 end:0x7F0A116C
 	.ctors      start:0x7F1EB3F4 end:0x7F1EB3F8
 	.dtors      start:0x7F1EB930 end:0x7F1EB934
 	.rodata     start:0x800550F0 end:0x80055100
 	.bss        start:0x800CCFE0 end:0x800CD074
 
-game/TParticleInitV4.cpp:
+toshi/TParticleInitV4.cpp:
 	.vmtext     start:0x7F0A116C end:0x7F0A29F4
 	.ctors      start:0x7F1EB3F8 end:0x7F1EB3FC
 	.dtors      start:0x7F1EB934 end:0x7F1EB938
 	.rodata     start:0x80055100 end:0x800551F0
 	.bss        start:0x800CD074 end:0x800CD108 align:4
 
-game/TParticleKeyframe.cpp:
+toshi/TParticleKeyframe.cpp:
 	.vmtext     start:0x7F0A29F4 end:0x7F0A2C98
 	.ctors      start:0x7F1EB3FC end:0x7F1EB400
 	.dtors      start:0x7F1EB938 end:0x7F1EB93C
 	.rodata     start:0x800551F0 end:0x80055218
 	.bss        start:0x800CD108 end:0x800CD19C
 
-game/TParticleKeyframeColour.cpp:
+toshi/TParticleKeyframeColour.cpp:
 	.vmtext     start:0x7F0A2C98 end:0x7F0A2F8C
 	.ctors      start:0x7F1EB400 end:0x7F1EB404
 	.dtors      start:0x7F1EB93C end:0x7F1EB940
 	.rodata     start:0x80055218 end:0x80055238
 	.bss        start:0x800CD19C end:0x800CD230 align:4
 
-game/TParticleKeyframeEventRandomiseVelDirs.cpp:
+toshi/TParticleKeyframeEventRandomiseVelDirs.cpp:
 	.vmtext     start:0x7F0A2F8C end:0x7F0A31DC
 	.rodata     start:0x80055238 end:0x80055258
 
-game/TParticleKeyframeEventReverseVelDirs.cpp:
+toshi/TParticleKeyframeEventReverseVelDirs.cpp:
 	.vmtext     start:0x7F0A31DC end:0x7F0A3258
 	.rodata     start:0x80055258 end:0x80055268
 
-game/TParticleKeyframeMass.cpp:
+toshi/TParticleKeyframeMass.cpp:
 	.vmtext     start:0x7F0A3258 end:0x7F0A3350
 	.rodata     start:0x80055278 end:0x80055290
 
-game/TParticleKeyframeSize.cpp:
+toshi/TParticleKeyframeSize.cpp:
 	.vmtext     start:0x7F0A3350 end:0x7F0A35B8
 	.rodata     start:0x80055290 end:0x800552AC
 
-game/TParticleKeyframeTimeline.cpp:
+toshi/TParticleKeyframeTimeline.cpp:
 	.vmtext     start:0x7F0A35B8 end:0x7F0A3A90
 	.rodata     start:0x800552AC end:0x800552C0
 
-game/TParticleKeyframeUV.cpp:
+toshi/TParticleKeyframeUV.cpp:
 	.vmtext     start:0x7F0A3A90 end:0x7F0A3B10
 	.rodata     start:0x800552C0 end:0x800552D0
 
-game/TParticleMaterial.cpp:
+toshi/TParticleMaterial.cpp:
 	.vmtext     start:0x7F0A3B10 end:0x7F0A3CA0
 	.rodata     start:0x800552D0 end:0x80055308
 
-game/TParticleMaterialManager.cpp:
+toshi/TParticleMaterialManager.cpp:
 	.vmtext     start:0x7F0A3CA0 end:0x7F0A3DEC
 	.rodata     start:0x80055308 end:0x80055318
 
-game/TParticleMesh.cpp:
+toshi/TParticleMesh.cpp:
 	.vmtext     start:0x7F0A3DEC end:0x7F0A404C
 	.rodata     start:0x80055318 end:0x80055350
 
-game/TParticleModelManager.cpp:
+toshi/TParticleModelManager.cpp:
 	.vmtext     start:0x7F0A404C end:0x7F0A42D4
 	.rodata     start:0x80055350 end:0x80055368
 
-game/TParticles.cpp:
+toshi/TParticles.cpp:
 	.vmtext     start:0x7F0A42D4 end:0x7F0A4938
 	.ctors      start:0x7F1EB404 end:0x7F1EB408
 	.dtors      start:0x7F1EB940 end:0x7F1EB944
 	.rodata     start:0x80055378 end:0x80055418
 	.bss        start:0x800CD230 end:0x800CD2C4
 
-game/TParticleSystem.cpp:
+toshi/TParticleSystem.cpp:
 	.vmtext     start:0x7F0A4938 end:0x7F0A75D8
 	.ctors      start:0x7F1EB408 end:0x7F1EB40C
 	.dtors      start:0x7F1EB944 end:0x7F1EB948
 	.rodata     start:0x80055418 end:0x800554C0
 	.sdata      start:0x80135470 end:0x801354D0 align:4
 
-game/TTestParticles.cpp:
+toshi/TTestParticles.cpp:
 	.vmtext     start:0x7F0A75D8 end:0x7F0A7938
 	.rodata     start:0x800554C0 end:0x80055570
 
@@ -3419,42 +3419,42 @@ game/AProjectileVolcanicGrunt.cpp:
 	.vmtext     start:0x7F168878 end:0x7F1688EC
 	.rodata     start:0x80073328 end:0x800733C8
 
-game/TApplication.cpp:
+toshi/TApplication.cpp:
 	.vmtext     start:0x7F1688EC end:0x7F168B10
 	.rodata     start:0x800733C8 end:0x80073408
 
-game/TDebug.cpp:
+toshi/TDebug.cpp:
 	.vmtext     start:0x7F168B10 end:0x7F168BD4
 	.rodata     start:0x80073408 end:0x80073418
 
-game/TDList.cpp:
+toshi/TDList.cpp:
 	.vmtext     start:0x7F168BD4 end:0x7F168CAC
 	.rodata     start:0x80073418 end:0x80073424
 
-game/TGenericEmitter.cpp:
+toshi/TGenericEmitter.cpp:
 	.vmtext     start:0x7F168CAC end:0x7F168EA4
 	.rodata     start:0x80073424 end:0x80073430
 
-game/TFreeList.cpp:
+toshi/TFreeList.cpp:
 	.vmtext     start:0x7F168EA4 end:0x7F168FC4
 	.rodata     start:0x80073430 end:0x8007343C
 	.sdata      start:0x80135640 end:0x80135644 align:4
 
-game/THashTable.cpp:
+toshi/THashTable.cpp:
 	.vmtext     start:0x7F168FC4 end:0x7F169434
 	.rodata     start:0x8007343C end:0x80073448
 
-game/THPTimer.cpp:
+toshi/THPTimer.cpp:
 	.vmtext     start:0x7F169434 end:0x7F169554
 	.rodata     start:0x80073448 end:0x80073460
 
-game/TLogFile.cpp:
+toshi/TLogFile.cpp:
 	.vmtext     start:0x7F169554 end:0x7F16995C
 	.rodata     start:0x80073460 end:0x80073500
 	.data       start:0x8007D620 end:0x8007D62C
 	.sdata      start:0x80135644 end:0x8013564C align:4
 
-game/TMath.cpp:
+toshi/TMath.cpp:
 	.vmtext     start:0x7F16995C end:0x7F16C6FC
 	.ctors      start:0x7F1EB6B4 end:0x7F1EB6B8
 	.rodata     start:0x80073500 end:0x800739E0
@@ -3463,55 +3463,55 @@ game/TMath.cpp:
 	.sbss       start:0x8013630C end:0x80136340 align:4
 	.sdata2     start:0x80136CAC end:0x80136CE4 align:4
 
-game/TMatrix44.cpp:
+toshi/TMatrix44.cpp:
 	.vmtext     start:0x7F16C6FC end:0x7F16DB28
 	.ctors      start:0x7F1EB6B8 end:0x7F1EB6BC
 	.rodata     start:0x800739E0 end:0x80073A60
 	.bss        start:0x800CFD90 end:0x800CFE10
 
-game/TObject.cpp:
+toshi/TObject.cpp:
 	.vmtext     start:0x7F16DB28 end:0x7F16E1F4
 	.ctors      start:0x7F1EB6BC end:0x7F1EB6C0
 	.dtors      start:0x7F1EBBB8 end:0x7F1EBBBC
 	.rodata     start:0x80073A60 end:0x80073AA0
 	.bss        start:0x800CFE10 end:0x800CFE40
 
-game/TQuaternion.cpp:
+toshi/TQuaternion.cpp:
 	.vmtext     start:0x7F16E1F4 end:0x7F16EC74
 	.ctors      start:0x7F1EB6C0 end:0x7F1EB6C4
 	.rodata     start:0x80073C28 end:0x80073CB4
 	.bss        start:0x800CFE40 end:0x800CFE70
 
-game/TRandom.cpp:
+toshi/TRandom.cpp:
 	.vmtext     start:0x7F16EC74 end:0x7F16F128
 
-game/TScheduler.cpp:
+toshi/TScheduler.cpp:
 	.vmtext     start:0x7F16F128 end:0x7F16FA2C
 	.rodata     start:0x80073CC0 end:0x80073D18
 	.sdata      start:0x80135684 end:0x80135688 align:4
 
-game/TStringManager.cpp:
+toshi/TStringManager.cpp:
 	.vmtext     start:0x7F16FA2C end:0x7F170158
 	.rodata     start:0x80073D18 end:0x80073D38
 	.sdata      start:0x80135688 end:0x8013568C align:4
 
-game/TTask.cpp:
+toshi/TTask.cpp:
 	.vmtext     start:0x7F170158 end:0x7F1705D4
 	.ctors      start:0x7F1EB6C4 end:0x7F1EB6C8
 	.dtors      start:0x7F1EBBBC end:0x7F1EBBC0
 	.rodata     start:0x80073D38 end:0x80073DD0
 	.bss        start:0x800CFE70 end:0x800CFEA0
 
-game/TMutexLock.cpp:
+toshi/TMutexLock.cpp:
 	.vmtext     start:0x7F1705D4 end:0x7F170644
 	.rodata     start:0x80073DD0 end:0x80073DDC
 
-game/TTRB.cpp:
+toshi/TTRB.cpp:
 	.vmtext     start:0x7F170644 end:0x7F171050
 	.rodata     start:0x80073DDC end:0x80073DE8
 	.sdata      start:0x8013568C end:0x80135698 align:4
 
-game/TTSFI.cpp:
+toshi/TTSFI.cpp:
 	.vmtext     start:0x7F171050 end:0x7F171860
 	.rodata     start:0x80073DE8 end:0x80073DF4
 	.sdata      start:0x80135698 end:0x8013569C align:4
@@ -3524,130 +3524,130 @@ game/AClearedObject.cpp:
 	.rodata     start:0x80073DF4 end:0x80073E00
 	.bss        start:0x800CFEA0 end:0x800CFF6C
 
-game/TUtil.cpp:
+toshi/TUtil.cpp:
 	.vmtext     start:0x7F171978 end:0x7F171DD4
 	.rodata     start:0x80073E00 end:0x80073E30
 	.sdata      start:0x801356A0 end:0x801356A4 align:4
 
-game/TVector2.cpp:
+toshi/TVector2.cpp:
 	.vmtext     start:0x7F171DD4 end:0x7F171FAC
 	.ctors      start:0x7F1EB6CC end:0x7F1EB6D0
 	.rodata     start:0x80073E30 end:0x80073E68
 	.sbss       start:0x80136360 end:0x80136388
 
-game/TVector3.cpp:
+toshi/TVector3.cpp:
 	.vmtext     start:0x7F171FAC end:0x7F172254
 	.ctors      start:0x7F1EB6D0 end:0x7F1EB6D4
 	.rodata     start:0x80073E68 end:0x80073EA4
 	.bss        start:0x800CFF6C end:0x800CFFF0 align:4
 
-game/TVector4.cpp:
+toshi/TVector4.cpp:
 	.vmtext     start:0x7F172254 end:0x7F172F40
 	.ctors      start:0x7F1EB6D4 end:0x7F1EB6D8
 	.rodata     start:0x80073EA4 end:0x80073F00 align:4
 	.bss        start:0x800CFFF0 end:0x800D0060
 
-game/TKernelInterface.cpp:
+toshi/TKernelInterface.cpp:
 	.vmtext     start:0x7F172F40 end:0x7F1733A0
 	.rodata     start:0x80073F00 end:0x80073F50
 	.sdata      start:0x801356A4 end:0x801356A8 align:4
 
-game/T2GenericDList.cpp:
+toshi/T2GenericDList.cpp:
 	.vmtext     start:0x7F1733A0 end:0x7F173460
 	.rodata     start:0x80073F50 end:0x80073F5C
 
-game/T2DynamicStack.cpp:
+toshi/T2DynamicStack.cpp:
 	.vmtext     start:0x7F173460 end:0x7F17367C
 	.rodata     start:0x80073F5C end:0x80073F68
 
-game/T2GenericDynamicVector.cpp:
+toshi/T2GenericDynamicVector.cpp:
 	.vmtext     start:0x7F17367C end:0x7F1739E0
 	.rodata     start:0x80073F68 end:0x80073F78
 
-game/T2GenericObjectPool.cpp:
+toshi/T2GenericObjectPool.cpp:
 	.vmtext     start:0x7F1739E0 end:0x7F173A5C
 	.rodata     start:0x80073FE0 end:0x80073FEC
 
-game/T2GenericRedBlackTree.cpp:
+toshi/T2GenericRedBlackTree.cpp:
 	.vmtext     start:0x7F173A5C end:0x7F1741A4
 	.ctors      start:0x7F1EB6D8 end:0x7F1EB6DC
 	.dtors      start:0x7F1EBBC4 end:0x7F1EBBC8
 	.rodata     start:0x80073FEC end:0x80073FF8
 	.bss        start:0x800D0060 end:0x800D0070
 
-game/TFile.cpp:
+toshi/TFile.cpp:
 	.vmtext     start:0x7F1741A4 end:0x7F175528
 	.rodata     start:0x80073FF8 end:0x800740F0
 	.sdata      start:0x801356A8 end:0x801356AC align:4
 
-game/TFileStream.cpp:
+toshi/TFileStream.cpp:
 	.vmtext     start:0x7F175528 end:0x7F175768
 	.rodata     start:0x800740F0 end:0x80074160
 
-game/TFileManagerGC.cpp:
+toshi/TFileManagerGC.cpp:
 	.vmtext     start:0x7F175768 end:0x7F175A30
 	.rodata     start:0x80074160 end:0x80074198
 
-game/TMemory.cpp:
+toshi/TMemory.cpp:
 	.vmtext     start:0x7F175A30 end:0x7F176DF4
 	.ctors      start:0x7F1EB6DC end:0x7F1EB6E0
 	.rodata     start:0x80074198 end:0x80074408
 	.sdata      start:0x801356AC end:0x801356C4 align:4
 	.sbss       start:0x80136388 end:0x8013638C
 
-game/TPString16.cpp:
+toshi/TPString16.cpp:
 	.vmtext     start:0x7F176DF4 end:0x7F176ED8
 	.ctors      start:0x7F1EB6E0 end:0x7F1EB6E4
 	.dtors      start:0x7F1EBBC8 end:0x7F1EBBCC
 	.rodata     start:0x80074408 end:0x8007444C
 	.bss        start:0x800D0070 end:0x800D0098 align:4
 
-game/TPString8.cpp:
+toshi/TPString8.cpp:
 	.vmtext     start:0x7F176ED8 end:0x7F1771F0
 	.ctors      start:0x7F1EB6E4 end:0x7F1EB6E8
 	.dtors      start:0x7F1EBBCC end:0x7F1EBBD0
 	.rodata     start:0x8007444C end:0x8007446C align:4
 	.bss        start:0x800D0098 end:0x800D00C0 align:4
 
-game/TString16.cpp:
+toshi/TString16.cpp:
 	.vmtext     start:0x7F1771F0 end:0x7F177A1C
 	.rodata     start:0x8007446C end:0x80074478
 	.sdata      start:0x801356E0 end:0x801356E8 align:4
 
-game/TString8.cpp:
+toshi/TString8.cpp:
 	.vmtext     start:0x7F177A1C end:0x7F1788C8
 	.rodata     start:0x80074478 end:0x80074484
 	.sdata      start:0x801356E8 end:0x801356F0 align:4
 
-game/TSemaphore.cpp:
+toshi/TSemaphore.cpp:
 	.vmtext     start:0x7F1788C8 end:0x7F178C04
 	.rodata     start:0x80074484 end:0x80074490
 
-game/TThread.cpp:
+toshi/TThread.cpp:
 	.vmtext     start:0x7F178C04 end:0x7F17910C
 	.ctors      start:0x7F1EB6E8 end:0x7F1EB6EC
 	.dtors      start:0x7F1EBBD0 end:0x7F1EBBD4
 	.rodata     start:0x80074490 end:0x800744B8
 	.bss        start:0x800D00C0 end:0x800D00E0
 
-game/StringFunctionsGC.cpp:
+toshi/StringFunctionsGC.cpp:
 	.vmtext     start:0x7F17910C end:0x7F1792D0
 	.rodata     start:0x800744B8 end:0x800744D0
 
-game/GCInit.cpp:
+toshi/GCInit.cpp:
 	.vmtext     start:0x7F1792D0 end:0x7F17940C
 	.rodata     start:0x800744D0 end:0x80074528
 
-game/TResetMonitor.cpp:
+toshi/TResetMonitor.cpp:
 	.vmtext     start:0x7F17940C end:0x7F179538
 	.rodata     start:0x80074528 end:0x80074538
 	.sdata      start:0x801356F0 end:0x801356F4 align:4
 
-game/TResetThread.cpp:
+toshi/TResetThread.cpp:
 	.vmtext     start:0x7F179538 end:0x7F179638
 	.rodata     start:0x80074538 end:0x80074568
 
-game/TSkeleton.cpp:
+toshi/TSkeleton.cpp:
 	.vmtext     start:0x7F179638 end:0x7F17B6A8
 	.ctors      start:0x7F1EB6EC end:0x7F1EB6F0
 	.rodata     start:0x80074568 end:0x80074660
@@ -3655,51 +3655,51 @@ game/TSkeleton.cpp:
 	.bss        start:0x800D01E0 end:0x800D3220
 	.sbss       start:0x8013638C end:0x80136390
 
-game/TCameraObject.cpp:
+toshi/TCameraObject.cpp:
 	.vmtext     start:0x7F17B6A8 end:0x7F17BC10
 	.rodata     start:0x80074660 end:0x800746A4
 
-game/TModelSceneObject.cpp:
+toshi/TModelSceneObject.cpp:
 	.vmtext     start:0x7F17BC10 end:0x7F17C300
 	.rodata     start:0x800746A4 end:0x800746DC
 	.sdata      start:0x801356FC end:0x8013570C align:4
 
-game/TManagedModel.cpp:
+toshi/TManagedModel.cpp:
 	.vmtext     start:0x7F17C300 end:0x7F17C508
 	.rodata     start:0x800746DC end:0x800746F0
 
-game/TIndexFactoryResourceInterface.cpp:
+toshi/TIndexFactoryResourceInterface.cpp:
 	.vmtext     start:0x7F17C508 end:0x7F17C6E8
 	.ctors      start:0x7F1EB6F0 end:0x7F1EB6F4
 	.dtors      start:0x7F1EBBD4 end:0x7F1EBBD8
 	.rodata     start:0x800746F0 end:0x80074780
 	.bss        start:0x800D3220 end:0x800D3250
 
-game/TIndexPoolResourceInterface.cpp:
+toshi/TIndexPoolResourceInterface.cpp:
 	.vmtext     start:0x7F17C6E8 end:0x7F17C8E0
 	.ctors      start:0x7F1EB6F4 end:0x7F1EB6F8
 	.dtors      start:0x7F1EBBD8 end:0x7F1EBBDC
 	.rodata     start:0x80074780 end:0x80074818
 	.bss        start:0x800D3250 end:0x800D3280
 
-game/TLightingNode.cpp:
+toshi/TLightingNode.cpp:
 	.vmtext     start:0x7F17C8E0 end:0x7F17CE28
 	.ctors      start:0x7F1EB6F8 end:0x7F1EB6FC
 	.dtors      start:0x7F1EBBDC end:0x7F1EBBE0
 	.rodata     start:0x80074818 end:0x800748C0
 	.bss        start:0x800D3280 end:0x800D32B0
 
-game/TModel.cpp:
+toshi/TModel.cpp:
 	.vmtext     start:0x7F17CE28 end:0x7F17DBBC
 	.rodata     start:0x800748C0 end:0x80074958
 	.bss        start:0x800D32B0 end:0x800D34B0
 	.sdata      start:0x8013570C end:0x80135720 align:4
 
-game/TRenderContext.cpp:
+toshi/TRenderContext.cpp:
 	.vmtext     start:0x7F17DBBC end:0x7F17E67C
 	.rodata     start:0x80074958 end:0x800749E8
 
-game/TRenderInterface.cpp:
+toshi/TRenderInterface.cpp:
 	.vmtext     start:0x7F17E67C end:0x7F17F70C
 	.ctors      start:0x7F1EB6FC end:0x7F1EB700
 	.dtors      start:0x7F1EBBE0 end:0x7F1EBBE4
@@ -3707,28 +3707,28 @@ game/TRenderInterface.cpp:
 	.bss        start:0x800D34B0 end:0x800D34E0
 	.sdata      start:0x80135720 end:0x80135728 align:4
 
-game/TResource.cpp:
+toshi/TResource.cpp:
 	.vmtext     start:0x7F17F70C end:0x7F17FB7C
 	.ctors      start:0x7F1EB700 end:0x7F1EB704
 	.dtors      start:0x7F1EBBE4 end:0x7F1EBBE8
 	.rodata     start:0x80074BB0 end:0x80074CC0
 	.bss        start:0x800D34E0 end:0x800D3540
 
-game/TScene.cpp:
+toshi/TScene.cpp:
 	.vmtext     start:0x7F17FB7C end:0x7F17FE5C
 	.ctors      start:0x7F1EB704 end:0x7F1EB708
 	.dtors      start:0x7F1EBBE8 end:0x7F1EBBEC
 	.rodata     start:0x80074CC0 end:0x80074D48
 	.bss        start:0x800D3540 end:0x800D3570
 
-game/TSceneObject.cpp:
+toshi/TSceneObject.cpp:
 	.vmtext     start:0x7F17FE5C end:0x7F180328
 	.ctors      start:0x7F1EB708 end:0x7F1EB70C
 	.dtors      start:0x7F1EBBEC end:0x7F1EBBF0
 	.rodata     start:0x80074D48 end:0x80074E60
 	.bss        start:0x800D3570 end:0x800D35D0
 
-game/TShader.cpp:
+toshi/TShader.cpp:
 	.vmtext     start:0x7F180328 end:0x7F180948
 	.ctors      start:0x7F1EB70C end:0x7F1EB710
 	.dtors      start:0x7F1EBBF0 end:0x7F1EBBF4
@@ -3736,39 +3736,39 @@ game/TShader.cpp:
 	.bss        start:0x800D35D0 end:0x800D3660
 	.sbss       start:0x80136394 end:0x80136398 align:4
 
-game/TTextureFactory.cpp:
+toshi/TTextureFactory.cpp:
 	.vmtext     start:0x7F180948 end:0x7F180CA4
 	.ctors      start:0x7F1EB710 end:0x7F1EB714
 	.dtors      start:0x7F1EBBF4 end:0x7F1EBBF8
 	.rodata     start:0x80074FD8 end:0x800750B8
 	.bss        start:0x800D3660 end:0x800D3690
 
-game/TTextureResource.cpp:
+toshi/TTextureResource.cpp:
 	.vmtext     start:0x7F180CA4 end:0x7F180E3C
 	.ctors      start:0x7F1EB714 end:0x7F1EB718
 	.dtors      start:0x7F1EBBF8 end:0x7F1EBBFC
 	.rodata     start:0x800750B8 end:0x80075198
 	.bss        start:0x800D3690 end:0x800D36C0
 
-game/TTransformObject.cpp:
+toshi/TTransformObject.cpp:
 	.vmtext     start:0x7F180E3C end:0x7F181474
 	.rodata     start:0x80075198 end:0x800751B0
 
-game/TVertexFactoryResourceInterface.cpp:
+toshi/TVertexFactoryResourceInterface.cpp:
 	.vmtext     start:0x7F181474 end:0x7F1816E8
 	.ctors      start:0x7F1EB718 end:0x7F1EB71C
 	.dtors      start:0x7F1EBBFC end:0x7F1EBC00
 	.rodata     start:0x800751B0 end:0x80075240
 	.bss        start:0x800D36C0 end:0x800D36F0
 
-game/TVertexPoolResourceInterface.cpp:
+toshi/TVertexPoolResourceInterface.cpp:
 	.vmtext     start:0x7F1816E8 end:0x7F1818E0
 	.ctors      start:0x7F1EB71C end:0x7F1EB720
 	.dtors      start:0x7F1EBC00 end:0x7F1EBC04
 	.rodata     start:0x80075240 end:0x800752D8
 	.bss        start:0x800D36F0 end:0x800D3720
 
-game/TViewport.cpp:
+toshi/TViewport.cpp:
 	.vmtext     start:0x7F1818E0 end:0x7F1820B0
 	.rodata     start:0x800752D8 end:0x80075330
 
@@ -3779,21 +3779,21 @@ game/AWorldVis.cpp:
 	.sdata      start:0x8013572C end:0x80135730 align:4
 	.sbss       start:0x80136398 end:0x801363A0
 
-game/TIndexFactoryResource.cpp:
+toshi/TIndexFactoryResource.cpp:
 	.vmtext     start:0x7F183024 end:0x7F183294
 	.ctors      start:0x7F1EB720 end:0x7F1EB724
 	.dtors      start:0x7F1EBC04 end:0x7F1EBC08
 	.rodata     start:0x80075370 end:0x800753F8
 	.bss        start:0x800D37A0 end:0x800D37D0
 
-game/TIndexPoolResource.cpp:
+toshi/TIndexPoolResource.cpp:
 	.vmtext     start:0x7F183294 end:0x7F183824
 	.ctors      start:0x7F1EB724 end:0x7F1EB728
 	.dtors      start:0x7F1EBC08 end:0x7F1EBC0C
 	.rodata     start:0x800753F8 end:0x80075488
 	.bss        start:0x800D37D0 end:0x800D3800
 
-game/TOrderTable.cpp:
+toshi/TOrderTable.cpp:
 	.vmtext     start:0x7F183824 end:0x7F184240
 	.ctors      start:0x7F1EB728 end:0x7F1EB72C
 	.dtors      start:0x7F1EBC0C end:0x7F1EBC10
@@ -3801,63 +3801,63 @@ game/TOrderTable.cpp:
 	.bss        start:0x800D3800 end:0x800D3820
 	.sdata      start:0x80135730 end:0x80135748 align:4
 
-game/TGCBuffer.cpp:
+toshi/TGCBuffer.cpp:
 	.vmtext     start:0x7F184240 end:0x7F18499C
 	.ctors      start:0x7F1EB72C end:0x7F1EB730
 	.dtors      start:0x7F1EBC10 end:0x7F1EBC14
 	.rodata     start:0x800754B8 end:0x800755C8
 	.sbss       start:0x801363A0 end:0x801363A8
 
-game/TRenderContextGC.cpp:
+toshi/TRenderContextGC.cpp:
 	.vmtext     start:0x7F18499C end:0x7F184F78
 	.rodata     start:0x800755C8 end:0x80075638
 
-game/TRenderGCInterface.cpp:
+toshi/TRenderGCInterface.cpp:
 	.vmtext     start:0x7F184F78 end:0x7F185760
 	.ctors      start:0x7F1EB730 end:0x7F1EB734
 	.dtors      start:0x7F1EBC14 end:0x7F1EBC18
 	.rodata     start:0x80075638 end:0x80075790
 	.bss        start:0x800D3820 end:0x800D3850
 
-game/TTextureResourceHAL.cpp:
+toshi/TTextureResourceHAL.cpp:
 	.vmtext     start:0x7F185760 end:0x7F186B9C
 	.rodata     start:0x80075790 end:0x800757B0
 	.sdata      start:0x80135748 end:0x8013574C align:4
 
-game/TVertexFactoryResource.cpp:
+toshi/TVertexFactoryResource.cpp:
 	.vmtext     start:0x7F186B9C end:0x7F186E0C
 	.ctors      start:0x7F1EB734 end:0x7F1EB738
 	.dtors      start:0x7F1EBC18 end:0x7F1EBC1C
 	.rodata     start:0x800757B0 end:0x80075838
 	.bss        start:0x800D3850 end:0x800D3880
 
-game/TVertexPoolResource.cpp:
+toshi/TVertexPoolResource.cpp:
 	.vmtext     start:0x7F186E0C end:0x7F187468
 	.ctors      start:0x7F1EB738 end:0x7F1EB73C
 	.dtors      start:0x7F1EBC1C end:0x7F1EBC20
 	.rodata     start:0x80075838 end:0x800758C8
 	.bss        start:0x800D3880 end:0x800D38B0
 
-game/TViewportGC.cpp:
+toshi/TViewportGC.cpp:
 	.vmtext     start:0x7F187468 end:0x7F187A54
 	.rodata     start:0x800758C8 end:0x800758F8
 	.sdata      start:0x80135750 end:0x80135758 align:4
 
-game/TInputDevice.cpp:
+toshi/TInputDevice.cpp:
 	.vmtext     start:0x7F187A54 end:0x7F188200
 	.ctors      start:0x7F1EB73C end:0x7F1EB740
 	.dtors      start:0x7F1EBC20 end:0x7F1EBC24
 	.rodata     start:0x800758F8 end:0x800759D8
 	.bss        start:0x800D38B0 end:0x800D38E0
 
-game/TInputDeviceController.cpp:
+toshi/TInputDeviceController.cpp:
 	.vmtext     start:0x7F188200 end:0x7F188DC0
 	.ctors      start:0x7F1EB740 end:0x7F1EB744
 	.dtors      start:0x7F1EBC24 end:0x7F1EBC28
 	.rodata     start:0x800759D8 end:0x80075D48
 	.bss        start:0x800D38E0 end:0x800D3910
 
-game/TInputDeviceKeyboard.cpp:
+toshi/TInputDeviceKeyboard.cpp:
 	.vmtext     start:0x7F188DC0 end:0x7F189CD4
 	.ctors      start:0x7F1EB744 end:0x7F1EB748
 	.dtors      start:0x7F1EBC28 end:0x7F1EBC2C
@@ -3865,14 +3865,14 @@ game/TInputDeviceKeyboard.cpp:
 	.data       start:0x8007D658 end:0x8007D67C
 	.bss        start:0x800D3910 end:0x800D3940
 
-game/TInputDeviceMouse.cpp:
+toshi/TInputDeviceMouse.cpp:
 	.vmtext     start:0x7F189CD4 end:0x7F189FE8
 	.ctors      start:0x7F1EB748 end:0x7F1EB74C
 	.dtors      start:0x7F1EBC2C end:0x7F1EBC30
 	.rodata     start:0x800763A0 end:0x80076538
 	.bss        start:0x800D3940 end:0x800D3970
 
-game/TInputInterface.cpp:
+toshi/TInputInterface.cpp:
 	.vmtext     start:0x7F189FE8 end:0x7F18A844
 	.ctors      start:0x7F1EB74C end:0x7F1EB750
 	.dtors      start:0x7F1EBC30 end:0x7F1EBC34
@@ -3880,7 +3880,7 @@ game/TInputInterface.cpp:
 	.bss        start:0x800D3970 end:0x800D39A0
 	.sdata      start:0x80135758 end:0x8013575C align:4
 
-game/TInputGCDeviceController.cpp:
+toshi/TInputGCDeviceController.cpp:
 	.vmtext     start:0x7F18A844 end:0x7F18B414
 	.ctors      start:0x7F1EB750 end:0x7F1EB754
 	.dtors      start:0x7F1EBC34 end:0x7F1EBC38
@@ -3888,117 +3888,117 @@ game/TInputGCDeviceController.cpp:
 	.bss        start:0x800D39A0 end:0x800D39D0
 	.sdata      start:0x8013575C end:0x80135760 align:4
 
-game/TInputGCInterface.cpp:
+toshi/TInputGCInterface.cpp:
 	.vmtext     start:0x7F18B414 end:0x7F18B6C0
 	.ctors      start:0x7F1EB754 end:0x7F1EB758
 	.dtors      start:0x7F1EBC38 end:0x7F1EBC3C
 	.rodata     start:0x80076778 end:0x80076810
 	.bss        start:0x800D39D0 end:0x800D3A00
 
-game/TVibrator.cpp:
+toshi/TVibrator.cpp:
 	.vmtext     start:0x7F18B6C0 end:0x7F18B994
 	.rodata     start:0x80076810 end:0x80076828
 
-game/T2GUI.cpp:
+toshi/T2GUI.cpp:
 	.vmtext     start:0x7F18B994 end:0x7F18BC70
 	.rodata     start:0x80076828 end:0x80076840
 	.sdata      start:0x80135760 end:0x80135764 align:4
 
-game/T2GUIElement.cpp:
+toshi/T2GUIElement.cpp:
 	.vmtext     start:0x7F18BC70 end:0x7F18C78C
 	.ctors      start:0x7F1EB758 end:0x7F1EB75C
 	.rodata     start:0x80076840 end:0x80076940
 	.sdata      start:0x80135764 end:0x80135768 align:4
 	.sbss       start:0x801363A8 end:0x801363AC
 
-game/T2GUIFont.cpp:
+toshi/T2GUIFont.cpp:
 	.vmtext     start:0x7F18C78C end:0x7F18D968
 	.ctors      start:0x7F1EB75C end:0x7F1EB760
 	.dtors      start:0x7F1EBC3C end:0x7F1EBC40
 	.rodata     start:0x80076940 end:0x800769D0
 	.bss        start:0x800D3A00 end:0x800D3C48
 
-game/T2GUIPolygon.cpp:
+toshi/T2GUIPolygon.cpp:
 	.vmtext     start:0x7F18D968 end:0x7F18DC14
 	.rodata     start:0x800769E0 end:0x80076A90
 
-game/T2GUIRectangle.cpp:
+toshi/T2GUIRectangle.cpp:
 	.vmtext     start:0x7F18DC14 end:0x7F18DEBC
 	.rodata     start:0x80076A90 end:0x80076B58
 
-game/T2GUIRenderer.cpp:
+toshi/T2GUIRenderer.cpp:
 	.vmtext     start:0x7F18DEBC end:0x7F18DF4C
 	.rodata     start:0x80076B58 end:0x80076C30
 
-game/T2GUITextBox.cpp:
+toshi/T2GUITextBox.cpp:
 	.vmtext     start:0x7F18DF4C end:0x7F18E2CC
 	.rodata     start:0x80076C30 end:0x80076D00
 
-game/T2GUITextureSectionManager.cpp:
+toshi/T2GUITextureSectionManager.cpp:
 	.vmtext     start:0x7F18E2CC end:0x7F18E8F0
 	.rodata     start:0x80076D00 end:0x80076D40
 	.sdata      start:0x80135768 end:0x80135774 align:4
 
-game/T2GUITransform.cpp:
+toshi/T2GUITransform.cpp:
 	.vmtext     start:0x7F18E8F0 end:0x7F18EB20
 	.rodata     start:0x80076D40 end:0x80076D58
 
-game/T2Locale.cpp:
+toshi/T2Locale.cpp:
 	.vmtext     start:0x7F18EB20 end:0x7F18ED8C
 	.rodata     start:0x80076D58 end:0x80076D98
 	.sdata      start:0x80135774 end:0x80135778 align:4
 
-game/TLoadingCallback.cpp:
+toshi/TLoadingCallback.cpp:
 	.vmtext     start:0x7F18ED8C end:0x7F18EDFC
 	.rodata     start:0x80076D98 end:0x80076DB0
 	.sdata      start:0x80135778 end:0x8013577C align:4
 
-game/TCollision.cpp:
+toshi/TCollision.cpp:
 	.vmtext     start:0x7F18EDFC end:0x7F18FCB0
 	.rodata     start:0x80076DB0 end:0x80076FF0
 	.sbss       start:0x801363AC end:0x801363B4 align:4
 
-game/TCompress.cpp:
+toshi/TCompress.cpp:
 	.vmtext     start:0x7F18FCB0 end:0x7F1901C0
 	.rodata     start:0x80076FF0 end:0x80077000
 	.sdata      start:0x8013577C end:0x8013578C align:4
 
-game/TDLL.cpp:
+toshi/TDLL.cpp:
 	.vmtext     start:0x7F1901C0 end:0x7F190270
 	.rodata     start:0x80077000 end:0x80077028
 
-game/TNullFile.cpp:
+toshi/TNullFile.cpp:
 	.vmtext     start:0x7F190270 end:0x7F1906D8
 	.rodata     start:0x80077028 end:0x80077110
 	.sdata      start:0x8013578C end:0x80135790 align:4
 
-game/TISOFileSystem.cpp:
+toshi/TISOFileSystem.cpp:
 	.vmtext     start:0x7F1906D8 end:0x7F191AE0
 	.rodata     start:0x80077110 end:0x80077280
 	.sdata      start:0x80135790 end:0x801357A0 align:4
 
-game/TNativeFile.cpp:
+toshi/TNativeFile.cpp:
 	.vmtext     start:0x7F191AE0 end:0x7F192538
 	.rodata     start:0x80077280 end:0x80077378
 	.bss        start:0x800D3C60 end:0x800D3C80
 
-game/TRenderAdapter.cpp:
+toshi/TRenderAdapter.cpp:
 	.vmtext     start:0x7F192538 end:0x7F192660
 	.rodata     start:0x80077378 end:0x80077490
 
-game/TModelHAL.cpp:
+toshi/TModelHAL.cpp:
 	.vmtext     start:0x7F192660 end:0x7F192AB8
 	.rodata     start:0x80077490 end:0x800774F8
 
-game/TRenderCaptureGC.cpp:
+toshi/TRenderCaptureGC.cpp:
 	.vmtext     start:0x7F192AB8 end:0x7F192BF0
 	.rodata     start:0x800774F8 end:0x80077558
 
-game/TBufferedReader.cpp:
+toshi/TBufferedReader.cpp:
 	.vmtext     start:0x7F192BF0 end:0x7F192FC0
 	.rodata     start:0x80077558 end:0x80077568
 
-game/TRenderCapture.cpp:
+toshi/TRenderCapture.cpp:
 	.vmtext     start:0x7F192FC0 end:0x7F192FF4
 	.rodata     start:0x80077568 end:0x800775C8
 

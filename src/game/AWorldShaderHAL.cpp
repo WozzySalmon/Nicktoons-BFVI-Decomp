@@ -8,7 +8,7 @@
 #include "game/AWorldMaterialHAL.h"
 #include "game/AWorldMeshHAL.h"
 #include "game/GXDraw.h"
-#include "game/TTextureResourceHAL.h"
+#include "toshi/TTextureResourceHAL.h"
 
 // GX_TEXMTX0 to GX_TEXMTX7 and GX_TEXCOORD0 to GX_TEXCOORD7.
 TINT g_aiTexMatrices[] = { 30, 33, 36, 39, 42, 45, 48, 51 };

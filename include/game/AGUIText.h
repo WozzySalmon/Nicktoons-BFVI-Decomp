@@ -4,7 +4,7 @@
 #include "game/GUIStyles.h"
 #include "game/AGUIFadeAnimation.h"
 #include "game/AGUIScaleAnimation.h"
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUITextBox.h"
 
 // A text that can fade and change its size (0x174 bytes). Code in
 // game/AGUIText.cpp.

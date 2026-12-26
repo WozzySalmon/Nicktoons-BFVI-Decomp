@@ -8,7 +8,7 @@
 #include "game/AGUIText.h"
 #include "game/ALoadingText.h"
 #include "game/AGameEventManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "game/ATerrainInterface.h"
 #include "game/AMenuIDs.h"
 

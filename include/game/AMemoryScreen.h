@@ -1,8 +1,8 @@
 #ifndef GAME_AMEMORYSCREEN_H
 #define GAME_AMEMORYSCREEN_H
 
-#include "game/T2GUITextBox.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/T2GUITextBox.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 #include "toshi/TString16.h"
 

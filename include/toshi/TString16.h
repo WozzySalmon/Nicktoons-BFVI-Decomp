@@ -8,7 +8,7 @@
 class TString8;
 
 // Toshi's 16-bit string (0xC bytes), the same layout as TString8. Names as in
-// OpenBarnyard. The code is in src/game/TString16.cpp, in the order of the
+// OpenBarnyard. The code is in src/toshi/TString16.cpp, in the order of the
 // declarations below. Unlike TString8, the constructors take the allocator
 // as it is (the default argument is GetAllocator()), and a string without an
 // allocator uses TMalloc and TFree (TSTRING16_FREE in TString16.cpp).

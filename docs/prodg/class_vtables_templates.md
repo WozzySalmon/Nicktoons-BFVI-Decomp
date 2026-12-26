@@ -361,7 +361,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
 - **An inline member (constructor, getter) of a class whose vtable a unit
   emits is also written out of line there.** The original's linker dropped
   the copy when nothing called it, so the original has no code for it and our
-  unit comes out too long (`tools/linktry.py` shows a longer `vmtext.bin`).
+  unit comes out too long (`tools/archive/unmatched/linktry.py` shows a longer `vmtext.bin`).
   Declare the member `TSTRIPPED` in the class and define it `inline` after
   the class (`AConfirmationState()`, `ALineMaterialHAL()`), or, for a helper
   that is ours anyway, use a plain inline function that takes the object

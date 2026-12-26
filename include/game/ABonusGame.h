@@ -3,8 +3,8 @@
 
 #include "game/ABonusLevelRounds.h"
 #include "game/ABonusLevelTimer.h"
-#include "game/T2GUITextBox.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/T2GUITextBox.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 
 class ABaseEntity;

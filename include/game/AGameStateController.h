@@ -1,7 +1,7 @@
 #ifndef GAME_AGAMESTATECONTROLLER_H
 #define GAME_AGAMESTATECONTROLLER_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2Vector.h"
 
 class AGameState;

@@ -1,7 +1,7 @@
 #ifndef GAME_ASKY_H
 #define GAME_ASKY_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 class AModelInstance;
 

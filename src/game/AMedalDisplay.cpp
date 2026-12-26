@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/AMedalDisplay.h"
 
 // The removed constructor; only its strings and numbers are left.

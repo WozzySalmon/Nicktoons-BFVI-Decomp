@@ -5,7 +5,7 @@
 
 // A buffered reader (0x30 bytes) over callbacks that read and seek the real
 // file: TNativeFile reads the disc through it. It could also write, but nothing
-// does. Code in game/TBufferedReader.cpp.
+// does. Code in toshi/TBufferedReader.cpp.
 class TBufferedReader {
 public:
     enum MODE {

@@ -22,7 +22,7 @@ struct TTMD;
 
 // A model's collision mesh (0x2C bytes), as in OpenBarnyard. Its vectors
 // have no virtual destructor, and their template copies are written out as
-// ordinary functions at the end of src/game/TModel.cpp (address names).
+// ordinary functions at the end of src/toshi/TModel.cpp (address names).
 class TModelCollisionData {
 public:
     // A pair of 16-bit values (OpenBarnyard: nothing reads them).
@@ -158,7 +158,7 @@ struct TModelLOD {
 } __attribute__((aligned(16)));  // the gaps in TModel and after TModelHAL come from it
 
 // A loaded model (0xF0 bytes), as in OpenBarnyard's TModel without the
-// asset files. The code is in src/game/TModel.cpp.
+// asset files. The code is in src/toshi/TModel.cpp.
 class TModel {
 public:
     enum { MAX_NUM_LODS = 5 };

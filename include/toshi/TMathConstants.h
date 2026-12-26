@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The maths constants (game/TMath.cpp). Other files read them from memory: the
+// The maths constants (toshi/TMath.cpp). Other files read them from memory: the
 // compiler only builds a constant's value into the code of the file that defines it.
 extern const TFLOAT g_fPi;
 extern const TFLOAT g_fHalfPi;

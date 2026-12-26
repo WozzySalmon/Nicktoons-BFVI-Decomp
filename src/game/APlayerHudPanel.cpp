@@ -6,7 +6,7 @@
 #include "game/ALocaleString.h"
 #include "game/APlayerEntity.h"
 #include "game/GUICommon.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/GUIHelpers.h"
 #include "game/APlayerHudPanel.h"
 #include "game/APlayerHud.h"

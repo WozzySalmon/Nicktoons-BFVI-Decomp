@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/T2SList.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 class AMusicManager;
 

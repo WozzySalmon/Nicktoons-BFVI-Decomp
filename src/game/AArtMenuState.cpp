@@ -5,7 +5,7 @@
 #include "game/AArtMenuState.h"
 #include "game/AApplication.h"
 #include "game/AFullScreenPicture.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "toshi/TMath.h"
 
 extern AFullScreenPicture g_oMenuPicture; // the picture behind the menu

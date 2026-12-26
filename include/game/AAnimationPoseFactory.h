@@ -1,7 +1,7 @@
 #ifndef GAME_AANIMATIONPOSEFACTORY_H
 #define GAME_AANIMATIONPOSEFACTORY_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/TStack.h"
 
 class AAnimationPoseList;

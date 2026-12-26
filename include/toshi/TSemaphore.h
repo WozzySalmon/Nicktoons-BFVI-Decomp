@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // Toshi's semaphore (names as in OpenBarnyard). On the GameCube it holds an
-// OSSemaphore (0xC bytes). The code is in src/game/TSemaphore.cpp.
+// OSSemaphore (0xC bytes). The code is in src/toshi/TSemaphore.cpp.
 class TSemaphore {
 public:
     TBOOL Create(TINT a_iInitCount, TINT a_iMaxCount); // OSInitSemaphore

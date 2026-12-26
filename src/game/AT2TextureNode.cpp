@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ATextureLibraryManager.h"
-#include "game/TTextureResourceHAL.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TDebug.h"
 #include "toshi/TMemory.h"
 #include "string.h"

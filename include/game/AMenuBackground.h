@@ -4,7 +4,7 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TTRB.h"
 #include "game/AMenuVortex.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUIRectangle.h"
 
 class AMenuBackground;
 

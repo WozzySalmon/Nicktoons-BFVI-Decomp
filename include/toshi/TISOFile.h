@@ -7,7 +7,7 @@ class TISOFile;
 
 // A file system inside a disc image (0x124 bytes). The names are the ones that
 // the PC game's DLL exports (OpenJPOG's list). Nothing in the game makes one
-// any more. Code in game/TISOFileSystem.cpp.
+// any more. Code in toshi/TISOFileSystem.cpp.
 class TISOFileSystem : public TFileSystem {
 public:
     // A number as the image has it: twice, with the bytes in either order.

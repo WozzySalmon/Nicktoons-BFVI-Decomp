@@ -1,7 +1,7 @@
 // Unit 0x7F021F64-0x7F02205C: AGUIFourRectangles, a GUI element made of four others.
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUIRectangle.h"
 
 inline T2GUIRectangle &GetElement(T2GUIRectangle *a_pElements, TINT a_iIndex) { return a_pElements[a_iIndex]; }
 

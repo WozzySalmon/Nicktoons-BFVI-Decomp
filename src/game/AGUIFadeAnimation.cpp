@@ -3,7 +3,7 @@
 #include "toshi/TMemory.h"
 #include "game/AGUIFadeAnimation.h"
 #include "game/GUIHelpers.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 
 AGUIFadeAnimation::AGUIFadeAnimation()
     : AGUIAnimation(TNULL)

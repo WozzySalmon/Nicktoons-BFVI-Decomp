@@ -2,8 +2,8 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/AGameState.h"
-#include "game/T2GUIRectangle.h"
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUIRectangle.h"
+#include "toshi/T2GUITextBox.h"
 #include "game/AGUIManager.h"
 #include "game/AFontManager.h"
 

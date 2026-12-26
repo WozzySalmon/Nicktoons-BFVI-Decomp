@@ -64,7 +64,7 @@ inline void TParticleInit::Init(void *a_pBuffer, TINT a_iStart, TINT a_iEnd)
     m_fnInit(a_pBuffer, a_iStart, a_iEnd, m_pData);
 }
 
-// The init functions of the vectors. Code in game/TParticleInitV4.cpp.
+// The init functions of the vectors. Code in toshi/TParticleInitV4.cpp.
 class TParticleInitV4 {
 public:
     struct FixedData : TParticleInit::TRBHeader {
@@ -95,7 +95,7 @@ public:
 };
 
 // The init functions of the floats (life lost per second, mass, size). Code in
-// game/TParticleInitFloat.cpp.
+// toshi/TParticleInitFloat.cpp.
 class TParticleInitFloat {
 public:
     struct Data : TParticleInit::TRBHeader {
@@ -108,7 +108,7 @@ public:
     static void InitFromSize(TParticleFloatBuffer *a_pBuffer, TINT a_iStart, TINT a_iEnd, Data *a_pData);
 };
 
-// The init functions of the integers (UV index). Code in game/TParticleInitInt32.cpp.
+// The init functions of the integers (UV index). Code in toshi/TParticleInitInt32.cpp.
 class TParticleInitInt32 {
 public:
     struct Data : TParticleInit::TRBHeader {
@@ -120,7 +120,7 @@ public:
     static void InitMinMax(TParticleUIntBuffer *a_pBuffer, TINT a_iStart, TINT a_iEnd, Data *a_pData);
 };
 
-// The init functions of the colours. Code in game/TParticleEffectManager.cpp.
+// The init functions of the colours. Code in toshi/TParticleEffectManager.cpp.
 class TParticleInitColour {
 public:
     struct FixedData : TParticleInit::TRBHeader {

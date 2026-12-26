@@ -13,7 +13,7 @@
 #include "game/AGndMotorComponent.h"
 #include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"
-#include "game/TResetMonitor.h"
+#include "toshi/TResetMonitor.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/THPTimer.h"
 #include "toshi/TMath.h"

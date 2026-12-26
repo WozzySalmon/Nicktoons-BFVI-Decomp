@@ -16,7 +16,7 @@
 #include "game/ASkinMaterialHAL.h"
 #include "game/ASkinMeshHAL.h"
 #include "game/GXDraw.h"
-#include "game/TTextureResourceHAL.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TRenderPacket.h"
 

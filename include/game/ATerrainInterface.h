@@ -3,7 +3,7 @@
 
 #include "game/AMainThreadJob.h"
 #include "game/ATerrainVIS.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 // Runs after a group's models are loaded (0x20 bytes).
 class ASectionDoneJob : public AMainThreadJob {

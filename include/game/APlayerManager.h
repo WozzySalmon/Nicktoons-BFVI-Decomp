@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "game/APlayer.h"
 #include "game/AInputManager2.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"

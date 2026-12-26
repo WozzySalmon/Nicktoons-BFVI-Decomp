@@ -2,7 +2,7 @@
 #define GAME_AGAMEEVENTMANAGER_H
 
 #include "game/ASaveFile.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2Vector.h"
 #include "toshi/THashTable.h"
 #include "toshi/TString8.h"

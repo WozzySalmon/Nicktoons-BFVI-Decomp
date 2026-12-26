@@ -7,10 +7,10 @@
 #include "game/AMenuBackground.h"
 #include "game/AGUIMessageMenu.h"
 #include "game/AAutosaveManager.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 #include "toshi/T2Locale.h"
 #include "game/AGUIManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "game/AMenuIDs.h"
 
 

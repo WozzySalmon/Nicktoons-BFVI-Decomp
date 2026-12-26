@@ -2,7 +2,7 @@
 #define GAME_ADEBRISSOUNDDATA_H
 
 #include "toshi/Defines.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/THashTable.h"
 
 class TTRB;

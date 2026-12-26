@@ -2,7 +2,7 @@
 #define GAME_AARTMENUSTATE_H
 
 #include "game/ABaseMenuState.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUIRectangle.h"
 #include "toshi/TString8.h"
 
 // The menu with the drawings (0x167C bytes). Code in game/AArtMenuState.cpp.

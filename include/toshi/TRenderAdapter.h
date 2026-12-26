@@ -9,7 +9,7 @@ class TString8;
 
 // A graphics card, its display modes and each mode's devices, as in
 // OpenBarnyard: abstract classes for the PC's renderer. The GameCube one makes
-// none of them. Code in game/TRenderAdapter.cpp.
+// none of them. Code in toshi/TRenderAdapter.cpp.
 class TRenderAdapter : public TNodeList<TRenderAdapter>::TNode {
 public:
     class Mode : public TNodeList<Mode>::TNode {

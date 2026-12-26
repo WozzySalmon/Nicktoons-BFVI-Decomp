@@ -1,7 +1,7 @@
 #ifndef GAME_ATRBRESOURCEFACTORY_H
 #define GAME_ATRBRESOURCEFACTORY_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "game/ATRBResource.h"
 #include "toshi/TStack.h"
 

@@ -2,7 +2,7 @@
 #define GAME_ATEXTURELIBRARYMANAGER_H
 
 #include "game/AMaterialLibraryManagerList.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 #include "toshi/TTRB.h"
 #include "toshi/T2GenericDynamicStack.h"

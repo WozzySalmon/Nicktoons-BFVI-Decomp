@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/AGUIAnimatedPicture.h"
 
 AGUIAnimatedPicture::AGUIAnimatedPicture()

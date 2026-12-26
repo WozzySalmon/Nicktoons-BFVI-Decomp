@@ -3,7 +3,7 @@
 
 #include "game/AInputButtons.h"
 #include "game/AInputManager2.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 
 // The cheats (0x13C bytes), kept in ACheatManager::ms_pSingleton: whether each is found and

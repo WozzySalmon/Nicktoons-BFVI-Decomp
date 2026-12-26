@@ -6,7 +6,7 @@
 #include "game/AGameState.h"
 #include "game/AMenuBackground.h"
 #include "game/ALoadingText.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "game/ATerrainInterface.h"
 #include "game/ATerrainLoadingStallState.h"
 #include "game/AMenuIDs.h"

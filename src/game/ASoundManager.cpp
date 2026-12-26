@@ -14,7 +14,7 @@
 #include "game/ARandom.h"
 #include "game/ASoundBank.h"
 #include "game/ASoundManager.h"
-#include "game/TLoadingCallback.h"
+#include "toshi/TLoadingCallback.h"
 #include "game/ACameraManager.h"
 #include "dolphin/dvd.h"
 #include <string.h>

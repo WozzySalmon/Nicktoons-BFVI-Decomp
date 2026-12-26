@@ -2,7 +2,7 @@
 """Find out what an almost matching function is missing, and where.
 
 Usage: tools/probe.py UNIT FUNC [--kinds K,K] [--from FILE] [-j N] [--top N] [--save DIR]
-       (UNIT like game/TBufferedReader, FUNC the name in symbols.txt)
+       (UNIT like toshi/TBufferedReader, FUNC the name in symbols.txt)
 
 Each probe puts one small thing at every spot of the function, compiles all of
 them and lists the ones that get closer. Most are a DIAGNOSIS, not code to keep:

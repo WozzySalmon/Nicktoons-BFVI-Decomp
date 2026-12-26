@@ -1,6 +1,6 @@
 // The fonts of the GUI.
 #include <new>
-#include "game/T2GUIFontManager.h"
+#include "toshi/T2GUIFontManager.h"
 #include "game/AFontManager.h"
 
 T2GUIFont *g_pRekordFont = TNULL;

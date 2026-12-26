@@ -4,7 +4,7 @@
 #include "game/AInputHelper.h"
 #include "game/AGUIButton.h"
 #include "game/AGUITable.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUIRectangle.h"
 #include "toshi/T2Array.h"
 
 // A key of the cheat screen (0x458 bytes). Code in game/ACheatKeypad.cpp.

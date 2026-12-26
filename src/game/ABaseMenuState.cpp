@@ -10,7 +10,7 @@
 #include "game/AMusicManager.h"
 #include "game/AButtonPromptManager.h"
 #include "game/AGUIManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 
 
 void EnterParentMenuState(TINT a_iId) __asm__("EnterParentMenuState__Fi");

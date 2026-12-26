@@ -1,7 +1,7 @@
 #ifndef GAME_ASOUNDLIST_H
 #define GAME_ASOUNDLIST_H
 
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUITextBox.h"
 #include "toshi/T2DynamicVector.h"
 
 // A list of sounds on the screen, with how many there are and what they take

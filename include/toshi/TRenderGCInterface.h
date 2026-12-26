@@ -7,7 +7,7 @@
 class TOrderTable;
 class TTextureFactoryHAL;
 
-// The GameCube renderer. Code in game/TRenderGCInterface.cpp.
+// The GameCube renderer. Code in toshi/TRenderGCInterface.cpp.
 class TRenderGCInterface : public TRenderInterface {
     TDECLARE_CLASS();
 

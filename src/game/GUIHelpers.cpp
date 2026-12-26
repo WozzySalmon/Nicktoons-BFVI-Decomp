@@ -2,10 +2,10 @@
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "toshi/TMath.h"
-#include "game/T2GUIFont.h"
+#include "toshi/T2GUIFont.h"
 #include "game/GUIHelpers.h"
-#include "game/T2GUIElement.h"
-#include "game/T2GUIPolygon.h"
+#include "toshi/T2GUIElement.h"
+#include "toshi/T2GUIPolygon.h"
 #include "toshi/TMathConstants.h"
 
 

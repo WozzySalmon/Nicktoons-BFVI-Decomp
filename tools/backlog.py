@@ -16,7 +16,7 @@ updates stale snapshots first (run `ninja` before).
 
 Groups (in-scope code: src/game and src/toshi, without OPCODE/Ice):
   A  ready to link: every function of a NonMatching unit matches in fncmp;
-     link it (tools/trylink.py, then data ranges and label fixes)
+     link it (tools/archive/unmatched/trylink.py, then data ranges and label fixes)
   B  matches, not counted: fncmp says the function matches but objdiff
      doesn't count it yet: name the labels it uses (VERIFIED: data labels;
      UNVERIFIED: callees named with __asm__), give the unit its data ranges

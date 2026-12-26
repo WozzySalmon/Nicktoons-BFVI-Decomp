@@ -1,8 +1,8 @@
 #ifndef GAME_AGUIANIMATEDPICTURE_H
 #define GAME_AGUIANIMATEDPICTURE_H
 
-#include "game/T2GUIElement.h"
-#include "game/T2GUIPolygon.h"
+#include "toshi/T2GUIElement.h"
+#include "toshi/T2GUIPolygon.h"
 #include "toshi/T2Vector.h"
 
 struct T2GUITextureSection;

@@ -5,7 +5,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 
 <!-- archive: L830-L830 -->
-- **A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label:** for a unit with a vtable and floats the chunk is `["bad_alloc" + pad][floats][vtable + 8 zero bytes]`. The vtable symbol (and the one before it) then ends with `0, 0, "bad_alloc\0"`. To find a unit's range, look for the string, not at the vtable's start; link ranges that start in the middle of a `lbl_` label are split by `tools/link_unit.py` (a range change after the first link is done by hand in `splits.txt` and `symbols.txt`).
+- **A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label:** for a unit with a vtable and floats the chunk is `["bad_alloc" + pad][floats][vtable + 8 zero bytes]`. The vtable symbol (and the one before it) then ends with `0, 0, "bad_alloc\0"`. To find a unit's range, look for the string, not at the vtable's start; link ranges that start in the middle of a `lbl_` label are split by `tools/archive/unmatched/link_unit.py` (a range change after the first link is done by hand in `splits.txt` and `symbols.txt`).
 
 <!-- archive: L831-L831 -->
 - **`new (&member) T` always tests for null** (the `<new>` placement operator is `throw()`), and an explicit `p->~T()` passes flag 2, as a member's destructor does. To get a plain constructor call at an offset, make the sub-object a real member (the GUI element's transform and child list).
@@ -34,7 +34,7 @@ Split verbatim from `docs/archive/prodg_notes.md` in the Nicktoons Unite! repo. 
 - **C library functions (`newlib 1.8.2`):** Name a libc function only from a
   byte-for-byte match against newlib 1.8.2 source (SN's C library) or a written
   proof from its disassembly.
-  - Run `tools/libc_match.py [--apply] [string ctype ...]` against
+  - Run `tools/archive/unmatched/libc_match.py [--apply] [string ctype ...]` against
     `/root/tools/newlib/src/newlib-1.8.2` (re-run after rebuilding so callers
     like `strcat` -> `strcpy` verify once their callees are named).
   - Confirmed matches: `memchr`, `memcmp`, `memcpy`, `memmove`, `memset`,

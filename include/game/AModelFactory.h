@@ -2,7 +2,7 @@
 #define GAME_AMODELFACTORY_H
 
 #include "game/AModel.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 // Makes the model instances by file name, with one AModel for each file (0x10
 // bytes; OpenToshi's), kept in AModelFactory::ms_pSingleton. Code in game/AModelFactory.cpp.

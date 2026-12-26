@@ -5,7 +5,7 @@
 #include "game/AInputHelper.h"
 #include "game/AGUIFadeAnimation.h"
 #include "game/AGUIText.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUIRectangle.h"
 #include "toshi/T2Array.h"
 
 // The menus of a running game.

@@ -13,7 +13,7 @@ unit's matched code didn't go down.
 as long as the unit's matched code goes up. New code can move a finished
 function's constants to another offset, and objdiff stops counting it although
 its code is right. The caller must check with fncmp that no VERIFIED function
-of the unit was lost (tools/swarm/gate.py and land.py do).
+of the unit was lost (tools/archive/swarm/gate.py and land.py did).
 
 Exit 0: nothing got worse. Exit 1: something did (listed).
 """

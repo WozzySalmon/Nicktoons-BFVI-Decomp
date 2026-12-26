@@ -2,7 +2,7 @@
 #define GAME_ASIMPLEVOMANAGER_H
 
 #include "toshi/Defines.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 class ASubtitle;
 

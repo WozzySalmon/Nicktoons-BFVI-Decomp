@@ -6,7 +6,7 @@
 #include "game/AGUIColourAnimation.h"
 #include "game/AGUIText.h"
 #include "game/APlayerHudPanel.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 #include "toshi/TVector2.h"
 

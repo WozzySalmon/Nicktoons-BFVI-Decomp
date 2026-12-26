@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MANGLED = ["config/GU6E78/symbols.txt", "config/GU6E78/attempts.tsv"]
-UNITS = ["configure.py", "config/GU6E78/splits.txt", "config/GU6E78/attempts.tsv", "config/GU6E78/class_stubs.txt"]
+UNITS = ["configure.py", "config/GU6E78/splits.txt", "config/GU6E78/attempts.tsv"]
 
 
 def main():

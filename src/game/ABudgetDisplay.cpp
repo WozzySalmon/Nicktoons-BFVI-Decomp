@@ -6,7 +6,7 @@
 #include "game/ASkinShader.h"
 #include "game/AWorldShader.h"
 #include "game/AStaticInstanceShader.h"
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUITextBox.h"
 
 // What the display warns about.
 const TWCHAR *g_awszBudgetWarnings[] = {

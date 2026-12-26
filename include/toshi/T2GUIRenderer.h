@@ -9,7 +9,7 @@ class TVector2;
 class T2GUITransform;
 
 // The GUI's renderer (OpenBarnyard's T2GUIRenderer), abstract. Code in
-// game/T2GUIRenderer.cpp.
+// toshi/T2GUIRenderer.cpp.
 class T2GUIRenderer {
 public:
     T2GUIRenderer();

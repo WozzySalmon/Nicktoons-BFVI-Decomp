@@ -3,8 +3,8 @@
 
 #include "game/AGUIFadeAnimation.h"
 #include "game/AGUIScaleAnimation.h"
-#include "game/T2GUIPolygon.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUIPolygon.h"
+#include "toshi/T2GUIRectangle.h"
 
 // A picture that can fade and change its size (0x16C bytes). Code in
 // game/AGUIPicture.cpp.

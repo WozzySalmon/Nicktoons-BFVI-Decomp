@@ -8,10 +8,8 @@
 | [`compiler.md`](compiler.md) | ProDG toolchain, compiler version investigation, confirmed/open flags, external ProDG references | Update when flags or exact ProDG version are confirmed |
 | [`prodg_notes.md`](prodg_notes.md) / [`prodg/`](prodg/INDEX.md) | Durable ProDG (GCC 2.95) C++ codegen, ABI, `-frepo`, `TSTRIPPED`, `ngcld`, and `newlib` rules, split into topic files + [`prodg/INDEX.md`](prodg/INDEX.md) | Search `docs/prodg/INDEX.md` first, then read only the matching slice in `docs/prodg/<topic>.md`; add new *general* compiler/linker rules to the matching topic file |
 | [`toshi_engine.md`](toshi_engine.md) | Durable Toshi engine conventions (`TClass`, stubs, `TSingleton`, `TRef`, `.rodata`, core types) | Read when working on Toshi/game classes; add new *engine-wide* patterns here |
-| [`unit_notes.md`](unit_notes.md) / [`units/`](units/README.md) | Per-unit notes for active `NonMatching` units (`docs/units/<unit>.md`, mirroring `src/`) | Read `docs/units/<unit>.md` directly or run `python3 tools/unit_dossier.py UNIT`; delete once `Matching` |
-| [`matching_workflow.md`](matching_workflow.md) | How a function is matched, step by step, with the tools for it | Read when a change breaks a match |
+| [`matching_workflow.md`](matching_workflow.md) | What to do when a change breaks a match, with the tools for it | Read when a function stops matching |
 | [`modding.md`](modding.md) | Building a changed game, its limits, and what had fixed addresses | Read before changing what the game does |
-| [`swarm.md`](swarm.md) | The model swarm (`tools/swarm/`): running it, the gate, review checklist, lessons | Read before starting or reviewing a swarm run |
 | [`dtk/splits.md`](dtk/splits.md) | `splits.txt` format (from `dtk-template`) | Reference for `config/GU6E78/splits.txt` |
 | [`dtk/symbols.md`](dtk/symbols.md) | `symbols.txt` format (from `dtk-template`) | Reference for `config/GU6E78/symbols.txt` |
 | [`dtk/comment_section.md`](dtk/comment_section.md) | CodeWarrior `.comment` section (from `dtk-template`) | Metrowerks/Nintendo SDK reference only (out of scope for ProDG game code) |

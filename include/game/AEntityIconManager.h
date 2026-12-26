@@ -1,7 +1,7 @@
 #ifndef GAME_AENTITYICONMANAGER_H
 #define GAME_AENTITYICONMANAGER_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 class ABaseEntity;
 class AEntityIcon;

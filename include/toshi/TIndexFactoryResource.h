@@ -5,7 +5,7 @@
 
 // The GameCube index factory: it overrides Create and makes index pools
 // through the renderer (as in OpenJPOG's and OpenBarnyard's Toshi). The code
-// is in src/game/TIndexFactoryResource.cpp.
+// is in src/toshi/TIndexFactoryResource.cpp.
 class TIndexFactoryResource : public TIndexFactoryResourceInterface {
     TDECLARE_CLASS();
 

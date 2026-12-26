@@ -3,7 +3,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/ATrophyPicture.h"
 #include "game/APlayerHud.h"
 #include "game/AGUIManager.h"

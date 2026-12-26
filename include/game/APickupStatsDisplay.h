@@ -1,7 +1,7 @@
 #ifndef GAME_APICKUPSTATSDISPLAY_H
 #define GAME_APICKUPSTATSDISPLAY_H
 
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUITextBox.h"
 
 // A GUI element with a text for each pickup type, 0x36FC bytes; nothing makes
 // one. Code in game/APickupStatsDisplay.cpp.

@@ -32,8 +32,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from link_unit import SECTIONS  # noqa: E402
-from nulib import (CONFIG, ROOT, all_units_ranges, bad_alloc_blocks, function_index,  # noqa: E402
+from nulib import (CONFIG, ROOT, SECTIONS, all_units_ranges, bad_alloc_blocks, function_index,  # noqa: E402
                    original_section, resolve_address, split_labels, symbols, RODATA_START)
 
 DATA = (".rodata", ".data", ".bss", ".sdata", ".sbss", ".sdata2")
@@ -150,7 +149,7 @@ def find(units, wanted, verbose=False):
     blocks = bad_alloc_blocks()
     ro_end = RODATA_START + len(original_section(RODATA_START)[1])
     edges = blocks + [ro_end]
-    read = {n[:-4]: blocks_read(n[:-4], blocks, ro_end) for n, _ in units
+    read = {n.rsplit(".", 1)[0]: blocks_read(n.rsplit(".", 1)[0], blocks, ro_end) for n, _ in units
             if n.startswith(("game/", "toshi/"))}
     keep_own_blocks(units, read)
     new, notes = {}, []

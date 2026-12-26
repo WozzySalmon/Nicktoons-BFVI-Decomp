@@ -8,12 +8,10 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 - [`README.md`](README.md) — setup, build requirements, and current progress.
 - [`docs/compiler.md`](docs/compiler.md) — ProDG toolchain versions, flags, and external ProDG references.
 - [`docs/prodg_notes.md`](docs/prodg_notes.md) — index/router to split ProDG (GCC 2.95) topic files under [`docs/prodg/`](docs/prodg/INDEX.md) (`grep -i <keyword> docs/prodg/INDEX.md` first, then read only the matching slice).
-- [`docs/toshi_engine.md`](docs/toshi_engine.md) — Toshi engine conventions (`TClass` macros, generated stubs, `TSingleton`, `TRef`, `.rodata` `"bad_alloc"`, core types).
-- [`docs/unit_notes.md`](docs/unit_notes.md) — router to per-unit notes under [`docs/units/`](docs/units/README.md) (`docs/units/<UNIT>.md`, mirroring `src/` for active `NonMatching` units).
-- [`docs/matching_workflow.md`](docs/matching_workflow.md) — how a function is matched, step by step, and the tools for it.
+- [`docs/toshi_engine.md`](docs/toshi_engine.md) — Toshi engine conventions (`TClass` macros, `TSingleton`, `TRef`, `.rodata` `"bad_alloc"`, core types).
+- [`docs/matching_workflow.md`](docs/matching_workflow.md) — what to do when a change breaks a match, and the tools for it.
 - [`docs/modding.md`](docs/modding.md) — building a changed game, its limits, and `tools/movecheck.py`.
-- [`docs/swarm.md`](docs/swarm.md) — the model swarm (`tools/swarm/`): running it, its gate, the review checklist.
-- [`tools/archive/`](tools/archive/README.md) — old scratch scripts and drafts, not kept up.
+- [`tools/archive/`](tools/archive/README.md) — retired tools (writing and linking new functions, the model swarm) and scratch scripts, not kept up.
 - [`docs/dtk/`](docs/dtk/) — upstream `dtk-template` format references (`splits.md`, `symbols.md`, and Metrowerks SDK-only notes).
 
 ## Commands
@@ -59,6 +57,8 @@ all linked from source, the 26 C functions in `main.dol` included. What is left:
    [`docs/matching_workflow.md`](docs/matching_workflow.md) (search tools, diff views,
    the permuter, data ranges, linking).
 
+- **Folders:** Toshi's classes (`T...`, `T2...`) are in `src/toshi` and `include/toshi`, the game's in
+  `src/game` and `include/game`. A new file needs a line in `configure.py`.
 - Names can change the code: the compiler orders some instructions by a symbol's text.
 - **Renaming:** `tools/rename_member.py`, `rename_method.py`, `rename_class.py`, `rename_unit.py`,
   `rename_global.py`, `rename_lib.py` (libraries), then `tools/syncnames.py --apply`. Most only
@@ -124,7 +124,7 @@ Middleware in `.vmtext` (split out under `lib/`, out of scope):
   the only include.
 - **Evidence-based naming:** rename a symbol in `symbols.txt` only once its own
   code proves what it is — never from caller guesses alone. Name C library
-  functions only from a byte-for-byte newlib 1.8.2 match (`tools/libc_match.py`)
+  functions only from a byte-for-byte newlib 1.8.2 match (`tools/archive/unmatched/libc_match.py`)
   or written proof from its disassembly.
 - **No codegen hacks:** never use `volatile` locals (non-MMIO), register pins
   (`register ... asm("rN")`), `noinline`, `#pragma optimize`, inline-asm
@@ -151,8 +151,8 @@ Middleware in `.vmtext` (split out under `lib/`, out of scope):
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in `docs/prodg/` (and update
   `docs/prodg/INDEX.md` with `tools/prodg_index.py --fix`), engine-wide Toshi
-  conventions in `docs/toshi_engine.md`, and active `NonMatching` per-unit
-  blockers/layout notes in `docs/units/<UNIT>.md` (delete once `Matching`).
+  conventions in `docs/toshi_engine.md`. What is special about one file goes in a
+  comment in that file.
   When a discovery applies across games, also add an atomic note to
   `/root/projects/decomp-vault`.
 

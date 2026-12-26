@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/ABaseEntity.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/ARenderer.h"
 #include "game/AEntityIcon.h"
 #include "game/AGUIManager.h"

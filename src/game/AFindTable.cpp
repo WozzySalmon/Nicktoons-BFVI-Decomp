@@ -5,7 +5,7 @@
 #include "toshi/TString8.h"
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/AFindPicture.h"
 #include "game/AGUIText.h"
 #include "game/AGameEventManager.h"

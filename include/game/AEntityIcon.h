@@ -1,8 +1,8 @@
 #ifndef GAME_AENTITYICON_H
 #define GAME_AENTITYICON_H
 
-#include "game/T2GUIElement.h"
-#include "game/T2GUIPolygon.h"
+#include "toshi/T2GUIElement.h"
+#include "toshi/T2GUIPolygon.h"
 #include "toshi/T2DList.h"
 
 class ABaseEntity;

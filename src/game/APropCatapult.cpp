@@ -1,7 +1,7 @@
 // Unit 0x7F11C888-0x7F11E940: APropCatapult.
 #include <new>
 #include "toshi/TTextureNames.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
@@ -25,7 +25,7 @@
 #include "game/AEntityFlags.h"
 #include "game/ACameraManager.h"
 #include "game/AUsePromptManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "game/AAttackMessage.h"
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg) { return a_fDeg * 0.017453294f; }
