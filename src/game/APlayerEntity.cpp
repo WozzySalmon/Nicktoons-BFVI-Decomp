@@ -1,4 +1,7 @@
 // Unit 0x7F0FEF50-0x7F10C694: APlayerEntity (include/game/APlayerEntity.h).
+#ifndef JUMP_FACTOR
+#define JUMP_FACTOR 1.6f
+#endif
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/APickupTypes.h"
@@ -531,13 +534,13 @@ void APlayerEntity::OnEnterState(TINT a_iState)
     if (a_iState == pStates->m_iJump || a_iState == pStates->m_iRunJump) {
         TVector4 vVelocity = GetMotor()->GetVelocity();
         if (HasPlayerFlag(FLAG_Bounced))
-            vVelocity.y = -ms_pData->m_fJumpSpeed - 4.0f;
+            vVelocity.y = -ms_pData->m_fJumpSpeed * JUMP_FACTOR - 4.0f;
         else
-            vVelocity.y = m_fBounceSpeed - ms_pData->m_fJumpSpeed;
+            vVelocity.y = m_fBounceSpeed - ms_pData->m_fJumpSpeed * JUMP_FACTOR;
         GetMotor()->SetVelocity(vVelocity);
     } else if (a_iState == pStates->m_iDoubleJump || a_iState == pStates->m_iRunDoubleJump) {
         TVector4 vVelocity = GetMotor()->GetVelocity();
-        vVelocity.y = -ms_pData->m_fDoubleJumpSpeed;
+        vVelocity.y = -ms_pData->m_fDoubleJumpSpeed * JUMP_FACTOR;
         GetMotor()->SetVelocity(vVelocity);
     } else if (a_iState == pStates->m_iBounce || a_iState == pStates->m_iRunBounce) {
         GetMotor()->Launch(TVector4(0.0f, -13.0f, 0.0f), 0.0f, 0.0f, TFALSE);
@@ -619,6 +622,25 @@ void APlayerEntity::OnLeaveState(TINT a_iState)
     }
 }
 
+// MOD: writes the height of each jump to the log.
+extern "C" void OSReport(const TCHAR *a_szFormat, ...);
+
+static void ReportJump(APlayerEntity *a_pPlayer)
+{
+    static TFLOAT s_fGround = 0.0f;
+    static TFLOAT s_fTop = 0.0f;
+    static TINT s_iNumJumps = 0;
+    TFLOAT fHeight = -a_pPlayer->GetPosition().y;
+    if (a_pPlayer->GetMotor()->IsOnGround(0.05f)) {
+        if (s_fTop - s_fGround > 0.3f)
+            OSReport("MOD: jump %d was %d cm high\n", ++s_iNumJumps, (TINT)((s_fTop - s_fGround) * 100.0f));
+        s_fGround = fHeight;
+        s_fTop = fHeight;
+    } else if (fHeight > s_fTop) {
+        s_fTop = fHeight;
+    }
+}
+
 void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
 {
     m_oTrapFX.Update(a_fDeltaTime);
@@ -637,6 +659,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     UpdateAICombo(a_fDeltaTime);
     UpdateAttack(a_fDeltaTime);
     if (m_bHuman) {
+        ReportJump(this);
         UpdateClimbing(a_fDeltaTime);
         UpdateCatapult(a_fDeltaTime);
         UpdatePound(a_fDeltaTime);
