@@ -1,7 +1,7 @@
 #ifndef GAME_ALOCATIONICON_H
 #define GAME_ALOCATIONICON_H
 
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 
 class APlayerEntity;
 class T2GUIPolygon;

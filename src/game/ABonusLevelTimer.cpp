@@ -1,9 +1,9 @@
 #include <new>
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
-#include "game/T2GUIFont.h"
+#include "toshi/T2GUIFont.h"
 #include "game/ABonusLevelTimer.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/GUIHelpers.h"
 #include "game/AGUIManager.h"
 #include "game/AFontManager.h"

@@ -5,7 +5,7 @@
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TStringManager.h"
 #include "game/AMaterialLibraryManagerList.h"
-#include "game/TTextureFactoryHAL.h"
+#include "toshi/TTextureFactoryHAL.h"
 
 // The file's "TTL" symbol.
 struct TTL {

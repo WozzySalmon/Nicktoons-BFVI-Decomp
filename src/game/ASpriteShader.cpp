@@ -5,7 +5,7 @@
 #include "game/ASpriteShader.h"
 #include "toshi/TRenderInterface.h"
 #include "game/GXColor.h"
-#include "game/TTextureResourceHAL.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "game/GXDraw.h"
 
 ASpriteShader *TSingleton<ASpriteShader>::ms_pSingleton = TNULL;

@@ -2,7 +2,7 @@
 #define GAME_AGUIFRAME_H
 
 #include "game/GUIStyles.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 #include "toshi/T2Array.h"
 
 class T2GUIPolygon;

@@ -4,7 +4,7 @@
 #include "game/AGameState.h"
 #include "game/AInputHelper.h"
 #include "game/ALoadingText.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUIRectangle.h"
 #include "toshi/T2DynamicVector.h"
 
 class ASubtitle;

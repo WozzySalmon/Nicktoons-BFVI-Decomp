@@ -19,7 +19,7 @@
 #include "game/SaveGameMenuStates.h"
 #include "game/ADebugMenuState.h"
 #include "game/AMenuBackground.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "game/AGameStateController.h"
 #include "game/AAct1MenuState.h"
 #include "game/AAct2MenuState.h"

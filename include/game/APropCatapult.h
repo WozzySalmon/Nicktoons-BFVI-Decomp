@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 #include "game/AProp.h"
 #include "game/AFXCompositionInstance.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUIRectangle.h"
 
 class AModelInstance;
 

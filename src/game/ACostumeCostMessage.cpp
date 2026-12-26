@@ -7,7 +7,7 @@
 #include "toshi/TStringManager.h"
 #include "game/ALocaleString.h"
 #include "game/GUICommon.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/APickupCount.h"
 #include "game/ACostumeCostMessage.h"
 #include "game/APlayerHud.h"

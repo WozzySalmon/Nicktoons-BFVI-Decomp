@@ -9,7 +9,7 @@ class TModelInstance;
 // A model instance placed in the world (0xE0 bytes), made by
 // TManagedModel::CreateSceneObject: OpenBarnyard's TSceneObject (there with
 // the transform at 0x8 and a byte for the flags). Here TSceneObject is
-// another class (a TObject, game/TVertexPoolResourceInterface.cpp), so the name is ours. The code is in src/game/TModelSceneObject.cpp.
+// another class (a TObject, toshi/TVertexPoolResourceInterface.cpp), so the name is ours. The code is in src/toshi/TModelSceneObject.cpp.
 class TModelSceneObject {
 public:
     enum FLAGS {

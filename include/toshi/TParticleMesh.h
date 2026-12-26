@@ -9,7 +9,7 @@
 
 // The locked mesh that the particles of one material are written to (0x48
 // bytes), as in OpenToshi; here positions, colours and texture coordinates are
-// in arrays of their own. Code in game/TParticleKeyframeEventRandomiseVelDirs.cpp.
+// in arrays of their own. Code in toshi/TParticleKeyframeEventRandomiseVelDirs.cpp.
 class TParticleMesh {
 public:
     // What an index chooses: a position, a colour and a texture coordinate.

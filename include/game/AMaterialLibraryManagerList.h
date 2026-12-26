@@ -1,7 +1,7 @@
 #ifndef GAME_AMATERIALLIBRARYMANAGERLIST_H
 #define GAME_AMATERIALLIBRARYMANAGERLIST_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"

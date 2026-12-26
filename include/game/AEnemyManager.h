@@ -2,7 +2,7 @@
 #define GAME_AENEMYMANAGER_H
 
 #include "game/AEnemy.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2Array.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2SortedList.h"

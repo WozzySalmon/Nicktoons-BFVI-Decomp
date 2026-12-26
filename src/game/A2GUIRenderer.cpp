@@ -12,9 +12,9 @@
 #include "game/GXDraw.h"
 #include "game/PoolBlocks.h"
 #include "game/A2GUIRenderer.h"
-#include "game/TTextureResourceHAL.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TGFX_GC.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 
 A2GUIRenderer::A2GUIRenderer()
     : m_pTransforms(TNULL), m_iTransformCount(0), m_bIsTransformDirty(TFALSE)

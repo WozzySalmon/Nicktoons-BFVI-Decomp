@@ -11,7 +11,7 @@
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
 #include "game/SoundFunctions.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/ATrophyBonusLevels.h"
 #include "game/GUIHelpers.h"
 #include "game/AGameEventManager.h"

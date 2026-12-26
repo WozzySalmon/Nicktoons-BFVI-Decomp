@@ -3,7 +3,7 @@
 
 #pragma interface
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 class ABaseEntity;
 class ACollisionObject;

@@ -6,7 +6,7 @@
 class T2Allocator;
 
 // Toshi's 8-bit string (0xC bytes). Names as in OpenBarnyard. The code is in
-// src/game/TString8.cpp, in the order of the declarations below.
+// src/toshi/TString8.cpp, in the order of the declarations below.
 class TString8 {
 public:
     static T2Allocator *GetDefaultAllocatorCB();

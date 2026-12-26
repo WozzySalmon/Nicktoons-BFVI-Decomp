@@ -2,8 +2,8 @@
 #define GAME_AFULLSCREENPICTURE_H
 
 #include "game/AMainThreadJob.h"
-#include "game/T2GUIElement.h"
-#include "game/T2GUIPolygon.h"
+#include "toshi/T2GUIElement.h"
+#include "toshi/T2GUIPolygon.h"
 
 class ATextureLibrary;
 

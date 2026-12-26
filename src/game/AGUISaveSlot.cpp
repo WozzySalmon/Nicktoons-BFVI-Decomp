@@ -6,7 +6,7 @@
 #include "toshi/TStringManager.h"
 #include "game/AInputMap.h"
 #include "game/ALocaleString.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/GUIHelpers.h"
 #include "game/AGUISaveSlot.h"
 #include "game/AGameEventManager.h"

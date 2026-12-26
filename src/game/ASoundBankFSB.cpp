@@ -8,8 +8,8 @@
 #include "toshi/TThread.h"
 #include "game/ASoundFileInfo.h"
 #include "game/ASoundBankFSB.h"
-#include "game/TLoadingCallback.h"
-#include "game/TResetMonitor.h"
+#include "toshi/TLoadingCallback.h"
+#include "toshi/TResetMonitor.h"
 
 TINT FMOD_GetBankState(TINT a_iFSB) __asm__("fn_7F1AD210");
 

@@ -2,7 +2,7 @@
 #define GAME_AASSETSTREAMING_H
 
 #include "game/AMainThreadJob.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/TFileStream.h"
 
 // Loads the game's files in the background, one job after the other

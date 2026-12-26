@@ -4,12 +4,12 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/PoolBlocks.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/GUIHelpers.h"
 #include "game/AGUIFrame.h"
-#include "game/T2GUIPolygon.h"
+#include "toshi/T2GUIPolygon.h"
 #include "game/AGUIManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 
 AGUIFrame::AGUIFrame(TBOOL a_bSlanted, TBOOL a_bFillParent, const AGUIFrameStyle *a_pStyle)
 {

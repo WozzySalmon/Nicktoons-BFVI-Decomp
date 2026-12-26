@@ -13,7 +13,7 @@
 #include "game/AMessageBox.h"
 #include "game/ACameraManager.h"
 #include "game/AScriptedCamera.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 
 
 void SetRenderMask(TINT a_iValue) __asm__("SetRenderMask__Fi");

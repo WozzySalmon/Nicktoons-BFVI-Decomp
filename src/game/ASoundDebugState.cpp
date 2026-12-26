@@ -13,7 +13,7 @@
 #include "game/AVisibleEntity.h"
 #include "game/GameWorld.h"
 #include "game/SoundFunctions.h"
-#include "game/T2GUIFont.h"
+#include "toshi/T2GUIFont.h"
 #include "game/AApplication.h"
 #include "game/AMusicManager.h"
 #include "game/ACameraManager.h"

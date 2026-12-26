@@ -1,7 +1,7 @@
 #ifndef GAME_ADISCERRORSCREEN_H
 #define GAME_ADISCERRORSCREEN_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 // The disc error screen (0x18 bytes), kept
 // in ADiscErrorScreen::ms_pSingleton. While something loads it looks at the disc drive: on an

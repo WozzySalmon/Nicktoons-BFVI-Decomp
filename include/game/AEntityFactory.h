@@ -4,7 +4,7 @@
 #include "game/AEntityTypeData.h"
 #include "game/AEntityOctree.h"
 #include "game/AEntityFlags.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2Map.h"
 #include "toshi/TStack.h"

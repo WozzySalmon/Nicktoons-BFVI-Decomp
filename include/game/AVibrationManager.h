@@ -1,9 +1,9 @@
 #ifndef GAME_AVIBRATIONMANAGER_H
 #define GAME_AVIBRATIONMANAGER_H
 
-#include "game/TVibrator.h"
+#include "toshi/TVibrator.h"
 #include "game/AInputManager2.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 // The vibration of the controllers (0x49C bytes), kept in AVibrationManager::ms_pSingleton. Code in game/AVibrationManager.cpp.
 class AVibrationManager : public TStaticSingleton<AVibrationManager> {

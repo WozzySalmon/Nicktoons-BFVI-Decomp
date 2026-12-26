@@ -12,7 +12,7 @@
 #include "game/ALocaleManager.h"
 #include "game/ACharacterStreamer.h"
 #include "game/AInputManager2.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "game/AGameStateController.h"
 
 

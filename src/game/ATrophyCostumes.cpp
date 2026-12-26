@@ -9,7 +9,7 @@
 #include "game/ALocaleString.h"
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/ATrophyBonusLevels.h"
 #include "game/APickupCount.h"
 #include "game/GUIHelpers.h"

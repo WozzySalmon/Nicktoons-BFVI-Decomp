@@ -12,7 +12,7 @@
 #include "toshi/T2Locale.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "toshi/TString8.h"
 #include "game/AFontManager.h"
 

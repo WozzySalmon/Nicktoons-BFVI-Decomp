@@ -1,8 +1,8 @@
 #ifndef GAME_ASUBTITLEMANAGER_H
 #define GAME_ASUBTITLEMANAGER_H
 
-#include "game/T2GUITextBox.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/T2GUITextBox.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2SList.h"
 #include "toshi/TTRB.h"
 

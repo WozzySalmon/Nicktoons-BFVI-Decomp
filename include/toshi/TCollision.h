@@ -8,7 +8,7 @@
 // The collision tests of boxes that BFVI's collision objects use: later forms
 // of TMath's (toshi/TMath.h). A box is its centre and half its size.
 // OpenToshi's class of this name has the same six functions in the same order.
-// Code in game/TCollision.cpp.
+// Code in toshi/TCollision.cpp.
 class TCollision {
 public:
     // Whether two boxes touch.

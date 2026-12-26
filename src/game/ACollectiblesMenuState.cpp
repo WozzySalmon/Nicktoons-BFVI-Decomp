@@ -4,7 +4,7 @@
 #include "toshi/TObject.h"
 #include "game/AInputMap.h"
 #include "game/AGUIPages.h"
-#include "game/T2GUIFont.h"
+#include "toshi/T2GUIFont.h"
 #include "game/ABaseMenuState.h"
 #include "game/AGUIText.h"
 #include "game/AInputManager2.h"

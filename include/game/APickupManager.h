@@ -1,7 +1,7 @@
 #ifndef GAME_APICKUPMANAGER_H
 #define GAME_APICKUPMANAGER_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/TMatrix44.h"
 
 class ASavedGame;

@@ -1,7 +1,7 @@
 #ifndef GAME_AGUIMANAGER_H
 #define GAME_AGUIMANAGER_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "game/GUIStyles.h"
 #include "toshi/TVector2.h"
 

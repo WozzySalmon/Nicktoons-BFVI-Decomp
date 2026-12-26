@@ -13,7 +13,7 @@
 #include "game/GUICommon.h"
 #include "game/InGameMenuStates.h"
 #include "game/PoolBlocks.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/AFindPicture.h"
 #include "game/AAnimatedValueSettings.h"
 #include "game/AGUIButton.h"

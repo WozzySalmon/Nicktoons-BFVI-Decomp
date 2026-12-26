@@ -3,7 +3,7 @@
 
 #include "game/AGameState.h"
 #include "game/AInputHelper.h"
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUITextBox.h"
 
 class ASoundBank;
 

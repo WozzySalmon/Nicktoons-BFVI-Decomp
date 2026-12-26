@@ -3,7 +3,7 @@
 
 #include "game/AGameState.h"
 #include "game/AGUIText.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUIRectangle.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 

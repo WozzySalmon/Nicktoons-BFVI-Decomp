@@ -8,7 +8,7 @@
 #include "game/AFullScreenPicture.h"
 #include "game/AGUIPicture.h"
 #include "game/AGUIText.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "game/AHealthMenuState.h"
 
 // The screen's picture and its text.

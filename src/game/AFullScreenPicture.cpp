@@ -11,9 +11,9 @@
 #include "game/AAssetStreaming.h"
 #include "game/ATextureLibraryManager.h"
 #include "game/AFullScreenPicture.h"
-#include "game/TTextureResourceHAL.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "game/PoolBlocks.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 
 // Never set: with 1 the libraries with "16" in their names are loaded.
 TINT g_iUse16BitPictures = 0;

@@ -6,7 +6,7 @@
 #include "game/AModelLoader.h"
 #include "game/ASkinMeshHAL.h"
 #include "game/ASkinShader.h"
-#include "game/TTextureFactoryHAL.h"
+#include "toshi/TTextureFactoryHAL.h"
 
 
 void AModelLoader::LoadSkinMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, AModelFileLOD *a_pInfo)

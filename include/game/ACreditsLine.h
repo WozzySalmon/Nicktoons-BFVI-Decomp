@@ -1,7 +1,7 @@
 #ifndef GAME_ACREDITSLINE_H
 #define GAME_ACREDITSLINE_H
 
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUITextBox.h"
 
 // A line of the credits (0x84 bytes): a text that rises, and is hidden once it
 // is above the screen. Code in game/ACreditsLine.cpp.

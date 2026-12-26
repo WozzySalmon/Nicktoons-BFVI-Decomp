@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "game/APlayerEntity.h"
-#include "game/T2GUIFont.h"
+#include "toshi/T2GUIFont.h"
 #include "game/APlayer.h"
 #include "game/APlayerDebugDisplay.h"
 #include "game/APlayerManager.h"

@@ -4,10 +4,10 @@
 #include "game/ADiscErrorScreen.h"
 #include "game/ABINKMoviePlayer.h"
 #include "game/AVibrationManager.h"
-#include "game/TLoadingCallback.h"
+#include "toshi/TLoadingCallback.h"
 #include "toshi/TGFX_GC.h"
 #include "game/initvm.h"
-#include "game/TResetMonitor.h"
+#include "toshi/TResetMonitor.h"
 #include "toshi/TMemory.h"
 #include "dolphin/dvd.h"
 

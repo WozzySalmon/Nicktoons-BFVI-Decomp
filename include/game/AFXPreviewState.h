@@ -4,7 +4,7 @@
 #include "game/AFXCompositionInstance.h"
 #include "game/AGameState.h"
 #include "game/AInputHelper.h"
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUITextBox.h"
 
 // Previews an effect composition (0x238 bytes; the class's name isn't in the
 // game). Nothing makes it: its constructor was removed. Code in

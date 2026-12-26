@@ -5,10 +5,10 @@
 #include "toshi/TInputDeviceKeyboard.h"
 #include "toshi/TInputInterface.h"
 #include "game/AGameState.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 #include "game/AAssetStreaming.h"
 #include "game/ATextureLibraryManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "game/AGameStateController.h"
 
 

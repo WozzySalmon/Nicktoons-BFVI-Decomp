@@ -1,9 +1,9 @@
 // Unit 0x7F0AE88C-0x7F0AED7C: ASubtitle, the subtitles of a voice or film
 // (include/game/ASubtitleManager.h).
 #include <new>
-#include "game/T2GUIFontManager.h"
+#include "toshi/T2GUIFontManager.h"
 #include "game/ASubtitleManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "toshi/TMemory.h"
 
 ASubtitle::ASubtitle()

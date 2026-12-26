@@ -1344,7 +1344,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
 
 ### One variable for two loops
 
-`TSkeletonInstance::UpdateState` (`game/TSkeleton`) has two loops over the
+`TSkeletonInstance::UpdateState` (`toshi/TSkeleton`) has two loops over the
 bones. With `for (TINT i ...)` and a loop-local `TSkeletonBone *pBone` in each,
 the code was the same but the saved registers and stack slots were permuted.
 The original declares `i`, `pBone` and `iBoneCount` once for the function: one

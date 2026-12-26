@@ -3,8 +3,8 @@
 
 #include "toshi/Defines.h"
 
-#include "game/T2GUITextureSectionManager.h"
-#include "game/T2GUIRectangle.h"
+#include "toshi/T2GUITextureSectionManager.h"
+#include "toshi/T2GUIRectangle.h"
 
 class T2GUIFont;
 class T2GUIElement;

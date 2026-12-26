@@ -2,7 +2,7 @@
 #include <new>
 #include "game/AUVAnimation.h"
 #include "game/ARandom.h"
-#include "game/TMaterialLibrary.h"
+#include "toshi/TMaterialLibrary.h"
 #include "toshi/TMathConstants.h"
 
 extern "C" TFLOAT sinf(TFLOAT a_fValue);

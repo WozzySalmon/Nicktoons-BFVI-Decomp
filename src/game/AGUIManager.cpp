@@ -8,11 +8,11 @@
 #include "game/AAssetStreaming.h"
 #include "game/ARenderer.h"
 #include "game/ATextureLibraryManager.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/AViewportBorders.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 #include "game/AGUIManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 
 AGUIManager *AGUIManager::ms_pSingleton = TNULL;
 

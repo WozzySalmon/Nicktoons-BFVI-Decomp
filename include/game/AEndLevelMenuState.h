@@ -3,7 +3,7 @@
 
 #include "game/AGameState.h"
 #include "game/AInputHelper.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 #include "toshi/TString8.h"
 
 class APickupCountTable;

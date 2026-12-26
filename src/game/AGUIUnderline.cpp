@@ -1,7 +1,7 @@
 // The moving line under a chosen text button.
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/AGUIUnderline.h"
 #include "game/AGUIManager.h"
 

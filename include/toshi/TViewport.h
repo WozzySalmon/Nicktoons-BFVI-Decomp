@@ -5,7 +5,7 @@
 #include "toshi/TRenderInterface.h"
 
 // The GameCube's render context (0x410 bytes; one is at TViewport+0x20). The
-// code is in src/game/TRenderContextGC.cpp.
+// code is in src/toshi/TRenderContextGC.cpp.
 class TRenderContextGC : public TRenderContext {
 public:
     TRenderContextGC(TRenderInterface *a_pRenderer);
@@ -42,7 +42,7 @@ public:
 // The GameCube TViewport (OpenBarnyard's TViewport: the same members at
 // 0x0-0x10 and the same viewport getters, setters and Begin/End). The object
 // at AGUIRenderObject+0x34 is one of these; its vtable pointer is at 0x430,
-// after the data of this class. The code is in src/game/TViewport.cpp.
+// after the data of this class. The code is in src/toshi/TViewport.cpp.
 class TViewport : public TViewportBase {
 public:
     typedef TUINT32 ChangeEvent;

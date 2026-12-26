@@ -1,7 +1,7 @@
 #ifndef GAME_ACOSTUMEMANAGER_H
 #define GAME_ACOSTUMEMANAGER_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 // The characters' costumes, which are bought with pickups (0xB0 bytes). Code
 // in game/ACostumeManager.cpp.

@@ -10,7 +10,7 @@
 class TScheduler;
 
 // Toshi's DLL (OpenJPOG's TDLL). On the GameCube
-// it does nothing. The code is in game/TDLL.cpp.
+// it does nothing. The code is in toshi/TDLL.cpp.
 class TDLL {
 public:
     TDLL();

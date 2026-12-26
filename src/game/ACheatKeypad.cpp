@@ -6,7 +6,7 @@
 #include "game/AInputMap.h"
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/ACheatKey.h"
 #include "game/AInputManager2.h"
 #include "game/AGUIManager.h"

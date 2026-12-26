@@ -3,7 +3,7 @@
 
 #include "game/AInputHelper.h"
 #include "game/AAnimatedValue.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 #include "toshi/T2Array.h"
 
 // Up to four pages one of which is on the screen; the others slide in (0x36C

@@ -1,8 +1,8 @@
 #ifndef GAME_ABONUSLEVELTIMER_H
 #define GAME_ABONUSLEVELTIMER_H
 
-#include "game/T2GUIRectangle.h"
-#include "game/T2GUITextBox.h"
+#include "toshi/T2GUIRectangle.h"
+#include "toshi/T2GUITextBox.h"
 
 class T2GUIFont;
 

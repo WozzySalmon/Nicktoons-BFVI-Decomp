@@ -5,7 +5,7 @@
 #include "toshi/TViewport.h"
 #include "game/AXYZViewportManager.h"
 #include "game/AViewportBorders.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 
 AViewportBorders::AViewportBorders(AXYZViewportManager *a_pViewports)
     : m_pViewports(a_pViewports), m_iUnused58(1)

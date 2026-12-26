@@ -1,7 +1,7 @@
 #ifndef GAME_ABUTTONPROMPTMANAGER_H
 #define GAME_ABUTTONPROMPTMANAGER_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 class TTRB;
 

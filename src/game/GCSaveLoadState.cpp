@@ -8,7 +8,7 @@
 #include "game/AGUIMenu.h"
 #include "game/AButtonPromptManager.h"
 #include "game/AGUIManager.h"
-#include "game/TResetMonitor.h"
+#include "toshi/TResetMonitor.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMemory.h"
 

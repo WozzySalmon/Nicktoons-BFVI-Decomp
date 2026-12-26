@@ -6,7 +6,7 @@
 #include "game/AWorld.h"
 #include "game/AWorldMeshHAL.h"
 #include "game/AWorldShader.h"
-#include "game/TTextureFactoryHAL.h"
+#include "toshi/TTextureFactoryHAL.h"
 
 
 static TINT s_iMeshIndex;

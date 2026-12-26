@@ -17,7 +17,7 @@
 #include "game/ARenderer.h"
 #include "game/MainMenuStates.h"
 #include "game/PoolBlocks.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/AMenuBackground.h"
 #include "game/APickupCount.h"
 #include "game/AFindPicture.h"

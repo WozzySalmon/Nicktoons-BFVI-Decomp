@@ -10,7 +10,7 @@
 #include "game/ATextureLibraryManager.h"
 #include "game/AWorldMaterialHAL.h"
 #include "game/AWorldShader.h"
-#include "game/TTextureFactoryHAL.h"
+#include "toshi/TTextureFactoryHAL.h"
 #include "string.h"
 
 extern TBOOL (*g_cbModelLoaderTMD)(void *a_pFile, TModel *a_pModel);

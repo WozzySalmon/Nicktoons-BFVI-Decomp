@@ -9,7 +9,7 @@
 #include "game/ACameraManager.h"
 #include "game/AGUIManager.h"
 #include "game/AUsePromptManager.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector2.h"
 

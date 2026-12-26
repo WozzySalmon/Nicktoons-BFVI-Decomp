@@ -3,7 +3,7 @@
 #include "toshi/TMemory.h"
 #include "game/GUICommon.h"
 #include "game/AGUIRotateAnimation.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 #include "game/AGUIManager.h"
 #include "toshi/TMathConstants.h"
 

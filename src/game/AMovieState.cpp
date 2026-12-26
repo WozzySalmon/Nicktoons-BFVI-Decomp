@@ -23,7 +23,7 @@
 #include "game/AMusicManager.h"
 #include "game/AGUIManager.h"
 #include "game/ATerrainInterface.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "game/AGameStateController.h"
 
 

@@ -11,7 +11,7 @@
 #include "game/ASysShaderHAL.h"
 #include "game/GXColor.h"
 #include "game/GXDraw.h"
-#include "game/TTextureResourceHAL.h"
+#include "toshi/TTextureResourceHAL.h"
 #include "toshi/TIndexPoolResource.h"
 #include "toshi/TRenderPacket.h"
 #include "toshi/TRenderContext.h"

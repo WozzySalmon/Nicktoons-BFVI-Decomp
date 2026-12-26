@@ -10,7 +10,7 @@
 #include "game/APickupManager.h"
 #include "game/GUICommon.h"
 #include "game/SoundFunctions.h"
-#include "game/T2GUITextureSectionManager.h"
+#include "toshi/T2GUITextureSectionManager.h"
 #include "game/ATrophyMedals.h"
 #include "game/GUIHelpers.h"
 #include "game/AGameEventManager.h"

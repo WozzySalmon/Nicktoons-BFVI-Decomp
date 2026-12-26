@@ -11,7 +11,7 @@ class TInputDevice;
 
 // Toshi's input system (OpenBarnyard's TInputInterface.h). TInputInterface
 // (0x34 bytes) keeps the devices and the event emitters; the code is in
-// src/game/TInputInterface.cpp. It has no inline member functions: GCC would
+// src/toshi/TInputInterface.cpp. It has no inline member functions: GCC would
 // write a copy of each one TInputInterface's unit uses.
 class TInputInterface : public TObject, public TSingleton<TInputInterface> {
     TDECLARE_CLASS();

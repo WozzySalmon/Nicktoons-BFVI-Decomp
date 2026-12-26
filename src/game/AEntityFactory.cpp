@@ -10,7 +10,7 @@
 #include "game/AEntityHash.h"
 #include "game/AEnemyManager.h"
 #include "game/APlayerManager.h"
-#include "game/TResetMonitor.h"
+#include "toshi/TResetMonitor.h"
 #include "game/AEntityFramework.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TTRB.h"

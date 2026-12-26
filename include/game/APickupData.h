@@ -1,7 +1,7 @@
 #ifndef GAME_APICKUPDATA_H
 #define GAME_APICKUPDATA_H
 
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/Defines.h"
 
 class APickup;

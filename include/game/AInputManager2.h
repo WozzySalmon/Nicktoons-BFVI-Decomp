@@ -2,7 +2,7 @@
 #define GAME_AINPUTMANAGER2_H
 
 #include "game/AInputMap.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 #include "toshi/T2Vector.h"
 
 class TInputDevice;

@@ -8,7 +8,7 @@
 #include "game/GameWorld.h"
 #include "game/ABaseEntity.h"
 #include "game/AEntityHash.h"
-#include "game/T2GUI.h"
+#include "toshi/T2GUI.h"
 #include "toshi/T2GUIRenderer.h"
 #include "toshi/TFile.h"
 

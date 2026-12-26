@@ -1,7 +1,7 @@
 #ifndef GAME_AGUITABLE_H
 #define GAME_AGUITABLE_H
 
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 
 // A table of elements (0x74 bytes). Code in game/AGUITable.cpp.
 class AGUITable : public T2GUIElement {

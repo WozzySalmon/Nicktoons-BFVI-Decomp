@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/AGUIAnimation.h"
-#include "game/T2GUIElement.h"
+#include "toshi/T2GUIElement.h"
 
 AGUIAnimation::AGUIAnimation(T2GUIElement *a_pElement)
     : m_bPlaying(TFALSE)

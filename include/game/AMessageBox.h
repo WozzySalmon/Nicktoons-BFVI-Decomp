@@ -4,7 +4,7 @@
 #include "game/ACostumeCostMessage.h"
 #include "game/AGUIFadeAnimation.h"
 #include "game/AGUIMessageMenu.h"
-#include "game/TStaticSingleton.h"
+#include "toshi/TStaticSingleton.h"
 
 class TTRB;
 struct AAnimatedValueSettings;

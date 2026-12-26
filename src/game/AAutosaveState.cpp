@@ -9,7 +9,7 @@
 #include "game/PoolBlocks.h"
 #include "game/SaveGameMenuStates.h"
 #include "game/SaveLoadSKU.h"
-#include "game/T2GUIFont.h"
+#include "toshi/T2GUIFont.h"
 #include "game/AApplication.h"
 #include "game/ASaveFile.h"
 #include "game/AInputManager2.h"
