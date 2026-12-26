@@ -11078,7 +11078,7 @@ PopFront__t7T2DList1ZQ212AModelLoader12MaterialNode	game/AModelLoader	7F0242B4	c
 InsertAfter__t7T2DList1ZQ212AModelLoader12MaterialNodePQ212AModelLoader12MaterialNode	game/AModelLoader	7F0242E8	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 LoadTRB__12AModelLoaderP4TTRBP6TModel	game/AModelLoaderFile	7F02447C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 LoadSkinMeshTRB__12AModelLoaderP4TTRBP6TModeliP9TModelLODP13AModelFileLOD	game/AModelLoaderSkin	7F0245EC	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
-LoadTreeIntersect__FP14AWorldTreeNodeRC13AWorldCellRefP9TModelLOD	game/AModelLoaderWorld	7F024790	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
+LoadTreeIntersect__FP24CellSphereTreeBranchNodeRC13AWorldCellRefP9TModelLOD	game/AModelLoaderWorld	7F024790	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 LoadWorldMeshTRB__12AModelLoaderP4TTRBP6TModeliP9TModelLODP13AModelFileLOD	game/AModelLoaderWorld	7F024974	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 __18AAnimationPoseListPCc	game/AAnimationPose	7F024A3C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
 _._18AAnimationPoseList	game/AAnimationPose	7F024A8C	claude	2026-12-23	matched	written from the disassembly, with Nicktoons Unite! and OpenToshi as reference
