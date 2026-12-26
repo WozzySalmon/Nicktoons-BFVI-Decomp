@@ -242,6 +242,20 @@ reads no memory. `APlayerEntity::PreRenderUpdate` only matches when the call has
 
 `m_iUnused18`, `g_iUnusedTerrain0`: the original sets it (or only has room for it) and no
 code reads it, so its meaning can't be told. `m_aUnk` arrays are gaps in a layout.
+
+A gap in a structure that comes from a file isn't unknown: the file has the value
+(`tools/trbdump.py`). What that showed on 2026-12-26:
+
+- Every settings structure starts with a pointer to its own name (`m_szName`).
+- The enemies' settings share one order, so a member that one enemy doesn't read has its name
+  from another. Those comments say "not read" and where the name is from. A member without such
+  a neighbour stays `m_fUnused...`, with its value in the comment.
+- Leftovers of removed features are still there, like the display of the Ripped Zipper's
+  ammunition in the players' display.
+- Model files: the counts and the radius of a mesh were checked against all of its vertices.
+
+`TVector4`, `TMatrix44` and `TModelLOD` are aligned to 16 bytes, so the compiler leaves gaps
+before them and at the end of a class with one. Don't write those as members.
 Global variables are named after what they hold; singletons are `ms_pSingleton` of their class
 where the class is ours, `g_p...` otherwise. The fonts are named after their font files.
 Less certain: `g_iSkipSysMeshes`, `g_iSysStateSet`, `m_bStaysWhenDestroyed` (always off).
@@ -264,13 +278,20 @@ animation, and nothing sets it. Flags are named after what the code that tests t
 
 Lists of numbers and where their names come from:
 
-- The game's own: `PICKUPTYPE_` (`GetPickupType` reads them from the level files) and the first
-  five `CollisionMask_` (a table in `game/ACollisionMasks.cpp`).
-- Nintendo's: `CARD_RESULT_`, `DVD_STATE_`, `GX_`, `VI_`.
+- The game's own: `PICKUPTYPE_` (`GetPickupType` reads them from the level files), the first
+  five `CollisionMask_` (a table in `game/ACollisionMasks.cpp`), all 866 of `ALocaleString`
+  (`data/locale/enumMap.trb`), `BlendMode_`, `OrderTable_` and `CullMode_` (`AMaterialManager`),
+  the `FORMAT_` of `AT2TextureNode` (`Print`), `FMOD_ERR_` (`GetFMODErrorName`), and what is after
+  `FIND_` (the pictures' names).
+- Nintendo's: `CARD_RESULT_`, `DVD_STATE_`, `GX_`, `VI_`. OpenBarnyard's: `T2GUIATTACHMENT_`,
+  `FLAGS_STATIC` and its neighbours.
 - Ours, from the code that sets, sends and tests them: `AEntityFlags::FLAG_`,
   `AEntityIOPacket::MESSAGE_` (OpenToshi has a similar list for de Blob), `BASETASK_`,
   `ENEMYTASK_`, `MENU_` and `ENEMYTYPE_` (after the classes) and `AAttackMessage::ATTACK_` (after
-  the attackers: each number has one).
+  the attackers: each number has one). Also `ATTACKTYPE_`, `RECOIL_`, `REACTION_`, `RESULT_`
+  (memory card), `STEP_`, `ANSWER_`, `CHOICE_` (after what the entry opens or its text),
+  `ACTION_` and `CONTEXT_` (after the buttons and the screens), `BLENDMODE_` of the shaders (after
+  the `BlendMode_` they are made from) and `STAGE_`.
 
 Two static variables of one function lie in memory in the order they are declared. `fncmp.py` says
 `VERIFIED` when they are the wrong way round; only the build's checksum and

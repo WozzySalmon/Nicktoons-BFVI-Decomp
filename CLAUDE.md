@@ -41,7 +41,9 @@ all linked from source, the 26 C functions in `main.dol` included. What is left:
   (`TUnk7F0110B0`), 2 files and 5 class variables keep an address or a number.
 - **Data:** about 2.8 KB that no code refers to (texts and constants of removed functions)
   still come from the original's bytes.
-- **Plain numbers:** menu choices, steps of a function, blend modes and languages.
+- **Plain numbers:** about 170 `case` lines, nearly all real numbers (a line, a slot, a corner).
+- **Gaps:** 32 arrays `m_aUnk...` in classes that only exist in memory. Members called
+  `m_...Unused...` have a type, and their value when it is on the disc, but no known purpose.
 
 ## Changing the code
 
@@ -62,7 +64,12 @@ all linked from source, the 26 C functions in `main.dol` included. What is left:
 - **Numbers with names:** entity flags and levels of detail (`AEntityFlags`), messages
   (`AEntityIOPacket::MESSAGE_`), attacks (`AAttackMessage::ATTACK_`), AI tasks (`BASETASK_`,
   `ENEMYTASK_`), pickups, enemies, menus and collision masks (`game/APickupTypes.h`,
-  `AEnemyTypes.h`, `AMenuIDs.h`, `ACollisionMasks.h`). Use them in new code.
+  `AEnemyTypes.h`, `AMenuIDs.h`, `ACollisionMasks.h`), all texts (`game/ALocaleString.h`),
+  buttons (`AInputMap::ACTION_`, `CONTEXT_`), places on the screen (`T2GUIATTACHMENT_`), and
+  everything passed to a `GX...` function (`dolphin/gxenum.h`). Use them in new code. Sources of
+  the names: [`docs/toshi_engine.md`](docs/toshi_engine.md).
+- **What a data file holds:** `tools/trbdump.py Entities/ABob/data.trb` (types and values of a
+  settings structure), `tools/trbdump.py --texts [WORD]` (the texts and their names).
 - **Constants** that several files read are in `toshi/TMathConstants.h` and `game/AMoveConstants.h`.
 
 ## Layout of the binary
