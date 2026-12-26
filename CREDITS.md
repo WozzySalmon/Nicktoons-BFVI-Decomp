@@ -1,6 +1,6 @@
 # Credits & Resources
 
-This decompilation of *Nicktoons Unite!* (`GNOE78`) stands on the work of many
+This decompilation of *Nicktoons: Battle for Volcano Island* (`GU6E78`) stands on the work of many
 open-source tools, reference decompilations, researchers, and communities.
 Thank you to everyone who built, documented, and shared these resources.
 
@@ -14,18 +14,19 @@ Thank you to everyone who built, documented, and shared these resources.
 
 ### Toshi Engine (Blue Tongue Entertainment)
 
-*Nicktoons Unite!* uses a version of Blue Tongue's Toshi engine sitting between
-Toshi 1.0 and Toshi 2.0. These PC (MSVC) decompilations were invaluable for
-identifying class names, inheritance hierarchies, field layouts, and engine
-conventions:
+*Nicktoons: Battle for Volcano Island* uses a version of Blue Tongue's Toshi
+engine sitting between *Nicktoons Unite!* / *Barnyard* (Toshi 2.0) and *de Blob*.
+These decompilations were invaluable for identifying class names, inheritance
+hierarchies, field layouts, and engine conventions:
 
-- **[OpenBarnyard](https://github.com/InfiniteC0re/OpenBarnyard)** (InfiniteC0re & contributors) — *Barnyard* (2006) / Toshi 2.0 decompilation. Primary reference for Toshi engine classes, `AApplication` / `TApplication` / `T*` / `A*` naming, memory, rendering, GUI, input, and animation structures.
-- **[OpenJPOG](https://github.com/AdventureT/OpenJPOG)** (AdventureT & contributors) — *Jurassic Park: Operation Genesis* (2003) / Toshi 1.0 decompilation. Reference for older Toshi 1.0 structures (`TObject`/`TClass` layout, `TKernelInterface`, `TPile`, `TApplication`, and emitters) that closely match *Nicktoons Unite!*.
-- **[OpenToshi](https://github.com/InfiniteC0re/OpenToshi)** (InfiniteC0re, AdventureT & contributors) — *de Blob* (2008) / Toshi engine decompilation. Reference for AI/pathfinding (`AAINetwork`, `AAISteer`, `AAIMoveSolver`), containers, math helpers, and TRB/asset structures.
+- **[Nicktoons Unite! decomp](https://github.com/WozzySalmon/Nicktoons-Unite-Decomp)** (WozzySalmon) — *Nicktoons Unite!* (`GNOE78`, 2005) GameCube matching decompilation. Direct sibling project: provided the initial build setup, ProDG toolchain notes, tools, and shared Toshi engine and game classes.
+- **[OpenBarnyard](https://github.com/InfiniteC0re/OpenBarnyard)** (InfiniteC0re & contributors) — *Barnyard* (2006) / Toshi 2.0 decompilation. Reference for Toshi engine classes, `AApplication` / `TApplication` / `T*` / `A*` naming, memory, rendering, GUI, input, terrain, and sound structures.
+- **[OpenJPOG](https://github.com/AdventureT/OpenJPOG)** (AdventureT & contributors) — *Jurassic Park: Operation Genesis* (2003) / Toshi 1.0 decompilation. Reference for older Toshi 1.0 structures (`TObject`/`TClass` layout, `TKernelInterface`, `TPile`, `TApplication`, and emitters).
+- **[OpenToshi](https://github.com/InfiniteC0re/OpenToshi)** (InfiniteC0re, AdventureT & contributors) — *de Blob* (2008) / Toshi engine decompilation. Primary reference for entities, components, AI/pathfinding (`AAINetwork`, `AAISteer`, `AAIMoveSolver`), containers, GUI, particles, and TRB/asset structures.
 
 ### GameCube ProDG (GCC 2.95) Decompilations
 
-Because *Nicktoons Unite!* was compiled with SN Systems ProDG (`ngccc`/`ngcld`)
+Because *Nicktoons: Battle for Volcano Island* was compiled with SN Systems ProDG (`ngccc`/`ngcld`)
 rather than Metrowerks CodeWarrior, these fellow ProDG GameCube projects saved
 huge amounts of toolchain and compiler-behavior research:
 
@@ -76,7 +77,7 @@ working across older compilers and engines:
 
 ## Original Game & Engine
 
-- **Blue Tongue Entertainment** — Original developers of *Nicktoons Unite!* (2005) and the Toshi engine.
+- **Blue Tongue Entertainment** — Original developers of *Nicktoons: Battle for Volcano Island* (2006) and the Toshi engine.
 - **THQ & Nickelodeon** (and current rights holders) — Original publishers and IP owners.
 
 This project is an independent, non-commercial effort for preservation and
