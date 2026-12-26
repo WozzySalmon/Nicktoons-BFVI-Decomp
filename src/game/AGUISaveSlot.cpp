@@ -233,43 +233,43 @@ T2GUITextureSection *AGUISaveSlot::GetLevelSection(TINT a_iLevel)
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     const TCHAR *szName = TNULL;
     switch (a_iLevel) {
-    case 0:
+    case AGameEventManager::LEVEL_A1L1:
         szName = pData->m_aszLevelPictures[0];
         break;
-    case 1:
+    case AGameEventManager::LEVEL_A1L2:
         szName = pData->m_aszLevelPictures[1];
         break;
-    case 2:
+    case AGameEventManager::LEVEL_A1L3:
         szName = pData->m_aszLevelPictures[2];
         break;
-    case 3:
+    case AGameEventManager::LEVEL_A1L4:
         szName = pData->m_aszLevelPictures[3];
         break;
-    case 4:
+    case AGameEventManager::LEVEL_A1L5:
         szName = pData->m_aszLevelPictures[4];
         break;
-    case 5:
+    case AGameEventManager::LEVEL_A2L1:
         szName = pData->m_aszLevelPictures[5];
         break;
-    case 6:
+    case AGameEventManager::LEVEL_A2L2:
         szName = pData->m_aszLevelPictures[6];
         break;
-    case 7:
+    case AGameEventManager::LEVEL_A2L4:
         szName = pData->m_aszLevelPictures[7];
         break;
-    case 8:
+    case AGameEventManager::LEVEL_A3L2:
         szName = pData->m_aszLevelPictures[8];
         break;
-    case 9:
+    case AGameEventManager::LEVEL_A3L3:
         szName = pData->m_aszLevelPictures[9];
         break;
-    case 10:
+    case AGameEventManager::LEVEL_BaseCamp1:
         szName = pData->m_aszMoreLevelPictures[0];
         break;
-    case 11:
+    case AGameEventManager::LEVEL_BaseCamp2:
         szName = pData->m_aszMoreLevelPictures[1];
         break;
-    case 12:
+    case AGameEventManager::LEVEL_BaseCamp3:
         szName = pData->m_aszMoreLevelPictures[2];
         break;
     }

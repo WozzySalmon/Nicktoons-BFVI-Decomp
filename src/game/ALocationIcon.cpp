@@ -126,29 +126,29 @@ void ALocationIcon::UpdatePosition()
     TINT iRegion = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(vPos, vScreen, m_fSize * 0.5f, m_fSize * 0.5f, m_fSize * 0.5f, m_fSize * 0.5f);
     static TFLOAT s_fQuarterPi = g_fHalfPi * 0.5f;
     switch (iRegion) {
-    case 0:
-    case 4:
+    case ARenderer::REGION_OnScreen:
+    case ARenderer::REGION_Bottom:
         UpdateShape(0.0f);
         break;
-    case 1:
+    case ARenderer::REGION_Left:
         UpdateShape(-g_fHalfPi);
         break;
-    case 2:
+    case ARenderer::REGION_Right:
         UpdateShape(g_fHalfPi);
         break;
-    case 3:
+    case ARenderer::REGION_Top:
         UpdateShape(-g_fPi);
         break;
-    case 5:
+    case ARenderer::REGION_TopLeft:
         UpdateShape(-g_fHalfPi - s_fQuarterPi);
         break;
-    case 6:
+    case ARenderer::REGION_TopRight:
         UpdateShape(g_fHalfPi + s_fQuarterPi);
         break;
-    case 7:
+    case ARenderer::REGION_BottomLeft:
         UpdateShape(-s_fQuarterPi);
         break;
-    case 8:
+    case ARenderer::REGION_BottomRight:
         UpdateShape(s_fQuarterPi);
         break;
     default:

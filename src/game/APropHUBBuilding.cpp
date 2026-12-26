@@ -35,10 +35,21 @@ public:
     };
 
     enum INTERACTIONTYPE {
-        INTERACTIONTYPE_Bonus1 = 0, // to 8 for the ninth
-        INTERACTIONTYPE_Art = 12,
-        INTERACTIONTYPE_CutScenes = 13,
-        INTERACTIONTYPE_Trophies = 14
+        INTERACTIONTYPE_Bonus1,
+        INTERACTIONTYPE_Bonus2,
+        INTERACTIONTYPE_Bonus3,
+        INTERACTIONTYPE_Bonus4,
+        INTERACTIONTYPE_Bonus5,
+        INTERACTIONTYPE_Bonus6,
+        INTERACTIONTYPE_Bonus7,
+        INTERACTIONTYPE_Bonus8,
+        INTERACTIONTYPE_Bonus9,
+        INTERACTIONTYPE_A1L5,
+        INTERACTIONTYPE_A2L4,
+        INTERACTIONTYPE_A3L3,
+        INTERACTIONTYPE_Art,
+        INTERACTIONTYPE_CutScenes,
+        INTERACTIONTYPE_Trophies
     };
 
     // The building's settings.
@@ -157,18 +168,18 @@ void APropHUBBuilding::HandleEntityIO(ABaseEntity *a_pEntity, const AEntityIOPac
     AGameStateController::ms_pSingleton->GetCurrentState();
     TString8 strLevel;
     switch (m_iInteractionType) {
-    case 0: strLevel = "BON1"; break;
-    case 1: strLevel = "BON2"; break;
-    case 2: strLevel = "BON3"; break;
-    case 3: strLevel = "BON4"; break;
-    case 4: strLevel = "BON5"; break;
-    case 5: strLevel = "BON6"; break;
-    case 6: strLevel = "BON7"; break;
-    case 7: strLevel = "BON8"; break;
-    case 8: strLevel = "BON9"; break;
-    case 9: strLevel = "A1L5"; break;
-    case 10: strLevel = "A2L4"; break;
-    case 11: strLevel = "A3L3"; break;
+    case INTERACTIONTYPE_Bonus1: strLevel = "BON1"; break;
+    case INTERACTIONTYPE_Bonus2: strLevel = "BON2"; break;
+    case INTERACTIONTYPE_Bonus3: strLevel = "BON3"; break;
+    case INTERACTIONTYPE_Bonus4: strLevel = "BON4"; break;
+    case INTERACTIONTYPE_Bonus5: strLevel = "BON5"; break;
+    case INTERACTIONTYPE_Bonus6: strLevel = "BON6"; break;
+    case INTERACTIONTYPE_Bonus7: strLevel = "BON7"; break;
+    case INTERACTIONTYPE_Bonus8: strLevel = "BON8"; break;
+    case INTERACTIONTYPE_Bonus9: strLevel = "BON9"; break;
+    case INTERACTIONTYPE_A1L5: strLevel = "A1L5"; break;
+    case INTERACTIONTYPE_A2L4: strLevel = "A2L4"; break;
+    case INTERACTIONTYPE_A3L3: strLevel = "A3L3"; break;
     case INTERACTIONTYPE_Art: {
         g_oTheApp.SetPaused(1);
         AArtMenuState *pState = new (g_apPoolBlocks[0]) AArtMenuState();

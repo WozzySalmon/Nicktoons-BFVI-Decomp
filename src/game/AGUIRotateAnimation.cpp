@@ -60,7 +60,7 @@ void AGUIRotateAnimation::Update(TFLOAT a_fDeltaTime)
 void AGUIRotateAnimation::GetDefaults(AAnimatedValueSettings &a_rSettings, TBOOL &a_rbForwards, TFLOAT &a_rfUnused)
 {
     a_rSettings.m_iHasStopValue = 1;
-    a_rSettings.m_iMode = 0;
+    a_rSettings.m_iMode = AAnimatedValueSettings::MODE_Up;
     a_rSettings.m_fMax = 1.0f;
     a_rSettings.m_fPeriod = AGUIManager::ms_pSingleton->m_pData->m_fRotateSpeed;
     a_rSettings.m_fMin = 0.0f;

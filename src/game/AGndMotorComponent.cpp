@@ -270,7 +270,7 @@ TBOOL AGndMotorComponent::IsOnGround(TFLOAT a_fDistance)
 void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
 {
     GetEntity()->GetPathfinding()->GetObstruction().Reset();
-    m_iMoveResult = 3;
+    m_iMoveResult = MOVERESULT_Moving;
     TVector4 vGroundVelocity = TVector4::VEC_ZERO;
     // Nothing moves it.
     TBOOL bFreeMove;
@@ -393,7 +393,7 @@ void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
             pOwner->HandleEntityIO(GetEntity(), oTouchedPacket);
             GetEntity()->HandleEntityIO(pOwner, oTouchPacket);
             if (pObject->IsInGroup(iMask) && bPathfinding && rNormal.y > -g_fGroundCos) {
-                m_iMoveResult = 2;
+                m_iMoveResult = MOVERESULT_EntityInWay;
                 rObstruction.m_pObject = pObject;
                 rObstruction.m_vNormal = rNormal;
             }
@@ -401,7 +401,7 @@ void AGndMotorComponent::UpdateCharacterMovement(TFLOAT a_fDeltaTime)
             if (!IsOnGround(g_fOnGroundTime) && pOwner->IsA(&APropPlatform::ms_oClass))
                 UpdateGroundContact(a_fDeltaTime);
         } else if (bPathfinding && rNormal.y > -g_fGroundCos) {
-            m_iMoveResult = 0;
+            m_iMoveResult = MOVERESULT_Blocked;
             rObstruction.m_pObject = pObject;
             rObstruction.m_vNormal = rNormal;
         }

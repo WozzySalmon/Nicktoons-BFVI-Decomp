@@ -8,6 +8,12 @@
 // game/AGUISlider.cpp.
 class AGUISlider : public T2GUIElement {
 public:
+    // Step
+    enum {
+        STEP_Left,
+        STEP_Right
+    };
+
     AGUISlider();
     virtual ~AGUISlider();
     virtual void Tick(TFLOAT a_fDeltaTime);

@@ -529,7 +529,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(const TVector4 &a_rcPosition, TVecto
     vDelta.Normalise();
     if (vDelta.AsVector3().MagnitudeSq() < 0.1f * 0.1f) {
         a_rvScreen.y = a_rvScreen.x = -1.0f;
-        return 9;
+        return REGION_AtCamera;
     }
 
     TBOOL bInX;
@@ -591,13 +591,13 @@ TINT ARenderer::ConvertWorldToScreenClipped(const TVector4 &a_rcPosition, TVecto
     }
 
     if (!bInX && bInY)
-        return bLeft ? 1 : 2;
+        return bLeft ? REGION_Left : REGION_Right;
     if (bInX && !bInY)
-        return bTop ? 3 : 4;
+        return bTop ? REGION_Top : REGION_Bottom;
     if (!bInX && !bInY) {
         if (bTop)
-            return bLeft ? 5 : 6;
-        return !bLeft ? 8 : 7;
+            return bLeft ? REGION_TopLeft : REGION_TopRight;
+        return !bLeft ? REGION_BottomRight : REGION_BottomLeft;
     }
     return 0;
 }

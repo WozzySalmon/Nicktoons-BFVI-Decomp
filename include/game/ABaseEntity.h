@@ -25,6 +25,13 @@ class ABaseEntity : public TObject, public T2DList<ABaseEntity>::Node {
     TDECLARE_CLASS();
 
 public:
+    // GetInteractionPriority and GetTargettingPriority
+    enum {
+        PRIORITY_Low,
+        PRIORITY_Normal,
+        PRIORITY_High
+    };
+
     ABaseEntity();
     virtual ~ABaseEntity();
 
@@ -192,10 +199,10 @@ inline ACollisionObject *ABaseEntity::GetCollisionObject() { return TNULL; }
 inline TFLOAT ABaseEntity::GetStepUpHeight() { return 0.3f; }
 inline TINT ABaseEntity::HandleFallenThroughWorld() { return 0; }
 inline TINT ABaseEntity::IsInteractable() { return 0; }
-inline TINT ABaseEntity::GetInteractionPriority() { return 1; }
+inline TINT ABaseEntity::GetInteractionPriority() { return PRIORITY_Normal; }
 inline TFLOAT ABaseEntity::GetInteractionRadius() { return 2.5f; }
 inline TINT ABaseEntity::IsTargetable() { return 0; }
-inline TINT ABaseEntity::GetTargettingPriority() { return 1; }
+inline TINT ABaseEntity::GetTargettingPriority() { return PRIORITY_Normal; }
 inline void ABaseEntity::OnLeaveState(TINT a_iState) {}
 inline void ABaseEntity::OnEnterState(TINT a_iState) {}
 

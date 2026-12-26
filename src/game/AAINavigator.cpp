@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
+#include "game/AGndMotorComponent.h"
 #include "game/AApplication.h"
 #include "game/AAINavigator.h"
 #include "game/ABuildPathJobQueue.h"
@@ -110,7 +111,7 @@ void AAINavigator::CheckProgress()
     const TVector4 &rvPosition = pEntity->GetPosition();
 
     switch (m_CurrentGoal.m_eMoveType) {
-    case 0: {
+    case AGndMotorComponent::MOVETYPE_Walk: {
         const TVector4 &rvGoal = m_CurrentGoal.GetGoal();
         TFLOAT fX = rvPosition.x - rvGoal.x;
         TFLOAT fZ = rvPosition.z - rvGoal.z;
@@ -159,8 +160,8 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
         }
 
         switch (eMoveResult) {
-        case 2:
-            if (m_CurrentGoal.m_eMoveType != 1 && AttemptSteer(a_fDeltaTime))
+        case AGndMotorComponent::MOVERESULT_EntityInWay:
+            if (m_CurrentGoal.m_eMoveType != AGndMotorComponent::MOVETYPE_Jump && AttemptSteer(a_fDeltaTime))
                 break;
             // The link of the network can't be used for a while.
             if (m_pCurrentLink != TNULL)
@@ -170,8 +171,8 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
             m_pMotor->StopImmediate();
             m_abPathInvalid[m_iCurrentPath] = TTRUE;
             break;
-        case 0:
-        case 1:
+        case AGndMotorComponent::MOVERESULT_Blocked:
+        case AGndMotorComponent::MOVERESULT_1:
             if (m_pCurrentLink != TNULL)
                 m_pCurrentLink->SetStale(4.0f);
             m_eResult = RESULT_Failed;
@@ -179,7 +180,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
             m_pMotor->StopImmediate();
             m_abPathInvalid[m_iCurrentPath] = TTRUE;
             break;
-        case 3:
+        case AGndMotorComponent::MOVERESULT_Moving:
             break;
         }
     }

@@ -24,13 +24,13 @@ TBOOL TIndexPoolResource::Create(TIndexFactoryResourceInterface *a_pFactory, TUI
     TUINT uiType = m_uiFlags & 7;
 
     switch (uiType) {
-        case 1:
+        case FLAGS_STATIC:
             m_pBuffer = new TGCSingleBuffer(uiSize, 0x20, bFlag);
             break;
-        case 2:
+        case FLAGS_DYNAMIC:
             m_pBuffer = new TGCDoubleBuffer(uiSize, 0x20, bFlag);
             break;
-        case 4:
+        case FLAGS_DYNAMIC_APPEND:
             m_pBuffer = new TGCImmediateBuffer(uiSize, 0x20, bFlag);
             break;
     }
@@ -79,12 +79,12 @@ TBOOL TIndexPoolResource::Lock(LockBuffer *a_pLockBuffer)
     if ((TUINT16)iLockCount == 1) {
         TUINT uiType = m_uiFlags & 7;
         switch (uiType) {
-            case 1:
+            case FLAGS_STATIC:
                 break;
-            case 2:
+            case FLAGS_DYNAMIC:
                 Validate();
                 break;
-            case 4:
+            case FLAGS_DYNAMIC_APPEND:
                 Validate();
                 break;
         }

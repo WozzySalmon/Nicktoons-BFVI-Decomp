@@ -182,9 +182,9 @@ TINT AControllerHelpMenuState::GetVibrationChoice(TINT a_iOn)
 TINT AControllerHelpMenuState::GetVibrationOn(TINT a_iChoice)
 {
     switch (a_iChoice) {
-    case 0:
+    case VALUE_On:
         return 1;
-    case 1:
+    case VALUE_Off:
         return 0;
     default:
         return 0;

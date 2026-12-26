@@ -395,7 +395,7 @@ TBOOL AAIPathFinder::Triangulate(const TVector4 &a_rvStart, const TVector4 &a_rv
 TBOOL AAIPathFinder::IsBlocked(TINT a_eProbeResult)
 {
     switch (a_eProbeResult) {
-    case 0:
+    case AAIMoveProbe::PROBERESULT_None:
     case AAIMoveProbe::PROBERESULT_PushableObject:
     case AAIMoveProbe::PROBERESULT_Object:
     case AAIMoveProbe::PROBERESULT_Wall:

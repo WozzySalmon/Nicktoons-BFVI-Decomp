@@ -125,6 +125,14 @@ struct ASoundLevelDefs {
 // The three sound data files (0x3FC bytes). Code in game/ASoundData.cpp.
 class ASoundData {
 public:
+    // GetCategory
+    enum {
+        CATEGORY_Sound,
+        CATEGORY_Music = 2,
+        CATEGORY_Sound3,
+        CATEGORY_Speech
+    };
+
     ASoundData();
     virtual ~ASoundData();
 

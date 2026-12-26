@@ -112,7 +112,7 @@ void APropHint::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket &a_
             m_pFlags->m_uFlags &= ~AEntityFlags::FLAG_Asleep;
         }
     } else if (a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Use) {
-        if (GetSoundData()->GetCategory(m_iVoice) != 4 && m_iText < 0) {
+        if (GetSoundData()->GetCategory(m_iVoice) != ASoundData::CATEGORY_Speech && m_iText < 0) {
             // It has nothing to say.
             TriggerAllTargets(this);
         } else if (m_eState != HINTSTATE_Hint) {
@@ -133,7 +133,7 @@ void APropHint::StartHint()
 {
     if (m_iText >= 0)
         AMessageBox::ms_pSingleton->ShowText(m_iText, GetData()->m_fTextTime);
-    if (GetSoundData()->GetCategory(m_iVoice) == 4) {
+    if (GetSoundData()->GetCategory(m_iVoice) == ASoundData::CATEGORY_Speech) {
         ASimpleVOManager::ms_pSingleton->Stop();
         ASimpleVOManager::ms_pSingleton->Play(m_iVoice);
         m_fVoiceTime = ASoundManager::GetSingleton()->GetSoundLength(m_iVoice);

@@ -119,7 +119,17 @@ public:
     };
 
     enum {
-        LEVEL_BaseCamp1 = 10,
+        LEVEL_A1L1,
+        LEVEL_A1L2,
+        LEVEL_A1L3,
+        LEVEL_A1L4,
+        LEVEL_A1L5,
+        LEVEL_A2L1,
+        LEVEL_A2L2,
+        LEVEL_A2L4,
+        LEVEL_A3L2,
+        LEVEL_A3L3,
+        LEVEL_BaseCamp1,
         LEVEL_BaseCamp2,
         LEVEL_BaseCamp3,
         NUM_LEVELS_NOT_COUNTED = 12, // the base camps and the bonus levels

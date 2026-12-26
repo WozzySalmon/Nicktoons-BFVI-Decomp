@@ -2,6 +2,7 @@
 // (include/game/ASoundManager.h), which the rest of the game calls.
 
 #include <new>
+#include "game/AAudioSettingsMenuState.h"
 #include "game/AApplication.h"
 #include "game/ASimpleVOManager.h"
 #include "game/ASoundManager.h"
@@ -204,10 +205,10 @@ void SetSpeakerMode(TINT a_iMode)
 {
     ASoundManager *pManager = ASoundManager::GetSingleton();
     switch (a_iMode) {
-    case 0:
+    case AAudioSettingsMenuState::OUTPUT_Mono:
         pManager->SetSpeakerMode(2);
         break;
-    case 1:
+    case AAudioSettingsMenuState::OUTPUT_Stereo:
         pManager->SetSpeakerMode(4);
         break;
     }

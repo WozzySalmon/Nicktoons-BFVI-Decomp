@@ -1,5 +1,6 @@
 // The game (Nicktoons Unite!'s AApplication).
 #include <new>
+#include "dolphin/dvd.h"
 #include "dolphin/gxenum.h"
 #include "toshi/TTextureNames.h"
 #include "game/AApplication.h"
@@ -141,11 +142,11 @@ void AApplication::Exit(TBOOL a_bToMenu)
         ASoundManager::GetSingleton()->DisableFileAccess();
     TINT iResult = DVDGetDriveStatus();
     switch (iResult) {
-    case -1:
-    case 4:
-    case 5:
-    case 6:
-    case 11:
+    case DVD_STATE_FATAL_ERROR:
+    case DVD_STATE_NO_DISK:
+    case DVD_STATE_COVER_OPEN:
+    case DVD_STATE_WRONG_DISK:
+    case DVD_STATE_RETRY:
         break;
     default:
         FMOD_StopAux();

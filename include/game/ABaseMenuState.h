@@ -13,6 +13,12 @@ class ABaseMenuState : public AGameState {
     TDECLARE_CLASS();
 
 public:
+    // The values of a choice between "On" and "Off"
+    enum {
+        VALUE_On,
+        VALUE_Off
+    };
+
     // m_iChosen, for the menus that ask a question; the others have their own
     enum {
         CHOICE_None = -1,

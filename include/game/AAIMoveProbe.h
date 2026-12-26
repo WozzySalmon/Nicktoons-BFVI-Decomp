@@ -24,6 +24,7 @@ class AAIMoveProbe : public AEntityComponent, public AMoveProbeFunctor {
 public:
     // 0-4 block the move.
     enum PROBERESULT {
+        PROBERESULT_None = 0,
         PROBERESULT_PushableObject = 1,
         PROBERESULT_Object = 2,
         PROBERESULT_Wall = 3,

@@ -166,4 +166,4 @@ static TFLOAT UnkStripped()
 
 inline ACollisionObject *AProp::GetCollisionObject() { return m_pCollisionObject; }
 inline const TCHAR *AProp::GetModelName() { return m_szMesh; }
-inline TINT AProp::GetTargettingPriority() { return 0; }
+inline TINT AProp::GetTargettingPriority() { return PRIORITY_Low; }

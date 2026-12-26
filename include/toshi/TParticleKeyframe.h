@@ -19,6 +19,18 @@ struct TParticleKeyframeState {
 // A key of a timeline (0x14 bytes), as in OpenToshi.
 class TParticleKeyframe {
 public:
+    // m_uiEasing, by what Ease does
+    enum {
+        EASE_Step,
+        EASE_Linear,
+        EASE_In2,
+        EASE_Out2,
+        EASE_In3,
+        EASE_Out3,
+        EASE_Gain075,
+        EASE_Gain025
+    };
+
     enum KEYFRAMETYPE {
         KEYFRAMETYPE_COL = 1,              // TParticleKeyframeColour
         KEYFRAMETYPE_MASS = 2,             // TParticleKeyframeMass

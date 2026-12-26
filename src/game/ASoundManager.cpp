@@ -9,6 +9,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TMemory.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "game/FMODErrorCodes.h"
 #include "game/ASimpleVOManager.h"
 #include "game/ARandom.h"
 #include "game/ASoundBank.h"
@@ -782,45 +783,45 @@ static TSTRIPPED TFLOAT ASoundManager_StrippedZero11()
 const TCHAR *GetFMODErrorName(TINT a_iError)
 {
     switch (a_iError) {
-    case 0:
+    case FMOD_ERR_NONE:
         return "FMOD_ERR_NONE";
-    case 1:
+    case FMOD_ERR_BUSY:
         return "FMOD_ERR_BUSY";
-    case 2:
+    case FMOD_ERR_UNINITIALIZED:
         return "FMOD_ERR_UNINITIALIZED";
-    case 3:
+    case FMOD_ERR_INIT:
         return "FMOD_ERR_INIT";
-    case 4:
+    case FMOD_ERR_ALLOCATED:
         return "FMOD_ERR_ALLOCATED";
-    case 5:
+    case FMOD_ERR_PLAY:
         return "FMOD_ERR_PLAY";
-    case 6:
+    case FMOD_ERR_OUTPUT_FORMAT:
         return "FMOD_ERR_OUTPUT_FORMAT";
-    case 7:
+    case FMOD_ERR_COOPERATIVELEVEL:
         return "FMOD_ERR_COOPERATIVELEVEL";
-    case 8:
+    case FMOD_ERR_CREATEBUFFER:
         return "FMOD_ERR_CREATEBUFFER";
-    case 9:
+    case FMOD_ERR_FILE_NOTFOUND:
         return "FMOD_ERR_FILE_NOTFOUND";
-    case 10:
+    case FMOD_ERR_FILE_FORMAT:
         return "FMOD_ERR_FILE_FORMAT";
-    case 11:
+    case FMOD_ERR_FILE_BAD:
         return "FMOD_ERR_FILE_BAD";
-    case 12:
+    case FMOD_ERR_MEMORY:
         return "FMOD_ERR_MEMORY";
-    case 13:
+    case FMOD_ERR_VERSION:
         return "FMOD_ERR_VERSION";
-    case 14:
+    case FMOD_ERR_INVALID_PARAM:
         return "FMOD_ERR_INVALID_PARAM";
-    case 15:
+    case FMOD_ERR_NO_EAX:
         return "FMOD_ERR_NO_EAX";
-    case 16:
+    case FMOD_ERR_CHANNEL_ALLOC:
         return "FMOD_ERR_CHANNEL_ALLOC";
-    case 17:
+    case FMOD_ERR_RECORD:
         return "FMOD_ERR_RECORD";
-    case 18:
+    case FMOD_ERR_MEDIAPLAYER:
         return "FMOD_ERR_MEDIAPLAYER";
-    case 19:
+    case FMOD_ERR_CDDEVICE:
         return "FMOD_ERR_CDDEVICE";
     default:
         return "Unknown FMOD Error";
@@ -1330,13 +1331,13 @@ TINT SoundFileSeek(void *a_pFile, TINT a_iOffset, TINT a_iOrigin)
     TINT iPosition = 0;
     TINT iLength = pFile->m_oInfo.length;
     switch (a_iOrigin) {
-    case 0:
+    case TSEEK_SET:
         iPosition = a_iOffset;
         break;
-    case 1:
+    case TSEEK_CUR:
         iPosition = pFile->m_uiPosition + a_iOffset;
         break;
-    case 2:
+    case TSEEK_END:
         iPosition = iLength + a_iOffset;
         break;
     }

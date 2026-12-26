@@ -1,5 +1,6 @@
 // The ARockMonster: its schedules (ARockMonsterSchedule).
 #include <new>
+#include "game/AAIMoveProbe.h"
 #include "game/ARockMonsterBehaviour.h"
 #include "game/AAINavigator.h"
 #include "game/APathfindingComponent.h"
@@ -28,10 +29,10 @@ TBOOL ARockMonsterSchedule::StartTask(TINT a_eTask)
         APathfindingComponent *pPathfinding = pOwner->GetPathfinding();
         pPathfinding->m_iCollisionFlags = pOwner->GetPathfinding()->GetCollisionFlags() | 0x20;
         switch (pPathfinding->GetMoveProbe()->CheckGroundMove(pOwner->GetPosition(), vPoint, pPathfinding->GetCollisionFlags())) {
-        case 0:
-        case 2:
-        case 3:
-        case 4:
+        case AAIMoveProbe::PROBERESULT_None:
+        case AAIMoveProbe::PROBERESULT_Object:
+        case AAIMoveProbe::PROBERESULT_Wall:
+        case AAIMoveProbe::PROBERESULT_NoGround:
             return TFALSE;
         }
         TVector4 vDirection = pOwner->GetPosition() - vPoint;

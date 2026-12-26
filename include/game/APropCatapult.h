@@ -39,6 +39,13 @@ class APropCatapult : public AProp {
     TDECLARE_CLASS();
 
 public:
+    // UseData::m_eType
+    enum {
+        USE_Fire = 0,
+        USE_Enter = 5,
+        USE_Leave = 6
+    };
+
     enum {
         NUM_AMMO = 3 // the ones it shows
     };
@@ -53,7 +60,7 @@ public:
     struct UseData {
         UseData(TINT a_eType) : m_eType(a_eType) {}
 
-        TINT m_eType; // 0: fire, or it fired; 5: the player gets in; 6: and out
+        TINT m_eType; // USE_Fire: fire, or it fired
     };
 
     APropCatapult();

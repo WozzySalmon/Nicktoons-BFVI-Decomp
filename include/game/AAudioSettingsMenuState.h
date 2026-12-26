@@ -12,6 +12,12 @@ class AAudioSettingsMenuState : public ABaseMenuState {
     TDECLARE_CLASS();
 
 public:
+    // The values of CHOICE_Output (SetSpeakerMode)
+    enum {
+        OUTPUT_Mono,
+        OUTPUT_Stereo
+    };
+
     // m_iChosen
     enum {
         CHOICE_Output,

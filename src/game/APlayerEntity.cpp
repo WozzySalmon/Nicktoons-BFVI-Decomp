@@ -1,6 +1,7 @@
 // Unit 0x7F0FEF50-0x7F10C694: APlayerEntity (include/game/APlayerEntity.h).
 #include <new>
 #include "toshi/TTextureNames.h"
+#include "game/APickupTypes.h"
 #include "game/AAIHint.h"
 #include "game/AAINavigator.h"
 #include "game/AAINetwork.h"
@@ -407,13 +408,13 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         break;
     case AEntityIOPacket::MESSAGE_Catapult:
         switch (*(TINT *)a_rcPacket.m_pData) {
-        case 0:
+        case APropCatapult::USE_Fire:
             SetState(GetStates()->m_iCatapultFire);
             break;
-        case 5:
+        case APropCatapult::USE_Enter:
             SetState(GetStates()->m_iCatapult);
             break;
-        case 6: {
+        case APropCatapult::USE_Leave: {
             TVector4 vPosition = (const TVector4 &)GetTransform().m_f31;
             vPosition.w = 1.0f;
             vPosition.NormaliseXZ();
@@ -455,17 +456,17 @@ void APlayerEntity::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         const TINT *piPickup = (const TINT *)a_rcPacket.m_pData;
         TINT iType = piPickup[0];
         switch (iType) {
-        case 0xE:
+        case PICKUPTYPE_Health:
             ACharacterEffects::ms_pSingleton->PlayEffect(this, 1);
             if (m_pEntry)
                 m_pEntry->AddHealth(piPickup[1]);
             break;
-        case 0xF:
+        case PICKUPTYPE_Ammo:
             ACharacterEffects::ms_pSingleton->PlayEffect(this, 0);
             if (m_pEntry)
                 m_pEntry->AddEnergy(piPickup[1]);
             break;
-        case 0x10: {
+        case PICKUPTYPE_SpeedBoost: {
             TFLOAT fTime = piPickup[1];
             TFLOAT fRest = fTime - (TFLOAT)((APickupSpeedBoost *)a_pCaller)->GetFadeTime();
             m_pEntry->StartSpeedBoost(fTime, fRest, ((APickupSpeedBoost *)a_pCaller)->GetFactor());
@@ -704,17 +705,17 @@ void APlayerEntity::UpdateCatapult(TFLOAT a_fDeltaTime)
     if (pStates->m_iCatapult == m_iEntityState) {
         if (IsAttackPressed(this) == TTRUE) {
             m_uiButtons |= BUTTON_Attack;
-            APropCatapult::UseData oUse(0);
+            APropCatapult::UseData oUse(APropCatapult::USE_Fire);
             AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
             m_pUsable->HandleEntityIO(this, oPacket);
         } else if (IsSpecialPressed(this) == TTRUE) {
             m_uiButtons |= BUTTON_Special;
-            APropCatapult::UseData oUse(0);
+            APropCatapult::UseData oUse(APropCatapult::USE_Fire);
             AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
             m_pUsable->HandleEntityIO(this, oPacket);
         } else if (IsJumpPressed(this) == TTRUE) {
             m_uiButtons |= BUTTON_Jump;
-            APropCatapult::UseData oUse(0);
+            APropCatapult::UseData oUse(APropCatapult::USE_Fire);
             AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
             m_pUsable->HandleEntityIO(this, oPacket);
         }
@@ -1430,12 +1431,12 @@ void APlayerEntity::FindTarget(TFLOAT a_fRange, TFLOAT a_fMinDot, TFLOAT a_fAngl
         fDot = TMath::Max(fDot, 0.00001f);
         TFLOAT fScore = fDistance / fDot;
         switch (pEntity->GetTargettingPriority()) {
-        case 0:
+        case PRIORITY_Low:
             fScore *= 2.0f;
             break;
-        case 1:
+        case PRIORITY_Normal:
             break;
-        case 2:
+        case PRIORITY_High:
             fScore *= 0.5f;
             break;
         }
@@ -1520,12 +1521,12 @@ void APlayerEntity::FindUsable()
         fDot = TMath::Max(fDot, 0.0001f);
         fDistance /= fDot;
         switch (pEntity->GetInteractionPriority()) {
-        case 0:
+        case PRIORITY_Low:
             fDistance *= 2.0f;
             break;
-        case 1:
+        case PRIORITY_Normal:
             break;
-        case 2:
+        case PRIORITY_High:
             fDistance *= 0.5f;
             break;
         }

@@ -2,6 +2,7 @@
 #define GAME_FMODERRORS_H
 
 #include "toshi/Defines.h"
+#include "game/FMODErrorCodes.h"
 
 // What FMOD's fmod_errors.h has: the text for each error. Nothing in the game
 // calls it any more, so only its strings are left (see TSTRIPPED).
@@ -9,43 +10,43 @@ static const TCHAR *FMOD_ErrorString(TINT a_iError) TSTRIPPED;
 static const TCHAR *FMOD_ErrorString(TINT a_iError)
 {
     switch (a_iError) {
-    case 0:
+    case FMOD_ERR_NONE:
         return "No errors";
-    case 1:
+    case FMOD_ERR_BUSY:
         return "Cannot call this command after FSOUND_Init.  Call FSOUND_Close first.";
-    case 2:
+    case FMOD_ERR_UNINITIALIZED:
         return "This command failed because FSOUND_Init was not called";
-    case 3:
+    case FMOD_ERR_PLAY:
         return "Playing the sound failed.";
-    case 4:
+    case FMOD_ERR_INIT:
         return "Error initializing output device.";
-    case 5:
+    case FMOD_ERR_ALLOCATED:
         return "The output device is already in use and cannot be reused.";
-    case 6:
+    case FMOD_ERR_OUTPUT_FORMAT:
         return "Soundcard does not support the features needed for this soundsystem (16bit stereo output)";
-    case 7:
+    case FMOD_ERR_COOPERATIVELEVEL:
         return "Error setting cooperative level for hardware.";
-    case 8:
+    case FMOD_ERR_CREATEBUFFER:
         return "Error creating hardware sound buffer.";
-    case 9:
+    case FMOD_ERR_FILE_NOTFOUND:
         return "File not found";
-    case 10:
+    case FMOD_ERR_FILE_FORMAT:
         return "Unknown file format";
-    case 11:
+    case FMOD_ERR_FILE_BAD:
         return "Error loading file";
-    case 12:
+    case FMOD_ERR_MEMORY:
         return "Not enough memory ";
-    case 13:
+    case FMOD_ERR_VERSION:
         return "The version number of this file format is not supported";
-    case 14:
+    case FMOD_ERR_INVALID_PARAM:
         return "An invalid parameter was passed to this function";
-    case 15:
+    case FMOD_ERR_NO_EAX:
         return "Tried to use an EAX command on a non EAX enabled channel or output.";
-    case 16:
+    case FMOD_ERR_CHANNEL_ALLOC:
         return "Failed to allocate a new channel";
-    case 17:
+    case FMOD_ERR_RECORD:
         return "Recording not supported on this device";
-    case 18:
+    case FMOD_ERR_MEDIAPLAYER:
         return "Required Mediaplayer codec is not installed";
     default:
         return "Unknown error";

@@ -14,6 +14,13 @@ extern TBOOL g_bFontsLoaded;
 // OpenToshi's class of this name does the same with its three fonts.
 class AFontManager {
 public:
+    // GetFont
+    enum {
+        FONT_Rekord,
+        FONT_Debug,
+        FONT_Cartoon
+    };
+
     // Take the fonts from the font manager, and give them back.
     static void Create();
     static void Destroy();

@@ -221,6 +221,6 @@ void APropGenerator::SetState(TINT a_eState)
 
 TFLOAT APropGenerator::UnkStripped() { return -1.0f; }
 
-inline TINT APropGenerator::GetTargettingPriority() { return 1; }
+inline TINT APropGenerator::GetTargettingPriority() { return PRIORITY_Normal; }
 inline TINT APropGenerator::IsTargetable() { return m_eState == STATE_Idle; }
 inline TBOOL APropGenerator::IsIdle() { return m_eState == STATE_Idle; }

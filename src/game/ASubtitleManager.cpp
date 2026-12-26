@@ -54,22 +54,22 @@ TBOOL ASubtitleManager::Load(TINT a_iLanguage)
     TUtil::MemClear(m_pBuffer, BUFFER_SIZE);
     TCHAR szFile[256];
     switch (T2Locale::ms_pSingleton->m_iLangId) {
-    case 1:
+    case T2Locale::LANGUAGE_EnglishUK:
         TStringManager::String8Format(szFile, "Data/Locale/Subtitles/subs_ENG.trb");
         break;
-    case 3:
+    case T2Locale::LANGUAGE_German:
         TStringManager::String8Format(szFile, "Data/Locale/Subtitles/subs_GER.trb");
         break;
-    case 2:
+    case T2Locale::LANGUAGE_Dutch:
         TStringManager::String8Format(szFile, "Data/Locale/Subtitles/subs_NED.trb");
         break;
-    case 6:
+    case T2Locale::LANGUAGE_French:
         TStringManager::String8Format(szFile, "Data/Locale/Subtitles/subs_FRE.trb");
         break;
-    case 4:
+    case T2Locale::LANGUAGE_Italian:
         TStringManager::String8Format(szFile, "Data/Locale/Subtitles/subs_ITA.trb");
         break;
-    case 5:
+    case T2Locale::LANGUAGE_Spanish:
         TStringManager::String8Format(szFile, "Data/Locale/Subtitles/subs_SPA.trb");
         break;
     default:

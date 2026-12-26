@@ -21,6 +21,14 @@ struct AIMoveGoal_t;
 // fly and climb moves of the path finding. Code in game/AGndMotorComponent.cpp.
 class AGndMotorComponent : public AEntityComponent, public T2DList<AGndMotorComponent>::Node {
 public:
+    // m_iMoveResult: what MoveToGoal returns; MOVERESULT_Moving also when it is there
+    enum {
+        MOVERESULT_Blocked,
+        MOVERESULT_1,
+        MOVERESULT_EntityInWay,
+        MOVERESULT_Moving
+    };
+
     // m_uiFlags
     enum {
         FLAG_CustomGravity = 0x1,    // m_fCustomGravity instead of the data's

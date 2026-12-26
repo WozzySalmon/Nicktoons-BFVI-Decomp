@@ -455,25 +455,25 @@ static TSTRIPPED TFLOAT AGameEventManager_Stripped0() { return 0.0f; }
 const TWCHAR *AGameEventManager::GetLevelName(TINT a_iLevel)
 {
     switch (a_iLevel) {
-    case 0:
+    case LEVEL_A1L1:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L1);
-    case 1:
+    case LEVEL_A1L2:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L2);
-    case 2:
+    case LEVEL_A1L3:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L3);
-    case 3:
+    case LEVEL_A1L4:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L4);
-    case 4:
+    case LEVEL_A1L5:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A1L5);
-    case 5:
+    case LEVEL_A2L1:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A2L1);
-    case 6:
+    case LEVEL_A2L2:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A2L2);
-    case 7:
+    case LEVEL_A2L4:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A2L4);
-    case 8:
+    case LEVEL_A3L2:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A3L2);
-    case 9:
+    case LEVEL_A3L3:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_A3L3);
     case LEVEL_BaseCamp1:
         return T2Locale::ms_pSingleton->GetString(ALocaleString::LevelName_HUB);

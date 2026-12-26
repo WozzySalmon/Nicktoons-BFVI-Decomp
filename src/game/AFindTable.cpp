@@ -54,69 +54,69 @@ AFindPicture::~AFindPicture()
 const TCHAR *GetFindPicture(TINT a_iFind)
 {
     switch (a_iFind) {
-    case 1:
+    case FIND_Pearl:
         return "Pearl";
-    case 13:
+    case FIND_Spatula:
         return "Spatula";
-    case 25:
+    case FIND_ShipsWheel:
         return "ShipsWheel";
-    case 37:
+    case FIND_Ukelele:
         return "Ukelele";
-    case 11:
+    case FIND_StatueTiki:
         return "StatueTiki";
-    case 23:
+    case FIND_StatueEaster:
         return "StatueEaster";
-    case 35:
+    case FIND_StatueAsia:
         return "StatueAsia";
-    case 47:
+    case FIND_StatueMenhir:
         return "StatueMenhir";
-    case 31:
+    case FIND_9Ball:
         return "9Ball";
-    case 7:
+    case FIND_Trixie:
         return "Trixie";
-    case 19:
+    case FIND_DaRules:
         return "DaRules";
-    case 43:
+    case FIND_FishBowl:
         return "FishBowl";
-    case 6:
+    case FIND_SignDanger:
         return "SignDanger";
-    case 30:
+    case FIND_SignNoSponge:
         return "SignNoSponge";
-    case 18:
+    case FIND_SignShhh:
         return "SignShhh";
-    case 42:
+    case FIND_SignArtist:
         return "SignArtist";
-    case 9:
+    case FIND_Surfboard:
         return "Surfboard";
-    case 45:
+    case FIND_Rocketship:
         return "Rocketship";
-    case 21:
+    case FIND_Karate:
         return "Karate";
-    case 33:
+    case FIND_TexanFlag:
         return "TexanFlag";
-    case 12:
+    case FIND_Pumpkin:
         return "Pumpkin";
-    case 24:
+    case FIND_Cat:
         return "Cat";
-    case 36:
+    case FIND_SamuraiBanner:
         return "SamuraiBanner";
-    case 48:
+    case FIND_RecycleBin:
         return "RecycleBin";
-    case 40:
+    case FIND_JimmyHead:
         return "JimmyHead";
-    case 28:
+    case FIND_TimmyHead:
         return "TimmyHead";
-    case 16:
+    case FIND_DannyHead:
         return "DannyHead";
-    case 4:
+    case FIND_BobHead:
         return "BobHead";
-    case 14:
+    case FIND_Antenna:
         return "Antenna";
-    case 38:
+    case FIND_Satellite:
         return "Satellite";
-    case 26:
+    case FIND_SolarPanel:
         return "SolarPanel";
-    case 2:
+    case FIND_MeatCrate:
         return "MeatCrate";
     }
     return "PlaceholderSalvageUnfound";
@@ -125,69 +125,69 @@ const TCHAR *GetFindPicture(TINT a_iFind)
 const TCHAR *GetFindPictureNotFound(TINT a_iFind)
 {
     switch (a_iFind) {
-    case 1:
+    case FIND_Pearl:
         return "Pearl1";
-    case 13:
+    case FIND_Spatula:
         return "Spatula1";
-    case 25:
+    case FIND_ShipsWheel:
         return "ShipsWheel1";
-    case 37:
+    case FIND_Ukelele:
         return "Ukelele1";
-    case 11:
+    case FIND_StatueTiki:
         return "StatueTiki1";
-    case 23:
+    case FIND_StatueEaster:
         return "StatueEaster1";
-    case 35:
+    case FIND_StatueAsia:
         return "StatueAsia1";
-    case 47:
+    case FIND_StatueMenhir:
         return "StatueMenhir1";
-    case 31:
+    case FIND_9Ball:
         return "9Ball1";
-    case 7:
+    case FIND_Trixie:
         return "Trixie1";
-    case 19:
+    case FIND_DaRules:
         return "DaRules1";
-    case 43:
+    case FIND_FishBowl:
         return "FishBowl1";
-    case 6:
+    case FIND_SignDanger:
         return "SignDanger1";
-    case 30:
+    case FIND_SignNoSponge:
         return "SignNoSponge1";
-    case 18:
+    case FIND_SignShhh:
         return "SignShhh1";
-    case 42:
+    case FIND_SignArtist:
         return "SignArtist1";
-    case 9:
+    case FIND_Surfboard:
         return "Surfboard1";
-    case 45:
+    case FIND_Rocketship:
         return "Rocketship1";
-    case 21:
+    case FIND_Karate:
         return "Karate1";
-    case 33:
+    case FIND_TexanFlag:
         return "TexanFlag1";
-    case 12:
+    case FIND_Pumpkin:
         return "Pumpkin1";
-    case 24:
+    case FIND_Cat:
         return "Cat1";
-    case 36:
+    case FIND_SamuraiBanner:
         return "SamuraiBanner1";
-    case 48:
+    case FIND_RecycleBin:
         return "RecycleBin1";
-    case 40:
+    case FIND_JimmyHead:
         return "JimmyHead1";
-    case 28:
+    case FIND_TimmyHead:
         return "TimmyHead1";
-    case 16:
+    case FIND_DannyHead:
         return "DannyHead1";
-    case 4:
+    case FIND_BobHead:
         return "BobHead1";
-    case 14:
+    case FIND_Antenna:
         return "Antenna1";
-    case 38:
+    case FIND_Satellite:
         return "Satellite1";
-    case 26:
+    case FIND_SolarPanel:
         return "SolarPanel1";
-    case 2:
+    case FIND_MeatCrate:
         return "MeatCrate1";
     }
     return "PlaceholderSalvageUnfound";

@@ -269,9 +269,9 @@ void SaveLoadSKU::UnmountIfNeeded()
 void SaveLoadSKU::OnCardMounted(TINT a_iChannel, TINT a_iResult)
 {
     switch (a_iResult) {
-    case 0:
-    case -6:
-    case -13:
+    case CARD_RESULT_READY:
+    case CARD_RESULT_BROKEN:
+    case CARD_RESULT_ENCODING:
         ms_pSingleton->m_bUnmount = TTRUE;
         break;
     }

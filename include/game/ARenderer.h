@@ -24,6 +24,20 @@ public:
 // The game's renderer (OpenToshi's ARenderer, 0x80 bytes). Code in game/ARenderer.cpp and game/ARendererGC.cpp.
 class ARenderer : public TSingleton<ARenderer> {
 public:
+    // ConvertWorldToScreenClipped: the side of the screen that a point is behind
+    enum {
+        REGION_OnScreen,
+        REGION_Left,
+        REGION_Right,
+        REGION_Top,
+        REGION_Bottom,
+        REGION_TopLeft,
+        REGION_TopRight,
+        REGION_BottomLeft,
+        REGION_BottomRight,
+        REGION_AtCamera
+    };
+
     typedef void (*MainSceneCallback)(TFLOAT a_fDeltaTime);
 
     // A colour in the order of a TVector4.

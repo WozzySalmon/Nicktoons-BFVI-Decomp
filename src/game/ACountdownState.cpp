@@ -99,7 +99,7 @@ AAnimatedValueSettings ACountdownState::GetScaleSettings()
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oAnim;
     oAnim.m_iHasStopValue = 1;
-    oAnim.m_iMode = 0;
+    oAnim.m_iMode = AAnimatedValueSettings::MODE_Up;
     oAnim.m_fMax = pData->m_fCountdownMaxScale;
     oAnim.m_fPeriod = pData->m_fCountdownScaleTime;
     oAnim.m_fMin = 0.0f;
@@ -114,7 +114,7 @@ AAnimatedValueSettings ACountdownState::GetFadeSettings()
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     AAnimatedValueSettings oAnim;
     oAnim.m_fMax = 1.0f;
-    oAnim.m_iMode = 1;
+    oAnim.m_iMode = AAnimatedValueSettings::MODE_Down;
     oAnim.m_fPeriod = pData->m_fCountdownFade;
     oAnim.m_fMin = 0.0f;
     oAnim.m_fStartValue = 1.0f;

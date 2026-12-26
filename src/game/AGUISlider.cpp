@@ -87,10 +87,10 @@ void AGUISlider::UpdateInput(TFLOAT a_fDeltaTime)
         } else {
             AInputManager2 *pInput = AInputManager2::ms_pSingleton;
             if (pInput->GetButtonDown(4) == TTRUE) {
-                Step(0);
+                Step(STEP_Left);
                 m_fDelay = 0.2f;
             } else if (pInput->GetButtonDown(5) == TTRUE) {
-                Step(1);
+                Step(STEP_Right);
                 m_fDelay = 0.2f;
             }
         }
@@ -108,11 +108,11 @@ void AGUISlider::Step(TINT a_iDirection)
     m_oMiddle.GetDimensions(fWidth, fHeight);
     TFLOAT fNewX;
     switch (a_iDirection) {
-    case 0:
+    case STEP_Left:
         fNewX = fX - fWidth * fStep;
         m_fValue -= fStep;
         break;
-    case 1:
+    case STEP_Right:
         fNewX = fX + fWidth * fStep;
         m_fValue += fStep;
         break;

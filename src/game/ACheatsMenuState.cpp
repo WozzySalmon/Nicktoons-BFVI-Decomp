@@ -138,9 +138,9 @@ TINT ACheatsMenuState::GetChoice(TINT a_iOn)
 TINT ACheatsMenuState::GetOn(TINT a_iChoice)
 {
     switch (a_iChoice) {
-    case 0:
+    case VALUE_On:
         return 1;
-    case 1:
+    case VALUE_Off:
         return 0;
     default:
         return 0;

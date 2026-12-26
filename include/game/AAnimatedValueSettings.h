@@ -7,6 +7,14 @@
 // in game/AAnimatedValue.cpp.
 class AAnimatedValueSettings {
 public:
+    // m_iMode: once to the largest or the smallest value, or on and on
+    enum {
+        MODE_Up,
+        MODE_Down,
+        MODE_LoopFromMin,
+        MODE_LoopFromMax
+    };
+
     AAnimatedValueSettings();
     AAnimatedValueSettings operator=(const AAnimatedValueSettings &a_rcOther);
 

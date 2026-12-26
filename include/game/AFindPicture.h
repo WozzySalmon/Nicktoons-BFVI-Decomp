@@ -6,6 +6,43 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TString8.h"
 
+// What is found in the levels: the number of its event ("ITEM-001"), named after its
+// picture.
+enum {
+    FIND_Pearl = 1,
+    FIND_MeatCrate = 2,
+    FIND_BobHead = 4,
+    FIND_SignDanger = 6,
+    FIND_Trixie = 7,
+    FIND_Surfboard = 9,
+    FIND_StatueTiki = 11,
+    FIND_Pumpkin = 12,
+    FIND_Spatula = 13,
+    FIND_Antenna = 14,
+    FIND_DannyHead = 16,
+    FIND_SignShhh = 18,
+    FIND_DaRules = 19,
+    FIND_Karate = 21,
+    FIND_StatueEaster = 23,
+    FIND_Cat = 24,
+    FIND_ShipsWheel = 25,
+    FIND_SolarPanel = 26,
+    FIND_TimmyHead = 28,
+    FIND_SignNoSponge = 30,
+    FIND_9Ball = 31,
+    FIND_TexanFlag = 33,
+    FIND_StatueAsia = 35,
+    FIND_SamuraiBanner = 36,
+    FIND_Ukelele = 37,
+    FIND_Satellite = 38,
+    FIND_JimmyHead = 40,
+    FIND_SignArtist = 42,
+    FIND_FishBowl = 43,
+    FIND_Rocketship = 45,
+    FIND_StatueMenhir = 47,
+    FIND_RecycleBin = 48
+};
+
 // The name of the picture of something found in the levels, and of the one
 // that shows it isn't found. Code in game/AFindTable.cpp.
 const TCHAR *GetFindPicture(TINT a_iFind);

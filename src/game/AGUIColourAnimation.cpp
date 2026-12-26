@@ -29,7 +29,7 @@ void AGUIColourAnimation::SetColours(TUINT32 a_uiFrom, TUINT32 a_uiTo, TFLOAT a_
     oSettings.m_fMin = 0.0f;
     oSettings.m_fStartValue = 0.0f;
     oSettings.m_fPeriod = a_fTime;
-    oSettings.m_iMode = 2;
+    oSettings.m_iMode = AAnimatedValueSettings::MODE_LoopFromMin;
     m_oValue.SetSettings(oSettings);
     m_uiFrom = a_uiFrom;
     m_uiTo = a_uiTo;

@@ -335,7 +335,7 @@ void APropCatapult::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
                 SetState(STATE_Loaded);
                 m_pUser = a_pCaller;
                 m_vUserStart = a_pCaller->GetPosition();
-                UseData oUse(5);
+                UseData oUse(USE_Enter);
                 AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
                 m_pUser->HandleEntityIO(this, oPacket);
                 MoveUser();
@@ -353,7 +353,7 @@ void APropCatapult::HandleEntityIO(ABaseEntity *a_pCaller, const AEntityIOPacket
         case STATE_Loaded:
             if (a_pCaller == m_pUser && a_rcPacket.m_iMessage == AEntityIOPacket::MESSAGE_Catapult && ((UseData *)a_rcPacket.m_pData)->m_eType == 0) {
                 SetState(STATE_Fire);
-                UseData oUse(0);
+                UseData oUse(USE_Fire);
                 AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
                 m_pUser->HandleEntityIO(this, oPacket);
                 Fire();
@@ -387,7 +387,7 @@ void APropCatapult::Release()
     SetState(STATE_Free);
     m_pUser->SetMatrix(m_oStartMatrix);
     m_pUser->SetPosition(m_vUserStart);
-    UseData oUse(6);
+    UseData oUse(USE_Leave);
     AEntityIOPacket oPacket(AEntityIOPacket::MESSAGE_Catapult, &oUse);
     m_pUser->HandleEntityIO(this, oPacket);
     m_oCrosshair.SetVisible(TFALSE);

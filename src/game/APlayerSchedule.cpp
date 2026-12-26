@@ -302,7 +302,7 @@ TBOOL APlayerSchedule::GetAvoidPosition(const TVector4 &a_rcDirection, ABaseEnti
             return TFALSE;
         }
         switch (pMoveProbe->CheckGroundMove(rcPosition, vGoal, 0)) {
-        case 0:
+        case AAIMoveProbe::PROBERESULT_None:
         case AAIMoveProbe::PROBERESULT_PushableObject:
         case AAIMoveProbe::PROBERESULT_Object:
             if (TVector4::DistanceSq(rcPosition, vGoal) < fRadius * fRadius)

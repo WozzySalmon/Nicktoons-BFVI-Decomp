@@ -2,6 +2,7 @@
 // buffered reader.
 
 #include <new>
+#include "toshi/TFile.h"
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
 #include "toshi/TBufferedReader.h"
@@ -95,13 +96,13 @@ void TBufferedReader::Seek(TINT a_iOrigin, TINT a_iOffset)
     TINT iBlock = 0;
     TINT iPosition = 0;
     switch (a_iOrigin) {
-    case 0:
+    case TSEEK_SET:
         iPosition = a_iOffset;
         break;
-    case 1:
+    case TSEEK_CUR:
         iPosition = Tell() + a_iOffset;
         break;
-    case 2: // from the end: not supported
+    case TSEEK_END: // from the end: not supported
         break;
     }
 

@@ -216,15 +216,15 @@ void ASoundTestList::HandleInput(TFLOAT a_fDeltaTime)
                         m_iVoice = PlaySoundAtPosition(szName, TSingleton<ACameraManager>::ms_pSingleton->GetCurrentCamera()->GetMatrix().GetTranslation(), -1, -1.0f);
                     } else {
                         switch (rData.GetCategory(m_iSound)) {
-                        case 2:
+                        case ASoundData::CATEGORY_Music:
                             AMusicManager::ms_pSingleton->QueueFadeOut(1.0f);
                             m_iVoice = PlayMusic(szName);
                             break;
-                        case 4:
+                        case ASoundData::CATEGORY_Speech:
                             m_iVoice = PlaySpeech(szName);
                             break;
-                        case 0:
-                        case 3:
+                        case ASoundData::CATEGORY_Sound:
+                        case ASoundData::CATEGORY_Sound3:
                             m_iVoice = PlaySound(szName, -1);
                             break;
                         }

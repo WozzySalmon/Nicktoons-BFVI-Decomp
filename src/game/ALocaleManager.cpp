@@ -54,17 +54,17 @@ void ALocaleManager::Destroy()
 const TCHAR *ALocaleManager::GetLanguageName(TINT a_iLang)
 {
     switch (a_iLang) {
-    case 6:
+    case LANGUAGE_French:
         return "FR";
-    case 3:
+    case LANGUAGE_German:
         return "DE";
-    case 4:
+    case LANGUAGE_Italian:
         return "IT";
-    case 5:
+    case LANGUAGE_Spanish:
         return "ES";
-    case 2:
+    case LANGUAGE_Dutch:
         return "NL";
-    case 0:
+    case LANGUAGE_English:
     default:
         return "ENG";
     }
@@ -79,15 +79,15 @@ const TCHAR *ALocaleManager::GetLanguageName()
 const TCHAR *ALocaleManager::GetLanguageCode(TINT a_iLang)
 {
     switch (a_iLang) {
-    case 6:
+    case LANGUAGE_French:
         return "FR";
-    case 3:
+    case LANGUAGE_German:
         return "DE";
-    case 4:
+    case LANGUAGE_Italian:
         return "IT";
-    case 5:
+    case LANGUAGE_Spanish:
         return "ES";
-    case 2:
+    case LANGUAGE_Dutch:
         return "NL";
     default:
         return "EN";
@@ -97,14 +97,14 @@ const TCHAR *ALocaleManager::GetLanguageCode(TINT a_iLang)
 TINT ALocaleManager::GetMovieLanguage(TINT a_iLang)
 {
     switch (a_iLang) {
-    case 3:
+    case LANGUAGE_German:
         return 1;
-    case 6:
+    case LANGUAGE_French:
         return 2;
-    case 2:
+    case LANGUAGE_Dutch:
         return 3;
-    case 0:
-    case 1:
+    case LANGUAGE_English:
+    case LANGUAGE_EnglishUK:
     default:
         return 0;
     }

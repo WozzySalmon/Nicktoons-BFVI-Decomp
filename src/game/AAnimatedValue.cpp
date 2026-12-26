@@ -44,11 +44,11 @@ void AAnimatedValue::Init(const AAnimatedValueSettings &a_rcSettings)
     m_fStartTime = GetTime(m_fValue);
     if (m_oSettings.m_iHasStopValue == 0) {
         switch (m_oSettings.m_iMode) {
-        case 0:
+        case AAnimatedValueSettings::MODE_Up:
             m_oSettings.m_fStopValue = a_rcSettings.m_fMax;
             m_oSettings.m_iHasStopValue = 1;
             break;
-        case 1:
+        case AAnimatedValueSettings::MODE_Down:
             m_oSettings.m_fStopValue = a_rcSettings.m_fMin;
             m_oSettings.m_iHasStopValue = 1;
             break;
@@ -78,12 +78,12 @@ TFLOAT AAnimatedValue::GetTime(TFLOAT a_fValue)
 {
     TFLOAT fTime = 0.0f;
     switch (m_oSettings.m_iMode) {
-    case 0:
-    case 2:
+    case AAnimatedValueSettings::MODE_Up:
+    case AAnimatedValueSettings::MODE_LoopFromMin:
         fTime = __ieee754_acosf((a_fValue - 0.5f) * -2.0f) / m_fFrequency;
         break;
-    case 1:
-    case 3:
+    case AAnimatedValueSettings::MODE_Down:
+    case AAnimatedValueSettings::MODE_LoopFromMax:
         fTime = __ieee754_acosf((a_fValue - 0.5f) * 2.0f) / m_fFrequency;
         break;
     }
@@ -114,16 +114,16 @@ void AAnimatedValue::Update(TFLOAT a_fDeltaTime)
 
     m_fTime += a_fDeltaTime;
     switch (m_oSettings.m_iMode) {
-    case 0:
-    case 2:
+    case AAnimatedValueSettings::MODE_Up:
+    case AAnimatedValueSettings::MODE_LoopFromMin:
         m_fValue = 0.5f - cosf(m_fFrequency * m_fTime + m_fStartTime) * 0.5f;
         break;
-    case 1:
-    case 3:
+    case AAnimatedValueSettings::MODE_Down:
+    case AAnimatedValueSettings::MODE_LoopFromMax:
         m_fValue = cosf(m_fFrequency * (m_fTime + m_fStartTime)) * 0.5f + 0.5f;
         break;
     }
-    if ((m_oSettings.m_iMode == 0 || m_oSettings.m_iMode == 1) && m_fTime >= m_fEndTime) {
+    if ((m_oSettings.m_iMode == AAnimatedValueSettings::MODE_Up || m_oSettings.m_iMode == AAnimatedValueSettings::MODE_Down) && m_fTime >= m_fEndTime) {
         m_bPlaying = TFALSE;
         m_bFinished = TTRUE;
         m_fValue = (m_oSettings.m_fStopValue - m_oSettings.m_fMin) / m_fRange;

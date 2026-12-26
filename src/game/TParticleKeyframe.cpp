@@ -45,23 +45,23 @@ void TParticleKeyframe::Link()
 TFLOAT TParticleKeyframe::Ease(TFLOAT a_fT) const
 {
     switch (m_pData->m_uiEasing) {
-    case 0:
+    case EASE_Step:
         return (TFLOAT)(TINT)a_fT;
-    case 1:
+    case EASE_Linear:
         return a_fT;
-    case 2:
+    case EASE_In2:
         return a_fT * a_fT;
-    case 3:
+    case EASE_Out2:
         a_fT = 1.0f - a_fT;
         return 1.0f - a_fT * a_fT;
-    case 4:
+    case EASE_In3:
         return a_fT * a_fT * a_fT;
-    case 5:
+    case EASE_Out3:
         a_fT = 1.0f - a_fT;
         return 1.0f - a_fT * a_fT * a_fT;
-    case 6:
+    case EASE_Gain075:
         return TMath::Gain075(a_fT);
-    case 7:
+    case EASE_Gain025:
         return TMath::Gain(0.25f, a_fT);
     }
     return 0.0f;

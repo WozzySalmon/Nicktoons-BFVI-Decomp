@@ -10,6 +10,13 @@ class TVertexPoolResourceInterface : public TResource {
     TDECLARE_CLASS();
 
 public:
+    // OpenBarnyard's names: one buffer, two that take turns, and a ring
+    enum {
+        FLAGS_STATIC = 1,
+        FLAGS_DYNAMIC = 2,
+        FLAGS_DYNAMIC_APPEND = 4
+    };
+
     struct LockBuffer {
         LockBuffer()
         {

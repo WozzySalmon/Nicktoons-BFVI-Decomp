@@ -8,6 +8,17 @@
 // each language. The code is in src/game/T2Locale.cpp.
 class T2Locale {
 public:
+    // m_iLangId, in the order of the language files
+    enum {
+        LANGUAGE_English,
+        LANGUAGE_EnglishUK,
+        LANGUAGE_Dutch,
+        LANGUAGE_German,
+        LANGUAGE_Italian,
+        LANGUAGE_Spanish,
+        LANGUAGE_French
+    };
+
     // The "LocaleStrings" symbol of a language's TRB file.
     struct LocaleStrings {
         TINT m_iNumStrings;  // 0x0

@@ -178,7 +178,7 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
     case AAIMoveProbe::PROBERESULT_Object:
         AddNPCConstraint(a_fYaw, a_fSpan, a_fDistance);
         break;
-    case 0:
+    case AAIMoveProbe::PROBERESULT_None:
     case AAIMoveProbe::PROBERESULT_Wall:
     case AAIMoveProbe::PROBERESULT_NoGround:
         AddWorldConstraint(a_fYaw, a_fSpan, a_fDistance);

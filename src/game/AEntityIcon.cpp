@@ -117,29 +117,29 @@ void AEntityIcon::Turn(TINT a_iRegion)
     static TFLOAT s_fQuarterPi = g_fHalfPi * 0.5f;
     TFLOAT fAngle = 0.0f;
     switch (a_iRegion) {
-    case 0:
-    case 4:
+    case ARenderer::REGION_OnScreen:
+    case ARenderer::REGION_Bottom:
         fAngle = 0.0f;
         break;
-    case 1:
+    case ARenderer::REGION_Left:
         fAngle = -g_fHalfPi;
         break;
-    case 2:
+    case ARenderer::REGION_Right:
         fAngle = g_fHalfPi;
         break;
-    case 3:
+    case ARenderer::REGION_Top:
         fAngle = -g_fPi;
         break;
-    case 5:
+    case ARenderer::REGION_TopLeft:
         fAngle = -g_fHalfPi - s_fQuarterPi;
         break;
-    case 6:
+    case ARenderer::REGION_TopRight:
         fAngle = g_fHalfPi + s_fQuarterPi;
         break;
-    case 7:
+    case ARenderer::REGION_BottomLeft:
         fAngle = -s_fQuarterPi;
         break;
-    case 8:
+    case ARenderer::REGION_BottomRight:
         fAngle = s_fQuarterPi;
         break;
     }

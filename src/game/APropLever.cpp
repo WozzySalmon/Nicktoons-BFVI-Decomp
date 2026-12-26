@@ -157,4 +157,4 @@ void APropLever::SetTargetable(TBOOL a_bTargetable)
 TFLOAT APropLever::UnkStripped() { return -1.0f; }
 
 inline TINT APropLever::IsInteractable() { return 1; }
-inline TINT APropLever::GetInteractionPriority() { return 1; }
+inline TINT APropLever::GetInteractionPriority() { return PRIORITY_Normal; }

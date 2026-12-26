@@ -30,11 +30,11 @@ void AFontManager::Destroy()
 T2GUIFont *AFontManager::GetFont(TINT a_iFont)
 {
     switch (a_iFont) {
-    case 0:
+    case FONT_Rekord:
         return g_pRekordFont;
-    case 1:
+    case FONT_Debug:
         return g_pDebugFont;
-    case 2:
+    case FONT_Cartoon:
         return g_pCartoonFont;
     }
     return TNULL;

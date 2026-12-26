@@ -714,7 +714,7 @@ static TSTRIPPED TFLOAT AEnemy_Stripped()
 // The inline virtual functions, in the original's order.
 inline TBOOL AEnemy::IsInvulnerable() { return TFALSE; }
 inline TINT AEnemy::IsTargetable() { return 1; }
-inline TINT AEnemy::GetTargettingPriority() { return 1; }
+inline TINT AEnemy::GetTargettingPriority() { return PRIORITY_Normal; }
 inline void AEnemy::OnAttackTimedOut(ABaseEntity *a_pTarget) {}
 inline TINT AEnemy::GetMaxTasks() { return 0; }
 inline TFLOAT AEnemy::GetLeaderRange() { return 0.0f; }
