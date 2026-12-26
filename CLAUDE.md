@@ -11,6 +11,7 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 - [`docs/toshi_engine.md`](docs/toshi_engine.md) — Toshi engine conventions (`TClass` macros, generated stubs, `TSingleton`, `TRef`, `.rodata` `"bad_alloc"`, core types).
 - [`docs/unit_notes.md`](docs/unit_notes.md) — router to per-unit notes under [`docs/units/`](docs/units/README.md) (`docs/units/<UNIT>.md`, mirroring `src/` for active `NonMatching` units).
 - [`docs/matching_workflow.md`](docs/matching_workflow.md) — how a function is matched, step by step, and the tools for it.
+- [`docs/modding.md`](docs/modding.md) — building a changed game, its limits, and `tools/movecheck.py`.
 - [`docs/swarm.md`](docs/swarm.md) — the model swarm (`tools/swarm/`): running it, its gate, the review checklist.
 - [`tools/archive/`](tools/archive/README.md) — old scratch scripts and drafts, not kept up.
 - [`docs/dtk/`](docs/dtk/) — upstream `dtk-template` format references (`splits.md`, `symbols.md`, and Metrowerks SDK-only notes).
@@ -50,6 +51,7 @@ all linked from source, the 26 C functions in `main.dol` included. What is left:
 1. Save `build/GU6E78/report.json` somewhere, edit, run `ninja -k 0`. Its exit code must be 0:
    after a failed link the checksums can say `OK` for the old files.
 2. Run the checks: `tools/check_link.py`, `tools/report_diff.py OLD.json build/GU6E78/report.json`,
+   `tools/movecheck.py` (nothing may depend on a fixed address),
    `tools/layoutcheck.py` (place, size and starting value of every variable; nothing else
    sees a wrong one while a file is linked from the original's bytes), `tools/syncnames.py`,
    and `tools/tests/test_*.py`.

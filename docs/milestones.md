@@ -4,6 +4,7 @@ Hand-written entries for the dashboard's log (`tools/dashboard.py` adds the
 automatic ones: each 10% of in-scope code matched, each 100 files linked).
 One line per entry: `- YYYY-MM-DD: text`.
 
+- 2026-12-26: The first changed game runs: SpongeBob jumps 3.3 m instead of 1.3 m. No address is fixed any more, so code and data can grow.
 - 2026-12-26: The game's own data files, public headers and the compiler's alignment explain 124 of the 156 gaps in the classes, and about 3,600 more plain numbers have names. The disc turns out to have the developers' names of all 866 texts.
 - 2026-12-25: The last 26 functions, counted as library code until now: `main.dol`'s C files (startup, disc error text, video). 10,969 functions in 694 files, all from source.
 - 2026-12-25: The game's variables come from source too (all but 2.8 KB that nothing uses), every class has one definition, and about 1,600 plain numbers (flags, messages, attacks, AI tasks, menus...) have names.

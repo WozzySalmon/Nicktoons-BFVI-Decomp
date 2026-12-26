@@ -1702,7 +1702,8 @@ def generate_build_ninja(
     n.comment("Default rule")
     if build_config:
         if config.non_matching:
-            n.default(link_outputs)
+            # post-build splits the linked DOL into main.dol and vmtext.bin (tools/vmdol.py)
+            n.default([*link_outputs, "post-build"])
         elif config.progress:
             n.default(["progress", progress_map_path])
         else:

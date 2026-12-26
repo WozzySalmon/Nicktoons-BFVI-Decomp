@@ -10,6 +10,7 @@
 | [`toshi_engine.md`](toshi_engine.md) | Durable Toshi engine conventions (`TClass`, stubs, `TSingleton`, `TRef`, `.rodata`, core types) | Read when working on Toshi/game classes; add new *engine-wide* patterns here |
 | [`unit_notes.md`](unit_notes.md) / [`units/`](units/README.md) | Per-unit notes for active `NonMatching` units (`docs/units/<unit>.md`, mirroring `src/`) | Read `docs/units/<unit>.md` directly or run `python3 tools/unit_dossier.py UNIT`; delete once `Matching` |
 | [`matching_workflow.md`](matching_workflow.md) | How a function is matched, step by step, with the tools for it | Read when a change breaks a match |
+| [`modding.md`](modding.md) | Building a changed game, its limits, and what had fixed addresses | Read before changing what the game does |
 | [`swarm.md`](swarm.md) | The model swarm (`tools/swarm/`): running it, the gate, review checklist, lessons | Read before starting or reviewing a swarm run |
 | [`dtk/splits.md`](dtk/splits.md) | `splits.txt` format (from `dtk-template`) | Reference for `config/GU6E78/splits.txt` |
 | [`dtk/symbols.md`](dtk/symbols.md) | `symbols.txt` format (from `dtk-template`) | Reference for `config/GU6E78/symbols.txt` |
