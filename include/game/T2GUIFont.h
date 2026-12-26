@@ -40,6 +40,13 @@ struct T2GUIFontDef {
 // definition and the material of its texture. Code in game/T2GUIFont.cpp.
 class T2GUIFont {
 public:
+    // How lines are aligned
+    enum {
+        ALIGN_Left,
+        ALIGN_Center,
+        ALIGN_Right
+    };
+
     // Called for every drawn character with its index in the line; it may move
     // the character and the rest of the line.
     typedef void (*CharCallback)(TINT a_iCharIndex, TFLOAT *a_pOffsetX, TFLOAT *a_pOffsetY);

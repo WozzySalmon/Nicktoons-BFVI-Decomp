@@ -17,8 +17,8 @@ AGUIDoubleText::~AGUIDoubleText()
 
 void AGUIDoubleText::Init()
 {
-    m_oText1.SetAnchors(0, 0);
-    m_oText2.SetAnchors(6, 6);
+    m_oText1.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
+    m_oText2.SetAnchors(T2GUIATTACHMENT_BOTTOMLEFT, T2GUIATTACHMENT_BOTTOMLEFT);
     AddChildTail(&m_oText1);
     AddChildTail(&m_oText2);
 }

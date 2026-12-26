@@ -1,5 +1,6 @@
 // Registers classes ASysShaderHAL, ASysMaterialHAL and ASysMeshHAL.
 #include <new>
+#include "dolphin/gxenum.h"
 #include "toshi/TTextureNames.h"
 #include "toshi/TObject.h"
 #include "toshi/TRenderInterface.h"
@@ -140,12 +141,12 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TUINT8 *pStream0 = pVertexPool->GetStream(0);
     TUINT8 *pStream1 = pVertexPool->GetStream(1);
     TUINT8 *pStream2 = pVertexPool->GetStream(2);
-    GXSetArray(9, pStream0, 0xC);
-    GXSetArray(0xB, pStream1, 4);
-    GXSetArray(0xD, pStream2, 8);
+    GXSetArray(GX_VA_POS, pStream0, 0xC);
+    GXSetArray(GX_VA_CLR0, pStream1, 4);
+    GXSetArray(GX_VA_TEX0, pStream2, 8);
     ConvertMatrixToGX(&oModelView, &pPacket->m_oModelViewMatrix);
-    GXLoadPosMtxImm(&oModelView, 0);
-    GXBegin(0x98, 0, pIndexPool->m_uiNumIndices);
+    GXLoadPosMtxImm(&oModelView, GX_PNMTX0);
+    GXBegin(GX_TRIANGLESTRIP, GX_VTXFMT0, pIndexPool->m_uiNumIndices);
 
     TUINT8 *pIndices = (TUINT8 *)pIndexPool->GetIndices();
     TUINT32 i = 0;
@@ -169,33 +170,33 @@ void ASysShaderHAL::Flush()
 void ASysShaderHAL::StartFlush()
 {
     g_iSysStateSet = 1;
-    GXSetZMode(1, 3, 0);
+    GXSetZMode(1, GX_LEQUAL, 0);
     GXSetColorUpdate(1);
     GXSetDstAlpha(1, 0);
-    GXSetCullMode(0);
-    GXSetAlphaCompare(6, 1, 1, 0, 0);
+    GXSetCullMode(GX_CULL_NONE);
+    GXSetAlphaCompare(GX_GEQUAL, 1, GX_AOP_OR, GX_NEVER, 0);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 3);
-    GXSetVtxDesc(0xB, 3);
-    GXSetVtxDesc(0xD, 3);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxAttrFmt(0, 0xB, 1, 5, 0);
-    GXSetVtxAttrFmt(0, 0xD, 1, 4, 0);
+    GXSetVtxDesc(GX_VA_POS, GX_INDEX16);
+    GXSetVtxDesc(GX_VA_CLR0, GX_INDEX16);
+    GXSetVtxDesc(GX_VA_TEX0, GX_INDEX16);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
     TRenderInterface::GetSingleton()->GetCurrentContext();
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     GXSetNumChans(1);
-    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
-    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+    GXSetChanCtrl(GX_COLOR0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_ALPHA0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
 }
 
 void ASysShaderHAL::EndFlush()
 {
     GXColor oColour = { 0, 0, 0, 0 };
-    GXSetFog(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    GXSetFog(GX_FOG_NONE, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
     GXSetColorUpdate(1);
     GXSetZCompLoc(1);
-    GXSetZMode(1, 3, 1);
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetZMode(1, GX_LEQUAL, 1);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
 }
 
 ASysMaterialHAL::ASysMaterialHAL()
@@ -217,13 +218,13 @@ TBOOL ASysMaterialHAL::Create(TINT a_eBlendMode)
 void ASysMaterialHAL::SetBlendMode(TINT a_eBlendMode)
 {
     switch (a_eBlendMode) {
-    case 0:
+    case BLENDMODE_DEFAULT:
         SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_oOrderTable0);
         break;
-    case 3:
+    case BLENDMODE_ADDITIVE:
         SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_oOrderTable2);
         break;
-    case 5:
+    case BLENDMODE_5:
         SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_oOrderTable3);
         break;
     default:
@@ -252,52 +253,52 @@ void ASysMaterialHAL::PreRender()
     g_iSysStateSet = 1;
 
     if (pTexture) {
-        GXSetTevOp(0, 0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_MODULATE);
         GXSetNumTevStages(1);
         pTexture->Bind(0, 0);
         GXSetNumTexGens(1);
-        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
     } else {
         GXSetNumTexGens(0);
         GXSetNumTevStages(1);
-        GXSetTevOrder(0, 0xFF, 0xFF, 4);
-        GXSetTevOp(0, 4);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+        GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
     }
 
-    GXSetBlendMode(1, 4, 5, 0xF);
+    GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_INVSRCALPHA, GX_LO_SET);
     switch (m_eBlendMode) {
-    case 0:
+    case BLENDMODE_DEFAULT:
         if (!pTexture)
             GXSetZCompLoc(1);
-        else if (pTexture->m_iFormat == 5)
+        else if (pTexture->m_iFormat == GX_TF_RGB5A3)
             GXSetZCompLoc(0);
-        else if (pTexture->m_iFormat == 6)
+        else if (pTexture->m_iFormat == GX_TF_RGBA8)
             GXSetZCompLoc(0);
-        else if (pTexture->m_iPaletteFormat != 2)
+        else if (pTexture->m_iPaletteFormat != GX_TL_RGB5A3)
             GXSetZCompLoc(1);
-        else if (pTexture->m_iFormat == 8)
+        else if (pTexture->m_iFormat == GX_TF_C4)
             GXSetZCompLoc(0);
-        else if (pTexture->m_iFormat == 9)
+        else if (pTexture->m_iFormat == GX_TF_C8)
             GXSetZCompLoc(0);
-        else if (pTexture->m_iFormat == 10)
+        else if (pTexture->m_iFormat == GX_TF_C14X2)
             GXSetZCompLoc(0);
         else
             GXSetZCompLoc(1);
         break;
-    case 1:
+    case BLENDMODE_TRANSLUCENT:
         GXSetZCompLoc(0);
         break;
-    case 2:
+    case BLENDMODE_2:
         GXSetZCompLoc(0);
         break;
-    case 3:
+    case BLENDMODE_ADDITIVE:
         GXSetZCompLoc(0);
-        GXSetBlendMode(1, 4, 1, 1);
+        GXSetBlendMode(GX_BM_BLEND, GX_BL_SRCALPHA, GX_BL_ONE, GX_LO_AND);
         break;
-    case 4:
+    case BLENDMODE_4:
         GXSetZCompLoc(0);
         break;
-    case 5:
+    case BLENDMODE_5:
         GXSetZCompLoc(0);
         break;
     }

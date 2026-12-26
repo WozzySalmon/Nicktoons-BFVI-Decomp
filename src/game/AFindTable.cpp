@@ -34,15 +34,15 @@ AFindPicture::AFindPicture(TINT a_iFind, TINT a_iAnchor)
     pUVs[1].Set(pSection->m_afUV[2], pSection->m_afUV[3]);
     pUVs[2].Set(pSection->m_afUV[6], pSection->m_afUV[7]);
     pUVs[3].Set(pSection->m_afUV[4], pSection->m_afUV[5]);
-    if (a_iAnchor == 1)
-        m_pPicture->SetAnchors(1, 1);
+    if (a_iAnchor == T2GUIATTACHMENT_TOPCENTER)
+        m_pPicture->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     else
-        m_pPicture->SetAnchors(0, 0);
+        m_pPicture->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     TFLOAT afSize[2] = { 0.0f, 0.0f };
     m_pPicture->GetDimensions(afSize[0], afSize[1]);
     AddChildTail(m_pPicture);
     T2GUIElement::SetDimensions(afSize[0], afSize[1]);
-    SetAnchors(0, 0);
+    SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
 }
 
 AFindPicture::~AFindPicture()
@@ -219,7 +219,7 @@ AFindTable::~AFindTable()
 void AFindTable::AddFind(TINT a_iFind)
 {
     AFindPicture *pFind = new (g_apPoolBlocks[0]) AFindPicture(a_iFind, m_iLayout == LAYOUT_Column ? 0 : 1);
-    pFind->SetAnchors(0, 0);
+    pFind->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     m_aFinds.PushBack(pFind);
     if (m_iLayout == LAYOUT_Row)
         AddElement(pFind, 0, m_aFinds.Size() - 1);

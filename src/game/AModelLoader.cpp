@@ -164,29 +164,29 @@ static TTextureResourceHAL *GetSecondTexture(TMaterialLibrary *a_pLibrary)
 static void SetWorldBlendMode(TINT a_eBlendMode, AWorldMaterial *a_pMaterial, TINT a_iStage)
 {
     switch (a_eBlendMode) {
-    case 7:
-        a_pMaterial->SetBlendMode(1, a_iStage);
+    case TMaterialTableEntry::BlendMode_Translucent:
+        a_pMaterial->SetBlendMode(AWorldMaterial::BLENDMODE_TRANSLUCENT, a_iStage);
         break;
-    case 1:
-        a_pMaterial->SetBlendMode(2, a_iStage);
+    case TMaterialTableEntry::BlendMode_Modulate:
+        a_pMaterial->SetBlendMode(AWorldMaterial::BLENDMODE_MODULATE, a_iStage);
         break;
-    case 2:
-        a_pMaterial->SetBlendMode(3, a_iStage);
+    case TMaterialTableEntry::BlendMode_Additive:
+        a_pMaterial->SetBlendMode(AWorldMaterial::BLENDMODE_ADDITIVE, a_iStage);
         break;
-    case 3:
-        a_pMaterial->SetBlendMode(5, a_iStage);
+    case TMaterialTableEntry::BlendMode_Subtractive:
+        a_pMaterial->SetBlendMode(AWorldMaterial::BLENDMODE_SUBTRACTIVE, a_iStage);
         break;
-    case 4:
-        a_pMaterial->SetBlendMode(6, a_iStage);
+    case TMaterialTableEntry::BlendMode_ZPass:
+        a_pMaterial->SetBlendMode(AWorldMaterial::BLENDMODE_ZPASS, a_iStage);
         break;
-    case 5:
-        a_pMaterial->SetBlendMode(8, a_iStage);
+    case TMaterialTableEntry::BlendMode_NoZWrite:
+        a_pMaterial->SetBlendMode(AWorldMaterial::BLENDMODE_NOZWRITE, a_iStage);
         break;
-    case 6:
-        a_pMaterial->SetBlendMode(9, a_iStage);
+    case TMaterialTableEntry::BlendMode_NoZWriteAlpha:
+        a_pMaterial->SetBlendMode(AWorldMaterial::BLENDMODE_NOZWRITEALPHA, a_iStage);
         break;
     default:
-        a_pMaterial->SetBlendMode(0, a_iStage);
+        a_pMaterial->SetBlendMode(AWorldMaterial::BLENDMODE_DEFAULT, a_iStage);
         break;
     }
 }
@@ -256,17 +256,17 @@ void AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, TMater
             pTexture = GetInvalidTexture();
     }
 
-    TINT eBlendMode = 0;
+    TINT eBlendMode = TMaterialTableEntry::BlendMode_Opaque;
     if ((!a_rpLibrary || (eBlendMode = a_rpLibrary->GetEntry(0).m_eBlendMode) == 0) && HasAlpha(pTexture))
-        eBlendMode = 7;
+        eBlendMode = TMaterialTableEntry::BlendMode_Translucent;
 
     TUINT32 uiOrderFlags = 0;
     if (a_rpLibrary) {
         switch (a_rpLibrary->m_eOrderTable) {
-        case 1:
+        case TMaterialLibrary::OrderTable_Second:
             uiOrderFlags = 0x40;
             break;
-        case 2:
+        case TMaterialLibrary::OrderTable_Third:
             uiOrderFlags = 0x80;
             break;
         }
@@ -275,13 +275,13 @@ void AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, TMater
     TUINT32 uiCullFlags = 0;
     if (a_rpLibrary) {
         switch (a_rpLibrary->m_eCullMode) {
-        case 1:
+        case TMaterialLibrary::CullMode_Back:
             uiCullFlags = 2;
             break;
-        case 2:
+        case TMaterialLibrary::CullMode_Front:
             uiCullFlags = 4;
             break;
-        case 3:
+        case TMaterialLibrary::CullMode_None:
             uiCullFlags = 1;
             break;
         }
@@ -293,25 +293,25 @@ void AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, TMater
         if (uiOrderFlags != 0)
             pSkinMaterial->SetFlags(uiOrderFlags, TTRUE);
         switch (eBlendMode) {
-        case 6:
-        case 7:
-            pSkinMaterial->Create(1);
+        case TMaterialTableEntry::BlendMode_NoZWriteAlpha:
+        case TMaterialTableEntry::BlendMode_Translucent:
+            pSkinMaterial->Create(ASkinMaterial::BLENDMODE_TRANSLUCENT);
             break;
-        case 1:
-            pSkinMaterial->Create(2);
+        case TMaterialTableEntry::BlendMode_Modulate:
+            pSkinMaterial->Create(ASkinMaterial::BLENDMODE_MODULATE);
             break;
-        case 2:
-            pSkinMaterial->Create(3);
+        case TMaterialTableEntry::BlendMode_Additive:
+            pSkinMaterial->Create(ASkinMaterial::BLENDMODE_ADDITIVE);
             break;
-        case 3:
-            pSkinMaterial->Create(4);
+        case TMaterialTableEntry::BlendMode_Subtractive:
+            pSkinMaterial->Create(ASkinMaterial::BLENDMODE_SUBTRACTIVE);
             break;
-        case 4:
-            pSkinMaterial->Create(7);
+        case TMaterialTableEntry::BlendMode_ZPass:
+            pSkinMaterial->Create(ASkinMaterial::BLENDMODE_ZPASS);
             break;
-        case 5:
+        case TMaterialTableEntry::BlendMode_NoZWrite:
         default:
-            pSkinMaterial->Create(0);
+            pSkinMaterial->Create(ASkinMaterial::BLENDMODE_DEFAULT);
             break;
         }
         pSkinMaterial->SetTexture(0, pTexture);
@@ -320,7 +320,7 @@ void AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, TMater
             pSkinMaterial->SetTextureNum(2);
             pSkinMaterial->SetTexture(1, GetSecondTexture(a_rpLibrary));
             pSkinMaterial->EnableEnvMap(1, 1);
-            pSkinMaterial->SetBlendMode(3, 1);
+            pSkinMaterial->SetBlendMode(ASkinMaterial::BLENDMODE_ADDITIVE, 1);
         } else {
             pSkinMaterial->SetTextureNum(1);
         }
@@ -329,7 +329,7 @@ void AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, TMater
         AWorldMaterial *pWorldMaterial = static_cast<AWorldShader *>(a_pShader)->CreateMaterial(TNULL);
         if (uiOrderFlags != 0)
             pWorldMaterial->SetFlags(uiOrderFlags, TTRUE);
-        pWorldMaterial->Create(0);
+        pWorldMaterial->Create(AWorldMaterial::BLENDMODE_DEFAULT);
         SetWorldBlendMode(eBlendMode, pWorldMaterial, 0);
         pWorldMaterial->SetTexture(0, pTexture);
         if (a_rpLibrary && a_rpLibrary->m_iNumEntries > 1) {
@@ -337,8 +337,8 @@ void AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, TMater
             SetWorldBlendMode(a_rpLibrary->GetEntry(1).m_eBlendMode, pWorldMaterial, 1);
             pWorldMaterial->SetTexture(1, GetSecondTexture(a_rpLibrary));
             szTexture2 = a_rpLibrary->GetEntry(1).m_szTexture;
-            static_cast<AWorldMaterialHAL *>(pWorldMaterial)->m_aiStageModes[0] = 5;
-            static_cast<AWorldMaterialHAL *>(pWorldMaterial)->m_aiStageModes[1] = 5;
+            static_cast<AWorldMaterialHAL *>(pWorldMaterial)->m_aiStageModes[0] = AWorldMaterialHAL::STAGE_TwoTextures;
+            static_cast<AWorldMaterialHAL *>(pWorldMaterial)->m_aiStageModes[1] = AWorldMaterialHAL::STAGE_TwoTextures;
         } else {
             pWorldMaterial->SetTextureNum(1);
         }

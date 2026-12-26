@@ -20,7 +20,7 @@ AEntityIcon::AEntityIcon()
     m_fPictureHeight = 0.0f;
     m_bTurns = TTRUE;
     SetGroups(1);
-    SetAnchors(0, 4);
+    SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_MIDDLECENTER);
     m_oPicture.CreateBuffers(4);
     m_oPicture.SetColour(0xFFFFFFFF);
     AddChildTail(&m_oPicture);

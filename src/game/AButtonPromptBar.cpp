@@ -28,7 +28,7 @@ void AButtonPromptBar::ShowPrompts(TINT a_iSet)
         TFLOAT fMaxHeight = 0.0f;
         for (TINT i = 0; i < iNumPrompts; i++) {
             m_aPrompts[i].Init(pSet->m_pPrompts[i].m_iMode, pSet->m_pPrompts[i].m_iAction, T2Locale::ms_pSingleton->GetString(pSet->m_pPrompts[i].m_iText));
-            m_aPrompts[i].SetAnchors(3, 3);
+            m_aPrompts[i].SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
             m_aPrompts[i].m_oTransform.SetTranslation(fTotalWidth, 0.0f);
             TFLOAT fWidth, fHeight;
             m_aPrompts[i].GetDimensions(fWidth, fHeight);

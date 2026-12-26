@@ -79,15 +79,15 @@ void ACostumeCostMessage::AddToRow(TINT a_iRow, T2GUIElement *a_pElement, TBOOL 
     a_pElement->GetDimensions(fElementWidth, fElementHeight);
     TFLOAT fX = fWidth;
     a_pElement->m_oTransform.SetTranslation(fX + a_fGap, 0.0f);
-    a_pElement->SetAnchors(3, 3);
+    a_pElement->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     m_aRows[a_iRow].SetDimensions(fX + fElementWidth + a_fGap, TMath::Max(fHeight, fElementHeight));
 }
 
 void ACostumeCostMessage::UpdateLayout()
 {
-    m_aRows[ROW_First].SetAnchors(1, 1);
-    m_aRows[ROW_Second].SetAnchors(7, 7);
-    SetAnchors(7, 7);
+    m_aRows[ROW_First].SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
+    m_aRows[ROW_Second].SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
+    SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_aRows[ROW_Both].AddChildTail(&m_aRows[ROW_First]);
     m_aRows[ROW_Both].AddChildTail(&m_aRows[ROW_Second]);
     AddChildTail(&m_aRows[ROW_Both]);

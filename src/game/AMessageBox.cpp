@@ -45,7 +45,7 @@ void AMessageBox::UnloadTRB()
 void AMessageBox::Init()
 {
     m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
-    m_oText.SetAnchors(7, 7);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oText.SetTransform(0.0f, -m_pData->m_fBottomMargin, 0.0f);
     m_oText.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMessageFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, &AGUIManager::ms_pSingleton->m_pData->m_oMenuStyle);
     m_oText.SetGroups(9);

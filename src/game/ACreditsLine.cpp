@@ -17,7 +17,7 @@ void ACreditsLine::Init(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_fScreenHeight = a_fHeight;
     SetFont(TNULL, a_fWidth);
-    SetAnchors(7, 1);
+    SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_TOPCENTER);
     SetVisible(TFALSE);
 }
 

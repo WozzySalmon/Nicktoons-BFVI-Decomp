@@ -105,7 +105,7 @@ void AVortexMonster::Create()
     }
     m_oHealthBar.Init();
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oHealthBar);
-    m_oHealthBar.SetAnchors(1, 1);
+    m_oHealthBar.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_oHealthBar.SetTransform(0.0f, 20.0f, 0.0f);
     m_oHealthBar.Hide();
 }

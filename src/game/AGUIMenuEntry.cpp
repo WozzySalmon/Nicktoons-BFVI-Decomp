@@ -38,17 +38,17 @@ void AGUIMenuEntry::Init(const TWCHAR *a_wszLabel)
     m_oLabel.SetFont(pFont, m_pStyle->m_fLabelWidth);
     m_oLabel.ShowText(a_wszLabel, TFALSE);
     m_oLabel.SetColour(PackColour(m_pStyle->m_afHighlightedColour[0], m_pStyle->m_afHighlightedColour[1], m_pStyle->m_afHighlightedColour[2], 1.0f));
-    m_oLabel.SetAnchors(3, 3);
-    m_oLabel.SetAlign(0);
+    m_oLabel.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
+    m_oLabel.SetAlign(T2GUIFont::ALIGN_Left);
     m_oLabelArea.AddChildTail(&m_oLabel);
     TFLOAT fWidth, fHeight;
     m_oLabel.GetDimensions(fWidth, fHeight);
     m_oLabelArea.SetDimensions(m_pStyle->m_fLabelWidth, fHeight);
-    m_oLabelArea.SetAnchors(3, 3);
+    m_oLabelArea.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     m_oContent.AddChildTail(&m_oLabelArea);
     AddChildTail(&m_oContent);
 
-    m_oUnderlineArea.SetAnchors(3, 3);
+    m_oUnderlineArea.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     TFLOAT fTextWidth, fTextHeight;
     m_oLabel.GetDimensions(fTextWidth, fTextHeight);
     m_oUnderlineArea.SetDimensions(TMath::Min(fTextWidth, GetLongestLineWidth(a_wszLabel, pFont, fTextWidth, 1.0f)), fTextHeight);

@@ -11,6 +11,15 @@ class ASkinMaterialHAL : public ASkinMaterial {
     TDECLARE_CLASS();
 
 public:
+    // m_aiStageModes, as in AWorldMaterialHAL
+    enum {
+        STAGE_Default,
+        STAGE_Modulate,
+        STAGE_Additive,
+        STAGE_Subtractive,
+        STAGE_Decal
+    };
+
     ASkinMaterialHAL();
     virtual void OnDestroy();
     virtual void PreRender();

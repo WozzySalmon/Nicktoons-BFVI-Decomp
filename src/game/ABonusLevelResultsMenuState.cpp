@@ -52,13 +52,13 @@ void ABonusLevelResultsMenuState::Init()
     m_apElements[3] = &m_aPlayers[1].m_oRounds;
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fBonusResultBoxHeight);
-    m_oBox.SetAnchors(7, 7);
+    m_oBox.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     for (TINT i = 0; i < NUM_ELEMENTS; i++) {
         TFLOAT fX;
         TFLOAT fY;
         GetElementPosition(i, fX, fY);
         m_apElements[i]->m_oTransform.SetTranslation(fX, fY);
-        m_apElements[i]->SetAnchors(0, 0);
+        m_apElements[i]->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     }
 
     for (TINT i = 0; i < NUM_PLAYERS; i++) {

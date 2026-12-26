@@ -59,7 +59,7 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
     m_apElements[6] = &m_aPlayers[1].m_oRounds;
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oBox.SetDimensions(pData->m_fBonusResultBoxSize, pData->m_fBonusResultBoxHeight);
-    m_oBox.SetAnchors(7, 7);
+    m_oBox.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     if (APlayerManager::ms_pSingleton->m_oPlayers.Size() == 1)
         m_oBox.m_oTransform.SetTranslation(pData->m_fOnePlayerRounds, pData->m_fOnePlayerRoundsY);
     for (TINT i = 0; i < NUM_ELEMENTS; i++) {
@@ -68,9 +68,9 @@ void ABonusLevelSucceedTimeMenuState::Init(TINT a_iRound, TINT a_iPlayer, TFLOAT
         GetElementPosition(i, fX, fY);
         m_apElements[i]->m_oTransform.SetTranslation(fX, fY);
         if (i != 3 && i != 4)
-            m_apElements[i]->SetAnchors(0, 0);
+            m_apElements[i]->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         else
-            m_apElements[i]->SetAnchors(0, 4);
+            m_apElements[i]->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_MIDDLECENTER);
     }
 
     m_oRound.m_oText.ShowText(m_oRound.m_strText.GetString(), TTRUE);

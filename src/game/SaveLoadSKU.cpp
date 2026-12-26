@@ -59,7 +59,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bUnused) : m_iMode(MODE
     m_oText.SetGroups(0x40);
     m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oDefaultText);
     m_oText.Hide();
-    m_oText.SetAnchors(4, 4);
+    m_oText.SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     pRoot->AddChildHead(&m_oText);
 }
 

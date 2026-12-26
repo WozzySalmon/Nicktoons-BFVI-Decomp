@@ -62,7 +62,7 @@ APropCatapult::APropCatapult()
     m_oCrosshair.Create(32.0f, 32.0f);
     m_oCrosshair.SetColour(s_auiCrosshairColours[0]);
     m_oCrosshair.Hide();
-    m_oCrosshair.SetAnchors(0, 4);
+    m_oCrosshair.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_MIDDLECENTER);
     m_oCrosshair.SetMaterial(pSection, TFALSE);
     pRoot->AddChildHead(&m_oCrosshair);
 }

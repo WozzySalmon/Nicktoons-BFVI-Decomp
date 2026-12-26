@@ -10,6 +10,26 @@ class TTextureResourceHAL;
 
 // A texture in a texture file or library (0x34 bytes).
 struct TTextureDescription {
+    // m_uiFormat, with the names of AT2TextureNode::Print as far as it has them
+    enum {
+        FORMAT_INTENSITY4 = 0x301,
+        FORMAT_INTENSITY4A,
+        FORMAT_INTENSITY8,
+        FORMAT_INTENSITY8A,
+        FORMAT_RGB565,
+        FORMAT_RGB5A3,
+        FORMAT_RGBA8,
+        FORMAT_CMPR,
+        FORMAT_Z8,
+        FORMAT_Z16,
+        FORMAT_Z24X8,
+        FORMAT_INDEX4,
+        FORMAT_INDEX4A,
+        FORMAT_INDEX8,
+        FORMAT_INDEX8A,
+        FORMAT_INDEX8DUAL
+    };
+
     TUINT m_uiFormat;       // 0x0
     const TCHAR *m_szName;  // 0x4
     TUINT m_uiWidth;        // 0x8

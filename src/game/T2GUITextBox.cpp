@@ -6,7 +6,7 @@
 
 T2GUITextBox::T2GUITextBox()
     : m_bShadow(TFALSE), m_fShadowX(5.0f), m_fShadowY(5.0f), m_uiShadowColour(0x80000000), m_wszText(TNULL),
-      m_pFont(TNULL), m_fScale(1.0f), m_iAlign(1), m_bFixedSize(TFALSE)
+      m_pFont(TNULL), m_fScale(1.0f), m_iAlign(T2GUIFont::ALIGN_Center), m_bFixedSize(TFALSE)
 {
 }
 

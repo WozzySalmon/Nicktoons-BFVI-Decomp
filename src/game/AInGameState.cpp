@@ -155,7 +155,7 @@ void AInGameState::OnInsertion()
     m_oButtons.Start();
     m_pPlayerDebug = new (g_apPoolBlocks[0]) APlayerDebugDisplay();
     m_pPlayerDebug->SetVisible(TFALSE);
-    m_pPlayerDebug->SetAnchors(0, 0);
+    m_pPlayerDebug->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(m_pPlayerDebug);
     APickupData::ms_pSingleton->CreatePickups();
     ACheatManager::ms_pSingleton->Enable(TTRUE, TTRUE);

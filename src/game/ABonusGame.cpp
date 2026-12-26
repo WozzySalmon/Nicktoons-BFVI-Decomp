@@ -50,7 +50,7 @@ ABonusGame::ABonusGame()
     TStringManager::String16Copy(m_wszText1, TS16_LITERAL("\000"), -1);
     m_oText1.SetFont(g_pRekordFont, 0.0f);
     m_oText1.SetText(m_wszText1);
-    m_oText1.SetAnchors(2, 2);
+    m_oText1.SetAnchors(T2GUIATTACHMENT_TOPRIGHT, T2GUIATTACHMENT_TOPRIGHT);
     m_oText1.GetTransform().SetTranslation(0.0f, 20.0f);
     m_oText1.SetScale(1.0f);
     m_oText1.SetAlign(2);
@@ -62,7 +62,7 @@ ABonusGame::ABonusGame()
     TStringManager::String16Copy(m_wszText2, TS16_LITERAL("\000"), -1);
     m_oText2.SetFont(g_pRekordFont, 0.0f);
     m_oText2.SetText(m_wszText2);
-    m_oText2.SetAnchors(2, 2);
+    m_oText2.SetAnchors(T2GUIATTACHMENT_TOPRIGHT, T2GUIATTACHMENT_TOPRIGHT);
     m_oText2.GetTransform().SetTranslation(0.0f, 20.0f);
     m_oText2.SetScale(1.0f);
     m_oText2.SetAlign(2);
@@ -214,16 +214,16 @@ void ABonusGame::Update(TFLOAT a_fDeltaTime)
             m_oTimer.Update(m_pLevel->m_fTimeLimit, TTRUE, a_fDeltaTime, 15.0f);
             T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
             if (m_iPlayer == 0) {
-                m_oTimer.SetAnchors(2, 2);
+                m_oTimer.SetAnchors(T2GUIATTACHMENT_TOPRIGHT, T2GUIATTACHMENT_TOPRIGHT);
                 m_oTimer.GetTransform().SetTranslation(-pData->m_vBonusTimer.x, pData->m_vBonusTimer.y);
             } else {
-                m_oTimer.SetAnchors(0, 0);
+                m_oTimer.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
                 m_oTimer.GetTransform().SetTranslation(pData->m_vBonusTimer.x, pData->m_vBonusTimer.y);
             }
             pRoot->AddChildTail(&m_oTimer);
             m_fTime = 0.0f;
             m_fTimeLimit = m_pLevel->m_fTimeLimit;
-            m_oTimes.SetAnchors(6, 6);
+            m_oTimes.SetAnchors(T2GUIATTACHMENT_BOTTOMLEFT, T2GUIATTACHMENT_BOTTOMLEFT);
             m_oTimes.GetTransform().SetTranslation(pData->m_vBonusTimesPosition.x, -pData->m_vBonusTimesPosition.y);
             m_oTimes.ShowTimes();
             pRoot->AddChildTail(&m_oTimes);

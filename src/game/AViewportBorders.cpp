@@ -10,8 +10,8 @@
 AViewportBorders::AViewportBorders(AXYZViewportManager *a_pViewports)
     : m_pViewports(a_pViewports), m_iUnused58(1)
 {
-    m_iAnchor = 0;
-    m_iPivot = 0;
+    m_iAnchor = T2GUIATTACHMENT_TOPLEFT;
+    m_iPivot = T2GUIATTACHMENT_TOPLEFT;
 }
 
 void AViewportBorders::Tick(TFLOAT a_fDeltaTime)

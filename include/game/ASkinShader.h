@@ -52,6 +52,13 @@ public:
     typedef TINT BLENDMODE;
     enum {
         BLENDMODE_DEFAULT = 0,
+        BLENDMODE_TRANSLUCENT,
+        BLENDMODE_MODULATE,
+        BLENDMODE_ADDITIVE,
+        BLENDMODE_SUBTRACTIVE,
+        BLENDMODE_5,
+        BLENDMODE_6,
+        BLENDMODE_ZPASS
     };
 
     ASkinMaterial();

@@ -56,7 +56,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     fCursorWidth *= pData->m_fSlotCursorScale;
     fCursorHeight *= pData->m_fSlotCursorScale;
     m_oCursor.SetDimensions(fCursorWidth, fCursorHeight);
-    m_oCursor.SetAnchors(3, 3);
+    m_oCursor.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     m_oCursor.Hide();
 
     // The slot's number.
@@ -69,7 +69,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     fNumberWidth *= pData->m_fSlotNumberScale;
     fNumberHeight *= pData->m_fSlotNumberScale;
     m_oNumberArea.SetDimensions(fNumberWidth, fNumberHeight);
-    m_oNumberArea.SetAnchors(3, 3);
+    m_oNumberArea.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     m_oNumberArea.GetTransform().SetTranslation(fCursorWidth + pData->m_fSlotGap, 0.0f);
 
     // The texts.
@@ -88,7 +88,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
         TStringManager::String16Copy(m_aTexts[TEXT_Level].m_awText, pGame->GetLevelName(iLevel), 0x100);
         m_aTexts[TEXT_Level].m_oText.ShowText(m_aTexts[TEXT_Level].m_awText, TTRUE);
         m_aTexts[TEXT_Level].m_oText.GetDimensions(fLevelWidth, fLevelHeight);
-        m_aTexts[TEXT_Level].m_oText.SetAnchors(0, 0);
+        m_aTexts[TEXT_Level].m_oText.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         m_aTexts[TEXT_Level].m_oText.GetTransform().Scale(pData->m_fSlotTextScale, pData->m_fSlotTextScale);
         fLevelWidth *= pData->m_fSlotTextScale;
         fLevelHeight *= pData->m_fSlotTextScale;
@@ -99,7 +99,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
         TStringManager::String16Format(m_aTexts[TEXT_Percent].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Level_Completeness), iPercent);
         m_aTexts[TEXT_Percent].m_oText.ShowText(m_aTexts[TEXT_Percent].m_awText, TTRUE);
         m_aTexts[TEXT_Percent].m_oText.GetDimensions(fPercentWidth, fPercentHeight);
-        m_aTexts[TEXT_Percent].m_oText.SetAnchors(0, 0);
+        m_aTexts[TEXT_Percent].m_oText.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         m_aTexts[TEXT_Percent].m_oText.GetTransform().SetTranslation(0.0f, fLevelHeight + pData->m_fSlotLineGap);
         m_aTexts[TEXT_Percent].m_oText.GetTransform().Scale(pData->m_fSlotTextScale, pData->m_fSlotTextScale);
         fPercentWidth *= pData->m_fSlotTextScale;
@@ -109,7 +109,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
         TStringManager::String16Format(m_aTexts[TEXT_Count].m_awText, 0x100, T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Bonus_Completeness), iCount, 6);
         m_aTexts[TEXT_Count].m_oText.ShowText(m_aTexts[TEXT_Count].m_awText, TTRUE);
         m_aTexts[TEXT_Count].m_oText.GetDimensions(fCountWidth, fCountHeight);
-        m_aTexts[TEXT_Count].m_oText.SetAnchors(0, 0);
+        m_aTexts[TEXT_Count].m_oText.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         m_aTexts[TEXT_Count].m_oText.GetTransform().SetTranslation(0.0f, fLevelHeight + fPercentHeight + pData->m_fSlotLineGap * 2.0f);
         m_aTexts[TEXT_Count].m_oText.GetTransform().Scale(pData->m_fSlotTextScale, pData->m_fSlotTextScale);
         fCountWidth *= pData->m_fSlotTextScale;
@@ -117,7 +117,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     } else {
         TStringManager::String16Copy(m_aTexts[TEXT_Empty].m_awText, a_wszEmpty, 0x100);
         m_aTexts[TEXT_Empty].m_oText.ShowText(m_aTexts[TEXT_Empty].m_awText, TTRUE);
-        m_aTexts[TEXT_Empty].m_oText.SetAnchors(3, 3);
+        m_aTexts[TEXT_Empty].m_oText.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
         m_aTexts[TEXT_Empty].m_oText.GetTransform().Scale(pData->m_fSlotTextScale, pData->m_fSlotTextScale);
         m_aTexts[TEXT_Empty].m_oText.GetDimensions(fEmptyWidth, fEmptyHeight);
     }
@@ -128,7 +128,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     else
         fTextHeight = fEmptyHeight;
     TFLOAT fTextWidth = pData->m_fSlotTextWidth;
-    m_oTextArea.SetAnchors(3, 3);
+    m_oTextArea.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     TFLOAT fX = fCursorWidth + pData->m_fSlotGap + fNumberWidth + pData->m_fSlotNumberGap;
     m_oTextArea.GetTransform().SetTranslation(fX, 0.0f);
     m_oTextArea.SetDimensions(fTextWidth, fTextHeight);
@@ -142,7 +142,7 @@ void AGUISaveSlot::Create(TINT a_iNumber, ASaveSlot *a_pSlot, const TWCHAR *a_ws
     else
         pPicture = T2GUITextureSectionManager::GetTextureSection(pData->m_szNoGamePicture);
     SetPictureSection(&m_oPicture, pPicture);
-    m_oPicture.SetAnchors(3, 3);
+    m_oPicture.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     TFLOAT fPictureWidth, fPictureHeight;
     m_oPicture.GetDimensions(fPictureWidth, fPictureHeight);
     TFLOAT fPictureX = fX + fTextWidth + pData->m_fSlotTextGap + fPictureWidth;

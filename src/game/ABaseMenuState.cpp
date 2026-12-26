@@ -140,7 +140,7 @@ void ABaseMenuState::ShowButtonPrompts(TBOOL a_bHasBack)
     m_oPrompts.Dismiss();
     m_oPrompts.ShowPrompts(a_bHasBack);
     m_oPrompts.GetTransform().SetIdentity();
-    m_oPrompts.SetAnchors(7, 7);
+    m_oPrompts.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oPrompts.GetTransform().GetTranslation(fX, fY);
     m_oPrompts.GetTransform().SetTranslation(fX, fY - AButtonPromptManager::ms_pSingleton->m_pData->m_fBottomMargin);
     m_oPrompts.SetGroups(4);

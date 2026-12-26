@@ -96,7 +96,7 @@ void ASubtitle::Show()
     m_oText.RemoveSelf();
     m_oText.SetFont(pFont, fWidth);
     m_oText.SetAlign(1);
-    m_oText.SetAnchors(7, 7);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oText.SetFixedSize(TTRUE, fWidth - 80.0f, 60.0f);
     m_oText.SetText(m_wszText);
     m_oText.Show();

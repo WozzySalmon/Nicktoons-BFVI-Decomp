@@ -15,8 +15,8 @@ APlayerDebugDisplay::APlayerDebugDisplay()
 {
     for (TINT i = 0; i < NUM_LINES; i++) {
         m_aTexts[i].SetFont(g_pRekordFont, 0.0f);
-        m_aTexts[i].SetAnchors(0, 0);
-        m_aTexts[i].SetAlign(1);
+        m_aTexts[i].SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
+        m_aTexts[i].SetAlign(T2GUIFont::ALIGN_Center);
         m_aTexts[i].SetHeight(g_pRekordFont->GetLineHeight());
         m_aTexts[i].SetColour(-1);
         m_aTexts[i].SetVisible(TTRUE);

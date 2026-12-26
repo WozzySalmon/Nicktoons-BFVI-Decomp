@@ -55,7 +55,7 @@ void AAutosaveManager::SetUpText()
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(ALocaleString::SaveIcon);
     m_oText.SetFont(pFont, pFont->GetTextWidth(wszText, 1.0f));
     m_oText.ShowText(wszText, TTRUE);
-    m_oText.SetAnchors(8, 8);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMRIGHT, T2GUIATTACHMENT_BOTTOMRIGHT);
 }
 
 void AAutosaveManager::OnSaveFinished(TINT a_iResult)

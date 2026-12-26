@@ -11,6 +11,18 @@ class AWorldMaterialHAL : public AWorldMaterial {
     TDECLARE_CLASS();
 
 public:
+    // m_aiStageModes: how a texture is mixed with what is there. The names are ours;
+    // STAGE_Decal goes by the texture's own alpha
+    enum {
+        STAGE_Default,
+        STAGE_Modulate,
+        STAGE_Additive,
+        STAGE_Subtractive,
+        STAGE_Decal,
+        STAGE_TwoTextures,
+        STAGE_Instanced
+    };
+
     AWorldMaterialHAL();
     virtual void OnDestroy();
     virtual TBOOL Create(BLENDMODE a_eBlendMode);

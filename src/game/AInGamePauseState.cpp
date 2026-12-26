@@ -75,8 +75,8 @@ void AInGamePauseState::OnInsertion()
         pGame->GetFinds(TString8(pGame->GetCurrentLevelName()), oFinds);
         TINT iNumFinds = oFinds.Size();
         AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
-        m_oLeft.SetAnchors(3, 3);
-        m_oRight.SetAnchors(0, 2);
+        m_oLeft.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
+        m_oRight.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPRIGHT);
         TFLOAT fScreenWidth, fScreenHeight;
         AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fScreenWidth, fScreenHeight);
         m_oLeft.m_oTransform.SetTranslation(pData->m_fPausePictureSide, 0.0f);
@@ -99,7 +99,7 @@ void AInGamePauseState::OnInsertion()
             }
         }
 
-        m_oHint.SetAnchors(1, 7);
+        m_oHint.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
         m_oHint.m_oTransform.SetTranslation(0.0f, pData->m_fPauseTextTop);
         m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oPromptText);
         m_oHint.SetAlpha(0.0f);
@@ -238,7 +238,7 @@ void AInGamePauseState::AddBelow(T2GUIElement *a_pElement, T2GUIElement *a_pPare
     a_pParent->GetDimensions(fParentWidth, fParentHeight);
     // The height the parent has so far is where the new element goes.
     TFLOAT fTop = fParentHeight;
-    a_pElement->SetAnchors(1, 1);
+    a_pElement->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     a_pElement->GetTransform().SetTranslation(0.0f, fTop + pData->m_fPauseGap);
     a_pParent->SetDimensions(TMath::Max(fWidth, fParentWidth), fTop + fHeight + pData->m_fPauseGap);
     a_pParent->AddChildTail(a_pElement);

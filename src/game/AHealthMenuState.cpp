@@ -139,7 +139,7 @@ void CreateHealthText()
 
     s_pText = new AGUIPicture();
     s_pText->SetDimensions(fWidth + 1.0f, 100.0f);
-    s_pText->SetAnchors(7, 7);
+    s_pText->SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
 
     AAnimatedValueSettings oStyle;
     oStyle.m_fMax = 1.0f;

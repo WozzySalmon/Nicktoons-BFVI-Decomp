@@ -52,14 +52,14 @@ void ACheatCode::Init()
     }
     SetDigitsPosition(pData->m_vCheatDigits.x, pData->m_vCheatDigits.y);
     SetLinesPosition(pData->m_vCheatLines.x, pData->m_vCheatLines.y);
-    m_oDigits.SetAnchors(0, 0);
-    m_oLines.SetAnchors(0, 0);
+    m_oDigits.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
+    m_oLines.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     AddChildTail(&m_oDigits);
     AddChildTail(&m_oLines);
     m_oBox.SetDimensions(pData->m_vCheatNameSize.x, pData->m_vCheatNameSize.y);
     m_oBox.m_oTransform.SetTranslation(pData->m_vCheatName.x, pData->m_vCheatName.y);
     m_oBox.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oCheatNameFrame);
-    m_oBox.SetAnchors(0, 0);
+    m_oBox.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     AddChildTail(&m_oBox);
     SetElementScale(&m_oDigits, pData->m_fCheatDigitScale);
     SetElementScale(&m_oLines, pData->m_fCheatDigitScale);

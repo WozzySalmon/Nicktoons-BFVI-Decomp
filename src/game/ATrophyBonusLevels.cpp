@@ -64,7 +64,7 @@ void ABonusLevelBestTime::ShowLevel(TINT a_iLevel)
 
 void ABonusLevelBestTime::AddRight(T2GUIElement *a_pElement)
 {
-    a_pElement->SetAnchors(3, 3);
+    a_pElement->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
@@ -121,7 +121,7 @@ void ABonusLevelPlaces::ShowLevel(TINT a_iLevel)
 
 void ABonusLevelPlaces::AddRight(T2GUIElement *a_pElement)
 {
-    a_pElement->SetAnchors(3, 3);
+    a_pElement->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
@@ -174,7 +174,7 @@ void ATrophyBonusLevels::Init()
         TFLOAT fX, fY;
         GetPosition(i, fX, fY);
         m_aTrophies[i].m_oTransform.SetTranslation(fX, fY);
-        m_aTrophies[i].SetAnchors(0, 0);
+        m_aTrophies[i].SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         AddChildTail(&m_aTrophies[i]);
     } while (i++ != NUM_TROPHIES - 1);
     SelectTrophy(0, TTRUE);
@@ -183,8 +183,8 @@ void ATrophyBonusLevels::Init()
     m_oInput.AddMapping(4, TFALSE, -1.0f);
     m_oInput.AddMapping(5, TFALSE, -1.0f);
     m_oInput.AddMapping(1, TFALSE, -1.0f);
-    m_oTime.SetAnchors(1, 1);
-    m_oPlaces.SetAnchors(1, 1);
+    m_oTime.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
+    m_oPlaces.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oTime.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
     m_oPlaces.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);

@@ -56,8 +56,8 @@ void T2GUIElementNode::Unlink()
 
 T2GUIElement::T2GUIElement() : m_pParent(TNULL)
 {
-    m_iAnchor = 4;
-    m_iPivot = 4;
+    m_iAnchor = T2GUIATTACHMENT_MIDDLECENTER;
+    m_iPivot = T2GUIATTACHMENT_MIDDLECENTER;
     m_fWidth = 0.0f;
     m_fHeight = 0.0f;
     m_uiColour = 0xFFFFFFFF;
@@ -116,33 +116,33 @@ void T2GUIElement::PreRender()
     if (m_pParent) {
         m_pParent->GetDimensions(fWidth, fHeight);
         switch (m_iAnchor) {
-        case 0:
+        case T2GUIATTACHMENT_TOPLEFT:
             vecAnchorPos.x -= fWidth * 0.5f;
             vecAnchorPos.y -= fHeight * 0.5f;
             break;
-        case 1:
+        case T2GUIATTACHMENT_TOPCENTER:
             vecAnchorPos.y -= fHeight * 0.5f;
             break;
-        case 2:
+        case T2GUIATTACHMENT_TOPRIGHT:
             vecAnchorPos.x += fWidth * 0.5f;
             vecAnchorPos.y -= fHeight * 0.5f;
             break;
-        case 3:
+        case T2GUIATTACHMENT_MIDDLELEFT:
             vecAnchorPos.x -= fWidth * 0.5f;
             break;
-        case 4:
+        case T2GUIATTACHMENT_MIDDLECENTER:
             break;
-        case 5:
+        case T2GUIATTACHMENT_MIDDLERIGHT:
             vecAnchorPos.x += fWidth * 0.5f;
             break;
-        case 6:
+        case T2GUIATTACHMENT_BOTTOMLEFT:
             vecAnchorPos.x -= fWidth * 0.5f;
             vecAnchorPos.y += fHeight * 0.5f;
             break;
-        case 7:
+        case T2GUIATTACHMENT_BOTTOMCENTER:
             vecAnchorPos.y += fHeight * 0.5f;
             break;
-        case 8:
+        case T2GUIATTACHMENT_BOTTOMRIGHT:
             vecAnchorPos.x += fWidth * 0.5f;
             vecAnchorPos.y += fHeight * 0.5f;
             break;
@@ -150,33 +150,33 @@ void T2GUIElement::PreRender()
     }
     GetDimensions(fWidth, fHeight);
     switch (m_iPivot) {
-    case 0:
+    case T2GUIATTACHMENT_TOPLEFT:
         vecPivotPos.x += fWidth * 0.5f;
         vecPivotPos.y += fHeight * 0.5f;
         break;
-    case 1:
+    case T2GUIATTACHMENT_TOPCENTER:
         vecPivotPos.y += fHeight * 0.5f;
         break;
-    case 2:
+    case T2GUIATTACHMENT_TOPRIGHT:
         vecPivotPos.x -= fWidth * 0.5f;
         vecPivotPos.y += fHeight * 0.5f;
         break;
-    case 3:
+    case T2GUIATTACHMENT_MIDDLELEFT:
         vecPivotPos.x += fWidth * 0.5f;
         break;
-    case 4:
+    case T2GUIATTACHMENT_MIDDLECENTER:
         break;
-    case 5:
+    case T2GUIATTACHMENT_MIDDLERIGHT:
         vecPivotPos.x -= fWidth * 0.5f;
         break;
-    case 6:
+    case T2GUIATTACHMENT_BOTTOMLEFT:
         vecPivotPos.x += fWidth * 0.5f;
         vecPivotPos.y -= fHeight * 0.5f;
         break;
-    case 7:
+    case T2GUIATTACHMENT_BOTTOMCENTER:
         vecPivotPos.y -= fHeight * 0.5f;
         break;
-    case 8:
+    case T2GUIATTACHMENT_BOTTOMRIGHT:
         vecPivotPos.x -= fWidth * 0.5f;
         vecPivotPos.y -= fHeight * 0.5f;
         break;

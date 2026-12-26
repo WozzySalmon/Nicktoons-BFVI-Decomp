@@ -185,7 +185,7 @@ void AInstanceRenderer::SetMaterials(TINT a_iModel)
         for (TINT j = 0; j < iNumMeshes; j++) {
             TMaterial *pMaterial = rLOD.ppMeshes[j]->m_pMaterial;
             if (pMaterial->GetClass()->IsA(&AWorldMaterialHAL::ms_oClass))
-                ((AWorldMaterialHAL *)pMaterial)->m_aiStageModes[0] = 6;
+                ((AWorldMaterialHAL *)pMaterial)->m_aiStageModes[0] = AWorldMaterialHAL::STAGE_Instanced;
         }
     }
 }

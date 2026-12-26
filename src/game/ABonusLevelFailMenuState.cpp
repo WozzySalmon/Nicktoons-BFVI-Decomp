@@ -42,7 +42,7 @@ void ABonusLevelFailMenuState::OnInsertion()
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, pBox);
     m_oMenu.Layout(0);
     TFLOAT fHalfHeight = pBox->m_fBottom * 0.5f;
-    m_oText.SetAnchors(7, 4);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_oText.ShowText(m_strText.GetString(), TTRUE);
     m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
     TFLOAT fWidth;

@@ -121,18 +121,18 @@ void APlayerHudCounter::Mirror()
             TFLOAT fX, fY;
             GetPosition(i, fX, fY);
             m_aPictures[i].m_oTransform.SetTranslation(fWidth - fX, fY);
-            m_aPictures[i].SetAnchors(0, 2);
+            m_aPictures[i].SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPRIGHT);
         }
     }
     if (!IsPictureMirrored(&m_oExtra1)) {
         MirrorPicture(&m_oExtra1);
         m_oExtra1.m_oTransform.SetTranslation(fWidth - pData->m_vExtra1.x, pData->m_vExtra1.y);
-        m_oExtra1.SetAnchors(0, 2);
+        m_oExtra1.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPRIGHT);
     }
     if (!IsPictureMirrored(&m_oExtra2)) {
         MirrorPicture(&m_oExtra2);
         m_oExtra2.m_oTransform.SetTranslation(fWidth - pData->m_vExtra2.x, pData->m_vExtra2.y);
-        m_oExtra2.SetAnchors(0, 2);
+        m_oExtra2.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPRIGHT);
     }
 }
 
@@ -153,6 +153,6 @@ void APlayerHudCounter::ShowSection(AGUIPolygon *a_pPicture, T2GUITextureSection
     pUVs[2].Set(a_pSection->m_afUV[6], a_pSection->m_afUV[7]);
     pUVs[3].Set(a_pSection->m_afUV[4], a_pSection->m_afUV[5]);
     a_pPicture->m_bHasDimensions = TFALSE;
-    a_pPicture->SetAnchors(0, 0);
+    a_pPicture->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     a_pPicture->SetAnimated(TTRUE);
 }

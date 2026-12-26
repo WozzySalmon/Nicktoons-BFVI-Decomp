@@ -64,7 +64,7 @@ void ACostumePrice::ShowPrice(TINT a_iCount, const TCHAR *a_szPicture)
 
 void ACostumePrice::AddRight(T2GUIElement *a_pElement)
 {
-    a_pElement->SetAnchors(3, 3);
+    a_pElement->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
@@ -116,7 +116,7 @@ void ATrophyCostumes::Init()
         TFLOAT fX, fY;
         GetPosition(i, fX, fY);
         m_aTrophies[i].m_oTransform.SetTranslation(fX, fY);
-        m_aTrophies[i].SetAnchors(0, 0);
+        m_aTrophies[i].SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         AddChildTail(&m_aTrophies[i]);
     } while (i++ != NUM_TROPHIES - 1);
     SelectTrophy(0, TTRUE);
@@ -125,8 +125,8 @@ void ATrophyCostumes::Init()
     m_oInput.AddMapping(4, TFALSE, -1.0f);
     m_oInput.AddMapping(5, TFALSE, -1.0f);
     m_oInput.AddMapping(1, TFALSE, -1.0f);
-    m_oText.SetAnchors(1, 1);
-    m_oPrice.SetAnchors(1, 1);
+    m_oText.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
+    m_oPrice.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oText.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);
     m_oPrice.m_oTransform.SetTranslation(pData->m_vTrophyText.x, pData->m_vTrophyText.y);

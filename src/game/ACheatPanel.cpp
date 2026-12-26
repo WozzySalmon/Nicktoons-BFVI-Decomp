@@ -31,10 +31,10 @@ void ACheatPanel::Init()
     m_oTitle.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_CHEATS_ENTRY_SCREEN_HEADING), TTRUE);
     m_oTitle.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_oBox.SetDimensions(pData->m_vCheatBoxSize.x, pData->m_vCheatBoxSize.y);
-    m_oTitle.SetAnchors(0, 0);
-    m_oKeys.SetAnchors(0, 0);
-    m_oBox.SetAnchors(0, 0);
-    m_oCode.SetAnchors(0, 0);
+    m_oTitle.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
+    m_oKeys.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
+    m_oBox.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
+    m_oCode.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     m_oTitle.m_oTransform.SetTranslation(pData->m_vCheatTitle.x, pData->m_vCheatTitle.y);
     m_oKeys.m_oTransform.SetTranslation(pData->m_vCheatKeys.x, pData->m_vCheatKeys.y);
     m_oBox.m_oTransform.SetTranslation(pData->m_vCheatBox.x, pData->m_vCheatBox.y);
@@ -52,7 +52,7 @@ void ACheatPanel::Init()
     const TVector2 *pPositions = pData->m_avCheatPrompts;
     for (TINT i = 0; i < NUM_PROMPTS; i++) {
         m_aPrompts[i].m_oTransform.SetTranslation(pPositions[i].x, pPositions[i].y);
-        m_aPrompts[i].SetAnchors(0, 0);
+        m_aPrompts[i].SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         TFLOAT fPromptWidth, fPromptHeight;
         m_aPrompts[i].GetDimensions(fPromptWidth, fPromptHeight);
         SetElementScale(&m_aPrompts[i], pData->m_fCheatPromptScale);

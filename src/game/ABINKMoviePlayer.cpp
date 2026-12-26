@@ -2,6 +2,7 @@
 // Bink functions are RAD's library, called by address. A movie goes straight
 // into the picture that is shown next, or onto a texture that Render draws.
 #include <new>
+#include "dolphin/gxenum.h"
 #include "toshi/TTextureNames.h"
 #include "game/ABINKMoviePlayer.h"
 #include "game/GXDraw.h"
@@ -156,40 +157,40 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
         TFLOAT fU = (TFLOAT)m_hBink->Width / (TFLOAT)uiWidth;
         TFLOAT fV = (TFLOAT)m_hBink->Height / (TFLOAT)uiHeight;
 
-        GXSetCullMode(0);
-        GXSetAlphaCompare(7, 0, 1, 7, 0);
-        GXSetZMode(0, 7, 0);
-        GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
-        GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+        GXSetCullMode(GX_CULL_NONE);
+        GXSetAlphaCompare(GX_ALWAYS, 0, GX_AOP_OR, GX_ALWAYS, 0);
+        GXSetZMode(0, GX_ALWAYS, 0);
+        GXSetChanCtrl(GX_COLOR0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+        GXSetChanCtrl(GX_ALPHA0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
         GXSetViewport(1.0f, 1.0f, 640.0f, 448.0f, fZero, 1.0f);
 
         GXMatrix44 oProjection;
         C_MTXOrtho(&oProjection, fZero, 448.0f, fZero, 640.0f, fZero, -16777215.0f);
-        GXSetProjection(&oProjection, 1);
+        GXSetProjection(&oProjection, GX_ORTHOGRAPHIC);
         GXMatrix oModelView;
         PSMTXIdentity(&oModelView);
-        GXLoadNrmMtxImm(&oModelView, 0);
-        GXLoadPosMtxImm(&oModelView, 0);
-        GXSetCurrentMtx(0);
+        GXLoadNrmMtxImm(&oModelView, GX_PNMTX0);
+        GXLoadPosMtxImm(&oModelView, GX_PNMTX0);
+        GXSetCurrentMtx(GX_PNMTX0);
 
-        GXSetVtxAttrFmt(1, 9, 1, 4, 0);
-        GXSetVtxAttrFmt(1, 13, 1, 4, 0);
-        GXSetVtxAttrFmt(1, 11, 1, 5, 0);
+        GXSetVtxAttrFmt(GX_VTXFMT1, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+        GXSetVtxAttrFmt(GX_VTXFMT1, GX_VA_TEX0, GX_TEX_ST, GX_F32, 0);
+        GXSetVtxAttrFmt(GX_VTXFMT1, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
         m_pTexture->Bind(0, 0);
         GXSetNumTexGens(1);
-        GXSetTexCoordGen2(0, 1, 4, 0x3C, 0, 0x7D);
+        GXSetTexCoordGen2(GX_TEXCOORD0, GX_TG_MTX2x4, GX_TG_TEX0, GX_IDENTITY, 0, GX_PTIDENTITY);
         GXSetNumChans(1);
         GXSetNumTevStages(1);
-        GXSetTevOp(0, 3);
-        GXSetTevOrder(0, 0, 0, 0xFF);
-        GXSetBlendMode(0, 1, 0, 15);
+        GXSetTevOp(GX_TEVSTAGE0, GX_REPLACE);
+        GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR_NULL);
+        GXSetBlendMode(GX_BM_NONE, GX_BL_ONE, GX_BL_ZERO, GX_LO_SET);
         GXSetDstAlpha(1, 0);
         GXClearVtxDesc();
-        GXSetVtxDesc(9, 1);
-        GXSetVtxDesc(11, 1);
-        GXSetVtxDesc(13, 1);
+        GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+        GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+        GXSetVtxDesc(GX_VA_TEX0, GX_DIRECT);
         GXInvalidateVtxCache();
-        GXBegin(0x80, 1, 4);
+        GXBegin(GX_QUADS, GX_VTXFMT1, 4);
 
         GXPosition3f32(fZero, fZero, fZero);
         GXColor1u32(uiColour);
@@ -204,7 +205,7 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
         GXColor1u32(uiColour);
         GXTexCoord2f32(fZero, fV);
 
-        GXSetZMode(1, 3, 1);
+        GXSetZMode(1, GX_LEQUAL, 1);
     }
 }
 
@@ -258,7 +259,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, TUINT32 a_uiTrack, TFLO
     }
 
     if (a_eFlags & PLAYFLAGS_TEXTURE) {
-        m_pTexture = g_pTextureFactory->CreateTexture(6, 2, NextPowerOfTwo(m_hBink->Width), NextPowerOfTwo(m_hBink->Height), 8, 0, TNULL, TNULL, TNULL);
+        m_pTexture = g_pTextureFactory->CreateTexture(GX_TF_RGBA8, GX_TL_RGB5A3, NextPowerOfTwo(m_hBink->Width), NextPowerOfTwo(m_hBink->Height), 8, 0, TNULL, TNULL, TNULL);
         m_bToTexture = TTRUE;
     }
 

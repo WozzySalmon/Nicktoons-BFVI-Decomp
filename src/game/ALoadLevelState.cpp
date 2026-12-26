@@ -516,7 +516,7 @@ void ALoadLevelState::CreateTexts()
     T2GUIElement *pRoot = AGUIManager::ms_pSingleton->GetSafeArea();
     TINT iName, iHint;
     GetTexts(iName, iHint);
-    m_oName.SetAnchors(7, 7);
+    m_oName.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oName.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oLevelNameText);
     m_oName.ResetColour();
     m_oName.SetAlpha(0.0f);
@@ -524,7 +524,7 @@ void ALoadLevelState::CreateTexts()
         m_oName.ShowText(T2Locale::ms_pSingleton->GetString(iName), TTRUE);
     m_oName.SetTransform(0.0f, -pData->m_fLoadingNameBottom, 0.0f);
     pRoot->AddChildTail(&m_oName);
-    m_oHint.SetAnchors(7, 1);
+    m_oHint.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_oHint.SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oHintText);
     m_oHint.ResetColour();
     m_oHint.SetAlpha(0.0f);

@@ -67,7 +67,7 @@ void ATrophyViewerState::OnInsertion()
     m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame);
     m_pFrame->ShowFrame(TTRUE);
     m_pFrame->m_bUseSmallSections = TTRUE;
-    m_pFrame->SetAnchors(1, 1);
+    m_pFrame->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_pFrame->SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame);
     m_pFrame->SetTransform(0.0f, 10.0f, 0.0f);
     m_pFrame->SetDimensions(610.0f, 410.0f);
@@ -76,27 +76,27 @@ void ATrophyViewerState::OnInsertion()
     m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(m_aPages[0].m_iTitle), TTRUE);
     m_pTitle->SetWidth(610.0f);
-    m_pTitle->SetAlign(1);
-    m_pTitle->SetAnchors(1, 1);
+    m_pTitle->SetAlign(T2GUIFont::ALIGN_Center);
+    m_pTitle->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
     m_pPrompts = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pBack = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_Exit));
-    m_pBack->SetAnchors(3, 3);
+    m_pBack->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     TFLOAT fX = m_pBack->GetWidth() + 30.0f;
     m_pPlay = new (g_apPoolBlocks[0]) AButtonPrompt(0, 1, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_PlayLevelNoQuestionMark));
-    m_pPlay->SetAnchors(3, 3);
+    m_pPlay->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     m_pPlay->SetTransform(fX, 0.0f, 0.0f);
     fX += m_pPlay->GetWidth() + 30.0f;
     m_pMove = new (g_apPoolBlocks[0]) AButtonPrompt(0, 0x2B, T2Locale::ms_pSingleton->GetString(ALocaleString::ButtonPrompt_Select));
-    m_pMove->SetAnchors(3, 3);
+    m_pMove->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     m_pMove->SetTransform(fX, 0.0f, 0.0f);
     fX += m_pMove->GetWidth();
     m_pPrompts->SetDimensions(fX, TMath::Max(m_pBack->GetHeight(), m_pPlay->GetHeight(), m_pMove->GetHeight()));
     m_pPrompts->AddChildTail(m_pBack);
     m_pPrompts->AddChildTail(m_pPlay);
     m_pPrompts->AddChildTail(m_pMove);
-    m_pPrompts->SetAnchors(7, 7);
+    m_pPrompts->SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_pPrompts->SetTransform(0.0f, -5.0f, 0.0f);
     m_pPrompts->SetAlpha(0.0f);
 
@@ -118,11 +118,11 @@ void ATrophyViewerState::OnInsertion()
     pUVsLeft[1].Set(pSection->m_afUV[2], pSection->m_afUV[3]);
     pUVsLeft[2].Set(pSection->m_afUV[6], pSection->m_afUV[7]);
     pUVsLeft[3].Set(pSection->m_afUV[4], pSection->m_afUV[5]);
-    m_pLeftArrow->SetAnchors(6, 6);
+    m_pLeftArrow->SetAnchors(T2GUIATTACHMENT_BOTTOMLEFT, T2GUIATTACHMENT_BOTTOMLEFT);
     m_pLeftArrow->SetTransform(fMargin, -5.0f, 0.0f);
     m_pLeftText = new (g_apPoolBlocks[0]) AGUIText();
     m_pLeftText->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::ControllerInput_button_shoulder_left_1), TTRUE);
-    m_pLeftText->SetAnchors(6, 6);
+    m_pLeftText->SetAnchors(T2GUIATTACHMENT_BOTTOMLEFT, T2GUIATTACHMENT_BOTTOMLEFT);
     TFLOAT fTextX = fMargin + 20.0f;
     m_pLeftText->SetTransform(fTextX + pSection->GetWidth(), -5.0f, 0.0f);
 
@@ -142,11 +142,11 @@ void ATrophyViewerState::OnInsertion()
     pUVsRight[1].Set(pSection->m_afUV[2], pSection->m_afUV[3]);
     pUVsRight[2].Set(pSection->m_afUV[6], pSection->m_afUV[7]);
     pUVsRight[3].Set(pSection->m_afUV[4], pSection->m_afUV[5]);
-    m_pRightArrow->SetAnchors(8, 8);
+    m_pRightArrow->SetAnchors(T2GUIATTACHMENT_BOTTOMRIGHT, T2GUIATTACHMENT_BOTTOMRIGHT);
     m_pRightArrow->SetTransform(-fMargin, -5.0f, 0.0f);
     m_pRightText = new (g_apPoolBlocks[0]) AGUIText();
     m_pRightText->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::ControllerInput_button_shoulder_right_1), TTRUE);
-    m_pRightText->SetAnchors(8, 8);
+    m_pRightText->SetAnchors(T2GUIATTACHMENT_BOTTOMRIGHT, T2GUIATTACHMENT_BOTTOMRIGHT);
     fTextX += pSection->GetWidth();
     m_pRightText->SetTransform(-fTextX, -5.0f, 0.0f);
 
@@ -168,7 +168,7 @@ void ATrophyViewerState::OnInsertion()
     for (TINT i = 0; i < NUM_PAGES; i++) {
         m_aPages[i].m_pElement->SetVisible(i == 0);
         m_pPlay->SetVisible(m_aPages[i].m_bCanPlay);
-        m_aPages[i].m_pElement->SetAnchors(4, 4);
+        m_aPages[i].m_pElement->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
         m_aPages[i].m_pElement->SetTransform(0.0f, fTop, 0.0f);
         m_aPages[i].m_pElement->SetDimensions(fPageWidth, fPageHeight);
     }

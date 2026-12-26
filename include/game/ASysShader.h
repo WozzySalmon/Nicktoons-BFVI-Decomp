@@ -34,6 +34,11 @@ public:
     typedef TINT BLENDMODE;
     enum {
         BLENDMODE_DEFAULT = 0,
+        BLENDMODE_TRANSLUCENT,
+        BLENDMODE_2,
+        BLENDMODE_ADDITIVE,
+        BLENDMODE_4,
+        BLENDMODE_5
     };
 
     ASysMaterial();

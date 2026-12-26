@@ -31,7 +31,7 @@ void AModelLoader::LoadSkinMeshTRB(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, 
         ASkinMaterial *pUsed = static_cast<ASkinMaterial *>(pMaterial);
         if (pUsed == TNULL) {
             pUsed = pShader->CreateMaterial(TNULL);
-            pUsed->Create(0);
+            pUsed->Create(ASkinMaterial::BLENDMODE_DEFAULT);
             pUsed->SetFlags(1, TFALSE);
             pUsed->SetTexture(0, pTextures->m_pChecker);
             pUsed->SetTextureNum(1);

@@ -42,6 +42,14 @@ public:
     typedef TINT BLENDMODE;
     enum {
         BLENDMODE_DEFAULT = 0,
+        BLENDMODE_TRANSLUCENT,
+        BLENDMODE_MODULATE,
+        BLENDMODE_ADDITIVE,
+        BLENDMODE_SUBTRACTIVE = 5,
+        BLENDMODE_ZPASS,
+        BLENDMODE_NOZWRITE = 8,
+        BLENDMODE_NOZWRITEALPHA,
+        BLENDMODE_VERTEXALPHA
     };
 
     AWorldMaterial();

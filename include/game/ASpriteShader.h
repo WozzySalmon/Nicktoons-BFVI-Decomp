@@ -142,6 +142,14 @@ class ASpriteMaterial : public TMaterial {
     TDECLARE_CLASS();
 
 public:
+    // m_eBlendMode
+    enum {
+        BLENDMODE_DEFAULT = 0,
+        BLENDMODE_TRANSLUCENT,
+        BLENDMODE_ADDITIVE = 3,
+        BLENDMODE_OPAQUE = 6
+    };
+
     ASpriteMaterial();
     virtual ~ASpriteMaterial();
     virtual void SetBlendMode(TINT a_eBlendMode);

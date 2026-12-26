@@ -40,7 +40,7 @@ void AGUIValueList::Init()
         TINT iValue = i;
         m_aVisible.PushBack(iValue);
     }
-    m_oValues.SetAnchors(4, 4);
+    m_oValues.SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     AddChildTail(&m_oValues);
 }
 

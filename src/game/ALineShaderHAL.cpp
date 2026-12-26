@@ -1,5 +1,6 @@
 // Unit 0x7F037284-0x7F037874: ALineShaderHAL, ALineMaterialHAL and ALineMeshHAL.
 #include <new>
+#include "dolphin/gxenum.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector3.h"
 #include "toshi/TViewport.h"
@@ -98,20 +99,20 @@ void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_
 {
     GXMatrix oModelView;
     ConvertMatrixToGX(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
-    GXLoadPosMtxImm(&oModelView, 0);
+    GXLoadPosMtxImm(&oModelView, GX_PNMTX0);
     GXClearVtxDesc();
-    GXSetVtxDesc(9, 1);
-    GXSetVtxDesc(11, 1);
-    GXSetVtxAttrFmt(0, 9, 1, 4, 0);
-    GXSetVtxAttrFmt(0, 11, 1, 5, 0);
+    GXSetVtxDesc(GX_VA_POS, GX_DIRECT);
+    GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_POS, GX_POS_XYZ, GX_F32, 0);
+    GXSetVtxAttrFmt(GX_VTXFMT0, GX_VA_CLR0, GX_CLR_RGBA, GX_RGBA8, 0);
     GXSetNumChans(1);
     GXSetNumTexGens(0);
-    GXSetTevOrder(0, 0xFF, 0xFF, 4);
-    GXSetTevOp(0, 4);
-    GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
-    GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
-    GXSetCullMode(0);
-    GXBegin(0xB0, 0, 2);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD_NULL, GX_TEXMAP_NULL, GX_COLOR0A0);
+    GXSetTevOp(GX_TEVSTAGE0, GX_PASSCLR);
+    GXSetChanCtrl(GX_COLOR0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetChanCtrl(GX_ALPHA0, 0, GX_SRC_VTX, GX_SRC_VTX, 0, GX_DF_NONE, GX_AF_NONE);
+    GXSetCullMode(GX_CULL_NONE);
+    GXBegin(GX_LINESTRIP, GX_VTXFMT0, 2);
     GXPosition3f32(a_rcStart.x, a_rcStart.y, a_rcStart.z);
     GXColor1u32(a_uiStartColour);
     GXPosition3f32(a_rcEnd.x, a_rcEnd.y, a_rcEnd.z);

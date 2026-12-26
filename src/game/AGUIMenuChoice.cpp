@@ -17,7 +17,7 @@ AGUIMenuChoice::~AGUIMenuChoice()
 
 void AGUIMenuChoice::Init(const TWCHAR *a_wszLabel, TINT a_iNumVisible)
 {
-    m_oValues.SetAnchors(5, 5);
+    m_oValues.SetAnchors(T2GUIATTACHMENT_MIDDLERIGHT, T2GUIATTACHMENT_MIDDLERIGHT);
     m_oValues.SetActive(TFALSE);
     m_oValues.RemoveSelf();
     UpdateSize();

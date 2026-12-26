@@ -106,12 +106,12 @@ void ATrophyLevels::Create()
             TBOOL bClosed = pGame->IsLevelDone(TString8(rAct.m_pLevels[i].m_szLevel)) ^ TTRUE;
             if (bClosed)
                 rRow.m_pLevels[i].m_oPicture.SetMaterial(T2GUITextureSectionManager::GetTextureSection("QuestionMark"), TFALSE);
-            rRow.m_pLevels[i].m_oPicture.SetAnchors(1, 4);
+            rRow.m_pLevels[i].m_oPicture.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_MIDDLECENTER);
             TFLOAT fWidth, fHeight;
             rRow.m_pLevels[i].m_oPicture.GetDimensions(fWidth, fHeight);
             rRow.m_pLevels[i].m_oPicture.SetAlpha(fAlpha);
             rRow.m_pLevels[i].m_oFrame.SetMaterial(T2GUITextureSectionManager::GetTextureSection("PlacesDiscovered"), TTRUE);
-            rRow.m_pLevels[i].m_oFrame.SetAnchors(1, 4);
+            rRow.m_pLevels[i].m_oFrame.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_MIDDLECENTER);
             rRow.m_pLevels[i].m_oFrame.SetAlpha(fAlpha);
             rRow.m_pLevels[i].m_fWidth = fWidth;
             rRow.m_pLevels[i].m_fHeight = fHeight;
@@ -150,13 +150,13 @@ void ATrophyLevels::Create()
 
     m_oName.SetFont(g_pRekordFont, fScreenWidth);
     m_oName.SetAlign(1);
-    m_oName.SetAnchors(1, 4);
+    m_oName.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_oName.SetTransform(0.0f, fY, 0.0f);
     m_oName.SetColour(0xF2EC42FF);
     AddChildTail(&m_oName);
     m_oText.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Rating), TTRUE);
     m_oText.SetColour(0xF2EC42FF);
-    m_oText.SetAnchors(8, 8);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMRIGHT, T2GUIATTACHMENT_BOTTOMRIGHT);
     AddChildTail(&m_oText);
     SelectLevel(0, 0);
     m_oInput.AddMapping(2, TFALSE, -1.0f);
@@ -270,7 +270,7 @@ void ATrophyLevels::SelectLevel(TINT a_iColumn, TINT a_iRow)
         TINT iNumLeft = TMath::Max(5 - iLeft, 1);
         TFLOAT fPictureScale = pData->m_fLevelPictureScale;
         for (; iPicture < iNumLeft; iPicture++) {
-            m_aFinds[iPicture].SetAnchors(8, 8);
+            m_aFinds[iPicture].SetAnchors(T2GUIATTACHMENT_BOTTOMRIGHT, T2GUIATTACHMENT_BOTTOMRIGHT);
             m_aFinds[iPicture].m_oTransform.SetIdentity();
             m_aFinds[iPicture].SetTransform(fX, -pData->m_fLevelPictureBottom, 0.0f);
             m_aFinds[iPicture].m_oTransform.Scale(fPictureScale, fPictureScale);
@@ -296,7 +296,7 @@ void ATrophyLevels::SelectLevel(TINT a_iColumn, TINT a_iRow)
         if (iFind < oFinds.Size()) {
             TINT iThing = oFinds.At(iFind);
             TBOOL bFound = pGame->IsFound(iThing);
-            m_aFinds[iPicture].SetAnchors(6, 6);
+            m_aFinds[iPicture].SetAnchors(T2GUIATTACHMENT_BOTTOMLEFT, T2GUIATTACHMENT_BOTTOMLEFT);
             m_aFinds[iPicture].m_oTransform.SetIdentity();
             m_aFinds[iPicture].SetTransform(fX, -pData->m_fLevelPictureBottom, 0.0f);
             const TCHAR *szPicture = GetFindPicture(iThing);

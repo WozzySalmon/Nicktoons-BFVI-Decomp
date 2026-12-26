@@ -46,7 +46,7 @@ void AGameStateController::Create()
     fWidth += 1.0f;
     fHeight += 1.0f;
     m_pFade->Create(fWidth, fHeight);
-    m_pFade->SetAnchors(4, 4);
+    m_pFade->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     TFLOAT fAlpha = 0.0f;
     m_pFade->SetColour(0xFF);
     m_pFade->SetVisible(TFALSE);
@@ -58,7 +58,7 @@ void AGameStateController::Create()
     m_fTopBarHeight = fHeight * 0.12053572f;
     m_pTopBar = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pTopBar->Create(fWidth, m_fTopBarHeight);
-    m_pTopBar->SetAnchors(1, 1);
+    m_pTopBar->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_pTopBar->SetColour(0xFF);
     m_pTopBar->SetTransform(0.0f, -fOffset, 0.0f);
     m_pTopBar->SetVisible(TFALSE);
@@ -67,7 +67,7 @@ void AGameStateController::Create()
     m_fBottomBarHeight = fHeight * 0.16517858f;
     m_pBottomBar = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pBottomBar->Create(fWidth, m_fBottomBarHeight);
-    m_pBottomBar->SetAnchors(7, 7);
+    m_pBottomBar->SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_pBottomBar->SetColour(0xFF);
     m_pBottomBar->SetTransform(0.0f, fOffset, 0.0f);
     m_pBottomBar->SetVisible(TFALSE);

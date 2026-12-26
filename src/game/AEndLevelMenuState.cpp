@@ -107,20 +107,20 @@ void AEndLevelMenuState::CreatePickups()
     m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame);
     m_pFrame->ShowFrame(TTRUE);
     m_pFrame->m_bUseSmallSections = TTRUE;
-    m_pFrame->SetAnchors(4, 4);
+    m_pFrame->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_pFrame->SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame);
     m_pFrame->SetDimensions(pData->m_fEndLevelFrameSize, pData->m_fEndLevelFrameHeight);
     m_oRoot.AddChildTail(m_pFrame);
 
     m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PickupsFound), TTRUE);
-    m_pTitle->SetAnchors(1, 1);
+    m_pTitle->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
     AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     m_pLevelName = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pLevelName->ShowText(pGame->GetLevelName(pGame->GetLevelIndex(m_strLevel)), TTRUE);
-    m_pLevelName->SetAnchors(1, 1);
+    m_pLevelName->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_pLevelName->SetTransform(0.0f, m_pTitle->GetHeight() + pData->m_fEndLevelTitleGap, 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pLevelName);
 
@@ -128,23 +128,23 @@ void AEndLevelMenuState::CreatePickups()
     TINT iTotal2 = 0;
     m_pFace1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pFace1->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[APlayerManager::ms_pSingleton->GetPlayerAt(0)->m_iCharacter]), TTRUE);
-    m_pFace1->SetAnchors(4, 4);
+    m_pFace1->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_pName1 = new (g_apPoolBlocks[0]) AGUIText();
     m_pName1->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PlayerOne), TTRUE);
-    m_pName1->SetAnchors(7, 1);
+    m_pName1->SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_pBack1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pBack1->SetMaterial(T2GUITextureSectionManager::GetTextureSection("faceBackground"), TTRUE);
     m_pBack1->SetColour(PackColour(pData->m_iEndLevelFaceRed / 255.0f, pData->m_iEndLevelFaceGreen / 255.0f, pData->m_iEndLevelFaceBlue / 255.0f, 1.0f));
-    m_pBack1->SetAnchors(0, 2);
+    m_pBack1->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPRIGHT);
     m_pBack1->SetTransform(-pData->m_fEndLevelFaceOffset, 0.0f, 0.0f);
     m_pBack1->AddChildTail(m_pName1);
     m_pBack1->AddChildTail(m_pFace1);
     m_pPickups1 = new (g_apPoolBlocks[0]) APickupCountTable(NUM_PICKUPS, 1, TFALSE, 5.0f, 5.0f);
-    m_pPickups1->SetAnchors(4, 4);
+    m_pPickups1->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_pPlayer1 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pPlayer1->SetDimensions(pData->m_fEndLevelPlayerSize, pData->m_fEndLevelPlayerHeight);
     m_pPlayer1->SetTransform(pData->m_fEndLevelPlayerPosition, pData->m_fEndLevelPlayerY, 0.0f);
-    m_pPlayer1->SetAnchors(0, 0);
+    m_pPlayer1->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     m_pPlayer1->SetColour(0);
     m_pPlayer1->AddChildTail(m_pPickups1);
     m_pPlayer1->AddChildTail(m_pBack1);
@@ -153,24 +153,24 @@ void AEndLevelMenuState::CreatePickups()
     m_pFace2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     if (APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1)
         m_pFace2->SetMaterial(T2GUITextureSectionManager::GetTextureSection(s_aszFaces[APlayerManager::ms_pSingleton->GetPlayerAt(1)->m_iCharacter]), TTRUE);
-    m_pFace2->SetAnchors(4, 4);
+    m_pFace2->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_pName2 = new (g_apPoolBlocks[0]) AGUIText();
     m_pName2->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_PlayerTwo), TTRUE);
-    m_pName2->SetAnchors(7, 1);
+    m_pName2->SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_pBack2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pBack2->SetMaterial(T2GUITextureSectionManager::GetTextureSection("faceBackground"), TTRUE);
     m_pBack2->SetColour(PackColour(pData->m_iEndLevelFaceRed / 255.0f, pData->m_iEndLevelFaceGreen / 255.0f, pData->m_iEndLevelFaceBlue / 255.0f, 1.0f));
-    m_pBack2->SetAnchors(2, 0);
+    m_pBack2->SetAnchors(T2GUIATTACHMENT_TOPRIGHT, T2GUIATTACHMENT_TOPLEFT);
     m_pBack2->SetTransform(pData->m_fEndLevelFaceOffset, 0.0f, 0.0f);
     m_pBack2->FlipU();
     m_pBack2->AddChildTail(m_pName2);
     m_pBack2->AddChildTail(m_pFace2);
     m_pPickups2 = new (g_apPoolBlocks[0]) APickupCountTable(NUM_PICKUPS, 1, TFALSE, 5.0f, 5.0f);
-    m_pPickups2->SetAnchors(4, 4);
+    m_pPickups2->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_pPlayer2 = new (g_apPoolBlocks[0]) T2GUIRectangle();
     m_pPlayer2->SetDimensions(pData->m_fEndLevelPlayerSize, pData->m_fEndLevelPlayerHeight);
     m_pPlayer2->SetTransform(-pData->m_fEndLevelPlayerPosition, pData->m_fEndLevelPlayerY, 0.0f);
-    m_pPlayer2->SetAnchors(2, 2);
+    m_pPlayer2->SetAnchors(T2GUIATTACHMENT_TOPRIGHT, T2GUIATTACHMENT_TOPRIGHT);
     m_pPlayer2->SetColour(0);
     m_pPlayer2->AddChildTail(m_pBack2);
     m_pPlayer2->AddChildTail(m_pPickups2);
@@ -192,30 +192,30 @@ void AEndLevelMenuState::CreatePickups()
 
     m_pTotal = new (g_apPoolBlocks[0]) AGUIText();
     m_pTotal->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Total), TTRUE);
-    m_pTotal->SetAnchors(6, 8);
+    m_pTotal->SetAnchors(T2GUIATTACHMENT_BOTTOMLEFT, T2GUIATTACHMENT_BOTTOMRIGHT);
     m_pTotal->SetTransform(pData->m_fEndLevelPlayerPosition, 0.0f, 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pTotal);
 
     TStringManager::String16Format(m_awTotal1, 4, TS16_LITERAL("\000%\000d\000"), TMath::Min(999, iTotal1));
     m_pTotal1 = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pTotal1->ShowText(m_awTotal1, TTRUE);
-    m_pTotal1->SetAlign(1);
-    m_pTotal1->SetAnchors(6, 7);
+    m_pTotal1->SetAlign(T2GUIFont::ALIGN_Center);
+    m_pTotal1->SetAnchors(T2GUIATTACHMENT_BOTTOMLEFT, T2GUIATTACHMENT_BOTTOMCENTER);
     m_pTotal1->SetTransform(pData->m_fEndLevelPlayerSize * 0.5f + pData->m_fEndLevelPlayerPosition, 0.0f, 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pTotal1);
 
     TStringManager::String16Format(m_awTotal2, 4, TS16_LITERAL("\000%\000d\000"), TMath::Min(999, iTotal2));
     m_pTotal2 = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pTotal2->ShowText(m_awTotal2, TTRUE);
-    m_pTotal2->SetAlign(1);
-    m_pTotal2->SetAnchors(8, 7);
+    m_pTotal2->SetAlign(T2GUIFont::ALIGN_Center);
+    m_pTotal2->SetAnchors(T2GUIATTACHMENT_BOTTOMRIGHT, T2GUIATTACHMENT_BOTTOMCENTER);
     m_pTotal2->SetTransform(-(pData->m_fEndLevelPlayerSize * 0.5f + pData->m_fEndLevelPlayerPosition), 0.0f, 0.0f);
     m_pTotal2->SetVisible(APlayerManager::ms_pSingleton->m_oPlayers.Size() > 1);
     m_pFrame->m_pContent->AddChildTail(m_pTotal2);
 
     m_pPrompts = new (g_apPoolBlocks[0]) AButtonPromptBar();
     m_pPrompts->ShowPrompts(0);
-    m_pPrompts->SetAnchors(7, 7);
+    m_pPrompts->SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_pPrompts->SetTransform(0.0f, -AButtonPromptManager::ms_pSingleton->m_pData->m_fBottomMargin, 0.0f);
     m_oRoot.AddChildTail(m_pPrompts);
 }
@@ -331,20 +331,20 @@ void AEndLevelMenuState::CreateFinds()
     m_pFrame = new (g_apPoolBlocks[0]) AGUIFrame(TFALSE, TFALSE, &AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame);
     m_pFrame->ShowFrame(TTRUE);
     m_pFrame->m_bUseSmallSections = TTRUE;
-    m_pFrame->SetAnchors(4, 4);
+    m_pFrame->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_pFrame->SetStyle(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame);
     m_pFrame->SetDimensions(pData->m_fEndLevelFrameSize, pData->m_fEndLevelFrameHeight);
     m_oRoot.AddChildTail(m_pFrame);
 
     m_pTitle = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pTitle->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_SalvageFound), TTRUE);
-    m_pTitle->SetAnchors(1, 1);
+    m_pTitle->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_pFrame->m_pContent->AddChildTail(m_pTitle);
 
     AGameEventManager *pGame = AGameEventManager::ms_pSingleton;
     m_pLevelName = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pLevelName->ShowText(pGame->GetLevelName(pGame->GetLevelIndex(m_strLevel)), TTRUE);
-    m_pLevelName->SetAnchors(1, 1);
+    m_pLevelName->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_pLevelName->SetTransform(0.0f, m_pTitle->GetHeight() + pData->m_fEndLevelTitleGap, 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pLevelName);
 
@@ -359,16 +359,16 @@ void AEndLevelMenuState::CreateFinds()
     if (iNumFinds > 4) {
         m_pFinds1 = new (g_apPoolBlocks[0]) AFindTable(m_strLevel, AFindTable::LAYOUT_Row, 0, 4, pData->m_fEndLevelFindGap, pData->m_fEndLevelFindColumnGap);
         m_pFinds1->Create();
-        m_pFinds1->SetAnchors(4, 7);
+        m_pFinds1->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_BOTTOMCENTER);
         m_pFinds2 = new (g_apPoolBlocks[0]) AFindTable(m_strLevel, AFindTable::LAYOUT_Row, 4, 4, pData->m_fEndLevelFindGap, pData->m_fEndLevelFindColumnGap);
         m_pFinds2->Create();
-        m_pFinds2->SetAnchors(4, 1);
+        m_pFinds2->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_TOPCENTER);
         m_pFrame->m_pContent->AddChildTail(m_pFinds1);
         m_pFrame->m_pContent->AddChildTail(m_pFinds2);
     } else {
         m_pFinds1 = new (g_apPoolBlocks[0]) AFindTable(m_strLevel, AFindTable::LAYOUT_Row, 0, 4, pData->m_fEndLevelFindGap, pData->m_fEndLevelFindColumnGap);
         m_pFinds1->Create();
-        m_pFinds1->SetAnchors(4, 4);
+        m_pFinds1->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
         m_pFrame->m_pContent->AddChildTail(m_pFinds1);
         m_pFinds2 = TNULL;
     }
@@ -376,17 +376,17 @@ void AEndLevelMenuState::CreateFinds()
     TStringManager::String16Format(m_awNumFound, 5, TS16_LITERAL("\000%\000d\000/\000%\000d\000"), iNumFound, iNumFinds);
     m_pNumFound = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pNumFound->ShowText(m_awNumFound, TTRUE);
-    m_pNumFound->SetAnchors(7, 7);
+    m_pNumFound->SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_pFrame->m_pContent->AddChildTail(m_pNumFound);
     m_pTotal = new (g_apPoolBlocks[0]) AGUIText(&AGUIManager::ms_pSingleton->m_pData->m_oTitleText);
     m_pTotal->ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MENU_Total), TTRUE);
-    m_pTotal->SetAnchors(7, 7);
+    m_pTotal->SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_pTotal->SetTransform(0.0f, -m_pNumFound->GetHeight(), 0.0f);
     m_pFrame->m_pContent->AddChildTail(m_pTotal);
 
     m_pPrompts = new (g_apPoolBlocks[0]) AButtonPromptBar();
     m_pPrompts->ShowPrompts(0);
-    m_pPrompts->SetAnchors(7, 7);
+    m_pPrompts->SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_pPrompts->SetTransform(0.0f, -AButtonPromptManager::ms_pSingleton->m_pData->m_fBottomMargin, 0.0f);
     m_oRoot.AddChildTail(m_pPrompts);
 }

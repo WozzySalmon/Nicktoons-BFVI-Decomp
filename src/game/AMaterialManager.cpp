@@ -23,12 +23,12 @@ void AMaterialManager::InitAnimations()
     for (TINT i = 0; i < m_pRoot->m_iCount; i++) {
         TINT eType = m_pRoot->m_pMaterials[i].GetEntry(0).m_eAnimation;
         switch (eType) {
-        case 1:
+        case TMaterialTableEntry::Animation_Offset:
             m_pAnimations[i].SetupOffset();
             break;
-        case 2:
-        case 3:
-            m_pAnimations[i].SetupSprite(eType == 3);
+        case TMaterialTableEntry::Animation_Sprite:
+        case TMaterialTableEntry::Animation_RandomSprite:
+            m_pAnimations[i].SetupSprite(eType == TMaterialTableEntry::Animation_RandomSprite);
             break;
         default:
             m_pAnimations[i].SetupNone();
@@ -83,21 +83,21 @@ void AMaterialManager::UpdateUVs(TModelInstance *a_pInstance)
 const TCHAR *AMaterialManager::GetBlendModeName(TINT a_iMode)
 {
     switch (a_iMode) {
-    case 0:
+    case TMaterialTableEntry::BlendMode_Opaque:
         return "BlendMode_Opaque";
-    case 1:
+    case TMaterialTableEntry::BlendMode_Modulate:
         return "BlendMode_Modulate";
-    case 2:
+    case TMaterialTableEntry::BlendMode_Additive:
         return "BlendMode_Additive";
-    case 3:
+    case TMaterialTableEntry::BlendMode_Subtractive:
         return "BlendMode_Subtractive";
-    case 4:
+    case TMaterialTableEntry::BlendMode_ZPass:
         return "BlendMode_ZPass";
-    case 5:
+    case TMaterialTableEntry::BlendMode_NoZWrite:
         return "BlendMode_NoZWrite";
-    case 6:
+    case TMaterialTableEntry::BlendMode_NoZWriteAlpha:
         return "BlendMode_NoZWriteAlpha";
-    case 7:
+    case TMaterialTableEntry::BlendMode_Translucent:
         return "BlendMode_Translucent";
     default:
         return "Unknown blend mode";
@@ -107,11 +107,11 @@ const TCHAR *AMaterialManager::GetBlendModeName(TINT a_iMode)
 const TCHAR *AMaterialManager::GetOrderTableName(TINT a_iTable)
 {
     switch (a_iTable) {
-    case 0:
+    case TMaterialLibrary::OrderTable_First:
         return "OrderTable_First";
-    case 1:
+    case TMaterialLibrary::OrderTable_Second:
         return "OrderTable_Second";
-    case 2:
+    case TMaterialLibrary::OrderTable_Third:
         return "OrderTable_Third";
     default:
         return "Unknown order table";
@@ -121,13 +121,13 @@ const TCHAR *AMaterialManager::GetOrderTableName(TINT a_iTable)
 const TCHAR *AMaterialManager::GetCullModeName(TINT a_iMode)
 {
     switch (a_iMode) {
-    case 0:
+    case TMaterialLibrary::CullMode_Default:
         return "CullMode_Default";
-    case 1:
+    case TMaterialLibrary::CullMode_Back:
         return "CullMode_Back";
-    case 2:
+    case TMaterialLibrary::CullMode_Front:
         return "CullMode_Front";
-    case 3:
+    case TMaterialLibrary::CullMode_None:
         return "CullMode_None";
     default:
         return "Unknown cull mode";

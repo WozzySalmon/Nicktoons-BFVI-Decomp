@@ -85,8 +85,8 @@ void APlayerHud::Show()
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth - m_pData->m_fMargin * 2.0f, fHeight - m_pData->m_fMargin * 2.0f);
-    m_aPanels[0].SetAnchors(0, 0);
-    m_aPanels[1].SetAnchors(2, 2);
+    m_aPanels[0].SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
+    m_aPanels[1].SetAnchors(T2GUIATTACHMENT_TOPRIGHT, T2GUIATTACHMENT_TOPRIGHT);
     for (TINT i = 0; i < NUM_PANELS; i++) {
         m_aPanels[i].Init();
         m_aPanels[i].SetVisible(TFALSE);
@@ -94,7 +94,7 @@ void APlayerHud::Show()
     }
 
     m_oPrompts.ShowPrompts(11);
-    m_oPrompts.SetAnchors(6, 6);
+    m_oPrompts.SetAnchors(T2GUIATTACHMENT_BOTTOMLEFT, T2GUIATTACHMENT_BOTTOMLEFT);
     m_oPrompts.SetVisible(AGameEventManager::ms_pSingleton->IsInBaseCamp());
     m_oPrompts.SetGroups(1);
     pRoot->AddChildTail(&m_oPrompts);

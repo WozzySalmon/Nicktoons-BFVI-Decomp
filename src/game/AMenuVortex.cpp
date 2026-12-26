@@ -101,8 +101,8 @@ void AMenuVortex::Update(TFLOAT a_fDeltaTime)
     TModelLOD &rLOD = m_pInstance->m_pSceneObject->m_pModelInstance->GetModel()->m_LODs[0];
     for (TINT i = 0; i < rLOD.iNumMeshes; i++) {
         AWorldMaterialHAL *pMaterial = (AWorldMaterialHAL *)rLOD.ppMeshes[i]->m_pMaterial;
-        pMaterial->m_aiStageModes[0] = 0;
-        pMaterial->m_aiStageModes[1] = 2;
+        pMaterial->m_aiStageModes[0] = AWorldMaterialHAL::STAGE_Default;
+        pMaterial->m_aiStageModes[1] = AWorldMaterialHAL::STAGE_Additive;
         TFLOAT fU, fV;
         pMaterial->GetTextureOffset(&fU, &fV, 0);
         fU += a_fDeltaTime * 0.25f;

@@ -23,10 +23,10 @@ AGUIMenuSlider::~AGUIMenuSlider()
 void AGUIMenuSlider::Init()
 {
     UpdateNumber();
-    m_oNumber.SetAnchors(5, 5);
-    m_oNumber.SetAlign(2);
+    m_oNumber.SetAnchors(T2GUIATTACHMENT_MIDDLERIGHT, T2GUIATTACHMENT_MIDDLERIGHT);
+    m_oNumber.SetAlign(T2GUIFont::ALIGN_Right);
     m_oBar.SetStyle(m_pBarStyle);
-    m_oBar.SetAnchors(3, 5);
+    m_oBar.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLERIGHT);
     m_oBar.SetActive(TFALSE);
     m_oBar.RemoveSelf();
     m_oNumber.RemoveSelf();

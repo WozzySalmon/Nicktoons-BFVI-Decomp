@@ -1,4 +1,5 @@
 // The textures of a ".ttl" file (Unite's game/AMaterialLibrary.cpp).
+#include "dolphin/gxenum.h"
 #include <new>
 #include "toshi/TEmptyName.h"
 #include "toshi/TRenderGCInterface.h"
@@ -29,28 +30,28 @@ TBOOL ATextureData::Create(void *a_pDescription)
     Destroy();
 
     TINT iFlags = 0;
-    TUINT uiFormat = 6;
-    TUINT uiType = 1;
+    TUINT uiFormat = GX_TF_RGBA8;
+    TUINT uiType = GX_TL_RGB565;
     TTextureFactoryHAL *pFactory = static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->m_pTextureFactory;
     switch (pDesc->m_uiFormat) {
-    case 0x301: uiFormat = 0; break;
-    case 0x302: uiFormat = 2; break;
-    case 0x303: uiFormat = 1; break;
-    case 0x304: uiFormat = 3; break;
-    case 0x305: uiFormat = 4; break;
-    case 0x306: uiFormat = 5; break;
-    case 0x307: break;
-    case 0x308: uiFormat = 0xE; break;
-    case 0x309: uiFormat = 0x11; break;
-    case 0x30A: uiFormat = 0x13; break;
-    case 0x30B: uiFormat = 0x16; break;
-    case 0x30C: uiFormat = 8; break;
-    case 0x30D: uiFormat = 8; uiType = 2; break;
-    case 0x30E: uiFormat = 9; break;
-    case 0x30F: uiFormat = 9; uiType = 2; break;
-    case 0x310: iFlags = 0x10; uiFormat = 9; uiType = 0; break;
+    case TTextureDescription::FORMAT_INTENSITY4: uiFormat = GX_TF_I4; break;
+    case TTextureDescription::FORMAT_INTENSITY4A: uiFormat = GX_TF_IA4; break;
+    case TTextureDescription::FORMAT_INTENSITY8: uiFormat = GX_TF_I8; break;
+    case TTextureDescription::FORMAT_INTENSITY8A: uiFormat = GX_TF_IA8; break;
+    case TTextureDescription::FORMAT_RGB565: uiFormat = GX_TF_RGB565; break;
+    case TTextureDescription::FORMAT_RGB5A3: uiFormat = GX_TF_RGB5A3; break;
+    case TTextureDescription::FORMAT_RGBA8: break;
+    case TTextureDescription::FORMAT_CMPR: uiFormat = GX_TF_CMPR; break;
+    case TTextureDescription::FORMAT_Z8: uiFormat = GX_TF_Z8; break;
+    case TTextureDescription::FORMAT_Z16: uiFormat = GX_TF_Z16; break;
+    case TTextureDescription::FORMAT_Z24X8: uiFormat = GX_TF_Z24X8; break;
+    case TTextureDescription::FORMAT_INDEX4: uiFormat = GX_TF_C4; break;
+    case TTextureDescription::FORMAT_INDEX4A: uiFormat = GX_TF_C4; uiType = GX_TL_RGB5A3; break;
+    case TTextureDescription::FORMAT_INDEX8: uiFormat = GX_TF_C8; break;
+    case TTextureDescription::FORMAT_INDEX8A: uiFormat = GX_TF_C8; uiType = GX_TL_RGB5A3; break;
+    case TTextureDescription::FORMAT_INDEX8DUAL: iFlags = TTextureResourceHAL::FLAG_TwoMaps; uiFormat = GX_TF_C8; uiType = GX_TL_IA8; break;
     }
-    m_pTexture = pFactory->CreateTexture(uiFormat, uiType, pDesc->m_uiWidth, pDesc->m_uiHeight, iFlags | 4, pDesc->m_uiNumMipLevels, pDesc->m_pData, pDesc->m_pPalette1, pDesc->m_pPalette2);
+    m_pTexture = pFactory->CreateTexture(uiFormat, uiType, pDesc->m_uiWidth, pDesc->m_uiHeight, iFlags | TTextureResourceHAL::FLAG_MakeMipmaps, pDesc->m_uiNumMipLevels, pDesc->m_pData, pDesc->m_pPalette1, pDesc->m_pPalette2);
     return TTRUE;
 }
 

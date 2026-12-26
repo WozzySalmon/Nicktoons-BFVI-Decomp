@@ -128,7 +128,7 @@ void AAINetworkCreationState::CreateButtons()
         m_apButtons[i]->SetEnabled(TTRUE);
         m_apButtons[i]->SetText(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((Button::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);
-        m_apButtons[i]->SetAnchors(0, 0);
+        m_apButtons[i]->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         m_apButtons[i]->SetTransform(fX, fY, 0.0f);
         TFLOAT fWidth, fHeight;
         m_apButtons[i]->GetDimensions(fWidth, fHeight);

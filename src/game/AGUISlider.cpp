@@ -36,10 +36,10 @@ void AGUISlider::Tick(TFLOAT a_fDeltaTime)
 void AGUISlider::Create()
 {
     SetPictureSection(&m_oLeft, T2GUITextureSectionManager::GetTextureSection(m_pStyle->m_szLeft));
-    m_oLeft.SetAnchors(3, 5);
+    m_oLeft.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLERIGHT);
 
     SetPictureSection(&m_oMiddle, T2GUITextureSectionManager::GetTextureSection(m_pStyle->m_szMiddle));
-    m_oMiddle.SetAnchors(4, 4);
+    m_oMiddle.SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     if (m_pStyle->m_fWidth != -1.0f) {
         TFLOAT fLeftWidth, fLeftHeight;
         m_oLeft.GetDimensions(fLeftWidth, fLeftHeight);
@@ -52,10 +52,10 @@ void AGUISlider::Create()
     }
 
     SetPictureSection(&m_oRight, T2GUITextureSectionManager::GetTextureSection(m_pStyle->m_szRight));
-    m_oRight.SetAnchors(5, 3);
+    m_oRight.SetAnchors(T2GUIATTACHMENT_MIDDLERIGHT, T2GUIATTACHMENT_MIDDLELEFT);
 
     SetPictureSection(&m_oKnob, T2GUITextureSectionManager::GetTextureSection(m_pStyle->m_szKnob));
-    m_oKnob.SetAnchors(3, 4);
+    m_oKnob.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLECENTER);
 
     m_oLeft.RemoveSelf();
     m_oRight.RemoveSelf();

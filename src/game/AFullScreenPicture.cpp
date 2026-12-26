@@ -1,4 +1,5 @@
 // A picture that fills the screen.
+#include "dolphin/gxenum.h"
 #include <new>
 #include "toshi/TTextureNames.h"
 #include "toshi/TMemory.h"
@@ -116,7 +117,7 @@ void AFullScreenPicture::Tick(TFLOAT a_fDeltaTime)
 
 void AFullScreenPicture::CreatePictures()
 {
-    SetAnchors(0, 0);
+    SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     TINT iY = 0;
     TINT iPicture = 0;
     TString8 strTexture;
@@ -137,12 +138,12 @@ void AFullScreenPicture::CreatePictures()
             strTexture.Format("%s_%d.tga", m_szName, iPicture + 1);
             m_apPictures[iPicture] = new (g_apPoolBlocks[0]) T2GUIPolygon();
             m_apPictures[iPicture]->CreateBuffers(4);
-            m_apPictures[iPicture]->SetAnchors(0, 4);
+            m_apPictures[iPicture]->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_MIDDLECENTER);
             A2GUIMaterial *pMaterial =
                 (A2GUIMaterial *)g_pGUI->GetRenderer()->CreateMaterial(strTexture.GetBuffer());
             pMaterial->SetBlendMode(1);
             m_apPictures[iPicture]->m_pMaterial = (T2GUIMaterial *)pMaterial;
-            ((TTextureResourceHAL *)pMaterial->m_pTextures[0])->SetWrap(0, 0);
+            ((TTextureResourceHAL *)pMaterial->m_pTextures[0])->SetWrap(GX_CLAMP, GX_CLAMP);
             TFLOAT fV = 1.0f;
             TVector2 *pUVs = m_apPictures[iPicture]->m_pUVs;
             if (iRow > 0)

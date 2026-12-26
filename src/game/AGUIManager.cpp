@@ -109,7 +109,7 @@ void AGUIManager::CreateSafeArea()
 {
     m_pRootElement = new T2GUIElement();
     m_pRootElement->SetVisible(TTRUE);
-    m_pRootElement->SetAnchors(4, 4);
+    m_pRootElement->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     T2GUIElement *pRoot = g_pGUI->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);

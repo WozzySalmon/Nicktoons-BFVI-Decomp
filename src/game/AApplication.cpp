@@ -1,5 +1,6 @@
 // The game (Nicktoons Unite!'s AApplication).
 #include <new>
+#include "dolphin/gxenum.h"
 #include "toshi/TTextureNames.h"
 #include "game/AApplication.h"
 #include "game/AAssetStreaming.h"
@@ -318,7 +319,7 @@ void AApplication::SetRenderWorld(TBOOL a_bRender)
     if (!a_bRender) {
         // The screen is black from the next frame on.
         TUINT32 uiColour = 0;
-        GXSetCopyClear(&uiColour, 0xFFFFFF);
+        GXSetCopyClear(&uiColour, GX_MAX_Z24);
         GXDrawDone();
     }
     m_bRenderWorld = a_bRender;

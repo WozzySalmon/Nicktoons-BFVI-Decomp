@@ -43,13 +43,13 @@ static void LoadTreeIntersect(CellSphereTreeBranchNode *a_pNode, const AWorldCel
             AWorldMaterial *pUsed = static_cast<AWorldMaterial *>(pMaterial);
             if (pUsed == TNULL) {
                 pUsed = pShader->CreateMaterial(TNULL);
-                pUsed->Create(0);
+                pUsed->Create(AWorldMaterial::BLENDMODE_DEFAULT);
                 pUsed->SetFlags(1, TFALSE);
                 pUsed->SetTexture(0, pTextures->m_pChecker);
                 pUsed->SetTextureNum(1);
             }
-            if (pMesh->GetColourType() == 2 && pUsed->m_eBlendMode == 0)
-                pUsed->SetBlendMode(10, 0);
+            if (pMesh->GetColourType() == 2 && pUsed->m_eBlendMode == AWorldMaterial::BLENDMODE_DEFAULT)
+                pUsed->SetBlendMode(AWorldMaterial::BLENDMODE_VERTEXALPHA, 0);
             pMesh->m_pMaterial = pUsed;
             a_pLOD->ppMeshes[s_iMeshIndex] = pMesh;
             s_iMeshIndex++;

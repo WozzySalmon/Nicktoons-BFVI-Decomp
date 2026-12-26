@@ -1451,7 +1451,7 @@ void AGameEventManager::CreateLoadingText()
     m_pLoadingText = new (g_apPoolBlocks[0]) ALoadingText();
     TFLOAT fWidth, fHeight;
     m_pLoadingText->GetDimensions(fWidth, fHeight);
-    m_pLoadingText->SetAnchors(4, 3);
+    m_pLoadingText->SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLELEFT);
     m_pLoadingText->SetTransform(-fWidth * 0.5f, 0.0f, 0.0f);
     m_pLoadingText->SetGroups(0x80);
 }

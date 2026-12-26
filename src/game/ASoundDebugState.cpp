@@ -125,8 +125,8 @@ void ASoundTestList::CreateRows()
         m_aRows[i].m_oText.m_bDimensionsDirty = TTRUE;
         TStringManager::String16Copy(m_aRows[i].m_wszBuffer, TS16_LITERAL("\000N\000/\000A\000"), -1);
         m_aRows[i].m_oText.SetText(m_aRows[i].m_wszBuffer);
-        m_aRows[i].m_oText.SetAnchors(2, 2);
-        m_aRows[i].m_oText.SetAlign(2);
+        m_aRows[i].m_oText.SetAnchors(T2GUIATTACHMENT_TOPRIGHT, T2GUIATTACHMENT_TOPRIGHT);
+        m_aRows[i].m_oText.SetAlign(T2GUIFont::ALIGN_Right);
         m_aRows[i].m_oText.GetTransform().SetTranslation(-13.0f, i * 10.0f + 10.0f);
         m_aRows[i].m_oText.SetWidth(640.0f);
         fHeight += g_pRekordFont->GetTextHeightWrapped(m_aRows[i].m_wszBuffer, 640.0f, 0.8f);
@@ -135,7 +135,7 @@ void ASoundTestList::CreateRows()
 
     T2GUIElement *pThis = this;
     pThis->SetDimensions(640.0f, fHeight);
-    SetAnchors(1, 1);
+    SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     m_oButtons.AddMapping(2, 0, -1.0f);
     m_oButtons.AddMapping(3, 0, -1.0f);
     m_oButtons.AddMapping(4, 0, -1.0f);

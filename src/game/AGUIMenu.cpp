@@ -156,7 +156,7 @@ void AGUIMenu::Layout(TINT a_iCurrent)
         it.Value()->GetDimensions(fWidth, fHeight);
         fY += fHeight * 0.5f;
         it.Value()->m_oTransform.SetTranslation(0.0f, fY);
-        it.Value()->SetAnchors(1, 4);
+        it.Value()->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_MIDDLECENTER);
         fMaxWidth = TMath::Max(fWidth, fMaxWidth);
         fY += fHeight * 0.5f;
         if (m_pMenuStyle)

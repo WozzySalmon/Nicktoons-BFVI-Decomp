@@ -23,14 +23,14 @@ void AGUIHorizontalList::Init()
 
     m_aArrows[0].CreateBuffers(3);
     TVector2 *pPoints0 = m_aArrows[0].GetPoints();
-    m_aArrows[0].SetAnchors(3, 3);
+    m_aArrows[0].SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     pPoints0[0].Set(-5.0f, -5.0f);
     pPoints0[1].Set(5.0f, 0.0f);
     pPoints0[2].Set(5.0f, -10.0f);
 
     m_aArrows[1].CreateBuffers(3);
     TVector2 *pPoints1 = m_aArrows[1].GetPoints();
-    m_aArrows[1].SetAnchors(5, 5);
+    m_aArrows[1].SetAnchors(T2GUIATTACHMENT_MIDDLERIGHT, T2GUIATTACHMENT_MIDDLERIGHT);
     pPoints1[0].Set(5.0f, -5.0f);
     pPoints1[1].Set(-5.0f, 0.0f);
     pPoints1[2].Set(-5.0f, -10.0f);
@@ -54,7 +54,7 @@ void AGUIHorizontalList::Layout()
         pElement->GetDimensions(fWidth, fHeight);
         fX += fWidth * 0.5f;
         pElement->m_oTransform.SetTranslation(fX, 0.0f);
-        pElement->SetAnchors(3, 4);
+        pElement->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLECENTER);
         fMaxHeight = TMath::Max(fHeight, fMaxHeight);
         fX += fWidth * 0.5f + m_pStyle->m_fGap;
     }

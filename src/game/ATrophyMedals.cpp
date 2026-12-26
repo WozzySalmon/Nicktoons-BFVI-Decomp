@@ -78,7 +78,7 @@ ATrophyMedals::ATrophyMedals(TFLOAT a_fWidth, TFLOAT a_fHeight)
     : m_oTable(NUM_ROWS, NUM_COLUMNS, 10.0f, 15.0f), m_iColumn(0), m_iRow(0)
 {
     T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
-    m_oTable.SetAnchors(1, 1);
+    m_oTable.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     TFLOAT fOffset = 0.0f;
     CreateMedals();
     AddChildTail(&m_oTable);
@@ -86,12 +86,12 @@ ATrophyMedals::ATrophyMedals(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
     m_oText.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MEDAL_GrandGatherer), TTRUE);
     m_oText.SetScale(0.85f);
-    m_oText.SetAnchors(7, 7);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oText.SetTransform(fOffset, -5.0f, 0.0f);
     AddChildTail(&m_oText);
     fOffset = m_oText.GetLineHeight() + 5.0f;
     m_oName.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::MEDAL_GrandGatherer), TTRUE);
-    m_oName.SetAnchors(7, 7);
+    m_oName.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oName.SetTransform(0.0f, -(fOffset + 5.0f), 0.0f);
     AddChildTail(&m_oName);
     UpdateText();
@@ -185,7 +185,7 @@ void ATrophyMedals::CreateMedals()
         }
         rMedal.Create(pSection->GetWidth(), pSection->GetHeight());
         rMedal.SetMaterial(pSection, TFALSE);
-        rMedal.SetAnchors(0, 0);
+        rMedal.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
         iColumn = iMedal / NUM_ROWS;
         iRow = iMedal % NUM_ROWS;
@@ -215,7 +215,7 @@ void ATrophyMedals::CreateMedals()
             pSection = T2GUITextureSectionManager::GetTextureSection("MedalNone");
         rMedal.Create(pSection->GetWidth(), pSection->GetHeight());
         rMedal.SetMaterial(pSection, TFALSE);
-        rMedal.SetAnchors(0, 0);
+        rMedal.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
         iColumn = iMedal / NUM_ROWS;
         iRow = iMedal % NUM_ROWS;
@@ -234,7 +234,7 @@ void ATrophyMedals::CreateMedals()
         }
         rMedal.Create(pSection->GetWidth(), pSection->GetHeight());
         rMedal.SetMaterial(pSection, TFALSE);
-        rMedal.SetAnchors(0, 0);
+        rMedal.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         rMedal.m_oTransform.Rotate(m_afAngles[iMedal]);
         iColumn = iMedal / NUM_ROWS;
         iRow = iMedal % NUM_ROWS;

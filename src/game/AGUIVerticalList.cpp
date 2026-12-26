@@ -23,14 +23,14 @@ void AGUIVerticalList::Init()
 
     m_aArrows[0].CreateBuffers(3);
     TVector2 *pPoints0 = m_aArrows[0].GetPoints();
-    m_aArrows[0].SetAnchors(1, 1);
+    m_aArrows[0].SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
     pPoints0[0].Set(-5.0f, 0.0f);
     pPoints0[1].Set(0.0f, -10.0f);
     pPoints0[2].Set(5.0f, 0.0f);
 
     m_aArrows[1].CreateBuffers(3);
     TVector2 *pPoints1 = m_aArrows[1].GetPoints();
-    m_aArrows[1].SetAnchors(7, 7);
+    m_aArrows[1].SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     pPoints1[0].Set(-5.0f, -10.0f);
     pPoints1[1].Set(0.0f, 0.0f);
     pPoints1[2].Set(5.0f, -10.0f);
@@ -54,7 +54,7 @@ void AGUIVerticalList::Layout()
         pElement->GetDimensions(fWidth, fHeight);
         fY += fHeight * 0.5f;
         pElement->m_oTransform.SetTranslation(0.0f, fY);
-        pElement->SetAnchors(1, 4);
+        pElement->SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_MIDDLECENTER);
         fMaxWidth = TMath::Max(fWidth, fMaxWidth);
         fY += fHeight * 0.5f + m_pStyle->m_fGap;
     }

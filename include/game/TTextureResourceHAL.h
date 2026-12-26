@@ -7,6 +7,21 @@
 // pixels, with GX's texture and palette objects.
 class TTextureResourceHAL {
 public:
+    // m_uiFlags: Unlock makes the smaller pictures; the data is in tiles already; it
+    // takes two of GX's textures; it isn't repeated; it has alpha; the data isn't its own
+    enum {
+        FLAG_MakeMipmaps = 4,
+        FLAG_Tiled = 8,
+        FLAG_TwoMaps = 16,
+        FLAG_Clamp = 32,
+        FLAG_Alpha = 64,
+        FLAG_ForeignData = 0x8000000,
+        FLAG_Mipmaps = 0x10000000,
+        FLAG_Indexed = 0x20000000,
+        FLAG_Locked = 0x40000000,
+        FLAG_Unlocked = 0x80000000
+    };
+
     TTextureResourceHAL(TUINT a_uiFormat, TUINT a_uiPaletteFormat, TUINT a_uiWidth, TUINT a_uiHeight, TUINT a_uiFlags,
                  TUINT a_uiNumMipLevels, void *a_pData, void *a_pPalette1, void *a_pPalette2);
 
@@ -36,11 +51,11 @@ public:
     // It takes two of GX's textures.
     TBOOL NeedsTwoMaps() const
     {
-        if (m_uiFlags & 0x10)
+        if (m_uiFlags & FLAG_TwoMaps)
             return TTRUE;
         return TFALSE;
     }
-    bool HasAlpha() const { return (m_uiFlags & 0x40) != 0; }
+    bool HasAlpha() const { return (m_uiFlags & FLAG_Alpha) != 0; }
     TINT GetGXFormat() const { return m_iFormat; }
     TINT GetGXTlutFormat() const { return m_iPaletteFormat; }
 

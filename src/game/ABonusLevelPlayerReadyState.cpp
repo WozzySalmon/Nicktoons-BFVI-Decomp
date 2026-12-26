@@ -42,7 +42,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
     m_oMenu.SetStyles(&AGUIManager::ms_pSingleton->m_pData->m_oMenuFrame, &AGUIManager::ms_pSingleton->m_pData->m_oButtonFrame, pBox);
     m_oMenu.Layout(0);
     TFLOAT fHalfHeight = pBox->m_fBottom * 0.5f;
-    m_oText.SetAnchors(7, 4);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_oText.ShowText(m_strText.GetString(), TTRUE);
     m_oText.m_oTransform.SetTranslation(0.0f, 23.0f - fHalfHeight);
     TFLOAT fWidth;
@@ -57,7 +57,7 @@ void ABonusLevelPlayerReadyState::OnInsertion()
     m_oMenu.SetDimensions(fNewWidth, fHeight);
     AGUIManagerData *pData = AGUIManager::ms_pSingleton->m_pData;
     m_oPrompt.ShowText(T2Locale::ms_pSingleton->GetString(ALocaleString::BONUS_ObjectiveTimeLimit), TTRUE);
-    m_oPrompt.SetAnchors(1, 7);
+    m_oPrompt.SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oPrompt.m_oTransform.SetTranslation(0.0f, pData->m_fReadyPromptY);
     ABaseMenuState::OnInsertion();
 }

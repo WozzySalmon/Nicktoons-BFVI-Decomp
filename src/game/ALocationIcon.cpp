@@ -38,7 +38,7 @@ ALocationIcon::ALocationIcon()
     TVector2 vSize(30.0f, 50.0f);
     m_fSize = vSize.y;
     SetDimensions(vSize.y, vSize.y);
-    SetAnchors(0, 4);
+    SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_MIDDLECENTER);
     UpdateShape(0.0f);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(this);
     ShowPictures(TFALSE);

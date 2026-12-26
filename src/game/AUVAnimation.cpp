@@ -43,31 +43,31 @@ void AUVAnimation::UpdateUVOffset(const TMaterialTableEntry &a_rcEntry, TFLOAT &
     m_uiLastFrame = a_uiFrame;
 
     switch (a_rcEntry.m_iUFunction) {
-    case 1:
+    case TMaterialTableEntry::UVFunction_Sawtooth:
         a_rfU = Sawtooth(m_fUOffset, a_rcEntry.m_fUParam1 * a_fDeltaTime);
         break;
-    case 2:
+    case TMaterialTableEntry::UVFunction_Sine:
         a_rfU = Sine(m_fUOffset, a_rcEntry.m_fUParam1, a_rcEntry.m_fUParam2, a_fDeltaTime);
         break;
-    case 3:
+    case TMaterialTableEntry::UVFunction_Triangle:
         a_rfU = Triangle(m_fUOffset, a_rcEntry.m_fUParam1, a_rcEntry.m_fUParam2, a_fDeltaTime);
         break;
-    case 4:
+    case TMaterialTableEntry::UVFunction_Square:
         a_rfU = Square(m_fUOffset, a_rcEntry.m_fUParam1, a_rcEntry.m_fUParam2, a_fDeltaTime);
         break;
     }
 
     switch (a_rcEntry.m_iVFunction) {
-    case 1:
+    case TMaterialTableEntry::UVFunction_Sawtooth:
         a_rfV = Sawtooth(m_fVOffset, a_rcEntry.m_fVParam1 * a_fDeltaTime);
         break;
-    case 2:
+    case TMaterialTableEntry::UVFunction_Sine:
         a_rfV = Sine(m_fVOffset, a_rcEntry.m_fVParam1, a_rcEntry.m_fVParam2, a_fDeltaTime);
         break;
-    case 3:
+    case TMaterialTableEntry::UVFunction_Triangle:
         a_rfV = Triangle(m_fVOffset, a_rcEntry.m_fVParam1, a_rcEntry.m_fVParam2, a_fDeltaTime);
         break;
-    case 4:
+    case TMaterialTableEntry::UVFunction_Square:
         a_rfV = Square(m_fVOffset, a_rcEntry.m_fVParam1, a_rcEntry.m_fVParam2, a_fDeltaTime);
         break;
     }

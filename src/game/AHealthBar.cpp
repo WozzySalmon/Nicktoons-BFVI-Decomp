@@ -29,7 +29,7 @@ void AHealthBar::Init()
         pPoints[3].Set(fHalfWidth, fHalfHeight);
         m_aBars[i].m_bHasDimensions = TFALSE;
         m_aBars[i].SetColour(s_auiColours[i]);
-        m_aBars[i].SetAnchors(0, 0);
+        m_aBars[i].SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
         AddChildTail(&m_aBars[i]);
     }
     SetDimensions(300.0f, 15.0f);

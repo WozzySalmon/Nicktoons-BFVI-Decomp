@@ -1,5 +1,6 @@
 // Unit 0x7F185760-0x7F186B9C: a texture's data for GX, and its maker.
 #include <new>
+#include "dolphin/gxenum.h"
 #include "toshi/TRenderName.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
@@ -34,7 +35,7 @@ TTextureFactoryHAL *g_pTextureFactory = TNULL;
 
 TTextureResourceHAL::~TTextureResourceHAL()
 {
-    if (!(m_uiFlags & 0x08000000)) {
+    if (!(m_uiFlags & FLAG_ForeignData)) {
         if (m_pData)
             TFree(m_pData);
         if (m_pPalette1)
@@ -73,25 +74,25 @@ TTextureResourceHAL::TTextureResourceHAL(TUINT a_uiFormat, TUINT a_uiPaletteForm
     m_pPalette2 = TNULL;
     m_uiPaletteEntries = 0;
     m_iFormat = a_uiFormat;
-    m_uiWrapS = 1;
-    m_uiWrapT = 1;
+    m_uiWrapS = GX_REPEAT;
+    m_uiWrapT = GX_REPEAT;
     m_uiMaxAniso = 0;
-    if ((TUINT)(a_uiFormat - 8) <= 2U)
-        a_uiFlags |= 0x20000000;
-    if (a_uiNumMipLevels != 0 && a_uiFormat != 14)
-        a_uiFlags |= 0x10000000;
-    m_uiFlags = a_uiFlags | 0x80000000;
+    if ((TUINT)(a_uiFormat - GX_TF_C4) <= 2U)
+        a_uiFlags |= FLAG_Indexed;
+    if (a_uiNumMipLevels != 0 && a_uiFormat != GX_TF_CMPR)
+        a_uiFlags |= FLAG_Mipmaps;
+    m_uiFlags = a_uiFlags | FLAG_Unlocked;
     m_auiSize98[0] = (TUINT16)a_uiWidth;
     m_auiSize98[1] = (TUINT16)a_uiHeight;
     m_uiNumMipLevels = a_uiNumMipLevels;
-    m_uiMagFilter = 1;
-    m_uiMinFilter = a_uiNumMipLevels != 0 ? 3 : 1;
+    m_uiMagFilter = GX_LINEAR;
+    m_uiMinFilter = a_uiNumMipLevels != 0 ? GX_LIN_MIP_NEAR : GX_LINEAR;
     m_fMinLOD = 0.0f;
     m_fMaxLOD = (TFLOAT)(a_uiNumMipLevels + 1);
     m_fLODBias = 0.0f;
-    if (a_uiFlags & 0x20) {
-        m_uiWrapS = 0;
-        m_uiWrapT = 0;
+    if (a_uiFlags & FLAG_Clamp) {
+        m_uiWrapS = GX_CLAMP;
+        m_uiWrapT = GX_CLAMP;
     }
 
     TUINT uiBytes = GetBitsPerTexel(a_uiFormat);
@@ -118,37 +119,37 @@ TTextureResourceHAL::TTextureResourceHAL(TUINT a_uiFormat, TUINT a_uiPaletteForm
         m_pData = (TUINT8 *)TMemalign(0x20, uiSize, TNULL);
     } else {
         m_pData = (TUINT8 *)a_pData;
-        m_uiFlags |= 0x08000000;
-        if (m_uiFlags & 0x20000000) {
+        m_uiFlags |= FLAG_ForeignData;
+        if (m_uiFlags & FLAG_Indexed) {
             m_pPalette1 = a_pPalette1;
             m_pPalette2 = a_pPalette2;
             switch ((TINT)m_iFormat) {
-                case 8: m_uiPaletteEntries = 0x10; break;
-                case 9: m_uiPaletteEntries = 0x100; break;
-                case 10: m_uiPaletteEntries = 0x4000; break;
+                case GX_TF_C4: m_uiPaletteEntries = 0x10; break;
+                case GX_TF_C8: m_uiPaletteEntries = 0x100; break;
+                case GX_TF_C14X2: m_uiPaletteEntries = 0x4000; break;
             }
         }
         DCFlushRange(m_pData, m_uiSize);
     }
     InitTexObjects();
-    if ((TUINT)(m_iFormat - 5) <= 1 || m_iFormat == 14 ||
-        (m_iPaletteFormat == 2 && (TUINT)(m_iFormat - 8) <= 2))
-        m_uiFlags |= 0x40;
+    if (m_iFormat == GX_TF_RGB5A3 || m_iFormat == GX_TF_RGBA8 || m_iFormat == GX_TF_CMPR ||
+        (m_iPaletteFormat == GX_TL_RGB5A3 && (TUINT)(m_iFormat - GX_TF_C4) <= 2))
+        m_uiFlags |= FLAG_Alpha;
 }
 
 void TTextureResourceHAL::InitTexObjects()
 {
     TUINT32 uiFlags = m_uiFlags;
-    if (!(uiFlags & 0x20000000)) {
+    if (!(uiFlags & FLAG_Indexed)) {
         GXInitTexObj(this, m_pData, m_auiSize98[0], m_auiSize98[1], m_iFormat, m_uiWrapS,
                     m_uiWrapT, (uiFlags >> 28) & 1);
-    } else if (uiFlags & 0x10) {
-        GXInitTlutObj(m_aObj48, m_pPalette1, 0, m_uiPaletteEntries);
-        GXInitTlutObj(m_aObj54, m_pPalette2, 0, m_uiPaletteEntries);
-        GXInitTexObjCI(this, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT,
-                    0, 0);
-        GXInitTexObjCI(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT,
-                    0, 1);
+    } else if (uiFlags & FLAG_TwoMaps) {
+        GXInitTlutObj(m_aObj48, m_pPalette1, GX_TL_IA8, m_uiPaletteEntries);
+        GXInitTlutObj(m_aObj54, m_pPalette2, GX_TL_IA8, m_uiPaletteEntries);
+        GXInitTexObjCI(this, m_pData, m_auiSize98[0], m_auiSize98[1], GX_TF_C8, m_uiWrapS, m_uiWrapT,
+                    0, GX_TLUT0);
+        GXInitTexObjCI(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], GX_TF_C8, m_uiWrapS, m_uiWrapT,
+                    0, GX_TLUT1);
     } else {
         GXInitTexObjCI(this, m_pData, m_auiSize98[0], m_auiSize98[1], m_iFormat, m_uiWrapS,
                     m_uiWrapT, (uiFlags >> 28) & 1, m_uiTlut);
@@ -162,10 +163,10 @@ void TTextureResourceHAL::InitTexObjects()
 TUINT TTextureResourceHAL::GetBitsPerTexel(TINT a_iFormat) const
 {
     switch (a_iFormat) {
-        case 0: case 8: case 14: return 4;
-        case 1: case 2: case 9: case 17: return 8;
-        case 3: case 4: case 5: case 10: case 19: return 16;
-        case 6: case 22: return 32;
+        case GX_TF_I4: case GX_TF_C4: case GX_TF_CMPR: return 4;
+        case GX_TF_I8: case GX_TF_IA4: case GX_TF_C8: case GX_TF_Z8: return 8;
+        case GX_TF_IA8: case GX_TF_RGB565: case GX_TF_RGB5A3: case GX_TF_C14X2: case GX_TF_Z16: return 16;
+        case GX_TF_RGBA8: case GX_TF_Z24X8: return 32;
         default: return 0;
     }
 }
@@ -193,21 +194,21 @@ TINT TTextureResourceHAL::Bind(TINT a_iMap, TINT a_iDualMode)
 {
     TINT iResult = 1;
     GXSetNumTevStages(1);
-    GXSetTevSwapMode(0, 0, 0);
-    GXSetTevSwapMode(1, 0, 0);
+    GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP0);
+    GXSetTevSwapMode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP0);
     TUINT32 uiFlags = m_uiFlags;
-    if (uiFlags & 0x20000000) {
-        if (uiFlags & 0x10) {
+    if (uiFlags & FLAG_Indexed) {
+        if (uiFlags & FLAG_TwoMaps) {
             GXLoadTlut(m_aObj48, m_uiTlut);
-            GXLoadTlut(m_aObj54, 1);
+            GXLoadTlut(m_aObj54, GX_TLUT1);
         } else {
             GXLoadTlut(m_aObj48, m_uiTlut);
         }
     }
-    if (m_uiFlags & 0x10) {
+    if (m_uiFlags & FLAG_TwoMaps) {
         GXLoadTexObj(this, a_iMap);
         iResult = 2;
-        GXLoadTexObj(m_aObj20, 1);
+        GXLoadTexObj(m_aObj20, GX_TEXMAP1);
         SetupDualStages(a_iDualMode);
     } else {
         GXLoadTexObj(this, a_iMap);
@@ -219,9 +220,9 @@ void TTextureResourceHAL::BindDual(TINT a_iMap)
 {
     if ((TINT8)a_iMap != (TINT)m_uiTlut) {
         m_uiTlut = (TINT8)a_iMap;
-        GXInitTexObjCI(this, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT, 0,
+        GXInitTexObjCI(this, m_pData, m_auiSize98[0], m_auiSize98[1], GX_TF_C8, m_uiWrapS, m_uiWrapT, 0,
                     (TINT8)a_iMap);
-        GXInitTexObjCI(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiWrapS, m_uiWrapT, 0,
+        GXInitTexObjCI(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], GX_TF_C8, m_uiWrapS, m_uiWrapT, 0,
                     m_uiTlut + 1);
     }
     GXLoadTlut(m_aObj48, m_uiTlut);
@@ -232,7 +233,7 @@ void TTextureResourceHAL::BindDual(TINT a_iMap)
 
 void TTextureResourceHAL::BindToMap(TINT a_iMap)
 {
-    if (m_uiFlags & 0x20000000)
+    if (m_uiFlags & FLAG_Indexed)
         GXLoadTlut(m_aObj48, m_uiTlut);
     GXLoadTexObj(this, a_iMap);
 }
@@ -241,28 +242,28 @@ void TTextureResourceHAL::SetupDualStages(TUINT a_uiMode)
 {
     GXColor aColor0 = { 0xFF, 0xFF, 0, 0 };
     GXColor aColor1 = { 0, 0, 0xFF, 0xFF };
-    GXSetTevColor(3, aColor0);
-    GXSetTevColor(2, aColor1);
+    GXSetTevColor(GX_TEVREG2, aColor0);
+    GXSetTevColor(GX_TEVREG1, aColor1);
     GXSetNumTevStages(2);
-    GXSetTevSwapModeTable(1, 0, 3, 3, 3);
-    GXSetTevSwapModeTable(2, 2, 2, 2, 3);
-    GXSetTevSwapMode(0, 0, 1);
-    GXSetTevSwapMode(1, 0, 2);
-    GXSetTevColorIn(0, 0xF, 8, 6, 0xF);
-    GXSetTevColorOp(0, 0, 0, 0, 0, 0);
-    GXSetTevOrder(0, 0, 0, 4);
-    GXSetTevColorIn(1, 0xF, 8, 4, 0);
-    GXSetTevColorOp(1, 0, 0, 0, 1, 0);
-    GXSetTevAlphaIn(1, 7, 6, 4, 7);
-    GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
-    GXSetTevOrder(1, 0, 1, 4);
+    GXSetTevSwapModeTable(GX_TEV_SWAP1, GX_CH_RED, GX_CH_ALPHA, GX_CH_ALPHA, GX_CH_ALPHA);
+    GXSetTevSwapModeTable(GX_TEV_SWAP2, GX_CH_BLUE, GX_CH_BLUE, GX_CH_BLUE, GX_CH_ALPHA);
+    GXSetTevSwapMode(GX_TEVSTAGE0, GX_TEV_SWAP0, GX_TEV_SWAP1);
+    GXSetTevSwapMode(GX_TEVSTAGE1, GX_TEV_SWAP0, GX_TEV_SWAP2);
+    GXSetTevColorIn(GX_TEVSTAGE0, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C2, GX_CC_ZERO);
+    GXSetTevColorOp(GX_TEVSTAGE0, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 0, GX_TEVPREV);
+    GXSetTevOrder(GX_TEVSTAGE0, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
+    GXSetTevColorIn(GX_TEVSTAGE1, GX_CC_ZERO, GX_CC_TEXC, GX_CC_C1, GX_CC_CPREV);
+    GXSetTevColorOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    GXSetTevAlphaIn(GX_TEVSTAGE1, GX_CA_ZERO, GX_CA_KONST, GX_CA_TEXA, GX_CA_ZERO);
+    GXSetTevAlphaOp(GX_TEVSTAGE1, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+    GXSetTevOrder(GX_TEVSTAGE1, GX_TEXCOORD0, GX_TEXMAP1, GX_COLOR0A0);
     if (a_uiMode == 0) {
         GXSetNumTevStages(3);
-        GXSetTevColorIn(2, 0xF, 0xA, 0, 0xF);
-        GXSetTevColorOp(2, 0, 0, 0, 1, 0);
-        GXSetTevAlphaIn(2, 7, 5, 0, 7);
-        GXSetTevAlphaOp(2, 0, 0, 0, 1, 0);
-        GXSetTevOrder(2, 0, 0, 4);
+        GXSetTevColorIn(GX_TEVSTAGE2, GX_CC_ZERO, GX_CC_RASC, GX_CC_CPREV, GX_CC_ZERO);
+        GXSetTevColorOp(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        GXSetTevAlphaIn(GX_TEVSTAGE2, GX_CA_ZERO, GX_CA_RASA, GX_CA_APREV, GX_CA_ZERO);
+        GXSetTevAlphaOp(GX_TEVSTAGE2, GX_TEV_ADD, GX_TB_ZERO, GX_CS_SCALE_1, 1, GX_TEVPREV);
+        GXSetTevOrder(GX_TEVSTAGE2, GX_TEXCOORD0, GX_TEXMAP0, GX_COLOR0A0);
     }
 }
 
@@ -319,26 +320,26 @@ void TTextureResourceHAL::GenerateMipmaps()
 void TTextureResourceHAL::TileData()
 {
     switch ((TINT)m_iFormat) {
-        case 0:
-        case 8:
-        case 14:
+        case GX_TF_I4:
+        case GX_TF_C4:
+        case GX_TF_CMPR:
             Tile4Bit();
             break;
-        case 1:
-        case 2:
-        case 9:
-        case 17:
+        case GX_TF_I8:
+        case GX_TF_IA4:
+        case GX_TF_C8:
+        case GX_TF_Z8:
             Tile8Bit();
             break;
-        case 3:
-        case 4:
-        case 5:
-        case 10:
-        case 19:
+        case GX_TF_IA8:
+        case GX_TF_RGB565:
+        case GX_TF_RGB5A3:
+        case GX_TF_C14X2:
+        case GX_TF_Z16:
             Tile16Bit();
             break;
-        case 6:
-        case 22:
+        case GX_TF_RGBA8:
+        case GX_TF_Z24X8:
             Tile32Bit();
             break;
     }
@@ -480,16 +481,16 @@ void TTextureResourceHAL::Tile32Bit()
 void *TTextureResourceHAL::Lock()
 {
     DCInvalidateRange(m_pData, m_uiSize);
-    m_uiFlags = (m_uiFlags | 0x40000000) & 0x7FFFFFFF;
+    m_uiFlags = (m_uiFlags | FLAG_Locked) & ~FLAG_Unlocked;
     return m_pData;
 }
 
 void TTextureResourceHAL::Unlock()
 {
-    m_uiFlags = (m_uiFlags & 0xBFFFFFFF) | 0x80000000;
-    if (m_uiFlags & 4)
+    m_uiFlags = (m_uiFlags & ~FLAG_Locked) | FLAG_Unlocked;
+    if (m_uiFlags & FLAG_MakeMipmaps)
         GenerateMipmaps();
-    if (!(m_uiFlags & 8))
+    if (!(m_uiFlags & FLAG_Tiled))
         TileData();
     DCFlushRange(m_pData, m_uiSize);
 }
@@ -517,8 +518,8 @@ TTextureFactoryHAL::TTextureFactoryHAL()
     }
     m_pWhite->Unlock();
     m_pChecker->Unlock();
-    m_pChecker->SetFilter(0, 0);
-    m_pWhite->SetFilter(0, 0);
+    m_pChecker->SetFilter(GX_NEAR, GX_NEAR);
+    m_pWhite->SetFilter(GX_NEAR, GX_NEAR);
 }
 
 TTextureFactoryHAL::~TTextureFactoryHAL()

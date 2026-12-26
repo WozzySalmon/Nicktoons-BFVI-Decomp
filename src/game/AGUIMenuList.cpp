@@ -18,7 +18,7 @@ AGUIMenuList::~AGUIMenuList()
 
 void AGUIMenuList::Init(const TWCHAR *a_wszLabel, TINT a_iNumVisible)
 {
-    m_oValues.SetAnchors(4, 4);
+    m_oValues.SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_oValues.SetActive(TFALSE);
     m_oValues.RemoveSelf();
     UpdateSize();

@@ -30,7 +30,7 @@ void AButtonSign::Init(TINT a_iAction, TFLOAT a_fScale, TINT a_iMode)
     T2GUIFont *pFont = g_pRekordFont;
     m_oText.SetFont(pFont, pFont->GetTextWidth(m_awText, 1.0f));
     m_oText.ShowText(m_awText, TTRUE);
-    m_oText.SetAnchors(4, 4);
+    m_oText.SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     TFLOAT fWidth, fHeight;
     m_oText.GetDimensions(fWidth, fHeight);
     SetDimensions(fWidth, fHeight);

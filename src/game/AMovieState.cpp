@@ -199,7 +199,7 @@ void AMovieState::PlaceText()
 {
     TFLOAT fWidth, fHeight;
     m_oText.GetDimensions(fWidth, fHeight);
-    m_oText.SetAnchors(4, 6);
+    m_oText.SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_BOTTOMLEFT);
     m_oText.SetTransform(-fWidth * 0.5f, 0.0f, 0.0f);
 }
 

@@ -27,7 +27,7 @@ void ABonusLevelTimes::Init()
         TFLOAT fX, fY;
         GetPosition(i, fX, fY);
         m_aTimes[i].m_oTransform.SetTranslation(fX, fY);
-        m_aTimes[i].SetAnchors(1, 4);
+        m_aTimes[i].SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_MIDDLECENTER);
     }
     SetElementScale(&m_aTimes[TIME_Now], pData->m_fBonusTimesScale);
     SetElementScale(&m_aTimes[TIME_ToBeat], pData->m_fTimeToBeatScale);

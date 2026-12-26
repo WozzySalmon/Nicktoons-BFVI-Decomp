@@ -1,6 +1,7 @@
 // Unit 0x7F18499C-0x7F184F78: the GameCube's render context, as in Nicktoons
 // Unite! (there the depth range of the viewport doesn't scale the clip planes).
 #include <new>
+#include "dolphin/gxenum.h"
 #include "toshi/TRenderName.h"
 #include "toshi/TPlane.h"
 #include "toshi/TVector4.h"
@@ -132,7 +133,7 @@ void TRenderContextGC::ComputeOrthographicFrustum()
 void TRenderContextGC::ApplyProjection()
 {
     if (m_eCameraMode == 0)
-        GXSetProjection(m_oProjectionMatrix, 0);
+        GXSetProjection(m_oProjectionMatrix, GX_PERSPECTIVE);
     else
-        GXSetProjection(m_oProjectionMatrix, 1);
+        GXSetProjection(m_oProjectionMatrix, GX_ORTHOGRAPHIC);
 }

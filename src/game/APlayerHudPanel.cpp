@@ -44,7 +44,7 @@ void APlayerHudPanel::Init()
     m_oFace.SetAnimated(TTRUE);
     m_oFace.SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
     m_oFace.SetAnimFlag(AGUIText::ANIMFLAG_Scales, TTRUE);
-    m_oFace.SetAnchors(4, 4);
+    m_oFace.SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
     m_oBack.SetAnimated(TTRUE);
     m_oBack.SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
     m_oNumber.Init();
@@ -67,7 +67,7 @@ void APlayerHudPanel::UpdateLayout()
     m_oBack.SetAnchors(iAnchor, iAnchor);
     TINT iNumberAnchor = pDisplay->GetContentAnchor(iPanel);
     m_oNumber.SetAnchors(iNumberAnchor, iNumberAnchor);
-    if (iAnchor == 2) {
+    if (iAnchor == T2GUIATTACHMENT_TOPRIGHT) {
         if (!IsPictureMirrored(&m_oFace))
             MirrorPicture(&m_oFace);
         if (!IsPictureMirrored(&m_oBack))

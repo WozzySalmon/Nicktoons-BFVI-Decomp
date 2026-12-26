@@ -29,16 +29,16 @@ void TParticleMaterial::Create()
     m_pMaterial->m_iNumTextures = 1;
     switch (m_eBlendMode) {
     case BLENDMODE_NORMAL:
-        pMaterial->Create(1);
+        pMaterial->Create(ASysMaterial::BLENDMODE_TRANSLUCENT);
         break;
     case BLENDMODE_ADDITIVE:
-        pMaterial->Create(3);
+        pMaterial->Create(ASysMaterial::BLENDMODE_ADDITIVE);
         break;
     case BLENDMODE_2:
-        pMaterial->Create(4);
+        pMaterial->Create(ASysMaterial::BLENDMODE_4);
         break;
     case BLENDMODE_3:
-        pMaterial->Create(4);
+        pMaterial->Create(ASysMaterial::BLENDMODE_4);
         break;
     }
     pMaterial->SetFlags(1, TTRUE);

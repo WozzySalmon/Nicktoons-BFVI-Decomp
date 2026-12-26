@@ -171,13 +171,13 @@ void T2GUIFont::DrawTextWrapped(const TWCHAR *a_wszText, TFLOAT a_fX, TFLOAT a_f
                 pText = pBreak;
             TFLOAT fPosX;
             switch (a_iAlign) {
-            case 0:
+            case ALIGN_Left:
                 fPosX = a_fX;
                 break;
-            case 1:
+            case ALIGN_Center:
                 fPosX = (a_fWidth - fBreakWidth) * 0.5f + a_fX;
                 break;
-            case 2:
+            case ALIGN_Right:
                 fPosX = a_fX + (a_fWidth - fBreakWidth);
                 break;
             default:

@@ -41,7 +41,7 @@ APickupCount::APickupCount(TINT a_iType, TINT a_iCount, TINT a_iLarge)
     pUVs[1].Set(pSection->m_afUV[2], pSection->m_afUV[3]);
     pUVs[2].Set(pSection->m_afUV[6], pSection->m_afUV[7]);
     pUVs[3].Set(pSection->m_afUV[4], pSection->m_afUV[5]);
-    m_pPicture->SetAnchors(0, 0);
+    m_pPicture->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_TOPLEFT);
     TFLOAT afPicture[2] = { 0.0f, 0.0f };
     m_pPicture->GetDimensions(afPicture[0], afPicture[1]);
     AddChildTail(m_pPicture);
@@ -62,13 +62,13 @@ APickupCount::APickupCount(TINT a_iType, TINT a_iCount, TINT a_iLarge)
     m_pText->ShowText(m_strCount.GetBuffer(), TTRUE);
     m_pText->SetWidth(g_pRekordFont->GetTextWidth(TS16_LITERAL("\0009\0009\0009\000"), 1.0f));
     m_pText->SetAnimFlag(AGUIText::ANIMFLAG_Fades, TTRUE);
-    m_pText->SetAnchors(5, 5);
-    m_pText->SetAlign(0);
+    m_pText->SetAnchors(T2GUIATTACHMENT_MIDDLERIGHT, T2GUIATTACHMENT_MIDDLERIGHT);
+    m_pText->SetAlign(T2GUIFont::ALIGN_Left);
     m_pText->GetDimensions(afText[0], afText[1]);
     AddChildTail(m_pText);
     const TFLOAT fGap = -5.0f;
     T2GUIElement::SetDimensions(afText[0] + afPicture[0] + fGap, afPicture[1]);
-    SetAnchors(1, 1);
+    SetAnchors(T2GUIATTACHMENT_TOPCENTER, T2GUIATTACHMENT_TOPCENTER);
 }
 
 APickupCount::~APickupCount()

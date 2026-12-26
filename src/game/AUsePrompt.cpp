@@ -22,7 +22,7 @@ AUsePrompt::AUsePrompt()
 {
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oElement);
     m_oElement.SetGroups(1);
-    m_oElement.SetAnchors(0, 4);
+    m_oElement.SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_MIDDLECENTER);
     Hide();
 }
 

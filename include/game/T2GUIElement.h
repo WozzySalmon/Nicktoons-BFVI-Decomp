@@ -24,6 +24,20 @@ public:
     T2GUIElementNode *m_pPrev; // 0x4
 };
 
+// The points of an element that another one can hang on, or hang by
+// (OpenBarnyard's names).
+enum T2GUIATTACHMENT {
+    T2GUIATTACHMENT_TOPLEFT,
+    T2GUIATTACHMENT_TOPCENTER,
+    T2GUIATTACHMENT_TOPRIGHT,
+    T2GUIATTACHMENT_MIDDLELEFT,
+    T2GUIATTACHMENT_MIDDLECENTER,
+    T2GUIATTACHMENT_MIDDLERIGHT,
+    T2GUIATTACHMENT_BOTTOMLEFT,
+    T2GUIATTACHMENT_BOTTOMCENTER,
+    T2GUIATTACHMENT_BOTTOMRIGHT
+};
+
 // A GUI element (0x54 bytes; OpenBarnyard's T2GUIElement).
 class T2GUIElement : public T2GUIElementNode {
 public:
@@ -81,7 +95,7 @@ public:
     T2GUIElement *m_pParent;      // 0xC
     T2GUITransform m_oTransform;  // 0x10
     T2GUIElementNode m_oChildren; // 0x28: the root of the children
-    TINT m_iAnchor;               // 0x34: the point of the parent it hangs on (0-8, 4 = centre)
+    TINT m_iAnchor;               // 0x34: the point of the parent it hangs on: a T2GUIATTACHMENT
     TINT m_iPivot;                // 0x38: its own point that goes there
     TFLOAT m_fWidth;              // 0x3C
     TFLOAT m_fHeight;             // 0x40

@@ -215,7 +215,7 @@ void AddChildRight(T2GUIElement *a_pParent, T2GUIElement *a_pChild, TFLOAT a_fGa
     fWidth *= a_fScale;
     fHeight *= a_fScale;
     a_pChild->SetDimensions(fWidth, fHeight);
-    a_pChild->SetAnchors(3, 3);
+    a_pChild->SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
     a_pChild->GetTransform().SetTranslation(fParentWidth + a_fGap, 0.0f);
     a_pParent->AddChildTail(a_pChild);
     a_pParent->SetDimensions(fParentWidth + fWidth + a_fGap, TMath::Max(fHeight, fParentHeight));

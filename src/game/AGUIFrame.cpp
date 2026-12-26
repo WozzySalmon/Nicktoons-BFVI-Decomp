@@ -31,7 +31,7 @@ AGUIFrame::AGUIFrame(TBOOL a_bSlanted, TBOOL a_bFillParent, const AGUIFrameStyle
     m_pFill->CreateBuffers(8);
     m_pFill->SetColour(PackColour(m_pStyle->m_afFillColour[0], m_pStyle->m_afFillColour[1], m_pStyle->m_afFillColour[2],
                                   m_pStyle->m_afFillColour[3]));
-    m_pFill->SetAnchors(0, 4);
+    m_pFill->SetAnchors(T2GUIATTACHMENT_TOPLEFT, T2GUIATTACHMENT_MIDDLECENTER);
     AddChildHead(m_pFill);
 
     TUINT32 uiColour = PackColour(m_pStyle->m_afColour[0], m_pStyle->m_afColour[1], m_pStyle->m_afColour[2], 1.0f);

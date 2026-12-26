@@ -48,7 +48,7 @@ void ASplashScreenState::OnInsertion()
     m_oText.SetTextStyle(&AGUIManager::ms_pSingleton->m_pData->m_oButtonText);
     m_oText.SetEnabled(TTRUE);
     m_oText.Select();
-    m_oText.SetAnchors(7, 7);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oText.m_oTransform.SetTranslation(pData->m_fSplashTextX, -pData->m_fSplashTextY);
     ABaseMenuState::OnInsertion();
     PlaceButtonPrompts(13, 7, 0.0f, 0.0f);

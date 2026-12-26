@@ -35,8 +35,8 @@ void AGUIPages::Init()
     TFLOAT fContentWidth, fContentHeight;
     AGUIManager::ms_pSingleton->GetSafeArea()->GetDimensions(fContentWidth, fContentHeight);
     for (TINT i = 0; i < MAX_PAGES; i++) {
-        m_aPages[i].m_oFrame.SetAnchors(3, 3);
-        m_aPages[i].m_oContent.SetAnchors(4, 4);
+        m_aPages[i].m_oFrame.SetAnchors(T2GUIATTACHMENT_MIDDLELEFT, T2GUIATTACHMENT_MIDDLELEFT);
+        m_aPages[i].m_oContent.SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
         m_aPages[i].m_oFrame.AddChildTail(&m_aPages[i].m_oContent);
         m_aPages[i].m_oFrame.SetDimensions(fWidth, fHeight);
         m_aPages[i].m_oContent.SetDimensions(fContentWidth, fContentHeight);

@@ -38,10 +38,10 @@ AGUIButton::~AGUIButton()
 
 void AGUIButton::Init()
 {
-    m_oContent.SetAnchors(4, 4);
-    m_oUnderlineArea.SetAnchors(7, 7);
+    m_oContent.SetAnchors(T2GUIATTACHMENT_MIDDLECENTER, T2GUIATTACHMENT_MIDDLECENTER);
+    m_oUnderlineArea.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oText.SetFont(m_pFont, 0.0f);
-    m_oText.SetAnchors(7, 7);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oContent.AddChildTail(&m_oText);
     AddChildTail(&m_oContent);
     ShowFrame(TFALSE);

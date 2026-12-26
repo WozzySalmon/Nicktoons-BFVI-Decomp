@@ -181,7 +181,7 @@ void GCSaveLoadState::ShowPrompts(TINT a_iPrompts)
 {
     m_oPrompts.Dismiss();
     m_oPrompts.ShowPrompts(a_iPrompts);
-    m_oPrompts.SetAnchors(7, 7);
+    m_oPrompts.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oPrompts.SetTransform(0.0f, -AButtonPromptManager::ms_pSingleton->m_pData->m_fBottomMargin, 0.0f);
     m_oPrompts.SetGroups(0x40);
     AGUIManager::ms_pSingleton->GetSafeArea()->AddChildTail(&m_oPrompts);

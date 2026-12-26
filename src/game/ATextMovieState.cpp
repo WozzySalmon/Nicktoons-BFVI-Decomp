@@ -33,6 +33,6 @@ void ATextMovieState::SetText(TINT a_iText)
     m_oText.SetEnabled(TTRUE);
     m_oText.Select();
     m_oText.SetGroups(16);
-    m_oText.SetAnchors(7, 7);
+    m_oText.SetAnchors(T2GUIATTACHMENT_BOTTOMCENTER, T2GUIATTACHMENT_BOTTOMCENTER);
     m_oText.m_oTransform.SetTranslation(pData->m_fSplashTextX, -pData->m_fSplashTextY);
 }
